@@ -1,0 +1,30 @@
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>{{SECTION_NAME}} · 目录（{{COUNT}} 篇）</summary>
+    {{SIDEBAR}}
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      {{SIDEBAR}}
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">{{SECTION_NAME}}</a><span aria-hidden="true">/</span>{{GROUP_NAME}}</p>
+      <h1>{{TITLE}}</h1>
+      <p class="note-meta">{{MINUTES}} 分钟阅读</p>
+      <div class="prose">
+        {{CONTENT}}
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        {{PREV}}
+        {{NEXT}}
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      {{TOC}}
+    </aside>
+  </div>
+</main>

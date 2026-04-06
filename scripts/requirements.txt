@@ -1,0 +1,6 @@
+# 锁死版本：Pygments 的 HTML 转义策略跨版本有变化，
+# 不锁会导致 CI 与本地产物不一致，每次构建都产生大量无效 diff。
+markdown-it-py==4.0.0
+pygments==2.19.2
+pypinyin==0.55.0
+latex2mathml==3.81.1

@@ -1,0 +1,9 @@
+.archify/
+__pycache__/
+*.pyc
+
+# 重构前的旧站点内容备份，不入库
+.legacy/
+
+# 图片转换缓存
+assets/img/.cache.json
