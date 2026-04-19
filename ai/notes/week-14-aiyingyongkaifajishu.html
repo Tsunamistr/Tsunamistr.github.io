@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14 · AI应用开发技术 · 机器学习与大模型</title>
+<meta name="description" content="幻觉率降低40-60%，法律/医疗等专业领域准确率显著提升。">
+<meta property="og:title" content="Week 14 · AI应用开发技术 · 机器学习与大模型">
+<meta property="og:description" content="幻觉率降低40-60%，法律/医疗等专业领域准确率显著提升。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-14-aiyingyongkaifajishu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link is-current" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link is-current" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 14 · AI应用开发技术</h1>
+      <p class="note-meta">4 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-qianqihuiguyuzhishizhenghe">一、前期回顾与知识整合</h2>
+<h3 id="1-1-damoxingfenlei">1.1 大模型分类</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>基座模型</strong></td>
+<td>海量文本预训练，开放域文本生成</td>
+<td>GPT-3, Llama-3-Base</td>
+</tr>
+<tr>
+<td><strong>对话模型</strong></td>
+<td>SFT+RLHF微调，指令对齐</td>
+<td>ChatGPT, Qwen-Chat</td>
+</tr>
+<tr>
+<td><strong>代码模型</strong></td>
+<td>代码语料微调，补全/调试</td>
+<td>CodeLlama, DeepSeek-Coder</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-2-prompttixihuigu">1.2 Prompt体系回顾</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>核心</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zero-shot</strong></td>
+<td>直接提问，不给示例</td>
+<td>基线</td>
+</tr>
+<tr>
+<td><strong>Few-shot</strong></td>
+<td>提供1-3个范例</td>
+<td>格式和风格对齐</td>
+</tr>
+<tr>
+<td><strong>CoT思维链</strong></td>
+<td>要求分步推理</td>
+<td>复杂问题+30%准确率</td>
+</tr>
+<tr>
+<td><strong>角色扮演</strong></td>
+<td>设定专业人员身份</td>
+<td>领域专业性+20%</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-3-ragtixihuigu">1.3 RAG体系回顾</h3>
+<pre class="code"><code>文档加载→语义切分→向量编码→向量数据库→相似检索→增强生成
+</code></pre><p>幻觉率降低40-60%，法律/医疗等专业领域准确率显著提升。</p>
+<hr />
+<h2 id="er-function-calling-damoxingdeapidiaoyongnengli">二、Function Calling — 大模型的API调用能力</h2>
+<h3 id="2-1-jishubenzhi">2.1 技术本质</h3>
+<p>Function Calling让LLM超越&quot;纯文本生成&quot;，具备与外部系统<strong>交互</strong>的能力。</p>
+<pre class="code"><code>用户: &quot;北京今天天气怎么样？&quot;
+
+传统LLM: &quot;抱歉，我的知识截止于...&quot;  (无法获取实时数据)
+
+Function Calling:
+  ① LLM判断需要调用天气API → 生成JSON参数 {&quot;city&quot;:&quot;北京&quot;,&quot;date&quot;:&quot;今天&quot;}
+  ② 系统执行API调用 → 返回 {&quot;temp&quot;:25,&quot;weather&quot;:&quot;晴&quot;}
+  ③ LLM整合结果 → &quot;北京今天晴天，温度25°C，适合户外活动&quot;
+</code></pre><p><strong>关键：</strong> LLM不直接执行函数，而是生成标准化的函数调用参数(JSON)，由外部系统执行后再将结果反馈给LLM。</p>
+<h3 id="2-2-zhixingliucheng">2.2 执行流程</h3>
+<pre class="code"><code>用户请求 → LLM判断需求类型 → 生成JSON参数 → 系统调用API → 结果返回LLM → 自然语言输出
+</code></pre><p><strong>金融领域案例：</strong></p>
+<pre class="code"><code>&quot;分析苹果公司Q3财报&quot; 
+→ 调用数据库API获取原始数据 
+→ 调用计算引擎生成可视化 
+→ LLM自然语言总结关键指标
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：Function Calling和RAG的区别？→ RAG是&quot;给LLM更多文本信息&quot;，Function Calling是&quot;让LLM指挥外部系统做事&quot;。RAG扩展知识，FC扩展能力。</li>
+<li><strong>业界实践</strong>：OpenAI的Function Calling支持并行调用(一次请求触发多个函数)，如&quot;北京和上海今天天气怎样&quot;→同时查询两个城市。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-skillsyutools">三、Skills与Tools</h2>
+<h3 id="3-1-nenglifenceng">3.1 能力分层</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>性质</th>
+<th>特点</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skills(内置技能)</strong></td>
+<td>模型原生能力</td>
+<td>即时响应、无需调用、功能固定</td>
+<td>翻译、摘要、情感分析</td>
+</tr>
+<tr>
+<td><strong>Tools(外部工具)</strong></td>
+<td>扩展能力</td>
+<td>需API调用、有网络延迟、可扩展</td>
+<td>Wolfram计算、SQL查询、天气API</td>
+</tr>
+</tbody>
+</table></div><p><strong>计算类工具：</strong> Python REPL(动态执行)、SymPy(符号运算)
+<strong>信息类工具：</strong> SerpAPI(实时搜索)、Neo4j(知识图谱)
+<strong>操作类工具：</strong> SQL Client(数据库CRUD)、Google Drive API(文件管理)</p>
+<p>Skills + Tools配合 → 可处理90%的复杂任务场景。</p>
+<hr />
+<h2 id="si-agentzhinengti">四、Agent智能体</h2>
+<h3 id="4-1-agentxitongjiagou">4.1 Agent系统架构</h3>
+<pre class="code"><code>任务解析模块(拆解复杂任务为子任务)
+    ↓
+工具路由模块(动态选择执行工具)
+    ↓
+结果合成模块(整合多工具输出为最终结果)
+</code></pre><p><strong>电商客服Agent完整流程：</strong></p>
+<pre class="code"><code>用户: &quot;我要退货，订单号ORD123&quot;
+→ 任务解析: {&quot;子任务&quot;: [&quot;验证订单&quot;, &quot;查询物流&quot;, &quot;计算退款&quot;, &quot;发送确认&quot;]}
+→ 工具路由: 订单验证→数据库工具, 物流查询→API调用, 退款→计算引擎, 通知→SMTP
+→ 结果合成: &quot;您的订单ORD123已退货，退款¥299将在3个工作日内到账&quot;
+</code></pre><h3 id="4-2-agentrongcuojizhi">4.2 Agent容错机制</h3>
+<ul>
+<li>工具调用失败→自动尝试备用方案(如数据库超时→切换知识库检索)</li>
+<li>CoT技术重新规划任务流程</li>
+<li>确保整个流程不因单个工具失败而中断</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：Agent和传统RAG系统有什么区别？→ RAG是&quot;一问一答+检索&quot;，Agent是&quot;自主规划+多步执行+动态纠错&quot;。Agent可以调用多个工具、在失败时重试、动态调整策略。</li>
+<li><strong>业界实践</strong>：LangGraph(有状态Agent开发框架)正在取代传统Chain架构。2024年AI Agent被视为LLM应用的下一个爆发点。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="wu-moxingyouhuayupingce">五、模型优化与评测</h2>
+<h3 id="5-1-youhuafangfaxuanxing">5.1 优化方法选型</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>训练时间</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LoRA/QLoRA</strong></td>
+<td>8小时(QloRA+RTX4080)</td>
+<td>快速微调，参数仅0.1%</td>
+</tr>
+<tr>
+<td><strong>DPO</strong></td>
+<td>3天</td>
+<td>快速业务迭代</td>
+</tr>
+<tr>
+<td><strong>ORPO</strong></td>
+<td>5天</td>
+<td>高质量输出要求</td>
+</tr>
+<tr>
+<td><strong>PPO(RLHF)</strong></td>
+<td>需RL经验</td>
+<td>团队有强化学习积累</td>
+</tr>
+</tbody>
+</table></div><p><strong>SFT数据工程：</strong> 万条高质量指令-回答对，标注需包含场景标签(如&quot;儿科诊断&quot;)和难度分级(L1-L5)。</p>
+<h3 id="5-2-moxingpinggujuzhen">5.2 模型评估矩阵</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>指标</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>准确率</strong></td>
+<td>BLEU/ROUGE</td>
+<td>翻译/摘要质量</td>
+</tr>
+<tr>
+<td><strong>幻觉率</strong></td>
+<td>FactScore</td>
+<td>事实准确性</td>
+</tr>
+<tr>
+<td><strong>业务指标</strong></td>
+<td>自定义(如代码通过率)</td>
+<td>场景匹配度</td>
+</tr>
+</tbody>
+</table></div><p><strong>生产级Pipeline：</strong> 缓存层(Redis高频问答)+熔断机制(RAG检索超时→降级为基座模型回答)+CI/CD自动化评测</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：GPT-4训练成本6300万美元，为什么还要做QLoRA微调?→ 大公司预训练，小团队微调。QLoRA用4-bit量化+LoRA，70B模型在48GB GPU上可微调，成本&lt;$100。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="liu-aigongjushengtai">六、AI工具生态</h2>
+<h3 id="6-1-claude-vs-gpt">6.1 Claude vs GPT</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>Claude</th>
+<th>GPT-4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长文本</td>
+<td>20万token(15万字)</td>
+<td>12.8万token</td>
+</tr>
+<tr>
+<td>安全机制</td>
+<td>Constitutional AI(100+伦理规则)</td>
+<td>内容过滤</td>
+</tr>
+<tr>
+<td>财报分析准确率</td>
+<td>比GPT-4高15-20%</td>
+<td>基准</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-2-bianmagongjuduibi">6.2 编码工具对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>工具</th>
+<th>架构</th>
+<th>上下文</th>
+<th>特色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Copilot(Codex)</strong></td>
+<td>GPT-3代码模型</td>
+<td>4K token</td>
+<td>单行补全</td>
+</tr>
+<tr>
+<td><strong>Cursor</strong></td>
+<td>GPT-4+RAG+CLI</td>
+<td>50万行代码</td>
+<td>项目级理解、自动测试</td>
+</tr>
+</tbody>
+</table></div><p><strong>IDE AI本质 = 代码LLM(30%) + 项目RAG(40%) + IDE API(30%)</strong></p>
+<h3 id="6-3-sijieduanchengzhanglujing">6.3 四阶段成长路径</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>目标</th>
+<th>实践</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>巩固基础</strong></td>
+<td>Prompt 20种模板，Chroma最小RAG</td>
+<td>100题Prompt测试</td>
+</tr>
+<tr>
+<td><strong>重点突破</strong></td>
+<td>QLoRA微调Llama-7B，FastAPI+FC集成</td>
+<td>1万条医疗数据训练</td>
+</tr>
+<tr>
+<td><strong>进阶提升</strong></td>
+<td>电商Agent开发，QPS从50→300</td>
+<td>缓存+批处理优化</td>
+</tr>
+<tr>
+<td><strong>工程上线</strong></td>
+<td>微调→API封装→前端→监控</td>
+<td>日均10万调用，99.9%稳定</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：Cursor和Copilot的核心区别？→ Copilot=代码补全插件，Cursor=AI原生的IDE。Cursor可以理解整个项目结构、跨文件修改、自然语言命令执行。</li>
+<li><strong>业界实践</strong>：通义灵码在中文代码生成场景响应速度领先Copilot 30%，CodeGeeX支持自有代码库LoRA微调。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<ol>
+<li><strong>Function Calling</strong>：LLM生成JSON参数→系统执行API→结果反馈LLM</li>
+<li><strong>Skills vs Tools</strong>：内置能力(翻译) vs 外部扩展(天气API)</li>
+<li><strong>Agent</strong>：任务解析+工具路由+结果合成+容错机制</li>
+<li><strong>QLoRA</strong>：4-bit量化+LoRA，RTX4080上8小时微调7B模型</li>
+<li><strong>评估</strong>：BLEU/ROUGE(质量)+FactScore(幻觉率)+自定义(业务指标)</li>
+<li><strong>Claude</strong>：20万token长文本，财报准确率比GPT-4高15-20%</li>
+<li><strong>Cursor</strong>：GPT-4+项目RAG+CLI，50万行代码上下文</li>
+<li><strong>生产Pipeline</strong>：缓存+熔断+CI/CD自动化评测</li>
+</ol>
+<h3 id="gaopinmianshiti">高频面试题</h3>
+<ul>
+<li>Function Calling的执行流程？与RAG的区别？</li>
+<li>Agent的核心架构和容错机制？</li>
+<li>qLoRA如何在消费级GPU上微调大模型？</li>
+<li>模型评估的三个维度？</li>
+<li>Cursor和GitHub Copilot的技术差异？</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-13-ragyullmyingyonghexinjishu.html"><span>上一篇</span><strong>Week 13 · RAG与LLM应用核心技术</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-15-duomotaixuexi.html"><span>下一篇</span><strong>Week 15 · 多模态学习</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-qianqihuiguyuzhishizhenghe">一、前期回顾与知识整合</a></li><li class="toc-l2"><a href="#er-function-calling-damoxingdeapidiaoyongnengli">二、Function Calling — 大模型的API调用能力</a></li><li class="toc-l2"><a href="#san-skillsyutools">三、Skills与Tools</a></li><li class="toc-l2"><a href="#si-agentzhinengti">四、Agent智能体</a></li><li class="toc-l2"><a href="#wu-moxingyouhuayupingce">五、模型优化与评测</a></li><li class="toc-l2"><a href="#liu-aigongjushengtai">六、AI工具生态</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

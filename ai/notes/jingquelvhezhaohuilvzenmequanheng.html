@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精确率和召回率怎么权衡 · 机器学习与大模型</title>
+<meta name="description" content="核心矛盾 ：给定同一模型，精确率和召回率不能同时提升——调高阈值 → 精确率↑ 召回率↓，调低阈值 → 召回率↑ 精确率↓。这是数学约束，不是模型能力问题。">
+<meta property="og:title" content="精确率和召回率怎么权衡 · 机器学习与大模型">
+<meta property="og:description" content="核心矛盾 ：给定同一模型，精确率和召回率不能同时提升——调高阈值 → 精确率↑ 召回率↓，调低阈值 → 召回率↑ 精确率↓。这是数学约束，不是模型能力问题。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/jingquelvhezhaohuilvzenmequanheng.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link is-current" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link is-current" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>知识点梳理</p>
+      <h1>精确率和召回率怎么权衡</h1>
+      <p class="note-meta">1 分钟阅读</p>
+      <div class="prose">
+        <p><strong>核心矛盾</strong>：给定同一模型，精确率和召回率不能同时提升——调高<a class="wikilink" href="yuzhi.html">阈值</a> → 精确率↑ 召回率↓，调低阈值 → 召回率↑ 精确率↓。这是数学约束，不是模型能力问题。</p>
+<hr />
+<h2 id="yi-jisuanyanshi-yuzhiruheyingxiang-p-he-r">一、计算演示：阈值如何影响 P 和 R</h2>
+<p>测试集：100 封邮件，<strong>10 封垃圾邮件</strong>（正例），<strong>90 封正常邮件</strong>（负例）。</p>
+<h3 id="chushizhuangtai-yuzhishizhong">初始状态（阈值适中）</h3>
+<pre class="code"><code>                   实际
+               正(垃圾)  负(正常)
+预测 正(垃圾)     8         10        → 精确率 = 8/(8+10) = 44.4%
+预测 负(正常)     2         80        → 召回率 = 8/(8+2)   = 80%
+</code></pre><h3 id="diaogaoyuzhi-gengbaoshoudipan-zheng">调高阈值 → 更保守地判&quot;正&quot;</h3>
+<pre class="code"><code>                   实际
+               正(垃圾)  负(正常)
+预测 正(垃圾)     6         2         → 精确率 = 6/(6+2)   = 75.0%  ↑
+预测 负(正常)     4        88         → 召回率 = 6/(6+4)   = 60.0%  ↓
+</code></pre><p><strong>P: 44.4% → 75%，R: 80% → 60%</strong></p>
+<h3 id="diaodiyuzhi-gengjijindipan-zheng">调低阈值 → 更激进地判&quot;正&quot;</h3>
+<pre class="code"><code>                   实际
+               正(垃圾)  负(正常)
+预测 正(垃圾)     9        30         → 精确率 = 9/(9+30)  = 23.1%  ↓
+预测 负(正常)     1        60         → 召回率 = 9/(9+1)   = 90.0%  ↑
+</code></pre><p><strong>P: 44.4% → 23.1%，R: 80% → 90%</strong></p>
+<hr />
+<h2 id="er-weishenmebukejiande">二、为什么不可兼得</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>你想要...</th>
+<th>阈值怎么调</th>
+<th>FP 怎么变</th>
+<th>精确率</th>
+<th>召回率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宁可错杀，不可放过</td>
+<td>降低</td>
+<td>FP ↑</td>
+<td>精确率 ↓</td>
+<td>召回率 ↑</td>
+</tr>
+<tr>
+<td>宁可放过，不可错杀</td>
+<td>升高</td>
+<td>FP ↓</td>
+<td>精确率 ↑</td>
+<td>召回率 ↓</td>
+</tr>
+</tbody>
+</table></div><p><strong>本质</strong>：预测为正的样本数 TP+FP 中，FP 越多精确率越低；实际正例 TP+FN 中，FN 越多召回率越低。你无法同时让 FP 和 FN 都变小——分类器只能在两者之间权衡。</p>
+<hr />
+<h2 id="san-genghaodemoxingnengdapozhegemaodunma">三、更好的模型能打破这个矛盾吗</h2>
+<h3 id="yuzhitiaozheng-tongyimoxingzai-pr-quxianshanghua">阈值调整 → 同一模型在 PR 曲线上滑动（此消彼长）</h3>
+<pre class="code"><code>       精确率
+        ↑
+   1.0 -                     * (A：高阈值，P高R低)
+        |              *
+        |         *  &lt;-- 同一个模型C，改变阈值在这条线上移动
+        |      *
+   0.5 -   * (B：低阈值，P低R高)
+        |
+        +---→ 召回率
+</code></pre><p>只要模型不变，P-R 互斥就成立。</p>
+<h3 id="genghaodemoxing-zhengtiao-pr-quxianzhengtiwaitui">更好的模型 → 整条 PR 曲线整体外推</h3>
+<pre class="code"><code>       精确率
+        ↑
+   1.0 -              ******** (新模型：曲线靠右上)
+        |         ***
+        |    *              ← 旧模型的曲线在这
+        | *
+        |
+        +---→ 召回率
+</code></pre><p>新模型在所有阈值上都优于旧模型。但是——<strong>在新模型自己的曲线上，P 和 R 依然互斥。</strong></p>
+<h3 id="jisuanduibi">计算对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>精确率</th>
+<th>召回率</th>
+<th>P-R 互斥？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧模型，阈值=0.5</td>
+<td>44.4%</td>
+<td>80%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>旧模型，阈值=0.8</td>
+<td>75%</td>
+<td>60%</td>
+<td>P↑ R↓（沿曲线滑动）</td>
+</tr>
+<tr>
+<td>新模型，阈值=0.5</td>
+<td>75%</td>
+<td>80%</td>
+<td>P 和 R 都比旧模型高</td>
+</tr>
+<tr>
+<td>新模型，阈值=0.8</td>
+<td>92%</td>
+<td>55%</td>
+<td>P↑ R↓（在新曲线上依然互斥）</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="si-ruhegenjuchangjingxuanze">四、如何根据场景选择</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>侧重</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>垃圾邮件过滤</td>
+<td>精确率</td>
+<td>宁可漏掉垃圾邮件，不能把重要邮件误判</td>
+</tr>
+<tr>
+<td>癌症筛查</td>
+<td>召回率</td>
+<td>宁可让人虚惊一场，不能漏掉真正患者</td>
+</tr>
+<tr>
+<td>搜索引擎</td>
+<td>精确率</td>
+<td>用户只看前几条，不相关结果浪费信任</td>
+</tr>
+<tr>
+<td>反欺诈检测</td>
+<td>召回率</td>
+<td>漏掉一笔欺诈交易的损失远大于误报成本</td>
+</tr>
+<tr>
+<td>推荐系统</td>
+<td>精确率</td>
+<td>推错太多用户会流失</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="wu-f1-score-dequanheng">五、F1 Score 的权衡</h2>
+<pre class="code"><code>F1 = 2 × P × R / (P + R)
+</code></pre><p>F1 是 P 和 R 的<strong>调和平均</strong>，两个指标都必须高，F1 才会高。如果模型把所有样本都判为正（R=100%, P→0），F1 接近 0。</p>
+<blockquote>
+<p><strong>一句话</strong>：P-R 互斥是&quot;沿着一条曲线的斜率&quot;（同一模型不同阈值），而不是&quot;两条曲线之间的比较&quot;。更好的模型让整条曲线外推靠近右上角，但这不叫&quot;打破互斥&quot;。</p>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html"><span>上一篇</span><strong>用训练集中最常见的类别编码替代</strong></a>
+        <a class="page-nav-link page-nav-next" href="huitugongjugongzuoliu.html"><span>下一篇</span><strong>绘图工具工作流</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-jisuanyanshi-yuzhiruheyingxiang-p-he-r">一、计算演示：阈值如何影响 P 和 R</a></li><li class="toc-l2"><a href="#er-weishenmebukejiande">二、为什么不可兼得</a></li><li class="toc-l2"><a href="#san-genghaodemoxingnengdapozhegemaodunma">三、更好的模型能打破这个矛盾吗</a></li><li class="toc-l2"><a href="#si-ruhegenjuchangjingxuanze">四、如何根据场景选择</a></li><li class="toc-l2"><a href="#wu-f1-score-dequanheng">五、F1 Score 的权衡</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

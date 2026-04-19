@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>偏度 · 商业数据分析</title>
+<meta name="description" content="偏度 （Skewness）是衡量数据分布 对称性 的统计量，描述数据分布曲线相对于正态分布是 左偏 还是 右偏 。">
+<meta property="og:title" content="偏度 · 商业数据分析">
+<meta property="og:description" content="偏度 （Skewness）是衡量数据分布 对称性 的统计量，描述数据分布曲线相对于正态分布是 左偏 还是 右偏 。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/piandu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link is-current" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link is-current" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>偏度</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <h2 id="dingyi">定义</h2>
+<p><strong>偏度</strong>（Skewness）是衡量数据分布<strong>对称性</strong>的统计量，描述数据分布曲线相对于正态分布是<strong>左偏</strong>还是<strong>右偏</strong>。</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Skewness</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow><mrow><mi>s</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>3</mn></msup></mrow></math></div>
+<ul>
+<li><strong>偏度 = 0</strong>：分布对称（如正态分布）</li>
+<li><strong>偏度 &gt; 0</strong>：<strong>右偏</strong>（正偏），长尾拖在右侧，均值 &gt; 中位数</li>
+<li><strong>偏度 &lt; 0</strong>：<strong>左偏</strong>（负偏），长尾拖在左侧，均值 &lt; 中位数</li>
+</ul>
+<h2 id="zhiguanduibi">直观对比</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>左偏 (偏度 &lt; 0)</th>
+<th>正态 (偏度 ≈ 0)</th>
+<th>右偏 (偏度 &gt; 0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长尾方向</td>
+<td>左边</td>
+<td>无</td>
+<td>右边</td>
+</tr>
+<tr>
+<td>均值 vs 中位数</td>
+<td>均值 &lt; 中位数</td>
+<td>均值 ≈ 中位数</td>
+<td>均值 &gt; 中位数</td>
+</tr>
+<tr>
+<td>常见例子</td>
+<td>考试高分集中、死亡年龄</td>
+<td>身高、测量误差</td>
+<td>收入、房价、消费金额</td>
+</tr>
+</tbody>
+</table></div><h2 id="weishenmeyaozhuanhuanyoupianshuju">为什么要转换有偏数据</h2>
+<p>数据是真实的，转换不是&quot;造假&quot;，而是<strong>换个适合算法的尺度来看同一份数据</strong>。</p>
+<p>K-means 的核心矛盾：<strong>用均值做质心</strong>。偏态数据中均值和大多数观测不在一起：</p>
+<pre class="code"><code>柜台次数: 0, 0, 1, 0, 2, 0, 1, 50, 38, 0, 1, 0, 62, 0, ...
+                                    ↑ 均值被拉到 15+
+                                    但绝大多数人真实值就是 0~2
+</code></pre><p>质心被极值绑架后，K-means 只能分出一小撮极值用户 + 一个巨群。结果虽真实，但不是你想要的分群。</p>
+<p>两种选择，两种用途：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>不转换</th>
+<th>正态转换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结果</td>
+<td>一两个极小群 + 一个巨群</td>
+<td>各群占比均匀</td>
+</tr>
+<tr>
+<td>用途</td>
+<td><strong>异常侦测</strong>（找出偏离大众的用户）</td>
+<td><strong>用户细分营销</strong>（给每个人贴可运营的群标签）</td>
+</tr>
+</tbody>
+</table></div><h3 id="changjianzhuanhuanfangfa">常见转换方法</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>对数变换</strong> <code>ln(x)</code></td>
+<td>压扁长尾</td>
+<td>保序，但不保证正态</td>
+</tr>
+<tr>
+<td><strong>QuantileTransformer</strong></td>
+<td>强制映射为正态分布</td>
+<td>保序，输出一定是正态，不管原始分布多偏</td>
+</tr>
+</tbody>
+</table></div><p><strong>共同点</strong>：都只在数值间距上做文章，<strong>排序不变</strong>——你柜台次数比我多，转换后还是比我多。只是把被极端值压制的差异释放出来，让 K-means 的质心不被拖偏。</p>
+<h2 id="zaijuleifenxizhongdeyiyi">在聚类分析中的意义</h2>
+<p><a class="wikilink" href="di-9-zhang-yonghufenqunfangfa.html">第9章 用户分群方法 - 笔记</a> 的银行案例中有明确应用：</p>
+<pre class="code"><code class="language-python"><span class="c1"># Python 中计算偏度</span>
+<span class="n">fa_scores</span><span class="p">[</span><span class="s1">&#39;TBM&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">skew</span><span class="p">()</span>
+</code></pre><ul>
+<li>若偏度 ≠ 0，说明数据<strong>有偏</strong>（不对称），直接做 K-means 会导致<strong>分群不均匀</strong>（某些群样本极少）</li>
+<li><strong>营销目的的用户细分</strong>：需先用 <code>QuantileTransformer</code> 做正态分布转换，消除偏度，使分群占比均匀</li>
+<li><strong>不做转换直接聚类</strong>：适用于<strong>异常值检验和反常情况侦测</strong>（偏态导致某个群极小 → 该群可能是异常群体）</li>
+</ul>
+<p>案例中 TBM 偏度很严重，转换后三个变量的偏度都降到接近 0（0.000023 ~ 0.000540）。</p>
+<blockquote>
+<p>与 <a class="wikilink" href="youpian.html">右偏</a> 的关系：右偏是偏度 &gt; 0 的特殊情况；左偏（偏度 &lt; 0）是另一种形式。</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>详见 <a class="wikilink" href="di-9-zhang-yonghufenqunfangfa.html#9.5.2 K-means聚类算法的应用：用户细分">第9章 用户分群方法 - 笔记#9.5.2 K-means聚类算法的应用：用户细分</a></p>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="zhuchengfenfenxi-pca-shousuanxiangjie.html"><span>上一篇</span><strong>主成分分析(PCA)手算详解</strong></a>
+        <a class="page-nav-link page-nav-next" href="jueceshu.html"><span>下一篇</span><strong>决策树</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#dingyi">定义</a></li><li class="toc-l2"><a href="#zhiguanduibi">直观对比</a></li><li class="toc-l2"><a href="#weishenmeyaozhuanhuanyoupianshuju">为什么要转换有偏数据</a></li><li class="toc-l2"><a href="#zaijuleifenxizhongdeyiyi">在聚类分析中的意义</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

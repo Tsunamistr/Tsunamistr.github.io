@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 华为大数据解决方案 · 华为云大数据</title>
+<meta name="description" content="四个关键词，考试按这四个答题即可：">
+<meta property="og:title" content="2 华为大数据解决方案 · 华为云大数据">
+<meta property="og:description" content="四个关键词，考试按这四个答题即可：">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/huawei/notes/2-huaweidashujujiejuefangan.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">华为云大数据 · 10 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>华为云大数据 · 目录（10 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link is-current" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link is-current" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">华为云大数据</a><span aria-hidden="true">/</span>认证章节</p>
+      <h1>2 华为大数据解决方案</h1>
+      <p class="note-meta">22 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p><strong>信息</strong> 使用说明</p>
+<ul>
+<li>本笔记覆盖<strong>整份文件 42 页</strong>，由原文转录归纳整合而成，不分节，按「MRS 是什么 → 凭什么选它 → 用在哪 → 怎么落地」一条主线贯通</li>
+<li><strong>★ 高频考点</strong>｜<strong>★★ 必考</strong></li>
+<li>自测题答案折叠，点开即看</li>
+<li>原文转录见 <a class="wikilink" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案 - 笔记</a></li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ling-quanjingkuangjia">〇、全景框架</h2>
+<pre class="code"><code> ┌─────────────────────── 课程目标（P3）───────────────────────┐
+ │  ① 描述大数据服务　② 区分MRS优势　③ 说出应用场景　④ 讲清案例  │
+ └───────────────────────────┬───────────────────────────────┘
+                             ▼
+        ┌────────────────────┴────────────────────┐
+        │         一、MRS 是什么（P4–P10）          │
+        │  定义 + 6大能力 + 智能数据湖 + DGC + 组件表 │
+        └────────────────────┬────────────────────┘
+                             ▼
+        ┌────────────────────┴────────────────────┐
+        │        二、凭什么选 MRS（P11–P21）        │
+        │  四象限优势 → 存算分离 → Hudi/ClickHouse   │
+        │  → 运维/安全 → 对比自建 → 开放生态         │
+        └────────────────────┬────────────────────┘
+                             ▼
+        ┌────────────────────┴────────────────────┐
+        │        三、用在哪（P22–P31）              │
+        │  13行业 → 电力 → 推荐 → 物流 → 搬迁 → 反欺诈│
+        └────────────────────┬────────────────────┘
+                             ▼
+        ┌────────────────────┴────────────────────┐
+        │        四、怎么落地（P32–P38）            │
+        │  4个搬迁案例 → 蒙牛 → 3类方案 → 全栈架构   │
+        └─────────────────────────────────────────┘
+</code></pre><p><strong>一句话主线</strong>：</p>
+<blockquote>
+<p>大数据有挑战 → 华为给<strong>鲲鹏 + 泰山 + MRS</strong> → MRS 是<strong>一键部署 Hadoop 的云服务</strong> → 靠<strong>高性能 / 高可靠 / 存算分离 / 易运维 / 高安全 / 开放生态</strong>打赢自建 → 落到<strong>电力、互联网、物流、金融</strong>四大场景 → 最终由 <strong>DGC + MRS + DWS/CSS/GES/DLV</strong> 组成一站式全栈方案</p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 三门课的对应关系（别混）
+第 1 章讲<strong>为什么需要大数据</strong>，本章讲<strong>华为怎么卖大数据（MRS）</strong>，第 4/5 章才讲 <strong>DGC / DLI 怎么用</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="yi-mrs-shishenme-dingyi-nengliyuchanpinjiazu-p4">一、MRS 是什么：定义、能力与产品家族（P4–P10）</h2>
+<h3 id="1-1-mrs-dingyi-p4">1.1 MRS 定义（P4）★★</h3>
+<blockquote>
+<p><strong>MapReduce服务（MapReduce Service，简称 MRS）</strong>：在华为云上<strong>部署和管理 Hadoop 系统</strong>的服务，<strong>一键即可完成部署 Hadoop 集群</strong>。</p>
+</blockquote>
+<p>四个关键词，考试按这四个答题即可：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>关键词</th>
+<th>原文表述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一站式</strong></td>
+<td>租户<strong>完全可控</strong>的一站式企业级大数据集群云服务</td>
+</tr>
+<tr>
+<td><strong>组件全</strong></td>
+<td>轻松运行 <code>Hadoop</code>、<code>Spark</code>、<code>HBase</code>、<code>Kafka</code>、<code>Storm</code> 等组件</td>
+</tr>
+<tr>
+<td><strong>能挖价值</strong></td>
+<td>对海量信息数据<strong>实时与非实时</strong>分析挖掘，发现价值点与商机</td>
+</tr>
+<tr>
+<td><strong>企业级</strong></td>
+<td>自研集群管理系统、告警提醒、<strong>Kerberos</strong> 认证 + <strong>角色</strong>安全控制 + <strong>审计</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>四类关键能力（P4 原文）</strong>：<strong>统计分析、数据挖掘、全文检索、流式计算分析</strong>
+<strong>三大量级承诺</strong>：<strong>万亿数据</strong>离线分析、在线查询、实时计算</p>
+<p><strong>MRS 数据流示意（P4 右下）</strong>：</p>
+<pre class="code"><code>数据源 ➜ Loader ➜ HDFS ─┬─ Hive ──┐
+                        ├─ Spark ─┼➜ 业务应用
+                        └─ MR ────┘
+</code></pre><blockquote>
+<p><strong>重要</strong> 定义题必须出现的三个词
+<strong>Hadoop 集群</strong> + <strong>一键部署</strong> + <strong>Kerberos 安全认证</strong></p>
+</blockquote>
+<h3 id="1-2-shujuhugongchang-dlf-p5">1.2 数据湖工厂 DLF（P5）★</h3>
+<p><strong>四大卖点</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>卖点</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一站式建设云上数仓</strong></td>
+<td>集成、脚本开发、作业开发、调度、运维监控、数据管理<strong>不换工具</strong></td>
+</tr>
+<tr>
+<td><strong>数据湖开发</strong></td>
+<td>支持管理 <strong>DBS / HDS</strong> 等多种大数据服务，同一作业内跨服务编排调度</td>
+</tr>
+<tr>
+<td><strong>丰富开发类型</strong></td>
+<td>多人<strong>在线协作</strong>；SQL / Shell 在线编辑与实时查询；SQL、MR、Shell、Spark 多种节点</td>
+</tr>
+<tr>
+<td><strong>强大调度</strong></td>
+<td><strong>时间周期调度 / 事件驱动调度 / 手工调度</strong></td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>本地数据源 ┐
+           ├➜ DLF ─┬─ DBS ─┐
+云端数据源 ┘         ├─ HDS ─┼➜ 业务应用
+                    └─ RDS ─┘
+</code></pre><blockquote>
+<p><strong>提示</strong> DLF 一句话
+<strong>「不用来回切工具」的大数据开发 + 调度车间</strong>——管的是<strong>作业</strong>，不是数据本身。</p>
+</blockquote>
+<h3 id="1-3-huaweiyunzhinengshujuhu-p6">1.3 华为云智能数据湖（P6）★★</h3>
+<p>三层结构，考试最爱问「哪三层」：</p>
+<pre class="code"><code>┌─ 上层：DGC ─────────────────────────────────────────────┐
+│ 数据集成 | 数据开发 | 数据治理 | 数据资产 | 数据服务 | 行业模板 │
+├─ 中层：多元计算（+AI）─────────────────────────────────┤
+│ 流计算 | 批计算 | 交互式分析 | 数据仓库 | 搜索 | 图        │
+├─ 底层：统一数据存储（OBS + CarbonData）────────────────┤
+│ 语音视频 | 图形图像 | 文本 | 时序 | 其他                  │
+└────────────────────────────────────────────────────────┘
+</code></pre><p><strong>右侧四组能力（原文，按组背）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>分组</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+行业 Know-how</strong></td>
+<td>虚拟化联邦数据资产、华为数据使能方法论；分层开放，联合伙伴沉淀行业模板</td>
+</tr>
+<tr>
+<td><strong>+AI</strong></td>
+<td><strong>AutoTunning</strong> 系统自优化、「越跑越快」；AI 引擎做数据+算法协同、非结构化处理</td>
+</tr>
+<tr>
+<td><strong>多元计算</strong></td>
+<td>大数据+数仓融合（时序分析性能领先）、<strong>跨源交互式分析</strong>、<strong>K8S 容器调度</strong></td>
+</tr>
+<tr>
+<td><strong>存算分离 + 鲲鹏</strong></td>
+<td>一处存储多元计算；<strong>0~N 极致弹性，百节点 3 分钟</strong>；鲲鹏多核 + OBS 高并发 + 缓存层</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 智能数据湖＝「<strong>一湖存、多元算、DGC 管、AI 加速</strong>」</p>
+</blockquote>
+<h3 id="1-4-shujuzhongtai-dgc-p7-p8">1.4 数据中台 DGC（P7–P8）★★</h3>
+<p><strong>定义（P7）</strong>：<strong>智能数据湖运营平台（DGC）</strong>——面向客户数字化运营诉求，提供<strong>数据全生命周期管理</strong>、具备<strong>智能数据管理能力</strong>的<strong>一站式治理运营平台</strong>。</p>
+<p><strong>包含功能（六个）</strong>：数据集成 · 规范设计 · 数据开发 · 数据质量监控 · 数据资产管理 · 数据可视化
+<strong>目标（三个「统一/消除」）</strong>：<strong>消除数据孤岛</strong>、<strong>统一数据标准</strong>、<strong>加快数据变现</strong></p>
+<p><strong>顶部主流程（P7）</strong>：</p>
+<pre class="code"><code>数据集成 ➜ 数据开发 ➜ 数据治理 ➜ 数据资产 ➜ 数据服务
+</code></pre><p><strong>中列数据分层（白色大箭头，★ 顺序题）</strong>：</p>
+<pre class="code"><code>历史层 ➜ 标准层 ➜ 原子层 ➜ 整合层 ➜ 集市层 ➜ 应用层
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>层级段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>历史层 → 标准层</td>
+<td>接入数据、数据转换</td>
+</tr>
+<tr>
+<td>原子层 → 整合层</td>
+<td><strong>基础库 / 主题库</strong>形成</td>
+</tr>
+<tr>
+<td>集市层 → 应用层</td>
+<td>数据融合，支撑上层应用</td>
+</tr>
+</tbody>
+</table></div><p><strong>底部数据平台</strong>：<code>MRS</code> ｜ <code>DLI</code> ｜ <code>DWS</code> ｜ <code>…</code></p>
+<p><strong>右侧四处批注（常考原话）</strong>：</p>
+<ul>
+<li>接口开放，沉淀行业能力</li>
+<li><strong>百万字段快速检索，秒级找到目标数据</strong></li>
+<li>一站式调度，<strong>在线数据质量检查</strong></li>
+<li><strong>全域数据管理，数据血缘分析</strong></li>
+</ul>
+<p><strong>P8 的五个模块（DGC 能力定义，★ 一一对应题）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模块</th>
+<th>原文要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据集成</strong></td>
+<td>同构/异构数据源之间<strong>批量迁移</strong>，实现数据在<strong>湖内外、湖间</strong>自由流动</td>
+</tr>
+<tr>
+<td><strong>数据开发</strong></td>
+<td>一站式大数据开发环境 + <strong>全托管调度</strong>能力</td>
+</tr>
+<tr>
+<td><strong>数据治理</strong></td>
+<td>标准建设、资产管理、质量监控、安全管控；打造<strong>资产化、服务化、标准化</strong>数据体系</td>
+</tr>
+<tr>
+<td><strong>数据探索</strong></td>
+<td>面向业务人员探索、面向 IT 人员开发、面向分析师集成预测；<strong>提取→探索→分析→发布全流程</strong></td>
+</tr>
+<tr>
+<td><strong>数据开放</strong></td>
+<td>把高价值数据<strong>发布、订阅、安全管控</strong>全流程支持，构建数据生态</td>
+</tr>
+</tbody>
+</table></div><p><strong>P8 左侧逻辑架构（自下而上）</strong>：</p>
+<pre class="code"><code>数据应用
+ ├ 数据开放         ├ 数据可视化探索
+ ├──────────── 数据湖 ────────────┐
+ │  业务领域模型                   │
+ │   专题库 / 主题库 / 资源库 / 原始库 │← 数据湖运营
+ ├────────────────────────────────┤
+ ├ 数据集成                        │
+ ├──────────── 基础服务 ───────────┘
+    ← 数据治理（左侧竖条）  数据开发（右侧竖条）→
+</code></pre><blockquote>
+<p><strong>注意</strong> 原文错字，别照抄
+P8 原文「通过可视化增强操作的<strong>表理性</strong>」→ 应为「<strong>条理性</strong>」。</p>
+</blockquote>
+<blockquote>
+<p><strong>重要</strong> DLF vs DGC 别搞反
+<strong>DLF（数据湖工厂）= 开发 + 调度的工具</strong>；<strong>DGC = 更大的运营平台</strong>，DLF 是它的子部件之一。</p>
+</blockquote>
+<h3 id="1-5-hcs-8-0-dashujuzujianbiao-p9">1.5 HCS 8.0 大数据组件表（P9）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>分类</th>
+<th>云服务</th>
+<th>名称</th>
+<th>8.0 使用子部件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大数据</td>
+<td><strong>MRS</strong></td>
+<td>MapReduce 服务</td>
+<td>Hive, HBase, Spark, Kafka</td>
+</tr>
+<tr>
+<td>大数据</td>
+<td>DLI</td>
+<td>数据湖探索</td>
+<td>—</td>
+</tr>
+<tr>
+<td>大数据</td>
+<td>DLI(CS)</td>
+<td>实时流计算服务</td>
+<td><strong>Flink</strong></td>
+</tr>
+<tr>
+<td>大数据</td>
+<td>DCS</td>
+<td>分布式缓存</td>
+<td><strong>Redis</strong></td>
+</tr>
+<tr>
+<td>大数据</td>
+<td>GES</td>
+<td>图引擎服务</td>
+<td>—</td>
+</tr>
+<tr>
+<td>大数据</td>
+<td>CSS</td>
+<td>云搜索服务</td>
+<td><strong>ElasticSearch</strong></td>
+</tr>
+<tr>
+<td>关系库</td>
+<td>DWS</td>
+<td>数据仓库服务</td>
+<td>—</td>
+</tr>
+<tr>
+<td>关系库</td>
+<td>RDS</td>
+<td>关系型数据库</td>
+<td><strong>MySQL</strong></td>
+</tr>
+<tr>
+<td>关系库</td>
+<td>DDM</td>
+<td>分布式数据库中间件</td>
+<td>—</td>
+</tr>
+<tr>
+<td>数据接入</td>
+<td>DRS</td>
+<td>数据复制服务</td>
+<td>—</td>
+</tr>
+<tr>
+<td>集成/开发/治理</td>
+<td><strong>DGC</strong></td>
+<td>智能数据湖运营平台</td>
+<td>CDM, DLF, DLG, DLG</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 原文疑点
+DGC 子部件写成了「CDM, DLF, DLG, <strong>DLG</strong>」，第二处 DLG 疑为 <strong>DLM（数据开放/数据湖管理）</strong>，答题写「CDM + DLF + DLG」最稳。</p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 五个「一字母缩写 → 一句话」
+<strong>MRS</strong> 集群｜<strong>DLI</strong> 探索｜<strong>DWS</strong> 数仓｜<strong>CSS</strong> 搜索｜<strong>GES</strong> 图｜<strong>DCS</strong> 缓存｜<strong>DRS</strong> 复制｜<strong>DGC</strong> 治理</p>
+</blockquote>
+<hr />
+<h2 id="er-pingshenmexuan-mrs-liudayoushi-p11-p21">二、凭什么选 MRS：六大优势（P11–P21）</h2>
+<blockquote>
+<p>总纲（P11 原文）：<strong>在 Hadoop 开源生态基础上，增强「性价比 + 企业级能力」</strong></p>
+</blockquote>
+<h3 id="2-1-sixiangxianyoushi-p11">2.1 四象限优势（P11）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>象限</th>
+<th>核心点（原文）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>高性能</strong></td>
+<td>多机型优势 + <strong>鲲鹏</strong>；软件优化：<strong>Spark CBO、CarbonData、HBase 二级索引/标签索引、压缩算法</strong>；<strong>指标平均增强 50%</strong></td>
+</tr>
+<tr>
+<td><strong>高可靠</strong></td>
+<td><strong>反亲和</strong>、ECS 热迁移、<strong>跨 AZ 数据同步备份</strong>；<strong>计算存储分离</strong>（OBS 跨 AZ 容灾，计算跨 AZ 部署）；<strong>元数据外置 RDS</strong>，跨 AZ 可靠</td>
+</tr>
+<tr>
+<td><strong>界面管理</strong></td>
+<td>一键部署/扩容；全界面化组件配置、状态管理、监控告警；<strong>SNMP / FTP / SYSLOG</strong> 标准接口对接企业管理系统</td>
+</tr>
+<tr>
+<td><strong>弹性扩缩</strong></td>
+<td><strong>最小集群两节点 4U8G</strong>，所有节点均可扩容；<strong>规格升级 + 节点扩缩容不影响业务</strong>；<strong>Yarn Federation 联邦调度</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 四象限口诀
+<strong>快（性能）· 稳（可靠）· 好管（界面）· 能伸（弹性）</strong></p>
+</blockquote>
+<h3 id="2-2-cunsuanfenli-xiayidaishujupingtai-p12-p13">2.2 存算分离：下一代数据平台（P12–P13）★★</h3>
+<p><strong>P12 三栏对照（业务挑战 → 方案 → 客户价值）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>业务挑战</th>
+<th>存算分离怎么做</th>
+<th>客户价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据孤岛</strong><br>系统单独建设未拉通、数据难共享</td>
+<td>上层 MRS/DLI + 服务器机架；下层 <strong>OBS</strong></td>
+<td><strong>统一存储，消除孤岛</strong><br>原始数据统一存 OBS；OBS 多协议支持多元计算</td>
+</tr>
+<tr>
+<td><strong>刚性扩容</strong><br>《网络安全法》长周期存储，<strong>HDFS 3 副本成本压力大</strong>；波峰波谷要伸缩</td>
+<td><strong>对象语义 ⇅ 文件语义</strong></td>
+<td><strong>弹性扩缩，利用率提升</strong><br>计算/存储解耦扩容；<strong>利用率提升可达 75%</strong></td>
+</tr>
+<tr>
+<td><strong>利用率低</strong><br>长周期审计偶尔查询，<strong>计算利用率不足 20%</strong></td>
+<td><strong>OBS + EC 纠删码</strong></td>
+<td><strong>存算分离 + 鲲鹏，性能保障</strong><br>鲲鹏多核 + 软件缓存层 + OBS 高并发；<strong>性价比 2 倍提升</strong></td>
+</tr>
+</tbody>
+</table></div><p>底部两行原文：<strong>鲲鹏 + 缓存 + 软件优化保障性能</strong>｜<strong>EC 提升 40% 存储利用率</strong></p>
+<p><strong>P13 补充（兼容性 + 性能）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>100% 兼容开源生态接口</strong></td>
+<td>计算引擎：<code>Hive</code>、<code>MR</code>、<code>Tez</code>、<code>Spark</code>、<code>HetuEngine（Presto）</code>、<code>Impala</code><br>存储访问：<strong>OBS-A / OBS API / 文件 POSIX</strong></td>
+</tr>
+<tr>
+<td><strong>Hive TPC-DS 查询性能</strong></td>
+<td>华为 <strong>100.0%</strong> ｜ 国外 A 云 82.6% ｜ 国内 A 云 49.3%</td>
+</tr>
+<tr>
+<td><strong>Hive TPC-H 查询性能</strong></td>
+<td>华为 <strong>100.0%</strong> ｜ 国外 A 云 80.3% ｜ 国内 A 云 <strong>28.4%</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>面向未来的灵活架构（三条）</strong>：</p>
+<ol>
+<li>计算集群<strong>无状态</strong>，灵活弹性伸缩，应对业务波动</li>
+<li>存储 OBS 支持<strong>文件语义</strong>，一份数据对接多种场景，<strong>无数据绑定担忧</strong></li>
+<li>一份数据对接<strong>多个计算集群</strong> → <strong>物理多租</strong>，简化管理、减小故障域</li>
+</ol>
+<p><strong>助力结构化降本 10~30%（四条）</strong>：按需使用避免绑定浪费 · 固定+弹性避免按峰值预留 · <strong>EC 代替三副本</strong> · <strong>自动分级分层存储</strong>降冷数据成本</p>
+<blockquote>
+<p><strong>提示</strong> 存算分离的三个数字
+<strong>75%</strong>（利用率提升）· <strong>2 倍</strong>（性价比）· <strong>40%</strong>（EC 存储利用率）· <strong>10~30%</strong>（结构化降本）</p>
+</blockquote>
+<h3 id="2-3-hudi-shishishujuhu-p14">2.3 Hudi：实时数据湖（P14）★</h3>
+<blockquote>
+<p><strong>Hudi 是支持数据增删改查的文件组织层</strong>，数据 <strong>T+0</strong> 增量入湖，端到端价值<strong>分钟级</strong>体现。</p>
+</blockquote>
+<p><strong>T+1 与 T+0 两条链路</strong>：</p>
+<pre class="code"><code>【T+1】业务库(Oracle/DB2)/前置库(MySQL) ➜ T+1 BulkLoad/批量append
+        ➜ 数据湖 Spark/Hive/Hetu ｜ ORC/Parquet ｜ HDFS
+
+【T+0】CDL ➜ Kafka ➜ 实时加工 Flink ➜ 实时增量入湖 ➜ Apache Hudi（Parquet/ORC）
+</code></pre><p><strong>亮点特性（五条）</strong>：<strong>ACID 事务</strong>（实时+批量入湖）｜<strong>三种视图</strong>（读优化/增量/实时）｜<strong>Upsert/Merge</strong>（IUD 混合操作）｜<strong>数据一致性检测</strong>｜<strong>兼容 spark/hive/MR</strong>
+<strong>方案价值（三条）</strong>：成本降低、方案简化、减少前置库｜<strong>端到端分钟级</strong>｜<strong>增量视图做高效 ETL</strong></p>
+<blockquote>
+<p><strong>重要</strong> Hudi 三个必答词
+<strong>ACID</strong> + <strong>三种视图</strong> + <strong>Upsert（支持更新，弥补 HDFS 不可改）</strong></p>
+</blockquote>
+<h3 id="2-4-clickhouse-zhuoyueshishifenxi-p15">2.4 ClickHouse：卓越实时分析（P15）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主打场景</strong></td>
+<td>基于<strong>宽表</strong>的海量数据分析；<strong>批量插入、极少更新、列多值小</strong>；<strong>不需事务</strong>、一致性要求低</td>
+</tr>
+<tr>
+<td><strong>亮点特性</strong></td>
+<td><strong>数据冷热分离</strong>（近期本地、远期 OBS）；<strong>一键扩容 + 数据 balance</strong>；集中配置/监控/权限</td>
+</tr>
+<tr>
+<td><strong>方案价值</strong></td>
+<td>性价比提升，<strong>数据管理规模扩大 10+ 倍</strong>；运维「变手动挡为自动挡」</td>
+</tr>
+</tbody>
+</table></div><p><strong>数据生命周期（横轴）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>第 1~M 天</th>
+<th>第 M+1~N 天</th>
+<th>第 N+1 天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态</td>
+<td><strong>热数据</strong>（本地）</td>
+<td><strong>冷数据</strong>（OBS）</td>
+<td><strong>删除</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>架构要点</strong>：<code>APP ─写→ 本地表（热节点 ECS+Disk）</code>，<code>冷数据下沉 → OBS</code>；查询经 <strong>ELB</strong> 分发到 <strong>Distributed Table → shard1/2/3</strong>（预留扩容位）</p>
+<blockquote>
+<p><strong>提示</strong> 一句话区分
+<strong>Hudi = 让湖能「改」；ClickHouse = 让查询「快」</strong></p>
+</blockquote>
+<h3 id="2-5-qiyejiguanlipingtai-p16-p17">2.5 企业级管理平台（P16–P17）★</h3>
+<p><strong>P16 监控大屏</strong>：主机 CPU 使用率 · 基础配置（CPU/内存环形图）· 磁盘配置 · 主机网络接收速率；三个<strong>红圈重点</strong>：</p>
+<ul>
+<li><strong>主机资源监控</strong>（按任务，堆叠面积图）</li>
+<li><strong>任务资源监控</strong>（按二级 ZNode：/hbase、/zookeeper、/HDFS、/Hive、/HBase、/kafka、/ElasticSearch、/YarnNode）</li>
+<li><strong>租户资源监控</strong>（按租户 test1/test2）</li>
+</ul>
+<p><strong>P17 FusionInsight Manager 两块</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>图</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>配置管理</strong></td>
+<td>配置历史记录；<strong>批量还原配置</strong>、按服务筛选、关键字搜索；<strong>参数级 diff</strong>（参数 / 修改前 / 修改后 / 参数文件，如 <code>dfs.client.close.ack.timeout</code> 900000→900010）</td>
+</tr>
+<tr>
+<td><strong>告警管理</strong></td>
+<td>告警 + 事件、阈值设置、健康检查、备份恢复；可<strong>导出事件 / 清除告警</strong>；按级别与时间排序；示例告警总数 <strong>157 条</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 两个关键词
+<strong>可视化（大屏）+ 可回滚（配置历史）</strong></p>
+</blockquote>
+<h3 id="2-6-anquantixi-liu-bu-qinengli-p18">2.6 安全体系：六「不」+ 七能力（P18）★★</h3>
+<p><strong>顶部安全策略三件套</strong>：风险/合规性/政策与隐私 ｜ 安全架构 ｜ 业务连续性管理</p>
+<p><strong>全生命周期的六类措施</strong>（数据交换与共享两侧对称出现）：
+<strong>传输加密 · 数据脱敏 · 水印溯源 · 身份认证 · 授权管理 · 安全审计</strong></p>
+<p><strong>平台侧</strong>：数据分类与策略设置 ｜ 资源池（缓存库/全量库/主题库/专题库）｜ 平台安全（身份认证、授权管理、安全审计、<strong>存储加密、数据库加密、传输加密</strong>）</p>
+<p><strong>七能力 × 六目标矩阵（★ 必考对应）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>目标</th>
+<th>访问控制</th>
+<th>权限管理</th>
+<th>传输加密</th>
+<th>存储加密</th>
+<th>多副本</th>
+<th>容灾备份</th>
+<th>审计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>进不来</strong></td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>看不到</strong></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>拿不走</strong></td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>赖不掉</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr>
+<td><strong>用不了</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>坏不了</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div><p><strong>五阶段</strong>：采集 ➜ 传输 ➜ 存储 ➜ 管理 ➜ 使用；<strong>七能力</strong>：访问控制、权限管理、传输加密、存储加密、多副本、容灾备份、审计</p>
+<blockquote>
+<p><strong>提示</strong> 六「不」记忆链
+<strong>进不来（控）· 看不到（权+加密）· 拿不走（控+权）· 赖不掉（审计）· 用不了（存储加密）· 坏不了（副本+容灾+审计）</strong></p>
+</blockquote>
+<h3 id="2-7-mrs-vs-zijian-hadoop-qiweiduduibi-p19">2.7 MRS vs 自建 Hadoop：七维度对比（P19）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模式</th>
+<th>可靠性</th>
+<th>性能</th>
+<th>运维</th>
+<th>灵活性</th>
+<th>开放性</th>
+<th>服务支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>华为云半托管 MRS</strong></td>
+<td>商用化版本，银行/安平/互联网<strong>数万套</strong>考验；<strong>云服务 SLA 兜底</strong>；<strong>一键健康检查</strong></td>
+<td>核心组件长期优化，<strong>高于开源版</strong>；团队调优经验分享</td>
+<td><strong>华为兜底底层运维</strong>（机房/网络/服务器/平台软件），客户只管应用层；一站式管理（监控、告警、自动扩缩容、权限、滚动补丁）</td>
+<td><strong>存算分离</strong>，按需配置；一份数据多集群，物理隔离且<strong>免搬迁</strong>；自动弹性伸缩无需数据重分布</td>
+<td><strong>完全兼容 Hadoop 开源接口</strong>，第三方组件无缝对接；数据自由进出，<strong>无专线流出流量费、无数据绑定</strong></td>
+<td>平台运维支撑 + 应用调优；专职客户经理 + 本地团队，<strong>24 小时响应</strong></td>
+</tr>
+<tr>
+<td><strong>自建 Hadoop</strong></td>
+<td>开源免费版缺商用验证，<strong>可靠性低</strong>；多供应商，靠自有投入</td>
+<td>免费版<strong>不做保证与支持</strong>；调优全靠自有团队，<strong>易遇瓶颈</strong></td>
+<td><strong>软硬件全自运维</strong>，成本极高；扩容/替换产生巨额资金占用</td>
+<td>IDC <strong>无弹性</strong>，按峰值建设；仅 HDFS 协议，其它协议需<strong>同步/拷贝</strong></td>
+<td>开放但<strong>无兼容性保证</strong></td>
+<td><strong>无系统支持</strong>，需分别找供应商</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 答题只抓 4 个反差点
+<strong>SLA 兜底 vs 可靠性低</strong>｜<strong>存算分离弹性 vs 按峰值建设</strong>｜<strong>华为兜底层运维 vs 全自运维</strong>｜<strong>100% 兼容 + 无绑定 vs 仅 HDFS 协议</strong></p>
+</blockquote>
+<h3 id="2-8-kaifangshengtaiyushequgongxian-p20">2.8 开放生态与社区贡献（P20）★</h3>
+<p><strong>2019 社区贡献基数</strong>：<strong>7200+</strong> 提交者 ｜ <strong>5900 万+</strong> 代码更新 ｜ <strong>1500+</strong> 企业 ｜ <strong>100+</strong> 高校 ｜ <strong>100+</strong> 开源组件</p>
+<p><strong>华为自身的贡献（扇图）</strong>：<strong>20+ Committer</strong>｜<strong>1896+ 提交人</strong>｜<strong>10 万+ 代码更新</strong>｜<strong>2019 开源 CarbonData</strong>｜<strong>2020 开源 openLooKeng</strong>｜<strong>Spark 社区 Top-4</strong>｜<strong>Hadoop 社区 Top-2</strong></p>
+<p><strong>全球研发布点（按方向记）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>地点</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>爱尔兰 / 新加坡</td>
+<td>算法（新加坡含安全）</td>
+</tr>
+<tr>
+<td>德国 / 俄罗斯</td>
+<td>流处理、加密及安全（俄罗斯另有<strong>实时能力中心</strong>）</td>
+</tr>
+<tr>
+<td>以色列</td>
+<td>算法加速</td>
+</tr>
+<tr>
+<td>印度</td>
+<td><strong>大数据开源能力中心、CarbonData</strong></td>
+</tr>
+<tr>
+<td>温哥华</td>
+<td>调度算法、硬件加速、<strong>数据湖/数据血缘/openLooKeng</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>结论原文</strong>：华为社区贡献<strong>国内第一</strong>，是国内唯一对社区有<strong>掌控力</strong>的公司。</p>
+<blockquote>
+<p><strong>注意</strong> 原文错字
+P20 原文「FusionInsight MRS <strong>扎棍</strong>社区」→ 应为「<strong>扎根</strong>社区」。</p>
+</blockquote>
+<hr />
+<h2 id="san-yongzaina-hangyechangjingyuanli-p22-p31">三、用在哪：行业场景与案例（P22–P31）</h2>
+<h3 id="3-1-shisangehangyechangjing-p22">3.1 十三个行业场景（P22）★★</h3>
+<blockquote>
+<p>判断标准（原文）：<strong>只要有大量数据产生，且客户希望存储、分析、挖掘价值</strong>，就有大数据市场机会。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>行业</th>
+<th>三个场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>政府</strong></td>
+<td>平安城市、智慧交通、灾害预警</td>
+</tr>
+<tr>
+<td><strong>金融</strong></td>
+<td>文档处理、<strong>实时防欺</strong>、精准推荐</td>
+</tr>
+<tr>
+<td><strong>物流</strong></td>
+<td>路径规划、货物监视、自动分拣</td>
+</tr>
+<tr>
+<td><strong>教育</strong></td>
+<td>个性内容、注意力提升、机器助教</td>
+</tr>
+<tr>
+<td><strong>健康</strong></td>
+<td>早期预防、协助诊断、精准治疗</td>
+</tr>
+<tr>
+<td><strong>媒体</strong></td>
+<td>实时翻译、内容摘要、内容审核</td>
+</tr>
+<tr>
+<td><strong>制药</strong></td>
+<td>缩短周期、精准试验、精准药物</td>
+</tr>
+<tr>
+<td><strong>保险</strong></td>
+<td>高效鉴定、欺诈预防、产品创新</td>
+</tr>
+<tr>
+<td><strong>零售</strong></td>
+<td>无人超市、实时库存、精准推荐</td>
+</tr>
+<tr>
+<td><strong>制造</strong></td>
+<td>品质检测、工业物联、预测维护</td>
+</tr>
+<tr>
+<td><strong>电信</strong></td>
+<td>客户服务、网络维护、网络优化</td>
+</tr>
+<tr>
+<td><strong>油气</strong></td>
+<td>精准钻探、远程维护、运营优化</td>
+</tr>
+<tr>
+<td><strong>农业</strong></td>
+<td>施肥优化、远程作业、高效育种</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 记忆法
+抓住<strong>每个行业「三件套」结构</strong>：政府=安/行/灾，金融=档/欺/荐，物流=路/货/拣，其余同理（预防-诊断-治疗 / 翻译-摘要-审核 / 检测-物联-维护…）</p>
+</blockquote>
+<h3 id="3-2-dianli-tongyishujuzhongxinyunpingtai-p24-p25">3.2 电力：统一数据中心云平台（P24–P25，重复页）★</h3>
+<p><strong>客户挑战（三个词）</strong>：<strong>难计算</strong>（每秒上亿级数据点，非结构化难处理）｜<strong>质量差</strong>（系统繁多、反复抽取）｜<strong>共享难</strong>（跨专业协同不足、孤岛建设）</p>
+<p><strong>架构（三段 + 两侧）</strong>：</p>
+<pre class="code"><code>数据应用（综合报表/财务运管/物资运管/精准推荐…）
+├ 智能数据运营：DLV 可视化 | DLF 数据工厂 | DLM 数据开放 | DLG 数据治理
+├ 智能数据湖
+│   分析层：MPPDB 多维 | ES 搜索 | HBase 时空 | Redis 内存 | GES 图
+│   计算层：Flink 流 | Spark 批 | TensorFlow AI
+│   存储层：统一存储，兼容 HDFS / S3 接口（数据再无孤岛）
+└ 数据采集：结构化 / 非结构化（含批量采集）
+数据源：企业管理 | 空间地理 | 电网拓扑 | 计量 | 外部
+两侧：大数据运维管理（左） ｜ 大数据安全（右）
+</code></pre><p><strong>方案价值（三条，分别对上三个挑战）</strong>：</p>
+<ol>
+<li><strong>统一数据采集</strong>：API + 消息 + 数据集成统一平台</li>
+<li><strong>智能数据湖</strong>：存算分离、一份数据多引擎；<strong>多层存储按热度自动转存</strong></li>
+<li><strong>智能数据运营</strong>：以<strong>数据地图</strong>做资产管理，统一服务治理/开发/可视/开放</li>
+</ol>
+<blockquote>
+<p><strong>注</strong> 页面重复
+P24 与 P25 内容完全相同（同一页面重复投放），按一页复习即可。</p>
+</blockquote>
+<h3 id="3-3-hulianwang-xinxiliujingzhuntuijian-p25">3.3 互联网：信息流精准推荐（P25）★</h3>
+<blockquote>
+<p>核心问题一句话：<strong>匹配</strong> —— <strong>人和人的匹配、人和内容的匹配</strong>。</p>
+</blockquote>
+<p><strong>四个功能模块（按顺序背）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模块</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 运营指标统计</strong></td>
+<td>活跃用户数、浏览时长、页面浏览量、用户留存</td>
+</tr>
+<tr>
+<td><strong>② 用户画像</strong></td>
+<td>日志实时接入 ➜ 实时关联视频标签 ➜ <strong>用户行为标签宽表</strong></td>
+</tr>
+<tr>
+<td><strong>③ 内容画像</strong></td>
+<td>视频标签提取、视频搜索统计、内容管理（用视频 ID 查标签，向上供模块②）</td>
+</tr>
+<tr>
+<td><strong>④ 推荐引擎</strong></td>
+<td>实时推荐 + 模型训练（<strong>实时 / 近线 / 离线</strong>三档计算）</td>
+</tr>
+</tbody>
+</table></div><p><strong>调用时序（6 步）</strong>：①登录发用户 ID → ②请求推荐列表 → ③按 ID 检索<strong>用户特征</strong>（高并发低时延）→ ④按用户标签检索<strong>视频特征</strong> → ⑤返回推荐列表 → ⑥返回视频推荐列表</p>
+<blockquote>
+<p><strong>提示</strong> 推荐系统三件套
+<strong>用户画像 + 内容画像 + 推荐引擎</strong></p>
+</blockquote>
+<h3 id="3-4-zhihuiwuliu-p26">3.4 智慧物流（P26）★</h3>
+<p><strong>三大优势（原文）</strong>：</p>
+<ol>
+<li><strong>高吞吐、低时延</strong>：专属 <strong>MRS Kafka</strong>，百万级消息实时接入</li>
+<li><strong>海量数据分析</strong>：MRS <strong>Spark</strong> 海量计算；MRS <strong>HBase</strong> 毫秒级实时入库更新，支持<strong>百万级时序数据</strong>查询</li>
+<li><strong>搭载 AI 更智能</strong>：<strong>MLS</strong> 平台直接挖掘价值，做精准预测</li>
+</ol>
+<p><strong>技术栈（自下而上）</strong>：终端设备（车辆/Web/PAD/手机）+ 业务库 →（设备上报/OGG）→ <strong>Kafka 实时接入 → Spark Streaming 实时处理</strong> → HBase/Spark/HDFS → <strong>Presto 交互查询</strong> → 缓存 <strong>DCS</strong> / 应用库 <strong>RDS</strong> / <strong>MLS 算法平台</strong> → 物流应用（智能配送/运输管理/仓储管理）；<strong>DLF 做任务调度编排</strong></p>
+<p><strong>搭配服务（6 个，★ 常考）</strong>：<strong>MRS、DWS、DLF、DCS、MLS、RDS</strong></p>
+<h3 id="3-5-xianxiadashujuqianyishangyun-p27">3.5 线下大数据迁移上云（P27）★★</h3>
+<blockquote>
+<p>目标：把线下 <strong>CDH / HDP</strong> 等平台<strong>一次性搬迁</strong>到 MRS，并快速构建云上系统。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>通道</th>
+<th>方式</th>
+<th>适用数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>①</strong></td>
+<td><strong>同城快递</strong>（物理搬迁，<strong>DES → CDM</strong>）</td>
+<td><strong>冷数据</strong></td>
+</tr>
+<tr>
+<td><strong>②</strong></td>
+<td><strong>专线 + 打快照</strong></td>
+<td><strong>近期热数据</strong></td>
+</tr>
+<tr>
+<td><strong>③</strong></td>
+<td><strong>专线 + 线下线上双写</strong></td>
+<td><strong>实时数据</strong></td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>线下IDC：应用服务 ➜ Kafka；Hadoop 集群 HBase/Hive；DES
+       ①同城快递   ②专线(快照)   ③专线(双写)
+华为云：DES ➜ CDM（冷数据）｜CDM ➜ MRS；Kafka ➜ 应用服务
+</code></pre><blockquote>
+<p><strong>提示</strong> 三通道 = <strong>冷（寄硬盘）· 温（打快照）· 热（双写）</strong></p>
+</blockquote>
+<h3 id="3-6-jinrong-shishifanqizha-p28-p30">3.6 金融：实时反欺诈（P28–P30）★★</h3>
+<p><strong>定义（P28）</strong>：通过传统或电子渠道的转账、支付、消费等交易，造成或预期造成客户账户资金或银行资金损失的<strong>行为</strong>。</p>
+<p><strong>欺诈类型两大分支（P28）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>分支</th>
+<th>子类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>银行卡/信用卡</strong></td>
+<td>身份盗用（申请欺诈、账户信息盗用）｜持卡人欺诈（信用欺诈）｜第三人欺诈（丢失被盗卡、非面对面、伪卡、未达卡、电信欺诈）｜商户欺诈（恶意倒闭、虚假商户、洗钱、套现、卡侧录、卡号测试）</td>
+</tr>
+<tr>
+<td><strong>电子渠道</strong></td>
+<td>钓鱼（钓鱼网站、鱼叉式）｜中间人（认证盗取、会话阻塞、计算机劫持、会话劫持、交易置换）｜木马（网址嫁接、键盘记录器）</td>
+</tr>
+</tbody>
+</table></div><p><strong>P29 处理流程（十一行，压缩成五步）</strong>：</p>
+<pre class="code"><code>①用户发起交易 → ②消息到渠道设备 → ③先发反欺诈系统（不发核心）
+→ ④交易入库 + 结合历史与预设规则 → ⑤大数据平台返回规则结果
+→ 合法：回渠道 → 核心系统记账
+→ 非法：轻度=短信提示；中度=加强认证（验证码/密保问题/外呼）；重度=拉黑+中止
+</code></pre><p><strong>双链路（图例：红色=传统，蓝色=实时）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>链路</th>
+<th>走向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>传统</strong></td>
+<td>交易渠道 → 传统反欺诈系统 → 核心系统（交易/信贷/信用卡/支付结算）</td>
+</tr>
+<tr>
+<td><strong>实时</strong></td>
+<td>反欺诈系统（规则管理/数据平台/流程管理/多维报表/案件管理/系统集成）→ 疑似处理（外呼/终止/转案）← <strong>大数据风控平台</strong>：Flume+Kafka 流处理、<strong>Farmer RTD 实时侦测</strong>、HBase+Spark 离线分析</td>
+</tr>
+</tbody>
+</table></div><p><strong>P30 大屏与架构（★ 数字考点）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>系统时延</strong></td>
+<td><strong>40 ms</strong></td>
+</tr>
+<tr>
+<td><strong>复杂交易处理时延</strong></td>
+<td><strong>500 ms</strong></td>
+</tr>
+</tbody>
+</table></div><p>架构：<code>保险业务库（Oracle/MySQL）→ OGG → 专属云 MRS（Kafka → Spark Streaming → HBase/Spark，HDFS）→ OBS 归档</code>；上方 <strong>DLF 调度 + DCS 缓存</strong>；输出<strong>咨询查询 / 风险分析 / 实时报表</strong>（SparkSQL 供报表）</p>
+<blockquote>
+<p><strong>注意</strong> 原文疑点
+P30 大屏「TPS Statistics」与「规则数量」都写成 <strong>14,633,860</strong>（明显复制错误）；另有「<strong>ZH</strong>大数据模式下的金融欺诈」疑为笔误。数字题优先记 <strong>40ms / 500ms</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="si-zenmeluodi-jiejuefanganyuquanzhanjiagou-p32-p">四、怎么落地：解决方案与全栈架构（P32–P38）</h2>
+<h3 id="4-1-dashujubanqianshangyun-sileikehuanli-p32">4.1 大数据搬迁上云：四类客户案例（P32）★★</h3>
+<blockquote>
+<p>可平滑搬迁 <strong>CDH / HDP / FusionInsight</strong> 平台。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>行业</th>
+<th>车联网</th>
+<th>车联网</th>
+<th>零售电商</th>
+<th>金融证券</th>
+<th>交通物流</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>迁移方式</strong></td>
+<td>搬迁 CDH</td>
+<td><strong>替换 AWS EMR</strong></td>
+<td>搬迁 AWS EMR</td>
+<td>替换 Hortonworks</td>
+<td>自建上云 + 快速扩容</td>
+</tr>
+<tr>
+<td><strong>客户</strong></td>
+<td><strong>福田汽车 FOTON</strong></td>
+<td><strong>大众 Das Auto.</strong></td>
+<td><strong>蒙牛 MENGNIU</strong></td>
+<td><strong>中国人寿</strong></td>
+<td><strong>德邦</strong></td>
+</tr>
+<tr>
+<td><strong>成效</strong></td>
+<td>400T 数据<strong>一周</strong>迁移；性能提升 <strong>3-20 倍</strong>；运维成本 <strong>-30%</strong></td>
+<td>实时处理性能 <strong>3-4 倍</strong>；存算分离 + 弹性，资源成本 <strong>-35%</strong>；可预制自定义程序</td>
+<td>业务代码 <strong>「0」改动</strong>；开发/生产环境一致</td>
+<td>业务代码 <strong>「0」改动</strong>；环境一致</td>
+<td>一键开通缓解 IDC 不足；运单快速入库；可视化开发提效</td>
+</tr>
+</tbody>
+</table></div><p><strong>底部四条优势（＝搬迁卖点）</strong>：</p>
+<ul>
+<li><strong>100% 兼容开源生态接口，平滑搬迁</strong></li>
+<li>专业调优企业级平台，<strong>性能好</strong></li>
+<li>可视化集群管理，<strong>免运维</strong></li>
+<li>结合数据湖工厂一站式开发，<strong>效率高</strong></li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 三个「0 / 一周 / 3-20」
+蒙牛·人寿 <strong>代码 0 改动</strong>｜福田 <strong>400T 一周</strong>｜性能 <strong>3-20 倍</strong></p>
+</blockquote>
+<h3 id="4-2-mengniuanlixijie-p33">4.2 蒙牛案例细节（P33）★</h3>
+<p><strong>三个业务诉求</strong>：广告效果监测（虚假流量在线预警）｜转化评估（量化渠道转化）｜数据管理平台（激活数据资产、消除孤岛）</p>
+<p><strong>数据流四段</strong>：</p>
+<pre class="code"><code>【源】AWS S3：广告埋点 / 爬虫 / 点击日志 ─▶ Kafka
+                        会员数据 ─▶ CDM（历史一次性迁移）
+【接】基于 Spark Streaming 完成 ETL
+【存算】OBS ｜ Spark/Hive ｜ 报表 SQL
+【用】行业热度分析 / 用户兴趣分析 / 渠道投放效果分析
+</code></pre><h3 id="4-3-huaweiyun-mrs-sanleidianxingjiejuefangan-p34">4.3 华为云 MRS 三类典型解决方案（P34–P36）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>场景</th>
+<th>关键组件与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>①</strong></td>
+<td><strong>海量数据离线分析</strong></td>
+<td><strong>低成本</strong>：OBS 存；<strong>海量分析</strong>：<strong>Hive</strong> 做 TB/PB 级；<strong>可视化导入导出</strong>：<strong>Loader</strong> 导出到 <strong>DWS</strong> 做 BI</td>
+</tr>
+<tr>
+<td><strong>②</strong></td>
+<td><strong>海量数据存储</strong></td>
+<td><strong>实时接入</strong>：<strong>Kafka</strong>（汽车消息）；<strong>海量存储</strong>：<strong>HBase</strong>（PB 级、<strong>毫秒级查询</strong>）；<strong>分布式查询</strong>：<strong>Spark</strong></td>
+</tr>
+<tr>
+<td><strong>③</strong></td>
+<td><strong>低时延实时数据分析</strong></td>
+<td><strong>实时采集</strong>：<strong>Flume</strong>（丰富采集与存储连接）；<strong>海量数据源接入</strong>：<strong>Kafka</strong>（万级电梯数据）</td>
+</tr>
+</tbody>
+</table></div><p><strong>三条链路骨架（图必认）</strong>：</p>
+<pre class="code"><code>① 天气数据 ➜ OBS ─┬─▶ Hive ─▶ Loader ─▶ DWS ─▶ BI
+                    └─▶ HDFS
+② 每台车详情 ➜ Kafka ─┬─▶ Storm ─▶ HBase ─┬─▶ 车联网系统
+                       └──────────────────┘  ▲
+                              HBase ─▶ Spark ─┘
+③ 每台电梯详情 ➜ Flume ─┬─▶ HBase ─▶ Spark ─┐
+                         └─▶ Kafka ─▶ Storm ─┼─▶ 梯联网系统
+</code></pre><blockquote>
+<p><strong>重要</strong> 场景 ↔ 组件（最易考的匹配）
+<strong>离线分析 = Hive + Loader + DWS + BI</strong>
+<strong>海量存储 = Kafka + HBase + Spark</strong>
+<strong>低时延实时 = Flume + Kafka（+ HBase/Storm/Spark）</strong></p>
+</blockquote>
+<h3 id="4-4-quanzhanfuwujiagou-p37">4.4 全栈服务架构（P37）★★</h3>
+<blockquote>
+<p>原文三句总纲：<strong>数据开发、测试、应用一站式服务</strong>｜<strong>100% 兼容开源生态 + 三方组件插件化管理</strong>｜<strong>支持存算分离 + 鲲鹏优化</strong></p>
+</blockquote>
+<pre class="code"><code>┌ 顶层：智能数据湖运营平台 DGC ────────────────────────────┐
+│ 数据集成 | 数据规范 | 数据开发 | 数据治理 | 数据资产 | 数据开放 │
+└───────────────────────────┬───────────────────────────────┘
+ 左侧输入：IOT接入 ｜ ROMA ｜ 第三方工具（Hadoop）
+┌ 中央：一站式大数据平台 — MRS 服务 ──────────────────────┐
+│ 数据接入：Flume、Loader、Kafka                            │
+│ 流查询：StreamQL                                          │
+│ 交互式查询：SparkSQL、Presto                              │
+│ 数据挖掘：MLlib                                           │
+│ 批处理：Hive                                              │
+│ 流计算：SparkStreaming、Flink、Storm                      │
+│ 批处理计算：Spark、MapReduce、Tez                          │
+│ 格式/存储：Parquet、TXT、ORC、CarbonData、HBase            │
+│ 底层存储：HDFS ｜ OBS                                     │
+└───────────────────────────┬───────────────────────────────┘
+ 右侧数据服务：DLV 可视化 ｜ DWS 数仓 ｜ CSS 云搜索 ｜ GES 图
+ 最右企业应用：报表仪表盘 ｜ OLAP分析 ｜ 轨迹挖掘 ｜ 智慧助手 ｜ 视觉服务
+</code></pre><blockquote>
+<p><strong>提示</strong> 与第 1 章 P34 的关系
+两页是<strong>同一张 MRS 全栈图</strong>：第 1 章偏「技术全景」，本章偏「解决方案售卖」。<strong>组件清单完全一致</strong>，背一遍即可覆盖两章。</p>
+</blockquote>
+<hr />
+<h2 id="wu-shuzisujizongbiao-kaoqian-5-fenzhongsaoyibian">五、数字速记总表（考前 5 分钟扫一遍）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>数字</th>
+<th>含义</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>50%</strong></td>
+<td>MRS 软件优化后指标平均增强</td>
+<td>P11</td>
+</tr>
+<tr>
+<td><strong>两节点 4U8G</strong></td>
+<td>最小集群规格</td>
+<td>P11</td>
+</tr>
+<tr>
+<td><strong>75%</strong></td>
+<td>存算分离后计算资源利用率提升上限</td>
+<td>P12</td>
+</tr>
+<tr>
+<td><strong>&lt; 20%</strong></td>
+<td>传统方式计算资源利用率</td>
+<td>P12</td>
+</tr>
+<tr>
+<td><strong>2 倍</strong></td>
+<td>存算分离+鲲鹏性价比提升</td>
+<td>P12</td>
+</tr>
+<tr>
+<td><strong>40%</strong></td>
+<td>EC 提升的存储利用率</td>
+<td>P12</td>
+</tr>
+<tr>
+<td><strong>10~30%</strong></td>
+<td>结构化数据降本幅度</td>
+<td>P13</td>
+</tr>
+<tr>
+<td><strong>100 / 82.6 / 49.3</strong></td>
+<td>Hive TPC-DS 华为/国外A/国内A</td>
+<td>P13</td>
+</tr>
+<tr>
+<td><strong>100 / 80.3 / 28.4</strong></td>
+<td>Hive TPC-H 华为/国外A/国内A</td>
+<td>P13</td>
+</tr>
+<tr>
+<td><strong>10+ 倍</strong></td>
+<td>ClickHouse 冷热分离后数据管理规模</td>
+<td>P15</td>
+</tr>
+<tr>
+<td><strong>157 条</strong></td>
+<td>告警截图示例总数</td>
+<td>P17</td>
+</tr>
+<tr>
+<td><strong>7200+ / 5900万+</strong></td>
+<td>2019 社区提交者 / 代码更新</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>1500+ / 100+ / 100+</strong></td>
+<td>企业 / 高校 / 开源组件</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>20+ / 1896+ / 10万+</strong></td>
+<td>华为 Committer / 提交人 / 代码更新</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>Top-4 / Top-2</strong></td>
+<td>Spark / Hadoop 社区排名</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>400T / 一周</strong></td>
+<td>福田迁移数据量与周期</td>
+<td>P32</td>
+</tr>
+<tr>
+<td><strong>3-20 倍</strong></td>
+<td>福田数据聚合处理性能提升</td>
+<td>P32</td>
+</tr>
+<tr>
+<td><strong>30% / 35%</strong></td>
+<td>福田运维成本降 / 大众资源成本降</td>
+<td>P32</td>
+</tr>
+<tr>
+<td><strong>3-4 倍</strong></td>
+<td>大众实时处理性能提升</td>
+<td>P32</td>
+</tr>
+<tr>
+<td><strong>40 ms / 500 ms</strong></td>
+<td>反欺诈系统时延 / 复杂交易时延</td>
+<td>P30</td>
+</tr>
+<tr>
+<td><strong>百节点 3 分钟</strong></td>
+<td>智能数据湖弹性扩容速度（业界第一）</td>
+<td>P6</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="liu-zujiansucha-angongnengguilei">六、组件速查（按功能归类）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>功能</th>
+<th>组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>集群底座</strong></td>
+<td>MRS（Hive、HBase、Spark、Kafka、Storm）</td>
+</tr>
+<tr>
+<td><strong>数据接入 / 集成</strong></td>
+<td>Flume（日志采集）、Kafka（消息）、Loader（关系库导入导出）、CDM（批量迁移）、DRS（复制）、CDL（增量入湖）</td>
+</tr>
+<tr>
+<td><strong>计算</strong></td>
+<td>MapReduce（批）、Spark（内存）、Tez、Storm（流）、Flink（流）、SparkStreaming（微批）</td>
+</tr>
+<tr>
+<td><strong>查询 / 分析</strong></td>
+<td>Hive（数仓）、SparkSQL、Presto / HetuEngine、Impala、<strong>StreamQL</strong>、ClickHouse（实时宽表）</td>
+</tr>
+<tr>
+<td><strong>存储</strong></td>
+<td>HDFS、<strong>OBS</strong>（对象存储，EC 纠删码）、HBase（毫秒级 KV）、Kudu、DCS（Redis 缓存）</td>
+</tr>
+<tr>
+<td><strong>文件组织 / 表格式</strong></td>
+<td><strong>Hudi</strong>（ACID 增量）、CarbonData、Parquet、ORC、TXT</td>
+</tr>
+<tr>
+<td><strong>搜索 / 图</strong></td>
+<td>CSS（ElasticSearch）、GES（图引擎）</td>
+</tr>
+<tr>
+<td><strong>数仓 / BI</strong></td>
+<td>DWS、DLV（可视化）、Tableau/Superset</td>
+</tr>
+<tr>
+<td><strong>数据治理 / 开发</strong></td>
+<td><strong>DGC</strong>（集成/规范/开发/治理/资产/开放）、DLF（调度开发）、DLG（治理）、DLM（开放）、FusionInsight Manager（运维）</td>
+</tr>
+<tr>
+<td><strong>算法 / 挖掘</strong></td>
+<td>MLlib、<strong>MLS</strong>、TensorFlow</td>
+</tr>
+<tr>
+<td><strong>调度 / 协调</strong></td>
+<td>Yarn（含 Federation 联邦调度）、ZooKeeper、Oozie、DLF</td>
+</tr>
+<tr>
+<td><strong>迁移工具</strong></td>
+<td>DES（物理寄盘）、CDM（云上批量）</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="qi-yihundianbianxi">七、易混点辨析</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>易混</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MRS vs FusionInsight</strong></td>
+<td>MRS 是<strong>云服务形态</strong>；FusionInsight 是华为大数据平台产品（含 Manager 管理界面），MRS 商用化版本源自它</td>
+</tr>
+<tr>
+<td><strong>MRS vs 自建 Hadoop</strong></td>
+<td>MRS 半托管：华为兜底<strong>底层运维</strong>，客户只管应用层；自建全自运维</td>
+</tr>
+<tr>
+<td><strong>DLF vs DGC</strong></td>
+<td>DLF 是「数据湖工厂」（开发+调度工具）；DGC 是更大的运营平台，<strong>DLF 是 DGC 子部件</strong></td>
+</tr>
+<tr>
+<td><strong>DLI vs MRS</strong></td>
+<td>DLI = 数据湖探索（Serverless SQL/Spark 分析）；MRS = 集群式大数据平台</td>
+</tr>
+<tr>
+<td><strong>DWS vs RDS vs DDM</strong></td>
+<td>DWS = 分析型数仓（MPP）；RDS = 关系型 OLTP；DDM = 分布式中间件（分库分表）</td>
+</tr>
+<tr>
+<td><strong>CSS vs GES</strong></td>
+<td>CSS = 全文搜索（ES）；GES = 图关系分析</td>
+</tr>
+<tr>
+<td><strong>存算一体 vs 存算分离</strong></td>
+<td>HDFS 三副本＝存算一体（刚性扩容）；<strong>OBS + EC ＝存算分离</strong>（弹性、降本）</td>
+</tr>
+<tr>
+<td><strong>Hudi vs ClickHouse</strong></td>
+<td>Hudi 解决「<strong>湖里能改</strong>（ACID/Upsert）」；ClickHouse 解决「<strong>查询极快</strong>（宽表 OLAP）」</td>
+</tr>
+<tr>
+<td><strong>Hudi vs HBase</strong></td>
+<td>都支持更新，但 HBase 是 KV 库；Hudi 是<strong>文件组织层</strong>，直接对接 Hive/Spark/Presto</td>
+</tr>
+<tr>
+<td><strong>三种视图（Hudi）</strong></td>
+<td><strong>读优化视图 / 增量视图 / 实时视图</strong>（不是「快照视图」）</td>
+</tr>
+<tr>
+<td><strong>搬迁三通道</strong></td>
+<td>①同城快递=冷 ②专线+快照=温 ③专线双写=热</td>
+</tr>
+<tr>
+<td><strong>Flume vs Kafka vs Loader</strong></td>
+<td>Flume 采日志；Kafka 做消息缓冲；Loader 做关系库批量导入导出</td>
+</tr>
+<tr>
+<td><strong>EC vs 三副本</strong></td>
+<td>三副本可靠但费空间；<strong>EC 纠删码</strong> 省空间（提升 40% 利用率），是存算分离的关键</td>
+</tr>
+<tr>
+<td><strong>物理多租 vs 多租户</strong></td>
+<td>本章「物理多租」指<strong>一份数据对接多个计算集群</strong>，靠物理隔离简化管理</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="ba-ziceti-dianjizhankaidaan">八、自测题（点击展开答案）</h2>
+<p><strong>1. MRS 的全称与一句话定义是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>MapReduce 服务（MapReduce Service）</strong>
+在华为云上<strong>部署和管理 Hadoop 系统</strong>的服务，<strong>一键即可完成 Hadoop 集群部署</strong>；提供租户完全可控的一站式企业级大数据集群云服务。</p>
+</blockquote>
+<p><strong>2. MRS 的四类关键能力与三大量级承诺？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+能力：<strong>统计分析、数据挖掘、全文检索、流式计算分析</strong>
+量级：<strong>万亿数据</strong>的离线分析、在线查询、实时计算</p>
+</blockquote>
+<p><strong>3. MRS 的安全能力基于什么认证？实现了哪两项？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+基于 <strong>Kerberos 认证</strong>，实现<strong>基于角色的安全控制</strong>与<strong>完善的审计功能</strong>。</p>
+</blockquote>
+<p><strong>4. 华为云智能数据湖的三层结构分别是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+上层 <strong>DGC</strong>（集成/开发/治理/资产/服务/行业模板）→ 中层<strong>多元计算（+AI）</strong>（流、批、交互式、数仓、搜索、图）→ 底层<strong>统一数据存储 OBS + CarbonData</strong></p>
+</blockquote>
+<p><strong>5. DGC 的全称、定位与六大功能？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>智能数据湖运营平台（Data Governance Center）</strong>
+定位：数据全生命周期管理 + 智能数据管理能力的<strong>一站式治理运营平台</strong>
+功能：数据集成、规范设计、数据开发、数据质量监控、数据资产管理、数据可视化
+目标：<strong>消除数据孤岛、统一数据标准、加快数据变现</strong></p>
+</blockquote>
+<p><strong>6. DGC 数据分层的六个层次顺序？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>历史层 → 标准层 → 原子层 → 整合层 → 集市层 → 应用层</strong>
+原子层→整合层形成<strong>基础库/主题库</strong>；集市层→应用层做数据融合支撑应用。</p>
+</blockquote>
+<p><strong>7. MRS 的四大象限优势是什么？各有哪个代表指标？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>高性能</strong>（优化后指标平均增强 <strong>50%</strong>）·<strong>高可靠</strong>（跨 AZ + 元数据外置 RDS）·<strong>界面管理</strong>（一键部署、SNMP/FTP/SYSLOG 对接）·<strong>弹性扩缩</strong>（最小两节点 4U8G，扩缩不影响业务）</p>
+</blockquote>
+<p><strong>8. 存算分离解决了哪三个业务挑战？对应客户价值？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+①<strong>数据孤岛</strong> → 统一存储消除孤岛（原始数据统一存 OBS）
+②<strong>刚性扩容</strong> → 计算/存储解耦，利用率提升可达 <strong>75%</strong>
+③<strong>利用率低</strong>（&lt;20%）→ 鲲鹏+缓存+EC，<strong>性价比 2 倍</strong>，EC 提升 <strong>40%</strong> 存储利用率</p>
+</blockquote>
+<p><strong>9. Hudi 是什么？三个亮点特性？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+Hudi 是<strong>支持数据增删改查的文件组织层</strong>，实现 <strong>T+0 增量入湖</strong>
+亮点：<strong>ACID 事务</strong>、<strong>三种视图（读优化/增量/实时）</strong>、<strong>Upsert/Merge 支持 IUD 混合操作</strong>；另有一致性校验与生态兼容</p>
+</blockquote>
+<p><strong>10. ClickHouse 的主打场景与「冷热分离」怎么分？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+场景：<strong>宽表海量分析</strong>；批量插入、极少更新、列多值小；<strong>不需事务、一致性要求低</strong>
+冷热分离：第 1~M 天<strong>热数据存本地</strong>；第 M+1~N 天<strong>冷数据下沉 OBS</strong>；第 N+1 天<strong>删除</strong>；数据管理规模提升 <strong>10+ 倍</strong></p>
+</blockquote>
+<p><strong>11. 安全体系「六不」分别由哪些能力保障？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>进不来</strong>=访问控制｜<strong>看不到</strong>=权限管理+传输加密+存储加密｜<strong>拿不走</strong>=访问控制+权限管理｜<strong>赖不掉</strong>=审计｜<strong>用不了</strong>=存储加密｜<strong>坏不了</strong>=多副本+容灾备份+审计
+七能力：访问控制、权限管理、传输加密、存储加密、多副本、容灾备份、审计</p>
+</blockquote>
+<p><strong>12. MRS 相比自建 Hadoop 的六个维度差异（各一句话）？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>可靠性</strong>：SLA 兜底 + 数万套商用验证 vs 开源版可靠性低
+<strong>性能</strong>：长期优化高于开源版 vs 免费版无保证
+<strong>运维</strong>：华为兜底底层，客户只管应用层 vs 软硬件全自运维
+<strong>灵活性</strong>：存算分离、弹性伸缩、免搬迁 vs IDC 无弹性、按峰值建设
+<strong>开放性</strong>：100% 兼容开源接口、无数据绑定 vs 仅 HDFS 协议、需拷贝
+<strong>服务支持</strong>：24 小时响应 vs 无系统支持</p>
+</blockquote>
+<p><strong>13. 2019 年华为在开源社区的贡献数据？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+全球社区：<strong>7200+</strong> 提交者、<strong>5900 万+</strong> 代码更新、<strong>1500+</strong> 企业、<strong>100+</strong> 高校、<strong>100+</strong> 开源组件
+华为自身：<strong>20+ Committer</strong>、<strong>1896+</strong> 提交人、<strong>10 万+</strong> 代码更新、<strong>Spark Top-4</strong>、<strong>Hadoop Top-2</strong>、2019 开源 <strong>CarbonData</strong>、2020 开源 <strong>openLooKeng</strong></p>
+</blockquote>
+<p><strong>14. 线下 Hadoop 迁云的三条通道分别搬什么数据？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>同城快递（物理寄盘 DES → CDM）</strong>：冷数据
+② <strong>专线 + 打快照</strong>：近期热数据
+③ <strong>专线 + 线下线上双写</strong>：实时数据</p>
+</blockquote>
+<p><strong>15. 电力行业客户的三大挑战与三条方案价值？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+挑战：<strong>难计算</strong>（每秒上亿数据点、非结构化）、<strong>质量差</strong>（系统繁多、反复抽取）、<strong>共享难</strong>（孤岛建设、跨专业协同不足）
+价值：<strong>统一数据采集</strong>（API+消息+集成）、<strong>智能数据湖</strong>（存算分离、一份数据多引擎、按热度转存）、<strong>智能数据运营</strong>（数据地图 + 统一服务治理）</p>
+</blockquote>
+<p><strong>16. 互联网信息流推荐的四个模块？核心解决什么问题？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+模块：①运营指标统计 ②<strong>用户画像</strong> ③<strong>内容画像</strong> ④<strong>推荐引擎</strong>（实时/近线/离线训练）
+核心：<strong>匹配</strong> —— 人和人的匹配、人和内容的匹配</p>
+</blockquote>
+<p><strong>17. 反欺诈的实时链路用到哪些组件？关键时延指标？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+组件：<strong>Flume + Kafka</strong>（流处理）、<strong>Farmer RTD</strong>（实时欺诈侦测）、<strong>HBase + Spark</strong>（离线分析），OGG 做数据同步，OBS 归档
+指标：<strong>系统时延 40 ms</strong>；<strong>复杂交易处理时延 500 ms</strong>
+处置分级：轻度<strong>短信提示</strong>｜中度<strong>加强认证</strong>（验证码/密保/外呼）｜重度<strong>拉黑中止</strong></p>
+</blockquote>
+<p><strong>18. MRS 三类典型解决方案分别用什么组件？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>海量数据离线分析</strong>：OBS 低成本存储 + <strong>Hive</strong> 做 TB/PB 分析 + <strong>Loader</strong> 导出 <strong>DWS</strong> 做 BI
+② <strong>海量数据存储</strong>：<strong>Kafka</strong> 实时接入 + <strong>HBase</strong> PB 级毫秒查询 + <strong>Spark</strong> 分布式查询
+③ <strong>低时延实时分析</strong>：<strong>Flume</strong> 实时采集 + <strong>Kafka</strong> 万级数据源接入</p>
+</blockquote>
+<p><strong>19. 蒙牛迁移案例的三条业务诉求与两项「0 改动」成果？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+诉求：<strong>广告效果监测</strong>（虚假流量预警）、<strong>转化评估</strong>（渠道转化量化）、<strong>数据管理平台</strong>（激活资产消除孤岛）
+成果：<strong>业务代码「0」改动</strong>；<strong>开发/生产环境一致</strong>，业务上线更快</p>
+</blockquote>
+<p><strong>20. 全栈方案中 MRS 的九类功能分区？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+数据接入（Flume/Loader/Kafka）｜流查询（StreamQL）｜交互式查询（SparkSQL/Presto）｜数据挖掘（MLlib）｜批处理（Hive）｜流计算（SparkStreaming/Flink/Storm）｜批处理计算（Spark/MapReduce/Tez）｜格式与存储（Parquet/TXT/ORC/CarbonData/HBase）｜底层存储（HDFS/OBS）</p>
+</blockquote>
+<hr />
+<h2 id="jiu-kehousikaoti-p38">九、课后思考题（P38）</h2>
+<p><strong>大数据的实时计算引擎有几种？（　　）</strong>
+A. MapReduce　B. SparkStreaming　C. Flink　D. Hive</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>B、C</strong></p>
+<ul>
+<li><strong>SparkStreaming</strong> 是<strong>微批</strong>（近实时），<strong>Flink</strong> 是<strong>原生流</strong>（真正实时）——两者都算实时计算引擎</li>
+<li>MapReduce、Hive 属<strong>批处理</strong>，不是实时引擎</li>
+<li>补充：本课程体系中还有 <strong>Storm</strong>（早期流计算）与 <strong>DLI(CS)</strong> 的 Flink</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="fu-suolveyusucha-p39">附：缩略语速查（P39）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MRS</strong></td>
+<td>MapReduce Service</td>
+<td>MapReduce 服务</td>
+</tr>
+<tr>
+<td><strong>DGC</strong></td>
+<td>Data Governance Center</td>
+<td>智能数据湖运营平台</td>
+</tr>
+<tr>
+<td><strong>DLF</strong></td>
+<td>Data Lake Factory</td>
+<td>数据湖工厂</td>
+</tr>
+<tr>
+<td><strong>DLI</strong></td>
+<td>Data Lake Insight</td>
+<td>数据湖探索</td>
+</tr>
+<tr>
+<td><strong>DWS</strong></td>
+<td>Data Warehouse Service</td>
+<td>数据仓库服务</td>
+</tr>
+<tr>
+<td><strong>DCS</strong></td>
+<td>Distributed Cache Service</td>
+<td>分布式缓存服务</td>
+</tr>
+<tr>
+<td><strong>GES</strong></td>
+<td>Graph Engine Service</td>
+<td>图引擎服务</td>
+</tr>
+<tr>
+<td><strong>CSS</strong></td>
+<td>Cloud Search Service</td>
+<td>云搜索服务</td>
+</tr>
+<tr>
+<td><strong>CDM</strong></td>
+<td>Cloud Data Migration</td>
+<td>云数据迁移</td>
+</tr>
+<tr>
+<td><strong>DRS</strong></td>
+<td>Data Replication Service</td>
+<td>数据复制服务</td>
+</tr>
+<tr>
+<td><strong>DES</strong></td>
+<td>Data Express Service</td>
+<td>数据快递服务（物理寄盘）</td>
+</tr>
+<tr>
+<td><strong>DDM</strong></td>
+<td>Distributed Database Middleware</td>
+<td>分布式数据库中间件</td>
+</tr>
+<tr>
+<td><strong>OBS</strong></td>
+<td>Object Storage Service</td>
+<td>对象存储服务</td>
+</tr>
+<tr>
+<td><strong>EC</strong></td>
+<td>Erasure Coding</td>
+<td>纠删码</td>
+</tr>
+<tr>
+<td><strong>CBO</strong></td>
+<td>Cost-Based Optimizer</td>
+<td>基于代价的优化器</td>
+</tr>
+<tr>
+<td><strong>RTD</strong></td>
+<td>Real-Time Detection</td>
+<td>实时欺诈侦测</td>
+</tr>
+<tr>
+<td><strong>OGG</strong></td>
+<td>Oracle GoldenGate</td>
+<td>Oracle 数据同步工具</td>
+</tr>
+<tr>
+<td><strong>Hudi</strong></td>
+<td>Hadoop Upserts Deletes and Incrementals</td>
+<td>增量数据湖文件组织层</td>
+</tr>
+<tr>
+<td><strong>ECS</strong></td>
+<td>Elastic Cloud Server</td>
+<td>弹性云服务器</td>
+</tr>
+<tr>
+<td><strong>AI</strong></td>
+<td>Artificial Intelligence</td>
+<td>人工智能</td>
+</tr>
+<tr>
+<td><strong>HDFS</strong></td>
+<td>Hadoop Distributed File System</td>
+<td>分布式文件系统</td>
+</tr>
+<tr>
+<td><strong>ES</strong></td>
+<td>ElasticSearch</td>
+<td>弹性搜索服务</td>
+</tr>
+</tbody>
+</table></div><hr />
+<blockquote>
+<p><strong>注</strong> 笔记说明</p>
+<ul>
+<li>本笔记为<strong>复习导向的归纳整合</strong>，覆盖整份文件 <strong>42 页</strong>，非原文转录</li>
+<li>所有数字、组件名、案例成效均取自 <a class="wikilink" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案 - 笔记</a> 的原文转录，未做改写</li>
+<li>源文件疑点已在对应位置标注：P8「表理性」、P9「DLG 重复」、P20「扎棍社区」、P28「恶意倒闭/会活劫持」、P30「ZH 大数据模式」「TPS 与规则数同值」</li>
+<li>与第 1 章重叠的 <strong>MRS 全栈图</strong>（本章 P37 ＝ 第 1 章 P34）组件清单一致，可交叉复习</li>
+</ul>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="1-dashujutiaozhan-fazhanqushi.html"><span>上一篇</span><strong>1 大数据挑战&amp;发展趋势</strong></a>
+        <a class="page-nav-link page-nav-next" href="3-1-mrsbushuyukaitong.html"><span>下一篇</span><strong>3.1 MRS部署与开通</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#ling-quanjingkuangjia">〇、全景框架</a></li><li class="toc-l2"><a href="#yi-mrs-shishenme-dingyi-nengliyuchanpinjiazu-p4">一、MRS 是什么：定义、能力与产品家族（P4–P10）</a></li><li class="toc-l2"><a href="#er-pingshenmexuan-mrs-liudayoushi-p11-p21">二、凭什么选 MRS：六大优势（P11–P21）</a></li><li class="toc-l2"><a href="#san-yongzaina-hangyechangjingyuanli-p22-p31">三、用在哪：行业场景与案例（P22–P31）</a></li><li class="toc-l2"><a href="#si-zenmeluodi-jiejuefanganyuquanzhanjiagou-p32-p">四、怎么落地：解决方案与全栈架构（P32–P38）</a></li><li class="toc-l2"><a href="#wu-shuzisujizongbiao-kaoqian-5-fenzhongsaoyibian">五、数字速记总表（考前 5 分钟扫一遍）</a></li><li class="toc-l2"><a href="#liu-zujiansucha-angongnengguilei">六、组件速查（按功能归类）</a></li><li class="toc-l2"><a href="#qi-yihundianbianxi">七、易混点辨析</a></li><li class="toc-l2"><a href="#ba-ziceti-dianjizhankaidaan">八、自测题（点击展开答案）</a></li><li class="toc-l2"><a href="#jiu-kehousikaoti-p38">九、课后思考题（P38）</a></li><li class="toc-l2"><a href="#fu-suolveyusucha-p39">附：缩略语速查（P39）</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

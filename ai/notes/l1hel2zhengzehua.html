@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1和L2正则化 · 机器学习与大模型</title>
+<meta name="description" content="核心目的 ：防止过拟合——模型在训练集上表现很好，在测试集上一塌糊涂。">
+<meta property="og:title" content="L1和L2正则化 · 机器学习与大模型">
+<meta property="og:description" content="核心目的 ：防止过拟合——模型在训练集上表现很好，在测试集上一塌糊涂。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/l1hel2zhengzehua.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link is-current" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link is-current" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>知识点梳理</p>
+      <h1>L1和L2正则化</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="shenmeshizhengzehua">什么是正则化</h2>
+<p><strong>核心目的</strong>：防止过拟合——模型在训练集上表现很好，在测试集上一塌糊涂。</p>
+<p>过拟合的本质是：模型&quot;记住了&quot;训练数据的噪声和个性，而不是学到了真正的规律。正则化就是给模型&quot;降温&quot;，强迫它保持简单。</p>
+<p>通俗类比：学霸刷完题库死记答案（过拟合），但考试换题就不会了。正则化等于强迫学霸&quot;必须用简洁的公式推导，不许背题&quot;。</p>
+<pre class="code"><code class="language-python"><span class="c1"># 损失函数 = 数据拟合项 + 正则化项</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">预测误差</span> <span class="o">+</span> <span class="n">λ</span> <span class="err">×</span> <span class="n">模型复杂度</span>
+
+<span class="c1"># λ 控制惩罚力度：λ=0 → 不惩罚（容易过拟合）</span>
+<span class="c1">#              λ很大 → 惩罚太重 → 模型太简单（欠拟合）</span>
+</code></pre><hr />
+<h2 id="l1-zhengzehua-lasso">L1 正则化（Lasso）</h2>
+<h3 id="gongshi">公式</h3>
+<pre class="code"><code>L1 = λ × Σ|wᵢ|
+</code></pre><p>在损失函数后加上<strong>所有权重绝对值的和</strong>。</p>
+<h3 id="xiaoguo-xishuxing-tezhengxuanze">效果：稀疏性 → 特征选择</h3>
+<pre class="code"><code>初始: w = [3.2, 0.1, 2.5, 0.05, 1.8]
+
+加 L1 后:
+      w = [2.1, 0,   1.4, 0,    0.9]
+              ↑     ↑      ↑
+          保留   变成0   变成0
+</code></pre><p>L1 能把不重要的权重<strong>直接压成零</strong>，零权重意味着对应特征被完全丢弃，模型变稀疏。</p>
+<h3 id="weishenme-l1-huichanshenglingquanzhong">为什么 L1 会产生零权重</h3>
+<pre class="code"><code>代价函数等高线:
+  无正则化最小值
+       ↓
+      (w₁, w₂) = (1.5, 2.3)
+       
+加 L1 菱形约束:
+    L1 的约束是带尖角的菱形
+    → 等高线容易&quot;撞&quot;在尖角上
+    → 撞到尖角 → 某个 w = 0
+    
+    w₂ ↑
+       │  ╲    ← 等高线
+       │   ╲  /  ← L1 菱形
+       │    ●     ← 最小值撞在 w₁=0 的尖角上
+       └──────→ w₁
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>梯度</td>
+<td>常数（sign 函数），无论权重多大，惩罚力度固定</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>稀疏权重，大量零值</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>特征选择、高维数据降维、可解释性要求高的场景</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="l2-zhengzehua-ridge">L2 正则化（Ridge）</h2>
+<h3 id="gongshi">公式</h3>
+<pre class="code"><code>L2 = λ × Σ(wᵢ)²
+</code></pre><p>在损失函数后加上<strong>所有权重平方和</strong>。</p>
+<h3 id="xiaoguo-quanzhongshuaijian-fangzhijiduanquanzhon">效果：权重衰减 → 防止极端权重</h3>
+<pre class="code"><code>初始: w = [3.2, 0.1, 2.5, 0.05, 1.8]
+
+加 L2 后:
+      w = [1.8, 0.08, 1.3, 0.04, 0.9]
+               ↑       ↑
+          大家都缩小了，但不为零
+</code></pre><p>L2 让所有权重均匀缩小，不产生零权重。每个特征都保留，但影响力被削弱。</p>
+<h3 id="weishenme-l2-buchanshenglingquanzhong">为什么 L2 不产生零权重</h3>
+<p>L2 的约束是一个圆形（无尖角），最小值几乎不会恰好在坐标轴上：</p>
+<pre class="code"><code>    w₂ ↑
+       │    ╲   ← 等高线
+       │  ────●  ← 最小值多在圆上某处
+       │  ╱  ╲
+       └──────→ w₁
+</code></pre><h3 id="tidutedian">梯度特点</h3>
+<p>L2 的梯度与权重成正比（2×w），<strong>权重越大，惩罚越狠</strong>：</p>
+<pre class="code"><code class="language-python"><span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]</span>
+<span class="n">grad_L1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span>    <span class="mi">1</span>  <span class="p">]</span>    <span class="c1"># 同等力度惩罚</span>
+<span class="n">grad_L2</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span>   <span class="mf">0.02</span><span class="p">]</span>   <span class="c1"># 大权重狠狠被拉</span>
+</code></pre><hr />
+<h2 id="l1-vs-l2-duibi">L1 vs L2 对比</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>L1 (Lasso)</th>
+<th>L2 (Ridge)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>惩罚项</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>λ</mi><mo>&#x000D7;</mo><mo>&#x02211;</mo><mo stretchy="false">&#x0007C;</mo><mi>w</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>λ</mi><mo>&#x000D7;</mo><mo>&#x02211;</mo><msup><mi>w</mi><mrow><mn>2</mn></mrow></msup></mrow></math></span></td>
+</tr>
+<tr>
+<td>梯度</td>
+<td>常数（sign(w)）</td>
+<td>2×w（随权重增大而增大）</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>稀疏解，部分权重=0</td>
+<td>所有权重缩小，非零</td>
+</tr>
+<tr>
+<td>等价于</td>
+<td>特征选择</td>
+<td>权重衰减</td>
+</tr>
+<tr>
+<td>约束形状</td>
+<td>菱形（带尖角）</td>
+<td>圆形（光滑）</td>
+</tr>
+<tr>
+<td>典型应用</td>
+<td>基因数据（万维特征选几十个）</td>
+<td>深度学习（AdamW）、一般防过拟合</td>
+</tr>
+<tr>
+<td>解的性质</td>
+<td>没有唯一解析解</td>
+<td>可解析求解</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="shenduxuexizhongdeshijiyingyong">深度学习中的实际应用</h2>
+<p>在神经网络中几乎只使用 L2（weight decay）：</p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">AdamW</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span>
+    <span class="n">lr</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span>
+    <span class="n">weight_decay</span><span class="o">=</span><span class="mf">1e-4</span>     <span class="c1"># ← 这就是 L2 正则化</span>
+<span class="p">)</span>
+
+<span class="c1"># weight_decay = λ，与原始损失函数的 λ 等价</span>
+<span class="c1"># AdamW 将 weight_decay 与自适应学习率解耦，效果更好</span>
+</code></pre><p>因为神经网络本身就是密集的，不需要 L1 的稀疏性。需要稀疏性时更常用 Dropout 而非 L1。</p>
+<hr />
+<h2 id="elasticnet-l1-l2-zuhe">ElasticNet：L1 + L2 组合</h2>
+<pre class="code"><code>loss = 原始损失 + α × λ × Σ|wᵢ| + (1-α) × λ × Σ(wᵢ)²
+                            ↑L1          ↑L2
+</code></pre><p>兼具两者优点：L1 做特征选择，L2 做稳定正则化。适合特征高度相关的场景。</p>
+<hr />
+<blockquote>
+<p><strong>一句话</strong>：正则化 = 在损失函数上加模型复杂度的惩罚项。L1 像&quot;剪刀&quot;，把不重要的特征直接剪掉（变零）；L2 像&quot;橡皮锤&quot;，谁冒头敲谁，让权重都保持温和。</p>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="gelu.html"><span>上一篇</span><strong>GELU</strong></a>
+        <a class="page-nav-link page-nav-next" href="leaky-relu.html"><span>下一篇</span><strong>Leaky ReLU</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#shenmeshizhengzehua">什么是正则化</a></li><li class="toc-l2"><a href="#l1-zhengzehua-lasso">L1 正则化（Lasso）</a></li><li class="toc-l2"><a href="#l2-zhengzehua-ridge">L2 正则化（Ridge）</a></li><li class="toc-l2"><a href="#l1-vs-l2-duibi">L1 vs L2 对比</a></li><li class="toc-l2"><a href="#shenduxuexizhongdeshijiyingyong">深度学习中的实际应用</a></li><li class="toc-l2"><a href="#elasticnet-l1-l2-zuhe">ElasticNet：L1 + L2 组合</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

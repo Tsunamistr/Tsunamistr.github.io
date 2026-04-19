@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 大数据挑战&发展趋势 · 华为云大数据</title>
+<meta name="description" content="2~5 秒 出结果，依赖：在线、历史、明细、 金融脉络 、 精准推荐">
+<meta property="og:title" content="1 大数据挑战&发展趋势 · 华为云大数据">
+<meta property="og:description" content="2~5 秒 出结果，依赖：在线、历史、明细、 金融脉络 、 精准推荐">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/huawei/notes/1-dashujutiaozhan-fazhanqushi.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">华为云大数据 · 10 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>华为云大数据 · 目录（10 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link is-current" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link is-current" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">华为云大数据</a><span aria-hidden="true">/</span>认证章节</p>
+      <h1>1 大数据挑战&amp;发展趋势</h1>
+      <p class="note-meta">15 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p><strong>信息</strong> 使用说明</p>
+<ul>
+<li>本笔记覆盖<strong>整份文件 41 页</strong>，由原文转录归纳整合而成，不分节，按「是什么 → 从哪来 → 国家推 → 市场多大 → 什么技术 → 难在哪 → 往哪走 → 华为怎么解」一条主线贯通</li>
+<li><strong>★ 高频考点</strong>｜<strong>★★ 必考</strong></li>
+<li>自测题答案折叠，点开即看</li>
+<li>原文转录见 <a class="wikilink" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势 - 笔记</a></li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ling-quanjingkuangjia">〇、全景框架</h2>
+<pre class="code"><code>                    ┌─────────────────────────┐
+                    │   一、大数据是什么？      │
+                    │   定义 + 4V 特征         │
+                    └───────────┬─────────────┘
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+┌───────────────┐      ┌───────────────┐      ┌───────────────┐
+│ 二、数据从哪来 │      │ 三、技术从哪来 │      │ 四、国家怎么推 │
+│ 数据爆炸+鸿沟 │      │ 新技术时间轴   │      │ 战略四阶段     │
+└───────┬───────┘      └───────┬───────┘      └───────┬───────┘
+        └───────────────────────┼───────────────────────┘
+                                ▼
+                    ┌─────────────────────────┐
+                    │   五、市场有多大？        │
+                    │   万亿规模 + 细分结构     │
+                    └───────────┬─────────────┘
+                                ▼
+                    ┌─────────────────────────┐
+                    │   六、用什么技术解？      │
+                    │ 三大核心 + HDFS + 生态栈  │
+                    └───────────┬─────────────┘
+                                ▼
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+┌───────────────┐      ┌───────────────┐      ┌───────────────┐
+│ 七、落地难在哪 │      │ 八、未来往哪走 │      │ 九、华为怎么解 │
+│ 七个挑战       │      │ 三大机遇+趋势  │      │ 数据湖三代演进 │
+└───────────────┘      └───────────────┘      └───────────────┘
+</code></pre><p><strong>一句话主线</strong>：</p>
+<blockquote>
+<p>数字化时代<strong>数据即生产资料</strong> → 数据爆炸但只有 <strong>5%</strong> 有用 → 传统架构（IOE）遇天花板 → 需要<strong>新技术体系</strong> → 国家战略推动、市场破万亿 → 但仍面临<strong>七大落地挑战</strong> → 未来靠 <strong>+智能</strong> 与<strong>云数据湖</strong>破局</p>
+</blockquote>
+<hr />
+<h2 id="yi-dashujushishenme-dingyiyu-4v-p9">一、大数据是什么：定义与 4V（P9）★★</h2>
+<h3 id="shuzihuashidaidezonggang-p2-qianyan">数字化时代的总纲（P2 前言）</h3>
+<blockquote>
+<p>生产资料 = <strong>数据</strong>　｜　生产力 = <strong>算力</strong>　｜　生产关系 = <strong>工业互联网</strong>　｜　生产工具 = <strong>大数据和 AI</strong>
+把数字化架构搭好，可以实现「<strong>无人少人</strong>」</p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 记忆口诀
+<strong>数（据）· 算（力）· 工（业互联网）· 大（数据 AI）</strong>
+最容易错位的是「生产关系」和「生产工具」</p>
+</blockquote>
+<h3 id="lianggequanweidingyi">两个权威定义</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>来源</th>
+<th>定义要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>维基百科</strong></td>
+<td>利用常用软件工具<strong>捕获、管理和处理</strong>数据所耗时间<strong>超过可容忍时间</strong>的数据集</td>
+</tr>
+<tr>
+<td><strong>NIST</strong>（美国国家标准技术研究院）</td>
+<td>数量大、获取速度快或形态多样的数据。难以用<strong>传统关系型数据分析方法</strong>有效分析，或需要<strong>大规模水平扩展</strong>才能高效处理</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 定义题秒答
+看到「<strong>可容忍时间</strong>」→ 维基百科
+看到「<strong>水平扩展</strong>」→ NIST</p>
+</blockquote>
+<h3 id="4v-tezheng-quanzhangzuigaopin">4V 特征（★★ 全章最高频）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>关键释义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volume</strong></td>
+<td><strong>容量</strong></td>
+<td>非结构化数据的规模与增长速度<br>• 占总数据量 <strong>80%~90%</strong><br>• 比结构化数据增长 <strong>10~50 倍</strong><br>• 传统数据仓库的 <strong>10~50 倍</strong></td>
+</tr>
+<tr>
+<td><strong>Variety</strong></td>
+<td><strong>多样性</strong></td>
+<td>数据异构、形式多样（文本、图像视频、机器数据）<br>• <strong>数据无模式或模式不明显</strong></td>
+</tr>
+<tr>
+<td><strong>Velocity</strong></td>
+<td><strong>高效</strong></td>
+<td>实现<strong>实时分析</strong>，实时呈现分析结果</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td><strong>价值</strong></td>
+<td>大量不相关信息，<strong>价值密度低</strong><br>• 需深度复杂分析才能预测趋势与模式</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 教材原字：Velocity 标注为「高效」
+多数教材写&quot;高速&quot;，本 PPT 写「<strong>高效</strong>」。选择题按题面选；简答题写&quot;高速/高效（实时处理）&quot;更稳。</p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 4V 记忆：<strong>多（Volume）· 样（Variety）· 快（Velocity）· 值（Value）</strong></p>
+</blockquote>
+<hr />
+<h2 id="er-shujucongnalai-shujubaozhayu-judahonggou-p5">二、数据从哪来：数据爆炸与「巨大鸿沟」（P5）★</h2>
+<h3 id="sileishujuyuan">四类数据源</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>数据类型</th>
+<th>典型来源</th>
+<th>★ 量级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>社交数据</strong></td>
+<td>微博、微信</td>
+<td>每天超过 <strong>1 亿条</strong>消息</td>
+</tr>
+<tr>
+<td><strong>日志数据</strong></td>
+<td>手机终端办公记录</td>
+<td>每天超过 <strong>25 TB</strong></td>
+</tr>
+<tr>
+<td><strong>智能设备仪器数据</strong></td>
+<td>各类终端、传感器</td>
+<td><strong>过万</strong> 种设备</td>
+</tr>
+<tr>
+<td><strong>机器数据</strong></td>
+<td>服务器、网络设备</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><h3 id="hexinmaodun-judahonggou">核心矛盾：巨大鸿沟</h3>
+<pre class="code"><code>多样化的数据，多样化的系统  ←── 巨大鸿沟 ──→  获得信息，决策快一步，收入多一些
+                                                      ↓
+                                              信息、决策 → 创新业务
+</code></pre><blockquote>
+<p><strong>重要</strong> 必背结论
+<strong>不到 5% 的数据贡献价值，却要花费数天时间</strong>
+填平鸿沟需要三大核心能力：<strong>① 分布式存储　② 并行计算　③ 实时数据流处理</strong>
+👉 正好对应后续技术：HDFS（存储）→ MapReduce/Spark（计算）→ Flink/Storm（流处理）</p>
+</blockquote>
+<h3 id="jiazhiduixianyangban-zhengxin">价值兑现样板：征信</h3>
+<p><strong>2~5 秒</strong>出结果，依赖：在线、历史、明细、<strong>金融脉络</strong>、<strong>精准推荐</strong></p>
+<blockquote>
+<p><strong>提示</strong> 四数字口诀
+<strong>1 亿社交 · 25T 日志 · 过万设备 · 5% 价值</strong></p>
+</blockquote>
+<hr />
+<h2 id="san-jishucongnalai-xinjishufazhanshijianzhou-p6">三、技术从哪来：新技术发展时间轴（P6）</h2>
+<h3 id="sicilangchao">四次浪潮</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>领域</th>
+<th>时间段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>科学理论</strong></td>
+<td>科学研究</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>军工产业</strong></td>
+<td>—</td>
+<td>1970–1980、1980–1990</td>
+</tr>
+<tr>
+<td><strong>消费互联网</strong></td>
+<td>消费生活服务</td>
+<td>1990–2000、2000–2010</td>
+</tr>
+<tr>
+<td><strong>产业互联网 / 互联网+</strong></td>
+<td>工业生产服务</td>
+<td>2010–2020、2020–</td>
+</tr>
+</tbody>
+</table></div><h3 id="guanjianjiedian-youxianjizhe-8-ge">关键节点（★ 优先记这 8 个）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+<th>为什么重要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1911</strong></td>
+<td>IBM 制表</td>
+<td>数据处理起点</td>
+</tr>
+<tr>
+<td><strong>1950</strong></td>
+<td>图灵测试</td>
+<td>人工智能起点</td>
+</tr>
+<tr>
+<td><strong>1969</strong></td>
+<td>ARPANET</td>
+<td>互联网前身</td>
+</tr>
+<tr>
+<td><strong>1985</strong></td>
+<td>WWW 万维网</td>
+<td>信息互联</td>
+</tr>
+<tr>
+<td><strong>1995</strong></td>
+<td>PC 互联网商用</td>
+<td>消费互联网开启</td>
+</tr>
+<tr>
+<td><strong>2003</strong></td>
+<td><strong>谷歌 GFS</strong></td>
+<td>★ HDFS 的原型</td>
+</tr>
+<tr>
+<td><strong>2007</strong></td>
+<td>苹果公司（iPhone）</td>
+<td>移动互联网</td>
+</tr>
+<tr>
+<td><strong>2020–</strong></td>
+<td><strong>5G / 工业互联网</strong></td>
+<td>产业互联网时代</td>
+</tr>
+</tbody>
+</table></div><h3 id="sange-dazibiao-yinbaodian">三个「大字标」引爆点</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>十年</th>
+<th>引爆技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2000–2010</td>
+<td><strong>云计算、大数据</strong>、移动互联网</td>
+</tr>
+<tr>
+<td>2010–2020</td>
+<td><strong>人工智能</strong>、物联网</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 其他节点：1970-80 Internet、TCP/IP｜1976 Microsoft、苹果电脑｜1998 VMware｜2017 Demis AlphaGo｜2018 韩国</p>
+</blockquote>
+<hr />
+<h2 id="si-guojiazenmetui-dashujuzhanlvesijieduan-p7">四、国家怎么推：大数据战略四阶段（P7）★★</h2>
+<h3 id="sijieduanzhuxian">四阶段主线</h3>
+<pre class="code"><code>预热 ──────▶ 起步 ──────▶ 落地 ──────▶ 深化
+2014.03      2015.08       2016–2017      2019–2020
+写入报告      行动纲要      规划纲要       要素市场
+政策元年      上升国策      深度融合       数据要素
+</code></pre><h3 id="wanzhengduizhaobiao-jianyizhengbiaobeixia">完整对照表（建议整表背下）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>政策 / 事件</th>
+<th>★ 标志意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>预热</strong></td>
+<td>2014.03</td>
+<td>大数据首次写入<strong>政府工作报告</strong></td>
+<td><strong>中国大数据政策元年</strong></td>
+</tr>
+<tr>
+<td><strong>起步</strong></td>
+<td>2015.08</td>
+<td>国务院《<strong>促进大数据发展的行动纲要</strong>》</td>
+<td><strong>顶层设计</strong>；<strong>大数据上升国家战略</strong></td>
+</tr>
+<tr>
+<td>落地</td>
+<td>2016.03</td>
+<td>《<strong>十三五规划纲要</strong>》第二十七章&quot;实施国家大数据战略&quot;</td>
+<td>国家战略确立</td>
+</tr>
+<tr>
+<td>落地</td>
+<td>2016.12</td>
+<td>工信部《<strong>大数据产业发展规划（2016-2020年）</strong>》</td>
+<td>产业路径明确</td>
+</tr>
+<tr>
+<td>落地</td>
+<td>2017.10</td>
+<td><strong>十九大报告</strong>&quot;推动大数据与实体经济<strong>深度融合</strong>&quot;</td>
+<td>转向实体经济</td>
+</tr>
+<tr>
+<td>落地</td>
+<td>2017.12</td>
+<td><strong>中央政治局</strong>就实施国家大数据战略进行<strong>集体学习</strong></td>
+<td>最高决策层</td>
+</tr>
+<tr>
+<td><strong>深化</strong></td>
+<td>2019.03</td>
+<td>大数据 <strong>6 年</strong>写入政府工作报告</td>
+<td>从「<strong>数据大国</strong>」迈向「<strong>数据强国</strong>」</td>
+</tr>
+<tr>
+<td>深化</td>
+<td>2019.10</td>
+<td><strong>十九届四中全会</strong>首次公开提出&quot;数据可作为<strong>生产要素</strong>按贡献参与分配&quot;</td>
+<td>数据获<strong>生产要素</strong>地位</td>
+</tr>
+<tr>
+<td>深化</td>
+<td>2020.04</td>
+<td>《关于构建更加完善的要素市场化配置体制机制的建议》<strong>数据被正式列为生产要素</strong></td>
+<td>要素地位法律化</td>
+</tr>
+<tr>
+<td>深化</td>
+<td>2020.05</td>
+<td>《关于新时代加快完善社会主义市场经济体制的意见》&quot;加快培育发展<strong>数据要素市场</strong>&quot;</td>
+<td><strong>数据要素市场化配置上升国家战略</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 教材原字有误，别被带偏
+PDF 原文写&quot;数据可作为<strong>生产要求</strong>按贡献参与分配&quot;。
+✅ 正确表述是「<strong>生产要素</strong>」——考试填&quot;要素&quot;。</p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 五个关键词 ↔ 年份
+政策元年（2014）· 上升国家战略（2015）· 深度融合（2017）· 生产要素（2019）· 要素市场化（2020）</p>
+</blockquote>
+<hr />
+<h2 id="wu-shichangyouduoda-guimoyujiegou-p8">五、市场有多大：规模与结构（P8）★</h2>
+<h3 id="chanyeguimo-yiyuan">产业规模（亿元）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>年份</th>
+<th>2014</th>
+<th>2015</th>
+<th>2016</th>
+<th>2017</th>
+<th>2018</th>
+<th>2019</th>
+<th>2020E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规模</td>
+<td>1038</td>
+<td>1692</td>
+<td>2485</td>
+<td>3517</td>
+<td>5907</td>
+<td>9374</td>
+<td><strong>13626</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>同比增长率</strong>：63.0% → 46.9% → 41.5% → <strong>68.0%</strong> → 58.7% → 45.4%</p>
+<blockquote>
+<p><strong>提示</strong> 三个必记数字</p>
+<ul>
+<li><strong>2020E 规模 13626 亿元</strong>（约 1.36 万亿）</li>
+<li><strong>2017 年增速反弹到 68.0%</strong>（唯一反弹年）</li>
+<li><strong>6 年增长约 13 倍</strong></li>
+</ul>
+</blockquote>
+<h3 id="xifenlingyuzhanbi">细分领域占比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>细分领域</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>行业解决方案</strong></td>
+<td><strong>25.3%</strong> ← 第一</td>
+</tr>
+<tr>
+<td><strong>大数据应用</strong></td>
+<td><strong>15.3%</strong> ← 第二</td>
+</tr>
+<tr>
+<td>基础软件</td>
+<td>12.5%</td>
+</tr>
+<tr>
+<td>计算分析服务</td>
+<td>12.4%</td>
+</tr>
+<tr>
+<td>存储服务</td>
+<td>10.5%</td>
+</tr>
+<tr>
+<td>数据库服务</td>
+<td>9.0%</td>
+</tr>
+<tr>
+<td>云服务</td>
+<td>8.7%</td>
+</tr>
+<tr>
+<td>网络服务</td>
+<td>6.4%</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 高频问法
+<strong>占比最高的两个领域？</strong> → <strong>行业解决方案（25.3%）+ 大数据应用（15.3%）</strong>，合计超 40%
+👉 含义：价值集中在<strong>应用与解决方案层</strong>，不在底层基础软件 —— 这是华为云主打&quot;行业解决方案&quot;的市场依据</p>
+</blockquote>
+<hr />
+<h2 id="liu-yongshenmejishujie-congsanjiamachedaojishush">六、用什么技术解：从三驾马车到技术生态（P10–P14）</h2>
+<h3 id="6-1-sandahexinjishu-p10">6.1 三大核心技术（P10）</h3>
+<p><strong>Google 三驾马车 → Hadoop 三核心（★★ 必背映射）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Google 论文</th>
+<th>Hadoop 实现</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GFS</strong>（Google File System）</td>
+<td><strong>HDFS</strong></td>
+<td>分布式存储</td>
+</tr>
+<tr>
+<td><strong>MapReduce</strong></td>
+<td><strong>MapReduce</strong></td>
+<td>分布式计算</td>
+</tr>
+<tr>
+<td><strong>BigTable</strong></td>
+<td><strong>HBase</strong></td>
+<td>列式数据库</td>
+</tr>
+</tbody>
+</table></div><div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>核心特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDFS</strong></td>
+<td>分布式存储，<strong>水平扩展</strong>；高容错、高吞吐；支持 <strong>P 级</strong>数据</td>
+</tr>
+<tr>
+<td><strong>MapReduce</strong></td>
+<td><strong>大规模并行计算</strong>；分布式并行分发；高可靠容错</td>
+</tr>
+<tr>
+<td><strong>HBase</strong></td>
+<td><strong>面向列式</strong>内存数据库；<strong>数十亿行、数百万列</strong>；<strong>毫秒级</strong>随机读；<strong>稀疏存储</strong>（null 不占空间）</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-2-hdfs-jishutedian-p11">6.2 HDFS 技术特点（P11）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>支持<strong>任意超大文件</strong>；节点可扩展，<strong>低成本</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>屏蔽分布式部署结构</strong>，统一接口，&quot;<strong>感觉就是一个大硬盘</strong>&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>文件分块存储（1 块缺省 128MB）</strong>，元数据记录块位置</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>高容错</strong>；<strong>每块保存 3 份</strong>（三副本），便于就近读取</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>缺点</strong>：不适合小文件；<strong>一次写入多次读取，不支持修改</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>是<strong>海量数据库技术的底层依托</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>读写流程</strong>：</p>
+<pre class="code"><code>上层应用 ──① 先读元数据，知道文件在哪──▶ NameNode
+                                             │ 管理文件分布存储
+   └──② 后读各个文件块──────────────▶ DataNode × N（块 1/2/3 分散在不同节点）
+</code></pre><blockquote>
+<p><strong>提示</strong> 三数字：<strong>128 MB</strong>（块大小）· <strong>3 份</strong>（副本）· <strong>P 级</strong>（量级）</p>
+</blockquote>
+<h3 id="6-3-fencengjishuzhan-p12-p13">6.3 分层技术栈（P12 + P13）</h3>
+<p><strong>三层模型</strong>：</p>
+<pre class="code"><code>计算框架层：MapReduce(批) │ Spark(内存) │ Hive(SQL) │ HBase(NoSQL) │
+            Kafka/Storm(流) │ ES/Solr(搜索) │ Pig/Python(脚本)
+        ▲
+资源管理层：YARN
+        ▲
+存储层：HDFS
+</code></pre><blockquote>
+<p><strong>重要</strong> 七大计算框架 ↔ 场景（必考匹配）
+批处理=<strong>MapReduce</strong>｜内存计算=<strong>Spark</strong>｜SQL=<strong>Hive</strong>｜NoSQL=<strong>HBase</strong>｜流式=<strong>Kafka/Storm</strong>｜搜索=<strong>ES/Solr</strong>｜脚本=<strong>Pig/Python</strong></p>
+</blockquote>
+<p><strong>五层技术栈全景</strong>（自下而上：存 → 缓 → 调 → 算 → 用）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层</th>
+<th>组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <strong>存储层</strong></td>
+<td><code>MySQL</code>、<code>Oracle</code>、<code>HBase</code>、<code>Neo4j</code>、<code>InfluxDB</code>、<code>Redis</code>、<code>MongoDB</code><br>底座：<code>HDFS（Parquet、ORC）</code></td>
+</tr>
+<tr>
+<td>② <strong>缓存层</strong></td>
+<td><code>Alluxio</code></td>
+</tr>
+<tr>
+<td>③ <strong>资源管理层</strong></td>
+<td><code>Yarn</code></td>
+</tr>
+<tr>
+<td>④ <strong>计算/协调/工具层</strong></td>
+<td>协调：<code>Oozie</code>、<code>ZooKeeper</code><br>批处理：<code>MapReduce</code>、<code>Spark</code>｜流：<code>Flink</code>、<code>Storm</code><br>图：<code>Giraph</code>、<code>GrapLab</code>｜即席查询：<code>Impala</code>、<code>Presto</code>、<code>ClickHouse</code><br>工具：<code>Sqoop</code>、<code>Flume</code>、<code>Kafka</code></td>
+</tr>
+<tr>
+<td>⑤ <strong>组件应用层</strong></td>
+<td><code>Hive</code>、<code>Pig</code>、<code>Tez</code>、<code>Spark Graphx</code>、<code>Spark Streaming</code>、<code>Spark MLib</code>、<code>Mahout</code><br><code>Spark SQL</code>、<code>Kudu</code>、<code>ElasticSearch</code>、<code>Structured Streaming</code>、<code>TensorFlow</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="6-4-jinengtupu-p14">6.4 技能图谱（P14）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类别</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hadoop 家族</strong></td>
+<td>ZooKeeper、HBase、Hue、Sqoop、Oozie</td>
+</tr>
+<tr>
+<td><strong>流式计算</strong></td>
+<td>Flink、Storm、Spark Streaming</td>
+</tr>
+<tr>
+<td><strong>编程语言</strong></td>
+<td>Scala、Java、Python</td>
+</tr>
+<tr>
+<td><strong>机器学习库</strong></td>
+<td>MLib、ML</td>
+</tr>
+<tr>
+<td><strong>通用处理平台</strong></td>
+<td>Hadoop、Spark</td>
+</tr>
+<tr>
+<td><strong>日志收集</strong></td>
+<td>Flume</td>
+</tr>
+<tr>
+<td><strong>分布式存储</strong></td>
+<td>HDFS</td>
+</tr>
+<tr>
+<td><strong>资源调度</strong></td>
+<td>Yarn、Mesos</td>
+</tr>
+<tr>
+<td><strong>消息队列</strong></td>
+<td>Kafka、RabbitMQ</td>
+</tr>
+<tr>
+<td><strong>数据分析/数仓</strong></td>
+<td>Hive、SparkSQL、Pig、Kylin</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 图中标注的「重点/必备」7 项
+<code>HBase</code>、<code>Flink/Storm</code>、<code>Python</code>、<code>MLib/ML</code>、<code>Hadoop/Spark</code>、<code>HDFS</code>、<code>Hive/SparkSQL</code></p>
+</blockquote>
+<hr />
+<h2 id="qi-luodinanzaina-chuantongjiagoutianhuaban-qiget">七、落地难在哪：传统架构天花板 + 七个挑战（P16–P24）</h2>
+<h3 id="7-1-weishenmebixuhuanjiagou-p16-p17">7.1 为什么必须换架构（P16–P17）</h3>
+<p><strong>性能差距</strong>：数据扩展性需求（Required Scalability）远超硬件性能（Moore's Law）</p>
+<p><strong>扩展方式演进</strong>：<code>Scale-up</code>（纵向，单机更强）➜ <strong><code>Scale-out</code>（横向，机器更多）</strong></p>
+<p><strong>传统架构六大问题</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>海量数据的高存储成本</td>
+</tr>
+<tr>
+<td>2</td>
+<td>数据批量处理性能不足</td>
+</tr>
+<tr>
+<td>3</td>
+<td>流式数据处理缺失</td>
+</tr>
+<tr>
+<td>4</td>
+<td>有限的扩展能力</td>
+</tr>
+<tr>
+<td>5</td>
+<td>单一数据源</td>
+</tr>
+<tr>
+<td>6</td>
+<td>数据资产对外增值（受限）</td>
+</tr>
+</tbody>
+</table></div><p><strong>结论</strong>：传统 <strong>IOE 模式</strong>（IBM 小型机 + Oracle + EMC 存储，即小型机 + 磁阵 + 商用数据仓库）已不能满足 <strong>PB 级</strong>海量数据的存储、分析和应用需求。</p>
+<p><strong>四层演进对照（★ 表格题）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层次</th>
+<th>传统方案</th>
+<th>➜</th>
+<th>演进后方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算</td>
+<td>单机</td>
+<td>➜</td>
+<td><strong>集群</strong></td>
+</tr>
+<tr>
+<td>存储</td>
+<td>块存储</td>
+<td>➜</td>
+<td><strong>横向扩展 + 块级虚拟化</strong></td>
+</tr>
+<tr>
+<td>存储</td>
+<td>文件存储</td>
+<td>➜</td>
+<td><strong>横向扩展 + 分布式文件系统</strong></td>
+</tr>
+<tr>
+<td>网络</td>
+<td>设备间连接</td>
+<td>➜</td>
+<td><strong>10GE FC IB</strong></td>
+</tr>
+<tr>
+<td>网络</td>
+<td>设备内连接</td>
+<td>➜</td>
+<td><strong>10GE SAS IB</strong></td>
+</tr>
+<tr>
+<td>数据库</td>
+<td>关系型数据库</td>
+<td>➜</td>
+<td><strong>分布式数据库 + 非关系型数据库</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>演进重点三个词：<strong>集群 · 横向扩展 · 分布式</strong></p>
+</blockquote>
+<h3 id="7-2-qigeluoditiaozhan-shunxuyaoji">7.2 七个落地挑战（★ 顺序要记）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>挑战</th>
+<th>一句话要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一</strong></td>
+<td><strong>业务部门无清晰的大数据需求</strong></td>
+<td>不了解应用场景与价值 → 难以提出准确需求 → 决策层担心投入产出比 → 甚至删掉有价值的历史数据</td>
+</tr>
+<tr>
+<td><strong>二</strong></td>
+<td><strong>企业内部数据孤岛严重</strong></td>
+<td>数据碎片化，散落各部门，同一企业内无法共享</td>
+</tr>
+<tr>
+<td><strong>三</strong></td>
+<td><strong>数据可用性低、质量差</strong></td>
+<td>不重视预处理（抽取、清洗、去噪）→ 数据不规范<br>★ <strong>Sybase 数据：可用性提高 10%，效益提高 10% 以上</strong></td>
+</tr>
+<tr>
+<td><strong>四</strong></td>
+<td><strong>数据相关管理技术和架构</strong></td>
+<td>传统数据库不适合 PB 级；不兼容半结构化/非结构化；运维要稳定+高并发+低负载</td>
+</tr>
+<tr>
+<td><strong>五</strong></td>
+<td><strong>数据安全问题</strong></td>
+<td>犯罪分子更易获取个人信息；对多副本与容灾机制提出更高要求</td>
+</tr>
+<tr>
+<td><strong>六</strong></td>
+<td><strong>大数据人才缺乏</strong></td>
+<td>全球每年新增<strong>数十万</strong>岗位，未来<strong>100 万以上</strong>人才缺口</td>
+</tr>
+<tr>
+<td><strong>七</strong></td>
+<td><strong>数据开放与隐私的权衡</strong></td>
+<td>开放共享是竞争优势，但会侵害隐私 → 需<strong>加强隐私立法</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>质量提升的量化收益（P20 六边形图）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>提升</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题定位时间</td>
+<td>减少 <strong>50%</strong></td>
+</tr>
+<tr>
+<td>问题发现时间</td>
+<td>降低 <strong>90%</strong></td>
+</tr>
+<tr>
+<td>数据可用性</td>
+<td>提高 <strong>10%</strong></td>
+</tr>
+<tr>
+<td>业务营收</td>
+<td>提高 <strong>超过 20%</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 七挑战记忆口诀
+<strong>需求不明 · 数据孤岛 · 质量差 · 架构旧 · 不安全 · 缺人才 · 隐私难</strong>
+（对应：需求 → 孤岛 → 质量 → 架构 → 安全 → 人才 → 隐私）</p>
+</blockquote>
+<hr />
+<h2 id="ba-weilaiwangnazou-sandajiyu-batiaoqushi-p26-p30">八、未来往哪走：三大机遇 + 八条趋势（P26–P30、P35）</h2>
+<h3 id="8-1-shidaipanduan-p26">8.1 时代判断（P26）</h3>
+<blockquote>
+<p>人工智能、大数据、云计算<strong>协同发展</strong>，推动社会加速迈入智能化时代
+<strong>万物感知、万物互联、万物智能</strong>将成为现实</p>
+</blockquote>
+<p>典型场景：<strong>无人超市</strong>（amazon go）｜<strong>黑灯工厂</strong>｜<strong>智能化人机交互</strong>（amazon echo）</p>
+<h3 id="8-2-sandajiyu-p28-p30">8.2 三大机遇（P28–P30）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>机遇</th>
+<th>定位</th>
+<th>核心表述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>机遇一</strong></td>
+<td>大数据挖掘成为<strong>商业分析的核心</strong></td>
+<td>重心从<strong>存储与传输</strong>过渡到<strong>挖掘与应用</strong>；可直接盈利，也可靠正反馈建立难以复制的竞争优势</td>
+</tr>
+<tr>
+<td><strong>机遇二</strong></td>
+<td>大数据成为<strong>信息技术应用的支撑点</strong></td>
+<td>移动互联网、物联网、社交网络、数字家庭、电子商务都以大数据为节点；释放能量需要<strong>数据治理 + 数据分析 + 管理创新环境</strong></td>
+</tr>
+<tr>
+<td><strong>机遇三</strong></td>
+<td>大数据成为<strong>信息产业持续增长的新引擎</strong></td>
+<td>硬件与集成设备：催生一体化数据存储处理服务器、<strong>内存计算</strong>市场<br>软件与服务：引发<strong>数据挖掘、商业智能</strong>空前繁荣</td>
+</tr>
+</tbody>
+</table></div><h3 id="8-3-batiaojishuqushi-p35">8.3 八条技术趋势（P35）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>大数据与<strong>人工智能、云计算、物联网、区块链</strong>等技术日益融合</td>
+</tr>
+<tr>
+<td>2</td>
+<td>大数据资源将成为对各国<strong>经济政治</strong>产生重要影响的因素</td>
+</tr>
+<tr>
+<td>3</td>
+<td>大数据<strong>应用基础条件</strong>发生跨越式变化</td>
+</tr>
+<tr>
+<td>4</td>
+<td>扎实大数据技术基础，加强<strong>数学方法论</strong>研究</td>
+</tr>
+<tr>
+<td>5</td>
+<td>构筑<strong>开放共享</strong>的大规模数据基础设施，<strong>到 2025 年</strong>实现大量公共机构数据开放</td>
+</tr>
+<tr>
+<td>6</td>
+<td>有序推进 <strong>5G 商用化</strong>；实现大规模机器间通信与实时超连接</td>
+</tr>
+<tr>
+<td>7</td>
+<td>分阶段引进<strong>量子通信与安全网络</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>支持<strong>新型学习推断、量子计算、神经形态芯片</strong>等下一代计算技术；推动产学研合作</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="jiu-huaweizenmejie-shujuhusandaiyanjin-quanzhanf">九、华为怎么解：数据湖三代演进 + 全栈方案（P31–P34）</h2>
+<h3 id="9-1-yunshujuhusandaiyanjin-hexinduibibiao">9.1 云数据湖三代演进（★★ 核心对比表）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比项</th>
+<th><strong>1980 数据仓库</strong><br>Data Warehouse</th>
+<th><strong>2010 数据湖</strong><br>DataLake</th>
+<th><strong>2019+ 云数据湖</strong><br>Cloud DataLake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据类型</strong></td>
+<td>关系型</td>
+<td>关系型、非关系型</td>
+<td>关系型、非关系型</td>
+</tr>
+<tr>
+<td><strong>计算资源</strong></td>
+<td>物理机</td>
+<td>物理机</td>
+<td><strong>云虚机、BMS、容器</strong>，资源快速发放</td>
+</tr>
+<tr>
+<td><strong>数据存储</strong></td>
+<td><strong>SAN</strong></td>
+<td>HDFS，<strong>存算一体</strong></td>
+<td><strong>对象存储</strong>，<strong>存算分离</strong></td>
+</tr>
+<tr>
+<td><strong>分析引擎</strong></td>
+<td>Oracle Exadata、Teradata</td>
+<td>Hadoop, Spark, Storm…</td>
+<td>Hadoop, Spark, <strong>Flink, Presto, TensorFlow</strong></td>
+</tr>
+<tr>
+<td><strong>数据管理</strong></td>
+<td>—</td>
+<td>—</td>
+<td><strong>Atlas, AWS Glue, HUDI, DeltaLake…</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>三代的本质变化</strong>：</p>
+<pre class="code"><code>1980：结构化数据 → ETL → 数仓 → 数据集市（BI 报表）
+2010：加非结构化（文档/图片/音频/视频）→ 数据湖 → 数据准备
+2019+：云化 + 存算分离 + 统一目录/统一安全 + 湖仓一体
+</code></pre><blockquote>
+<p><strong>提示</strong> 一句话记住三代
+<strong>1980 = 结构化 + SAN 存算一体</strong>
+<strong>2010 = 加非结构化 + HDFS 存算一体</strong>
+<strong>2019+ = 云化 + 对象存储存算分离 + 统一管理</strong></p>
+</blockquote>
+<h3 id="9-2-huaweiyizhanshidashujujishujiejuefangan-p32">9.2 华为一站式大数据技术解决方案（P32）★</h3>
+<p>自上而下七层 + 右侧集群管理：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层</th>
+<th>组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <strong>数据呈现调度</strong></td>
+<td><code>Hue</code>（Hadoop UI）、<code>DLF</code>（调度编排）、<code>DLV</code>（可视化）、<code>Tableau/Superset</code></td>
+</tr>
+<tr>
+<td>② <strong>权限管控</strong></td>
+<td><code>MRS AOS</code>、<code>Ranger</code></td>
+</tr>
+<tr>
+<td>③ <strong>数据分析</strong></td>
+<td><code>Hive</code>（数仓）、<code>Spark SQL</code>、<code>Presto</code>/<code>Impala</code>（交互查询）、<code>Mllib</code>（挖掘）、<code>OpenTSDB</code>（时序）、<code>GraphX</code>（图）</td>
+</tr>
+<tr>
+<td>④ <strong>数据计算</strong></td>
+<td><code>MapReduce</code>（批）、<code>Spark</code>（内存）、<code>SparkStreaming</code>（微批）、<code>Flink/Storm</code>（流）</td>
+</tr>
+<tr>
+<td>⑤ <strong>数据存储</strong></td>
+<td>格式：<code>CarbonData</code>、<code>HBase</code>、<code>ORC</code>、<code>Parquet</code>、<code>TXT</code><br>统一访问：<code>Alluxio</code><br>引擎：<code>Kudu</code>、<code>HDFS</code>、<code>OBS</code></td>
+</tr>
+<tr>
+<td>⑥ <strong>数据集成</strong></td>
+<td><code>Flume</code>、<code>Kafka</code>、<code>Loader(Sqoop)</code>、<code>CDM</code></td>
+</tr>
+<tr>
+<td>⑦ <strong>基础设施</strong></td>
+<td><code>ECS</code>（虚拟机）/ <code>BMS</code>（裸金属）/ <code>EVS</code>（共享存储）/ <code>VPC</code>（虚拟网络）</td>
+</tr>
+</tbody>
+</table></div><p><strong>右侧集群管理 12 项</strong>：集群部署、弹性伸缩、版本管理、作业管理、标签管理、补丁管理、配置管理、故障管理、性能管理、安全管理、租户管理、备份管理</p>
+<h3 id="9-3-shuzihuazhuanxingdizuo-p33">9.3 数字化转型底座（P33）</h3>
+<p><strong>自下而上六层</strong>，两侧三套体系（大数据标准体系 / 安全管理体系 / 运营管理体系）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <strong>基础云平台</strong></td>
+<td>物理机、虚拟机、网络、存储、大数据平台、分布式处理数据库</td>
+</tr>
+<tr>
+<td>② <strong>数据接入</strong></td>
+<td>结构化接入、非结构化接入、数据复制、量测数据采集、两级数据接入</td>
+</tr>
+<tr>
+<td>③ <strong>数据模型</strong></td>
+<td><strong>分析层</strong>（设备管理、电网安全、能效服务…）<br><strong>共享层</strong>（数据域、人员域、物资域、资产域、财务域、客户域、市场域、项目域、安全域、采购域、综合域）<br><strong>贴源层</strong>（结构化、非结构化、量测数据）</td>
+</tr>
+<tr>
+<td>④ <strong>数据资产管理</strong></td>
+<td><strong>模型管理</strong>（逻辑/物理模型、导入、发布与版本）<br><strong>数据开发</strong>（集成、作业编排、任务调度、链路监测）<br><strong>数据治理</strong>（元数据、数据标准、质量、资产）<br><strong>数据安全</strong>（加密、水印、分级、脱敏、审计、授权）</td>
+</tr>
+<tr>
+<td>⑤ <strong>数据分析</strong></td>
+<td>数据分析（报表、大屏）｜数据标签（体系、生命周期、查询、发布）｜AI智能（图像/语音/文字/人脸识别、分析挖掘）</td>
+</tr>
+<tr>
+<td>⑥ <strong>数据服务开放平台</strong></td>
+<td>统一数据服务管控：接口注册、服务订阅与发布、API 编排、鉴权及流控、数据目录、接口管理</td>
+</tr>
+</tbody>
+</table></div><h3 id="9-4-mrs-quanzhanfuwu-p34">9.4 MRS 全栈服务（P34）</h3>
+<p><strong>顶层 DGC</strong>：集成 ｜ 规范 ｜ 开发 ｜ 治理 ｜ 资产 ｜ 开放
+<strong>左侧输入</strong>：IOT 接入 ｜ ROMA ｜ 第三方工具
+<strong>中央 MRS 服务</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>功能区</th>
+<th>组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据接入</td>
+<td><code>Flume</code>、<code>Loader</code>、<code>Kafka</code></td>
+</tr>
+<tr>
+<td>流查询</td>
+<td><code>StreamQL</code></td>
+</tr>
+<tr>
+<td>交互式查询</td>
+<td><code>SparkSQL</code>、<code>Presto</code></td>
+</tr>
+<tr>
+<td>数据挖掘</td>
+<td><code>MLlib</code></td>
+</tr>
+<tr>
+<td>批处理</td>
+<td><code>Hive</code></td>
+</tr>
+<tr>
+<td>流计算</td>
+<td><code>SparkStreaming</code>、<code>Flink</code>、<code>Storm</code></td>
+</tr>
+<tr>
+<td>批处理计算</td>
+<td><code>Spark</code>、<code>MapReduce</code>、<code>Tez</code></td>
+</tr>
+<tr>
+<td>格式/存储引擎</td>
+<td><code>Parquet</code>、<code>TXT</code>、<code>ORC</code>、<code>CarbonData</code>、<code>HBase</code></td>
+</tr>
+<tr>
+<td>底层存储</td>
+<td><code>HDFS</code> ｜ <code>OBS</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>右侧数据服务</strong>：<code>DLV</code>（可视化）｜<code>DWS</code>（数仓）｜<code>CSS</code>（云搜索）｜<code>GES</code>（图引擎）</p>
+<p><strong>两大卖点</strong>：</p>
+<ul>
+<li><strong>100% 兼容开源生态</strong> + 三方组件插件化管理，企业一站式平台</li>
+<li>支持<strong>存算分离 + 鲲鹏优化</strong>，性能更优</li>
+</ul>
+<hr />
+<h2 id="shi-shuzisujizongbiao-kaoqian-5-fenzhongsaoyibia">十、数字速记总表（考前 5 分钟扫一遍）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>数字</th>
+<th>含义</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 亿条</strong></td>
+<td>微博微信每天消息量</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>25 TB</strong></td>
+<td>每天日志数据量</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>过万</strong></td>
+<td>智能设备仪器种类</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>5%</strong></td>
+<td>真正贡献价值的数据占比</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>2~5 秒</strong></td>
+<td>征信查询响应时间</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>128 MB</strong></td>
+<td>HDFS 默认块大小</td>
+<td>P11</td>
+</tr>
+<tr>
+<td><strong>3 份</strong></td>
+<td>HDFS 每块副本数</td>
+<td>P11</td>
+</tr>
+<tr>
+<td><strong>80%~90%</strong></td>
+<td>非结构化数据占比</td>
+<td>P9</td>
+</tr>
+<tr>
+<td><strong>10~50 倍</strong></td>
+<td>非结构化 vs 结构化增长速度</td>
+<td>P9</td>
+</tr>
+<tr>
+<td><strong>1038 → 13626 亿</strong></td>
+<td>2014 → 2020E 产业规模</td>
+<td>P8</td>
+</tr>
+<tr>
+<td><strong>68.0%</strong></td>
+<td>2017 年增速（峰值）</td>
+<td>P8</td>
+</tr>
+<tr>
+<td><strong>25.3% / 15.3%</strong></td>
+<td>行业解决方案 / 大数据应用占比</td>
+<td>P8</td>
+</tr>
+<tr>
+<td><strong>6 年</strong></td>
+<td>大数据写入政府工作报告年数</td>
+<td>P7</td>
+</tr>
+<tr>
+<td><strong>10% / 10%</strong></td>
+<td>数据可用性↑ → 效益↑（Sybase）</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>50% / 90% / 20%</strong></td>
+<td>定位时间↓ / 发现时间↓ / 营收↑</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>100 万以上</strong></td>
+<td>大数据人才缺口</td>
+<td>P23</td>
+</tr>
+<tr>
+<td><strong>2025 年</strong></td>
+<td>公共机构数据开放目标年</td>
+<td>P35</td>
+</tr>
+<tr>
+<td><strong>12 项</strong></td>
+<td>MRS 集群管理能力</td>
+<td>P32</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="shiyi-zujiansucha-angongnengguilei">十一、组件速查（按功能归类）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>功能</th>
+<th>组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>存储</strong></td>
+<td>HDFS、OBS、Kudu、HBase、Alluxio（缓存）</td>
+</tr>
+<tr>
+<td><strong>计算</strong></td>
+<td>MapReduce（批）、Spark（内存）、Tez、Flink/Storm（流）、SparkStreaming（微批）</td>
+</tr>
+<tr>
+<td><strong>SQL / 查询</strong></td>
+<td>Hive、Spark SQL、Presto、Impala、HetuEngine、ClickHouse（即席）</td>
+</tr>
+<tr>
+<td><strong>NoSQL / 时序 / 图</strong></td>
+<td>HBase、OpenTSDB（时序）、GraphX / GES（图）、Neo4j、Redis、MongoDB</td>
+</tr>
+<tr>
+<td><strong>资源调度</strong></td>
+<td>YARN、Mesos、Superior</td>
+</tr>
+<tr>
+<td><strong>协调</strong></td>
+<td>ZooKeeper、Oozie（工作流）</td>
+</tr>
+<tr>
+<td><strong>采集 / 集成</strong></td>
+<td>Flume（日志）、Kafka（消息）、Sqoop / Loader（关系库）、CDM（云迁移）</td>
+</tr>
+<tr>
+<td><strong>数据治理</strong></td>
+<td>DGC（集成/规范/开发/治理/资产/开放）、Atlas、Ranger（权限）、DLF（调度）</td>
+</tr>
+<tr>
+<td><strong>可视化</strong></td>
+<td>DLV、Tableau、Superset、Hue</td>
+</tr>
+<tr>
+<td><strong>AI / 挖掘</strong></td>
+<td>MLlib、Spark MLib、TensorFlow、Mahout、ModelArts</td>
+</tr>
+<tr>
+<td><strong>文件格式</strong></td>
+<td>Parquet、ORC、CarbonData、TXT</td>
+</tr>
+<tr>
+<td><strong>基础设施</strong></td>
+<td>ECS、BMS、EVS、VPC</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="shier-yihundianbianxi">十二、易混点辨析</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>易混</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GFS vs HDFS</strong></td>
+<td>GFS 是 Google 论文原型（2003）；HDFS 是其开源实现</td>
+</tr>
+<tr>
+<td><strong>BigTable vs HBase</strong></td>
+<td>BigTable 是论文原型；HBase 是其开源实现</td>
+</tr>
+<tr>
+<td><strong>NameNode vs DataNode</strong></td>
+<td>NameNode 管<strong>元数据</strong>（文件在哪）；DataNode 存<strong>真实数据块</strong></td>
+</tr>
+<tr>
+<td><strong>Volume vs Velocity</strong></td>
+<td>Volume = 容量（多大）；Velocity = 高效/高速（多快）</td>
+</tr>
+<tr>
+<td><strong>政策元年 vs 上升国家战略</strong></td>
+<td>2014 是「元年」；2015 才「上升国家战略」</td>
+</tr>
+<tr>
+<td><strong>数据大国 vs 数据强国</strong></td>
+<td>深化阶段（2019 起）才提&quot;从数据大国迈向数据强国&quot;</td>
+</tr>
+<tr>
+<td><strong>存算一体 vs 存算分离</strong></td>
+<td>2010 数据湖 = HDFS 存算一体；2019+ 云数据湖 = 对象存储存算分离</td>
+</tr>
+<tr>
+<td><strong>Scale-up vs Scale-out</strong></td>
+<td>Scale-up 纵向（单机更强，已到极限）；Scale-out 横向（加机器）</td>
+</tr>
+<tr>
+<td><strong>IOE</strong></td>
+<td>IBM 小型机 + Oracle + EMC 存储（传统高端架构代称）</td>
+</tr>
+<tr>
+<td><strong>批处理 vs 流处理</strong></td>
+<td>批 = MapReduce；流 = Kafka/Storm</td>
+</tr>
+<tr>
+<td><strong>OLAP 缩略语</strong></td>
+<td>本 PPT 缩略语表写作 On-line <strong>Transaction</strong> Processing（实为 OLTP 定义），按原文记录</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="shisan-ziceti-dianjizhankaidaan">十三、自测题（点击展开答案）</h2>
+<p><strong>1. 大数据 4V 分别是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Volume（容量）、Variety（多样性）、Velocity（高效）、Value（价值）</strong></p>
+<ul>
+<li>Volume：占总量 80%~90%，比结构化数据快 10~50 倍</li>
+<li>Variety：数据无模式或模式不明显</li>
+<li>Velocity：实时分析、实时呈现</li>
+<li>Value：价值密度低，需深度复杂分析</li>
+</ul>
+</blockquote>
+<p><strong>2. 数字化时代的「生产资料/生产力/生产关系/生产工具」分别是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+生产资料 = <strong>数据</strong>｜生产力 = <strong>算力</strong>｜生产关系 = <strong>工业互联网</strong>｜生产工具 = <strong>大数据和 AI</strong></p>
+</blockquote>
+<p><strong>3. 填平「巨大鸿沟」需要哪三大核心能力？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>分布式存储 + 并行计算 + 实时数据流处理</strong>
+对应技术：HDFS → MapReduce/Spark → Flink/Storm</p>
+</blockquote>
+<p><strong>4. 中国大数据战略的四个阶段及起点年份？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>预热（2014.03）→ 起步（2015.08）→ 落地（2016.03 起）→ 深化（2019.03 起）</strong></p>
+<ul>
+<li>预热：首次写入政府工作报告 = 政策元年</li>
+<li>起步：《促进大数据发展的行动纲要》= 上升国家战略</li>
+<li>落地：《十三五规划纲要》第二十七章</li>
+<li>深化：十九届四中全会提出数据可作为生产要素</li>
+</ul>
+</blockquote>
+<p><strong>5. 「数据可作为生产要素按贡献参与分配」是哪次会议提出的？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>2019 年 10 月，十九届四中全会</strong>（首次公开提出）
+2020.04 数据被正式列为生产要素；2020.05 提出&quot;加快培育发展数据要素市场&quot;</p>
+</blockquote>
+<p><strong>6. Hadoop 三大核心组件分别对应 Google 的哪三篇论文？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>GFS → HDFS｜MapReduce → MapReduce｜BigTable → HBase</strong></p>
+</blockquote>
+<p><strong>7. HDFS 的默认块大小和副本数？两大「不适合」场景？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+块大小 <strong>128 MB</strong>，副本 <strong>3 份</strong>
+不适合：① <strong>大量小文件</strong>（需跨节点读取，效率低）② <strong>频繁修改文件</strong>（一次写入多次读取）</p>
+</blockquote>
+<p><strong>8. 七个落地挑战按顺序是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 业务部门<strong>无清晰需求</strong> ② 企业内<strong>数据孤岛</strong> ③ 数据<strong>可用性低、质量差</strong> ④ <strong>管理技术和架构</strong>落后 ⑤ <strong>数据安全</strong> ⑥ <strong>人才缺乏</strong> ⑦ <strong>开放与隐私权衡</strong></p>
+</blockquote>
+<p><strong>9. 数据湖三代演进在「数据存储」上的差异？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>1980 数据仓库 → SAN</strong>
+<strong>2010 数据湖 → HDFS，存算一体</strong>
+<strong>2019+ 云数据湖 → 对象存储，存算分离</strong></p>
+</blockquote>
+<p><strong>10. 七大计算框架分别对应什么场景？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+批处理=<strong>MapReduce</strong>｜内存计算=<strong>Spark</strong>｜SQL=<strong>Hive</strong>｜NoSQL=<strong>HBase</strong>｜流式=<strong>Kafka/Storm</strong>｜搜索=<strong>ES/Solr</strong>｜脚本=<strong>Pig/Python</strong></p>
+</blockquote>
+<p><strong>11. 传统架构的六大问题？演进方向是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+六大问题：存储成本高、批量性能不足、流式缺失、扩展能力有限、单一数据源、数据资产增值受限
+演进方向：<strong>集群 + 横向扩展 + 分布式</strong>（Scale-up ➜ Scale-out）</p>
+</blockquote>
+<p><strong>12. 大数据市场的三大机遇是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 大数据挖掘成为<strong>商业分析的核心</strong>
+② 大数据成为<strong>信息技术应用的支撑点</strong>
+③ 大数据成为<strong>信息产业持续增长的新引擎</strong></p>
+</blockquote>
+<p><strong>13. 2020 年底中国大数据产业整体规模？占比最高的两个细分领域？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+规模 <strong>13626 亿元</strong>（超近万亿），6 年增长约 13 倍
+占比最高：<strong>行业解决方案 25.3%</strong> + <strong>大数据应用 15.3%</strong></p>
+</blockquote>
+<p><strong>14. 华为一站式大数据方案在「数据计算」层包含哪些组件？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<code>MapReduce</code>（批处理）、<code>Spark</code>（内存计算）、<code>SparkStreaming</code>（微批计算）、<code>Flink/Storm</code>（流计算）</p>
+</blockquote>
+<hr />
+<h2 id="fu-suolveyusucha-p38-p39">附：缩略语速查（P38–P39）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ECS</td>
+<td>Elastic Cloud Server</td>
+<td>弹性云服务器</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Artificial Intelligence</td>
+<td>人工智能</td>
+</tr>
+<tr>
+<td>HDFS</td>
+<td>Hadoop Distributed File System</td>
+<td>分布式文件系统</td>
+</tr>
+<tr>
+<td>ES</td>
+<td>ElasticSearch</td>
+<td>弹性搜索服务</td>
+</tr>
+<tr>
+<td>AOS</td>
+<td>Application Orchestration Service</td>
+<td>应用编排服务</td>
+</tr>
+<tr>
+<td>IOE</td>
+<td>IBM Oracle EMC</td>
+<td>（传统高端架构代称）</td>
+</tr>
+<tr>
+<td>IB</td>
+<td>Infiniband</td>
+<td>无限带宽</td>
+</tr>
+<tr>
+<td>SAN</td>
+<td>Storage Area Network</td>
+<td>存储区域网络</td>
+</tr>
+<tr>
+<td>BI</td>
+<td>Business Intelligence</td>
+<td>商业智能</td>
+</tr>
+</tbody>
+</table></div><hr />
+<blockquote>
+<p><strong>注</strong> 笔记说明</p>
+<ul>
+<li>本笔记为<strong>复习导向的归纳整合</strong>，覆盖整份文件 41 页，非原文转录</li>
+<li>所有数字、年份、组件名均取自 <a class="wikilink" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势 - 笔记</a> 的原文转录，未做改写</li>
+<li>教材原字问题（P7「生产要求」、P9 Velocity=高效、P23「有大数应用经验」、P28「庞大数信息」、P15 高亮未切换）已在对应位置用 <code>[!WARNING]</code> / 提示标注</li>
+</ul>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        
+        <a class="page-nav-link page-nav-next" href="2-huaweidashujujiejuefangan.html"><span>下一篇</span><strong>2 华为大数据解决方案</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#ling-quanjingkuangjia">〇、全景框架</a></li><li class="toc-l2"><a href="#yi-dashujushishenme-dingyiyu-4v-p9">一、大数据是什么：定义与 4V（P9）★★</a></li><li class="toc-l2"><a href="#er-shujucongnalai-shujubaozhayu-judahonggou-p5">二、数据从哪来：数据爆炸与「巨大鸿沟」（P5）★</a></li><li class="toc-l2"><a href="#san-jishucongnalai-xinjishufazhanshijianzhou-p6">三、技术从哪来：新技术发展时间轴（P6）</a></li><li class="toc-l2"><a href="#si-guojiazenmetui-dashujuzhanlvesijieduan-p7">四、国家怎么推：大数据战略四阶段（P7）★★</a></li><li class="toc-l2"><a href="#wu-shichangyouduoda-guimoyujiegou-p8">五、市场有多大：规模与结构（P8）★</a></li><li class="toc-l2"><a href="#liu-yongshenmejishujie-congsanjiamachedaojishush">六、用什么技术解：从三驾马车到技术生态（P10–P14）</a></li><li class="toc-l2"><a href="#qi-luodinanzaina-chuantongjiagoutianhuaban-qiget">七、落地难在哪：传统架构天花板 + 七个挑战（P16–P24）</a></li><li class="toc-l2"><a href="#ba-weilaiwangnazou-sandajiyu-batiaoqushi-p26-p30">八、未来往哪走：三大机遇 + 八条趋势（P26–P30、P35）</a></li><li class="toc-l2"><a href="#jiu-huaweizenmejie-shujuhusandaiyanjin-quanzhanf">九、华为怎么解：数据湖三代演进 + 全栈方案（P31–P34）</a></li><li class="toc-l2"><a href="#shi-shuzisujizongbiao-kaoqian-5-fenzhongsaoyibia">十、数字速记总表（考前 5 分钟扫一遍）</a></li><li class="toc-l2"><a href="#shiyi-zujiansucha-angongnengguilei">十一、组件速查（按功能归类）</a></li><li class="toc-l2"><a href="#shier-yihundianbianxi">十二、易混点辨析</a></li><li class="toc-l2"><a href="#shisan-ziceti-dianjizhankaidaan">十三、自测题（点击展开答案）</a></li><li class="toc-l2"><a href="#fu-suolveyusucha-p38-p39">附：缩略语速查（P38–P39）</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

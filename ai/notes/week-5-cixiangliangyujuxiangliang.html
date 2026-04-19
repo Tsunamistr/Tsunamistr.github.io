@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 · 词向量与句向量 · 机器学习与大模型</title>
+<meta name="description" content="独热编码的余弦相似度为什么恒为0？">
+<meta property="og:title" content="Week 5 · 词向量与句向量 · 机器学习与大模型">
+<meta property="og:description" content="独热编码的余弦相似度为什么恒为0？">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-5-cixiangliangyujuxiangliang.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link is-current" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link is-current" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 5 · 词向量与句向量</h1>
+      <p class="note-meta">13 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-yinyanyu-nlp-fazhanlicheng">一、引言与 NLP 发展历程</h2>
+<h3 id="1-1-nlp-jishuyanjinsanjieduan">1.1 NLP 技术演进三阶段</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>时期</th>
+<th>技术范式</th>
+<th>代表方法</th>
+<th>核心特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1950s-2000s</td>
+<td><strong>规则系统</strong></td>
+<td>专家手工编写语法解析规则</td>
+<td>完全依赖语言学知识，无法泛化</td>
+</tr>
+<tr>
+<td>2000s-2010s</td>
+<td><strong>统计学习</strong></td>
+<td>SVM、CRF、HMM</td>
+<td>依赖特征工程，半自动化</td>
+</tr>
+<tr>
+<td>2010s 至今</td>
+<td><strong>深度学习</strong></td>
+<td>Word2Vec、BERT、GPT</td>
+<td>端到端学习，语义理解质的飞跃</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-2-xueximubiao">1.2 学习目标</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+<th>考核方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>理论基础</strong></td>
+<td>分布式表示原理、负采样优化、语义组合性</td>
+<td>简答题/面试</td>
+</tr>
+<tr>
+<td><strong>实践能力</strong></td>
+<td>Gensim 训练中文词向量、相似度计算全流程</td>
+<td>代码作业</td>
+</tr>
+<tr>
+<td><strong>应用创新</strong></td>
+<td>推荐系统、智能客服中词向量的适配方案</td>
+<td>简答题/项目</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：词向量是 NLP 的基石技术，从情感分析到机器翻译都依赖它作为文本的数值化表示。</li>
+<li><strong>常见追问</strong>：为什么从规则系统到统计学习再到深度学习？→ 规则系统无法覆盖全部语言现象，统计学习受限于特征工程，深度学习实现端到端自动学习。</li>
+<li><strong>对比概念</strong>：NLP vs CV 在向量表示上的差异——图像天然是像素矩阵（连续值），文本需要人为编码（离散符号→连续向量），词向量就是弥合这一鸿沟的关键。</li>
+<li><strong>业界实践</strong>：2013年 Word2Vec 的出现是 NLP 领域的分水岭，它证明了无监督训练的词向量能够捕获丰富的语义和语法信息。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="er-cixiangliangjichu">二、词向量基础</h2>
+<h3 id="2-1-ciyubiaoshideyanbianshi">2.1 词语表示的演变史</h3>
+<pre class="code"><code>初期方法（词典索引）→ 统计时代（独热编码/BoW）→ 现代突破（分布式表示）
+   无法捕捉语义           维度爆炸/语义缺失          语义计算成为可能
+</code></pre><h3 id="2-2-durebianmadewudaquexian-zuoyezhongdian">2.2 独热编码的五大缺陷 <strong>（作业重点）</strong></h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缺陷</th>
+<th>说明</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>维度灾难</strong></td>
+<td>10万词需10万维向量</td>
+<td>存储和计算呈指数增长</td>
+</tr>
+<tr>
+<td><strong>信息冗余</strong></td>
+<td>每个向量仅1个1，99.99%为0</td>
+<td>巨大的存储浪费</td>
+</tr>
+<tr>
+<td><strong>语义隔离</strong></td>
+<td>任意两个词的向量正交（点积=0）</td>
+<td>无法区分&quot;猫/狗&quot;和&quot;猫/苹果&quot;</td>
+</tr>
+<tr>
+<td><strong>泛化缺陷</strong></td>
+<td>新词必须扩展向量维度</td>
+<td>无法从已有词推导未登录词</td>
+</tr>
+<tr>
+<td><strong>无语义编码</strong></td>
+<td>向量位置无任何语义含义</td>
+<td>编码 = 纯粹的位置标记</td>
+</tr>
+</tbody>
+</table></div><p><strong>独热编码的余弦相似度为什么恒为0？</strong></p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">vocab</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;猫&#39;</span><span class="p">,</span> <span class="s1">&#39;狗&#39;</span><span class="p">,</span> <span class="s1">&#39;苹果&#39;</span><span class="p">,</span> <span class="s1">&#39;香蕉&#39;</span><span class="p">,</span> <span class="s1">&#39;学习&#39;</span><span class="p">,</span> <span class="s1">&#39;快乐&#39;</span><span class="p">]</span>
+<span class="n">V</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span>
+<span class="n">word2idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">vocab</span><span class="p">)}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">one_hot</span><span class="p">(</span><span class="n">word</span><span class="p">):</span>
+    <span class="n">vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">vec</span><span class="p">[</span><span class="n">word2idx</span><span class="p">[</span><span class="n">word</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">vec</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cosine_sim</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+
+<span class="c1"># 任意两个不同词的余弦相似度恒为 0（正交向量）</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cosine_sim</span><span class="p">(</span><span class="n">one_hot</span><span class="p">(</span><span class="s1">&#39;猫&#39;</span><span class="p">),</span> <span class="n">one_hot</span><span class="p">(</span><span class="s1">&#39;狗&#39;</span><span class="p">)))</span>  <span class="c1"># 0.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cosine_sim</span><span class="p">(</span><span class="n">one_hot</span><span class="p">(</span><span class="s1">&#39;猫&#39;</span><span class="p">),</span> <span class="n">one_hot</span><span class="p">(</span><span class="s1">&#39;苹果&#39;</span><span class="p">)))</span>  <span class="c1"># 0.0（无法区分语义远近！）</span>
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：独热编码在简单分类任务中仍有使用（如类别标签编码），但绝不用于语义表示。</li>
+<li><strong>常见追问</strong>：独热编码 vs 词袋模型（BoW）的区别？→ 独热编码为单个词编码，BoW 为整篇文档编码（词频向量）。BoW 同样面临维度过高和丢失语序的问题。</li>
+<li><strong>对比概念</strong>：稀疏表示 vs 稠密表示——稀疏表示（独热/BoW）维度高、可解释但无泛化；稠密表示（词向量）低维、不可解释但能泛化。</li>
+<li><strong>业界实践</strong>：TF-IDF 是对 BoW 的改进，通过对词频加权来降低常见词权重，但仍然是稀疏表示，缺乏语义信息。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-word2vec-shendujiexi-zuoyezhongdian">三、Word2Vec 深度解析 <strong>（作业重点）</strong></h2>
+<h3 id="3-1-liangzhongmoxingjiagou">3.1 两种模型架构</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>CBOW</th>
+<th>Skip-gram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>预测方向</strong></td>
+<td>上下文词 → 中心词</td>
+<td>中心词 → 上下文词</td>
+</tr>
+<tr>
+<td><strong>设计理念</strong></td>
+<td>上下文平滑预测</td>
+<td>中心词独立预测多个上下文</td>
+</tr>
+<tr>
+<td><strong>训练速度</strong></td>
+<td>快 2-3 倍</td>
+<td>较慢（多个输出）</td>
+</tr>
+<tr>
+<td><strong>低频词表现</strong></td>
+<td>一般</td>
+<td><strong>更优</strong>（每个词都要做中心词）</td>
+</tr>
+<tr>
+<td><strong>高频词表现</strong></td>
+<td>更平滑</td>
+<td>容易偏向高频词</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>通用 NLP、大数据集</td>
+<td>专业术语、小数据集、罕见词</td>
+</tr>
+<tr>
+<td><strong>向量质量</strong></td>
+<td>略低</td>
+<td>语义表示更丰富</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-cbow-moxingxiangxijiegou">3.2 CBOW 模型详细结构</h3>
+<pre class="code"><code>输入层：多个上下文词的 one-hot 向量（窗口大小决定上下文数量）
+   ↓
+投影层：所有上下文词向量取平均（无激活函数）
+   ↓
+输出层：Softmax 预测中心词（输出维度 = 词汇表大小V）
+</code></pre><div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>k</mi></mrow></msub><mo>&#x0002C;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002C;</mo><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002C;</mo><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>exp</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>v</mi><mrow><msub><mi>w</mi><mi>t</mi></msub></mrow><mi>T</mi></msubsup><mo>&#x000B7;</mo><mover><mrow><mi>v</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>w</mi><mo>&#x02208;</mo><mi>V</mi></mrow></msub><mi>exp</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>v</mi><mi>w</mi><mi>T</mi></msubsup><mo>&#x000B7;</mo><mover><mrow><mi>v</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>v</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>k</mi></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mo>&#x02212;</mo><mi>k</mi><mo>&#x02264;</mo><mi>j</mi><mo>&#x02264;</mo><mi>k</mi><mo>&#x0002C;</mo><mi>j</mi><mo>&#x02260;</mo><mn>0</mn></mrow></msub><msub><mi>v</mi><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mi>j</mi></mrow></msub></mrow></msub></mrow></math></span> 为上下文词向量的平均。</p>
+<p><strong>训练参数建议：</strong></p>
+<ul>
+<li>初始学习率：0.025，线性衰减</li>
+<li>窗口大小：5-10（太小限制上下文，太大模糊局部语义）</li>
+<li>向量维度：100-300（语义越复杂 → 维度越大）</li>
+</ul>
+<h3 id="3-3-skip-gram-moxingxiangjie">3.3 Skip-gram 模型详解</h3>
+<p>与 CBOW 相反：输入单个中心词，预测窗口内所有上下文词。</p>
+<p><strong>负采样（Negative Sampling）</strong> — 核心优化：</p>
+<p>全量 Softmax 需要计算 V 个词的概率（V 可达百万），负采样将问题转化为二分类：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>v</mi><mrow><msub><mi>w</mi><mi>O</mi></msub></mrow><mi>T</mi></msubsup><msub><mi>v</mi><mrow><msub><mi>w</mi><mi>I</mi></msub></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msub><mi>&#x1D53C;</mi><mrow><msub><mi>w</mi><mi>i</mi></msub><mi>&#x0007E;</mi><msub><mi>P</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo stretchy="false">[</mo><mi>log</mi><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><msubsup><mi>v</mi><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow><mi>T</mi></msubsup><msub><mi>v</mi><mrow><msub><mi>w</mi><mi>I</mi></msub></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></div>
+<ul>
+<li>正样本：中心词 + 真实上下文词 → 标签 1</li>
+<li>负样本：中心词 + K 个随机采样的噪声词 → 标签 0</li>
+<li>K 通常取 5-20（小数据集用 5-15，大数据集用 2-5）</li>
+<li>采样分布：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></msup></mrow></mfrac></mrow></math></span>（3/4 次幂平衡频率）</li>
+</ul>
+<h3 id="3-4-sandayouhuajiqiao">3.4 三大优化技巧</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优化技术</th>
+<th>原理</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>负采样</strong></td>
+<td>随机采样噪声词进行二元分类</td>
+<td>将复杂度从 O(V) 降至 O(logV)</td>
+</tr>
+<tr>
+<td><strong>层次 Softmax</strong></td>
+<td>构建哈夫曼树，高频词路径更短</td>
+<td>整体加速 2-5 倍</td>
+</tr>
+<tr>
+<td><strong>子采样</strong></td>
+<td>动态丢弃高频词（如&quot;的&quot;、&quot;是&quot;）</td>
+<td>平衡词频、提升低频词质量</td>
+</tr>
+</tbody>
+</table></div><p><strong>高频词丢弃概率：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>discard</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msqrt><mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></msqrt></mrow></math></div>
+<p>其中 t 为阈值（通常 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math></span>），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为词频。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：Word2Vec 广泛用于推荐系统（物品 embedding）、搜索（query 扩展）、广告（语义匹配）。</li>
+<li><strong>常见追问</strong>：为什么 Skip-gram 对低频词更友好？→ CBOW 中低频词作为上下文时被平均掉，而 Skip-gram 每个词都独立做中心词训练，所有词同等机会。</li>
+<li><strong>对比概念</strong>：负采样 vs 层次Softmax——负采样适合大语料+高维向量，层次Softmax适合小语料+低维向量。两者可同时使用。</li>
+<li><strong>业界实践</strong>：实际应用中直接用 Gensim 的 <code>Word2Vec()</code>，一行代码搞定训练。值得注意的是 window 参数在 Gensim 中从 0 开始递增，实际实际窗口大小为 [1, window] 的随机值（动态窗口）。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="si-qitacixiangliangmoxing">四、其他词向量模型</h2>
+<h3 id="4-1-glove-global-vectors">4.1 GloVe（Global Vectors）</h3>
+<p><strong>核心思想：</strong> 融合全局词共现统计 + 局部上下文预测的优势。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比维度</th>
+<th>Word2Vec</th>
+<th>GloVe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>信息来源</strong></td>
+<td>局部上下文窗口（滑动窗口）</td>
+<td>全局词-词共现矩阵</td>
+</tr>
+<tr>
+<td><strong>优化目标</strong></td>
+<td>最大化对数似然</td>
+<td>加权最小二乘（拟合共现概率比）</td>
+</tr>
+<tr>
+<td><strong>数学创新</strong></td>
+<td>负采样/NCE</td>
+<td>共现概率比的对数作为优化目标</td>
+</tr>
+<tr>
+<td><strong>语义类比</strong></td>
+<td>准确率约 70-75%</td>
+<td>准确率比 Word2Vec 高 5-8%</td>
+</tr>
+<tr>
+<td><strong>训练速度</strong></td>
+<td>较快</td>
+<td>快 1.5-2 倍（训练轮次少）</td>
+</tr>
+<tr>
+<td><strong>内存消耗</strong></td>
+<td>中等</td>
+<td>较高（需构建共现矩阵）</td>
+</tr>
+</tbody>
+</table></div><p><strong>GloVe 损失函数：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>V</mi></mrow></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>w</mi><mi>i</mi><mi>T</mi></msubsup><msub><mover><mrow><mi>w</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mover><mrow><mi>b</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><mi>log</mi><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span> 为词 i 和 j 的共现次数，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002F;</mo><msub><mi>x</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></msup></mrow></math></span> 为加权函数。</p>
+<h3 id="4-2-fasttext">4.2 FastText</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>子词（Subword）建模</strong></td>
+<td>将词分解为字符 n-gram，如 &quot;apple&quot; → &quot;&lt;ap&quot;, &quot;app&quot;, &quot;ppl&quot;, &quot;ple&quot;, &quot;le&gt;&quot;</td>
+</tr>
+<tr>
+<td><strong>OOV 处理</strong></td>
+<td>通过已知子词组合推导未登录词的向量</td>
+</tr>
+<tr>
+<td><strong>低频词质量</strong></td>
+<td>在专业术语上准确率比 Word2Vec 高 15-20%</td>
+</tr>
+<tr>
+<td><strong>形态丰富语言</strong></td>
+<td>在中文、阿拉伯语等语言中优势明显</td>
+</tr>
+</tbody>
+</table></div><h3 id="4-3-moxingxuanzezhinan">4.3 模型选择指南</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>推荐模型</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用 NLP 任务</td>
+<td><strong>Word2Vec</strong></td>
+<td>平衡性最佳、生态成熟</td>
+</tr>
+<tr>
+<td>语义分析/类比</td>
+<td><strong>GloVe</strong></td>
+<td>类比任务准确率最高</td>
+</tr>
+<tr>
+<td>多语言/专业词汇</td>
+<td><strong>FastText</strong></td>
+<td>子词机制处理 OOV</td>
+</tr>
+<tr>
+<td>亿级语料</td>
+<td><strong>FastText</strong></td>
+<td>训练速度最快</td>
+</tr>
+<tr>
+<td>中文</td>
+<td><strong>Word2Vec + FastText</strong></td>
+<td>结合两者优势</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：GloVe 在信息检索和语义搜索中更优；FastText 在文本分类（尤其是短文本）中常用。</li>
+<li><strong>常见追问</strong>：GloVe 和 Word2Vec 本质区别？→ Word2Vec 是预测模型（predict），GloVe 是计数模型（count-based）。前者通过滑动窗口预测，后者通过矩阵分解。2014年的研究显示两者在数学上高度相关。</li>
+<li><strong>对比概念</strong>：静态词向量 vs 上下文词向量——Word2Vec/GloVe/FastText 都是静态的（一个词一个向量），BERT/ELMo 是动态的（同一词在不同上下文中有不同向量）。</li>
+<li><strong>业界实践</strong>：2018年后 BERT 系列基本取代了传统词向量，但 Word2Vec 仍被用于 embedding 初始化、轻量级任务等对延迟敏感的线上服务。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="wu-cixiangliangpingguyukeshihua">五、词向量评估与可视化</h2>
+<h3 id="5-1-pinggufangfa">5.1 评估方法</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>评估类型</th>
+<th>方法</th>
+<th>指标</th>
+<th>优秀值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>内在评估</strong></td>
+<td>词类比（&quot;国王-男人+女人≈王后&quot;）</td>
+<td>准确率</td>
+<td>75-85%</td>
+</tr>
+<tr>
+<td><strong>内在评估</strong></td>
+<td>相似度计算（WordSim-353）</td>
+<td>Spearman 相关系数</td>
+<td>0.7-0.8</td>
+</tr>
+<tr>
+<td><strong>外在评估</strong></td>
+<td>命名实体识别（NER）的 F1</td>
+<td>F1 提升</td>
+<td>10-15 个百分点</td>
+</tr>
+<tr>
+<td><strong>外在评估</strong></td>
+<td>情感分析的准确率</td>
+<td>准确率提升</td>
+<td>8-12 个百分点</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-2-cileibi-word-analogy-zuoyezhongdian">5.2 词类比（Word Analogy）<strong>（作业重点）</strong></h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mo>&#x0003F;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><strong>示例：</strong></p>
+<ul>
+<li>&quot;国王&quot; - &quot;男人&quot; + &quot;女人&quot; ≈ &quot;王后&quot;</li>
+<li>&quot;中国&quot; - &quot;北京&quot; + &quot;东京&quot; ≈ &quot;日本&quot;</li>
+<li>&quot;猫&quot; - &quot;狗&quot; + &quot;苹果&quot; ≈ ? （语义关系迁移）</li>
+</ul>
+<pre class="code"><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">word_analogy</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;a : b ≈ c : ?  -&gt;  返回与 vec(b)-vec(a)+vec(c) 最相似的词&quot;&quot;&quot;</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+    <span class="n">sims</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="o">.</span><span class="n">similar_by_vector</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="n">topn</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">sims</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)][:</span><span class="n">topn</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">result</span> <span class="k">else</span> <span class="kc">None</span>
+</code></pre><h3 id="5-3-keshihuafangfa">5.3 可视化方法</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>类型</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCA</strong></td>
+<td>线性降维</td>
+<td>保留全局结构，计算快速</td>
+</tr>
+<tr>
+<td><strong>t-SNE</strong></td>
+<td>非线性降维</td>
+<td>保留局部结构，聚类清晰</td>
+</tr>
+<tr>
+<td><strong>UMAP</strong></td>
+<td>非线性降维</td>
+<td>兼顾全局和局部结构，速度较快</td>
+</tr>
+</tbody>
+</table></div><p><strong>t-SNE 调参要点：</strong></p>
+<ul>
+<li>perplexity（困惑度）：30-50，控制聚类密度</li>
+<li>迭代次数：500-1000</li>
+<li>典型应用：将 300 维词向量投影到 2D，用颜色标注词性/语义类别</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：词向量可视化常出现在论文中展示模型学到了有意义的语义聚类。</li>
+<li><strong>常见追问</strong>：PCA vs t-SNE 的区别？→ PCA 是线性投影，保留方差最大的方向（全局）；t-SNE 保留邻域关系（局部），不同簇之间的距离无意义。</li>
+<li><strong>对比概念</strong>：内在评估 vs 外在评估——内在评估直接测试向量质量（快但可能与下游无关），外在评估通过下游任务间接衡量（慢但实用）。</li>
+<li><strong>业界实践</strong>：实际工作中更关注外在评估（业务指标提升），词类比更多用于调试和论文展示。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="liu-juxiangliangshengchengfangfa">六、句向量生成方法</h2>
+<h3 id="6-1-fangfaduibi">6.1 方法对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+<th>优点</th>
+<th>缺点</th>
+<th>准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>平均池化</strong></td>
+<td>句中词向量的算术平均</td>
+<td>简单、无需额外训练</td>
+<td>丢失词序信息</td>
+<td>~65%</td>
+</tr>
+<tr>
+<td><strong>Doc2Vec</strong></td>
+<td>Word2Vec + 段落向量</td>
+<td>考虑文档级语义</td>
+<td>推理慢、长文档退化</td>
+<td>~82%</td>
+</tr>
+<tr>
+<td><strong>LSTM编码</strong></td>
+<td>序列编码器（最后状态）</td>
+<td>捕获词序</td>
+<td>长距离依赖弱</td>
+<td>~75%</td>
+</tr>
+<tr>
+<td><strong>CNN编码</strong></td>
+<td>多尺寸卷积核提取特征</td>
+<td>并行快、局部pattern好</td>
+<td>全局信息不足</td>
+<td>~78%</td>
+</tr>
+<tr>
+<td><strong>BERT句向量</strong></td>
+<td>Transformer 预训练</td>
+<td>上下文感知、质量最高</td>
+<td>模型大、推理慢</td>
+<td>~88%+</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-2-pingjunchihuaxiangjie-zuoyezhongdian">6.2 平均池化详解 <strong>（作业重点）</strong></h3>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sentence_vector</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;平均池化：句中所有在词表中的词的词向量取平均&quot;&quot;&quot;</span>
+    <span class="n">vectors</span> <span class="o">=</span> <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">vectors</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="o">.</span><span class="n">vector_size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">vectors</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># 示例</span>
+<span class="n">sent1</span> <span class="o">=</span> <span class="s2">&quot;我 喜欢 猫&quot;</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">sent2</span> <span class="o">=</span> <span class="s2">&quot;猫 是 宠物&quot;</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">v1</span> <span class="o">=</span> <span class="n">sentence_vector</span><span class="p">(</span><span class="n">sent1</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
+<span class="n">v2</span> <span class="o">=</span> <span class="n">sentence_vector</span><span class="p">(</span><span class="n">sent2</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
+</code></pre><p><strong>为什么平均池化+余弦相似度能衡量语义？</strong></p>
+<ul>
+<li>词向量将词语映射到语义空间</li>
+<li>平均池化将句子表示为其组成词向量的&quot;重心&quot;</li>
+<li>语义相近的句子 → 词向量的重心在空间中更接近 → 余弦相似度高</li>
+</ul>
+<p><strong>局限性：</strong></p>
+<ul>
+<li>&quot;我爱AI&quot; vs &quot;AI爱我&quot; → 平均后向量相同（丢失语序）</li>
+<li>解决方案：加权平均（TF-IDF权重）、SIF（Smooth Inverse Frequency）、BERT</li>
+</ul>
+<h3 id="6-3-doc2vec">6.3 Doc2Vec</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模型</th>
+<th>结构</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PV-DM</strong></td>
+<td>CBOW + 段落ID向量</td>
+<td>段落向量和词向量一起预测上下文词</td>
+</tr>
+<tr>
+<td><strong>PV-DBOW</strong></td>
+<td>Skip-gram + 段落ID向量</td>
+<td>仅用段落向量预测随机采样的词</td>
+</tr>
+</tbody>
+</table></div><p><strong>训练建议：</strong> 向量维度 150-300，学习率 0.025 线性衰减，训练 15-30 轮。
+<strong>核心局限：</strong> 文档 &gt;1000 词时效果下降明显，建议分段处理再融合。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：句向量是语义搜索、短文本聚类、智能问答的基石。平均池化仍是最广泛使用的基线。</li>
+<li><strong>常见追问</strong>：为什么平均池化效果还过得去？→ 虽然丢失了语序，但大多数短文本的核心语义由其组成词定义（&quot;狗咬人&quot;和&quot;人咬狗&quot;虽然语序不同，但平均后在语义空间中都围绕&quot;狗&quot;和&quot;人&quot;附近，区别不大）。</li>
+<li><strong>对比概念</strong>：BERT token 平均 vs [CLS] 向量——[CLS] 向量更简单但效果一般，取所有 token 的最后层平均或前两层的平均效果更稳定。</li>
+<li><strong>业界实践</strong>：Sentence-BERT 是句向量的工业标准，采用孪生网络+三重损失训练，在语义搜索任务中 R@1 提升 25%。HuggingFace 的 <code>sentence-transformers</code> 库提供即用模型。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="qi-wenbenxiangshidujisuan">七、文本相似度计算</h2>
+<h3 id="7-1-yuxianxiangsidu">7.1 余弦相似度</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>cos</mtext><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>A</mi><mo>&#x000B7;</mo><mi>B</mi></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x0007C;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>A</mi><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msubsup><mi>A</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><msqrt><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msubsup><mi>B</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></mrow></math></div>
+<ul>
+<li>取值范围 [-1, 1]：1 = 完全相同方向，0 = 正交，-1 = 完全相反</li>
+<li><strong>核心优势</strong>：对向量模长不敏感，只关注方向 → 适合比长度不同的文本</li>
+</ul>
+<h3 id="7-2-shijianzhuyishixiang">7.2 实践注意事项</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>问题</th>
+<th>说明</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长文档失真</td>
+<td>长文本词多 → 模长大 → 余弦值可能失真</td>
+<td>先做 L2 归一化</td>
+</tr>
+<tr>
+<td>高频词主导</td>
+<td>常见词贡献过大</td>
+<td>TF-IDF 加权余弦相似度</td>
+</tr>
+<tr>
+<td>短文本稀疏</td>
+<td>短句有效词太少</td>
+<td>降维、子词信息补充</td>
+</tr>
+</tbody>
+</table></div><h3 id="7-3-yingyongchangjing">7.3 应用场景</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>方法</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能客服</td>
+<td>用户问题 vs 知识库问答，Top-1 匹配</td>
+<td>准确率 92%（比关键词匹配高 35%）</td>
+</tr>
+<tr>
+<td>推荐系统</td>
+<td>商品描述向量相似度</td>
+<td>CTR 提升 18%</td>
+</tr>
+<tr>
+<td>论文查重</td>
+<td>句向量相似度 + 段落结构分析</td>
+<td>F1=0.89（比传统方法高 0.2）</td>
+</tr>
+<tr>
+<td>法律文书</td>
+<td>判决书相似度辅助类案推荐</td>
+<td>办案效率提高 40%，召回率 92%</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：文本相似度是搜索引擎（BM25→语义搜索）、推荐系统（协同过滤→内容推荐）的核心组件。</li>
+<li><strong>常见追问</strong>：余弦相似度 vs 欧氏距离的区别？→ 余弦关注方向（夹角），欧氏关注绝对距离。归一化后两者等价：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x02212;</mo><mi>B</mi><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>2</mn><mo>&#x02212;</mo><mn>2</mn><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</li>
+<li><strong>对比概念</strong>：余弦相似度 vs 点积——点积受模长影响（长文档点积更大），余弦通过除以模长消除影响。实际工程中为加速计算，常先归一化再用点积。</li>
+<li><strong>业界实践</strong>：ANN（Approximate Nearest Neighbor）搜索（如 Faiss、Annoy、HNSW）是百万级以上向量相似度计算的标准方案，可实现毫秒级 Top-K 检索。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ba-gaojiyingyongyuzhanwang">八、高级应用与展望</h2>
+<h3 id="8-1-yuxunliancixiangliangqianyixuexi">8.1 预训练词向量迁移学习</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>策略</th>
+<th>方法</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>直接加载</strong></td>
+<td>使用中文维基百科预训练向量</td>
+<td>冷启动基线</td>
+</tr>
+<tr>
+<td><strong>领域微调</strong></td>
+<td>在专业语料上继续训练</td>
+<td>医疗分类 F1 提升 12-15%</td>
+</tr>
+<tr>
+<td><strong>多任务学习</strong></td>
+<td>共享词向量层训练多个任务</td>
+<td>资源减少 40%，效果仅损失 2-3%</td>
+</tr>
+<tr>
+<td><strong>领域适配</strong></td>
+<td>对抗训练使通用向量适应垂直领域</td>
+<td>特定领域准确率提高 18-22%</td>
+</tr>
+</tbody>
+</table></div><h3 id="8-2-shangxiawenxiangguancixiangliang">8.2 上下文相关词向量</h3>
+<p>与静态词向量的本质区别：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特性</th>
+<th>Word2Vec/GloVe（静态）</th>
+<th>BERT/ELMo（上下文）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一词多义</td>
+<td>&quot;苹果&quot;只有一个向量</td>
+<td>&quot;苹果&quot;在&quot;吃苹果&quot;和&quot;苹果手机&quot;中向量不同</td>
+</tr>
+<tr>
+<td>词义消歧</td>
+<td>准确率 ~62%</td>
+<td>准确率 92%（比静态高 30%）</td>
+</tr>
+<tr>
+<td>推理效率</td>
+<td>极快（查表）</td>
+<td>较慢（需完整前向传播）</td>
+</tr>
+</tbody>
+</table></div><h3 id="8-3-qianyanfangxiang">8.3 前沿方向</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方向</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>多模态融合</strong></td>
+<td>CLIP 联合训练文本和图像向量，跨模态检索</td>
+</tr>
+<tr>
+<td><strong>知识增强</strong></td>
+<td>注入知识图谱关系（&quot;李白-诗人+科学家≈爱因斯坦&quot;准确率 +25%）</td>
+</tr>
+<tr>
+<td><strong>小样本学习</strong></td>
+<td>Prototypical Networks 用少量样本调整向量空间（85%+ 分类准确率）</td>
+</tr>
+<tr>
+<td><strong>轻量化</strong></td>
+<td>DistilBERT 保持 95% 性能，体积减少 40%，推理快 60%</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：BERT 动态词向量是现代 NLP 的基础，几乎取代了传统词向量在所有复杂 NLP 任务中的位置。</li>
+<li><strong>常见追问</strong>：为什么 ELMo 被 BERT 取代？→ ELMo 是双向 LSTM（自左向右+自右向左拼接），BERT 是双向 Transformer（真正的全局依赖），在大规模预训练下效果显著更好。</li>
+<li><strong>对比概念</strong>：BERT 向量 vs Sentence-BERT 向量——BERT 原生不做句子级优化，直接用的句向量效果一般；Sentence-BERT 专门在句子对任务上微调，句向量质量更好。</li>
+<li><strong>业界实践</strong>：2023+ 的 LLM（如 GPT-4、Claude）的 embedding API 是目前句向量质量最高的方案，但成本和延迟较高，适合对质量要求极高的场景。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<h3 id="hexinzhishidianqingdan">⭐ 核心知识点清单</h3>
+<ol>
+<li><strong>独热编码局限</strong>：维度灾难、语义隔离（任意不同词向量正交=0）、泛化差</li>
+<li><strong>分布式表示</strong>：低维稠密向量，通过距离反映语义相似度</li>
+<li><strong>CBOW</strong>：上下文 → 中心词，训练快 2-3 倍，适合高频词</li>
+<li><strong>Skip-gram</strong>：中心词 → 上下文，<strong>低频词表现更优</strong>，小数据集首选</li>
+<li><strong>负采样</strong>：将全量 Softmax 转为 K 个（5-20）二元分类，复杂度 O(V)→O(logV)</li>
+<li><strong>层次 Softmax</strong>：哈夫曼树替代扁平 Softmax，高频词路径短，加速 2-5 倍</li>
+<li><strong>子采样</strong>：动态丢弃高频词（如&quot;的&quot;），平衡词频、提升低频词质量</li>
+<li><strong>GloVe</strong>：融合全局共现矩阵+局部上下文，类比任务比 Word2Vec 高 5-8%</li>
+<li><strong>FastText</strong>：子词（n-gram）建模，OOV 处理能力强</li>
+<li><strong>词类比</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mtext>vec</mtext><mo stretchy="false">&#x00028;</mo><mo>&#x0003F;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></li>
+<li><strong>平均池化</strong>：句向量 = 句中所有词向量的均值，简单有效但丢失语序</li>
+<li><strong>余弦相似度</strong>：只关注方向（夹角），取值范围 [-1,1]，需 L2 归一化后使用</li>
+</ol>
+<h3 id="gaopinmianshiti">🔥 高频面试题</h3>
+<ul>
+<li>独热编码有哪些缺陷？为什么 ML 中不直接用？</li>
+<li>CBOW 和 Skip-gram 的区别？什么时候选哪个？</li>
+<li>Word2Vec 的负采样原理？为什么不直接用全量 Softmax？</li>
+<li>GloVe 与 Word2Vec 的核心区别？各自优缺点？</li>
+<li>什么是词类比？数学表达是什么？</li>
+<li>怎么把词向量变成句向量？平均池化的优缺点？</li>
+<li>余弦相似度和欧氏距离的区别？什么时候用哪个？</li>
+<li>静态词向量 vs 上下文词向量的区别？</li>
+</ul>
+<h3 id="shijianjianyi">📝 实践建议</h3>
+<ul>
+<li>用 Gensim 在中文维基百科语料上训练 Word2Vec，验证词类比</li>
+<li>对比 CBOW vs Skip-gram 在同一数据集上的相似度计算结果</li>
+<li>实现 TF-IDF 加权的句向量，对比普通平均池化的效果</li>
+<li>用 t-SNE 可视化自己训练的词向量，观察语义聚类</li>
+<li>使用 <code>sentence-transformers</code> 库加载 BERT 句向量做语义搜索</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html"><span>上一篇</span><strong>Week 4 · 深度学习基础与文本表示</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-6-rnn-lstm-grujiangjie.html"><span>下一篇</span><strong>Week 6 · RNN、LSTM、GRU讲解</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-yinyanyu-nlp-fazhanlicheng">一、引言与 NLP 发展历程</a></li><li class="toc-l2"><a href="#er-cixiangliangjichu">二、词向量基础</a></li><li class="toc-l2"><a href="#san-word2vec-shendujiexi-zuoyezhongdian">三、Word2Vec 深度解析 （作业重点）</a></li><li class="toc-l2"><a href="#si-qitacixiangliangmoxing">四、其他词向量模型</a></li><li class="toc-l2"><a href="#wu-cixiangliangpingguyukeshihua">五、词向量评估与可视化</a></li><li class="toc-l2"><a href="#liu-juxiangliangshengchengfangfa">六、句向量生成方法</a></li><li class="toc-l2"><a href="#qi-wenbenxiangshidujisuan">七、文本相似度计算</a></li><li class="toc-l2"><a href="#ba-gaojiyingyongyuzhanwang">八、高级应用与展望</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

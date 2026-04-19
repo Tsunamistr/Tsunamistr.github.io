@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章 · 数据处理 · 商业数据分析</title>
+<meta name="description" content="pandas基于NumPy开发，是Python生态中最核心的结构化数据分析工具。">
+<meta property="og:title" content="第 2 章 · 数据处理 · 商业数据分析">
+<meta property="og:description" content="pandas基于NumPy开发，是Python生态中最核心的结构化数据分析工具。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-2-zhang-shujuchuli.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link is-current" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link is-current" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 2 章 · 数据处理</h1>
+      <p class="note-meta">4 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>本章核心：使用Python的pandas库进行结构化数据的读取、整合与清洗。</p>
+</blockquote>
+<hr />
+<h2 id="2-1-pandasjichuyushujuduxie">2.1 pandas基础与数据读写</h2>
+<h3 id="2-1-1-pandashexinshujujiegou">2.1.1 pandas核心数据结构</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>结构</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DataFrame</strong></td>
+<td>二维数据表，包含多个变量（列）和样本（行），即常见的数据框</td>
+</tr>
+<tr>
+<td><strong>Series</strong></td>
+<td>一维序列，可视为DataFrame中的一列，包含索引信息</td>
+</tr>
+</tbody>
+</table></div><p>pandas基于NumPy开发，是Python生态中最核心的结构化数据分析工具。</p>
+<h3 id="2-1-2-duqushuju-pd-read-csv">2.1.2 读取数据（pd.read_csv）</h3>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;data/sample.csv&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_2-1_Jupyter_DataFrame_.webp" alt="图2-1 Jupyter中的DataFrame展现" /></p>
+<p><strong>常用参数（表2-3汇总）：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filepath_or_buffer</code></td>
+<td>文件路径或URL</td>
+</tr>
+<tr>
+<td><code>sep</code></td>
+<td>分隔符，默认逗号</td>
+</tr>
+<tr>
+<td><code>encoding</code></td>
+<td>文件编码，如<code>utf-8</code></td>
+</tr>
+<tr>
+<td><code>usecols</code></td>
+<td>指定读取的列（列表或函数）</td>
+</tr>
+<tr>
+<td><code>nrows</code></td>
+<td>指定读取前n行</td>
+</tr>
+<tr>
+<td><code>chunksize</code></td>
+<td>分块读取时每块的行数</td>
+</tr>
+<tr>
+<td><code>na_values</code></td>
+<td>指定哪些值视为缺失值（如99999→NaN）</td>
+</tr>
+<tr>
+<td><code>header</code></td>
+<td>指定表头行（默认0）</td>
+</tr>
+<tr>
+<td><code>index_col</code></td>
+<td>指定某列作为索引</td>
+</tr>
+<tr>
+<td><code>skiprows</code></td>
+<td>跳过前n行</td>
+</tr>
+</tbody>
+</table></div><p><strong>分块读取大文件：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">chunks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;big.csv&#39;</span><span class="p">,</span> <span class="n">chunksize</span><span class="o">=</span><span class="mi">900</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span>  <span class="c1"># 合并所有块</span>
+</code></pre><p><strong>编码处理</strong>：遇到乱码时需指定正确的编码格式。</p>
+<h3 id="2-1-3-xierushuju-pd-to-csv">2.1.3 写入数据（pd.to_csv）</h3>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;data/write.csv&#39;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre><p><strong>常用参数（表2-4汇总）：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path_or_buf</code></td>
+<td>输出路径</td>
+</tr>
+<tr>
+<td><code>sep</code></td>
+<td>分隔符，默认逗号</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>是否写出索引（默认True，通常设为False）</td>
+</tr>
+<tr>
+<td><code>encoding</code></td>
+<td>输出编码</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>指定写出哪些列</td>
+</tr>
+<tr>
+<td><code>na_rep</code></td>
+<td>缺失值表示方式</td>
+</tr>
+<tr>
+<td><code>header</code></td>
+<td>是否写出列名</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="2-2-shujuzhenghe">2.2 数据整合</h2>
+<h3 id="2-2-1-xing-liecaozuo">2.2.1 行、列操作</h3>
+<p><strong>选择列：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">]</span>              <span class="c1"># 按列名选择，返回Series</span>
+<span class="n">df</span><span class="p">[[</span><span class="s1">&#39;a&#39;</span><span class="p">]]</span>            <span class="c1"># 返回DataFrame</span>
+<span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>        <span class="c1"># 按位置索引选择</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;a&#39;</span><span class="p">]</span>       <span class="c1"># 按标签索引选择</span>
+</code></pre><p><strong>iloc vs loc：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>索引方式</th>
+<th>区间特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iloc</code></td>
+<td>基于<strong>位置</strong>的索引</td>
+<td>左闭右开</td>
+</tr>
+<tr>
+<td><code>loc</code></td>
+<td>基于<strong>标签</strong>的索引</td>
+<td><strong>全闭</strong>（包含两端）</td>
+</tr>
+</tbody>
+</table></div><p><strong>选择行：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>         <span class="c1"># 前3行（位置索引）</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span>          <span class="c1"># 索引0到2（标签索引，全闭）</span>
+</code></pre><p><strong>创建列：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="s1">&#39;new_col&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">]</span>      <span class="c1"># 直接赋值</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">new_col</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">a</span> <span class="o">+</span> <span class="n">x</span><span class="o">.</span><span class="n">b</span><span class="p">)</span>  <span class="c1"># assign方法（不修改原表）</span>
+</code></pre><p><strong>删除列：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>       <span class="c1"># 删除单列</span>
+<span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># 删除多列</span>
+</code></pre><h3 id="2-2-2-tiaojianchaxun">2.2.2 条件查询</h3>
+<p><strong>比较运算符：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>运算符</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>大于</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>大于等于</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>小于</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>小于等于</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>等于</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>不等于</td>
+</tr>
+</tbody>
+</table></div><p><strong>布尔运算符：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>运算符</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>逻辑与</td>
+<td><code>(df.group==1) &amp; (df.score&gt;70)</code></td>
+</tr>
+<tr>
+<td>^learnkit-746785495</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>逻辑或</td>
+<td><code>(df.group&lt;mark&gt;1) | (df.group&lt;/mark&gt;2)</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>逻辑非</td>
+<td><code>~(df.group==1)</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>查询方法：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">70</span><span class="p">]</span>                          <span class="c1"># 条件查询</span>
+<span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;score &gt; 90&#39;</span><span class="p">)</span>                         <span class="c1"># query方法</span>
+<span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">&#39;group == 1 &amp; score &gt; 70&#39;</span><span class="p">)</span>            <span class="c1"># query多条件</span>
+<span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">80</span><span class="p">)]</span>                <span class="c1"># 区间查询</span>
+<span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">&#39;Bob&#39;</span><span class="p">,</span> <span class="s1">&#39;Lindy&#39;</span><span class="p">])]</span>          <span class="c1"># 值集合查询</span>
+<span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s1">&#39;^M&#39;</span><span class="p">)]</span>              <span class="c1"># 正则匹配</span>
+</code></pre><h3 id="2-2-3-hengxianglianjie-biaolianjie">2.2.3 横向连接（表连接）</h3>
+<p>pandas提供了类似SQL的连接操作：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>连接方式</th>
+<th>how参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>内连接</strong></td>
+<td><code>inner</code></td>
+<td>仅保留两表都匹配的记录</td>
+</tr>
+<tr>
+<td><strong>左连接</strong></td>
+<td><code>left</code></td>
+<td>保留左表全部，右表无匹配补NaN</td>
+</tr>
+<tr>
+<td><strong>右连接</strong></td>
+<td><code>right</code></td>
+<td>保留右表全部，左表无匹配补NaN</td>
+</tr>
+<tr>
+<td><strong>全连接</strong></td>
+<td><code>outer</code></td>
+<td>保留两表全部，互相无匹配补NaN</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_2-2_.webp" alt="图2-2 内连接示意图" />
+<img src="../../assets/img/cda/chapters/_2-3_.webp" alt="图2-3 外连接示意图" /></p>
+<pre class="code"><code class="language-python"><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s1">&#39;inner&#39;</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">&#39;id&#39;</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s1">&#39;id_left&#39;</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s1">&#39;id_right&#39;</span><span class="p">)</span>
+</code></pre><p><strong>注意事项：</strong></p>
+<ul>
+<li>内连接会导致样本丢失，分析前需谨慎评估</li>
+<li>公共字段名不同时用<code>left_on</code>/<code>right_on</code>指定</li>
+<li>按行索引连接可用<code>pd.concat(axis=1)</code>或<code>df.join()</code></li>
+</ul>
+<h3 id="2-2-4-zongxianghebing">2.2.4 纵向合并</h3>
+<p>将多张结构相同（列名一致）的表上下拼接：</p>
+<pre class="code"><code class="language-python"><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>操作</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纵向拼接（类似UNION ALL）</td>
+<td><code>pd.concat(axis=0)</code></td>
+</tr>
+<tr>
+<td>去重拼接（类似UNION）</td>
+<td><code>pd.concat(axis=0).drop_duplicates()</code></td>
+</tr>
+<tr>
+<td>横向拼接</td>
+<td><code>pd.concat(axis=1)</code></td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_2-4_.webp" alt="图2-4 纵向合并表" /></p>
+<blockquote>
+<p><strong>注意</strong>：列名或列数不一致时，缺失处填NaN。</p>
+</blockquote>
+<h3 id="2-2-5-paixu">2.2.5 排序</h3>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;score&#39;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>              <span class="c1"># 单列降序</span>
+<span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s1">&#39;group&#39;</span><span class="p">,</span> <span class="s1">&#39;score&#39;</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>  <span class="c1"># 多列排序</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>by</code></td>
+<td>排序依据列</td>
+</tr>
+<tr>
+<td><code>ascending</code></td>
+<td>True升序/False降序</td>
+</tr>
+<tr>
+<td><code>na_position</code></td>
+<td>缺失值位置：<code>last</code>(默认)/<code>first</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="2-2-6-fenzuhuizong">2.2.6 分组汇总</h3>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;grade&#39;</span><span class="p">)[</span><span class="s1">&#39;math&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>                     <span class="c1"># 单分组单度量</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">&#39;grade&#39;</span><span class="p">,</span> <span class="s1">&#39;class&#39;</span><span class="p">])[</span><span class="s1">&#39;math&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>          <span class="c1"># 多分组</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;grade&#39;</span><span class="p">)[[</span><span class="s1">&#39;math&#39;</span><span class="p">,</span> <span class="s1">&#39;chinese&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>        <span class="c1"># 多度量</span>
+</code></pre><p><strong>常用汇总统计量：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mean()</code></td>
+<td>均值</td>
+</tr>
+<tr>
+<td><code>sum()</code></td>
+<td>求和</td>
+</tr>
+<tr>
+<td><code>max()</code> / <code>min()</code></td>
+<td>最大/最小值</td>
+</tr>
+<tr>
+<td><code>count()</code></td>
+<td>计数</td>
+</tr>
+<tr>
+<td><code>std()</code> / <code>var()</code></td>
+<td>标准差/方差</td>
+</tr>
+<tr>
+<td><code>median()</code></td>
+<td>中位数</td>
+</tr>
+<tr>
+<td><code>first()</code> / <code>last()</code></td>
+<td>第一个/最后一个</td>
+</tr>
+</tbody>
+</table></div><p><strong>多统计量汇总（agg）：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;class&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">])</span>
+</code></pre><p><strong>多重索引查询：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[(</span><span class="s1">&#39;math&#39;</span><span class="p">,</span> <span class="s1">&#39;mean&#39;</span><span class="p">)]</span>            <span class="c1"># 按列多重索引查询</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;math&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">)]</span>  <span class="c1"># 行列同时多重索引查询</span>
+</code></pre><h3 id="2-2-7-chaifenlie-shujutoushi">2.2.7 拆分列（数据透视）</h3>
+<p>将某一列的不同取值拆分为多个新列（类似Excel数据透视表）：</p>
+<pre class="code"><code class="language-python"><span class="n">pd</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="s1">&#39;cust_id&#39;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s1">&#39;type&#39;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">&#39;Monetary&#39;</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s1">&#39;sum&#39;</span><span class="p">)</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index</code></td>
+<td>标识列</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>拆分依据列（该列的取值成为新列名）</td>
+</tr>
+<tr>
+<td><code>values</code></td>
+<td>值列</td>
+</tr>
+<tr>
+<td><code>fill_value</code></td>
+<td>缺失值填充</td>
+</tr>
+<tr>
+<td><code>aggfunc</code></td>
+<td>汇总函数（默认mean）</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_2-5_.webp" alt="图2-5 拆分列示意图" /></p>
+<h3 id="2-2-8-fuzhiyutiaojianfuzhi">2.2.8 赋值与条件赋值</h3>
+<p><strong>直接替换：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">999</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>                       <span class="c1"># 单值替换</span>
+<span class="n">df</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s1">&#39;score&#39;</span><span class="p">:</span> <span class="p">{</span><span class="mi">999</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">},</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Bob&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}})</span>  <span class="c1"># 字典批量替换</span>
+</code></pre><p><strong>条件赋值（apply方法）：</strong></p>
+<pre class="code"><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">map_func</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;group&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">&#39;class1&#39;</span>
+    <span class="k">return</span> <span class="s1">&#39;class2&#39;</span>
+
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;class_n&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">map_func</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre><p><strong>条件查询直接赋值：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;group&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;class_n&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;class1&#39;</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;group&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;class_n&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;class2&#39;</span>
+</code></pre><hr />
+<h2 id="2-3-shujuqingxi">2.3 数据清洗</h2>
+<h3 id="2-3-1-chongfuzhichuli">2.3.1 重复值处理</h3>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span>              <span class="c1"># 查看重复行（返回布尔Series）</span>
+<span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>         <span class="c1"># 删除重复行</span>
+<span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span>     <span class="c1"># 按指定列去重</span>
+</code></pre><h3 id="2-3-2-queshizhichuli">2.3.2 缺失值处理</h3>
+<p><strong>查看缺失情况：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>    <span class="c1"># 各列缺失比例</span>
+</code></pre><p><strong>缺失值处理原则：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缺失比例</th>
+<th>连续变量处理</th>
+<th>分类变量处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>&lt; 20%</strong></td>
+<td>均值/中位数填补</td>
+<td>不需填补，单独归为一类或众数填补</td>
+</tr>
+<tr>
+<td><strong>20% ~ 80%</strong></td>
+<td>同上 + 生成指示哑变量参与建模</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><strong>&gt; 80%</strong></td>
+<td>原始变量弃用，仅保留指示哑变量</td>
+<td>同理</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_2-6_.webp" alt="图2-6 缺失值填补案例" /></p>
+<p><strong>填补方法：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>     <span class="c1"># 均值填补</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>   <span class="c1"># 中位数填补</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                       <span class="c1"># 固定值填补</span>
+</code></pre><p><strong>缺失值指示变量：</strong></p>
+<pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score_missing&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>  <span class="c1"># 生成0/1哑变量</span>
+</code></pre><hr />
+<h2 id="2-4-shujuleixingcaozuo">2.4 数据类型操作</h2>
+<p>pandas支持的数据类型及常见操作：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df.dtypes</code></td>
+<td>查看各列数据类型</td>
+</tr>
+<tr>
+<td><code>df.astype('int')</code></td>
+<td>转换数据类型</td>
+</tr>
+<tr>
+<td><code>pd.to_numeric(df['col'], errors='coerce')</code></td>
+<td>强制转为数值（失败填NaN）</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="benzhanghexingainianhuigu">本章核心概念回顾</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>概念</th>
+<th>关键函数/方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据读取</td>
+<td><code>pd.read_csv()</code></td>
+</tr>
+<tr>
+<td>数据写出</td>
+<td><code>df.to_csv()</code></td>
+</tr>
+<tr>
+<td>行列选择</td>
+<td><code>iloc</code>（位置）/ <code>loc</code>（标签）</td>
+</tr>
+<tr>
+<td>条件查询</td>
+<td><code>query()</code>, <code>between()</code>, <code>isin()</code>, <code>str.contains()</code></td>
+</tr>
+<tr>
+<td>横向连接</td>
+<td><code>merge(how='inner'/'left'/'right'/'outer')</code></td>
+</tr>
+<tr>
+<td>纵向合并</td>
+<td><code>pd.concat(axis=0)</code></td>
+</tr>
+<tr>
+<td>排序</td>
+<td><code>sort_values()</code></td>
+</tr>
+<tr>
+<td>分组汇总</td>
+<td><code>groupby().agg()</code></td>
+</tr>
+<tr>
+<td>拆分列</td>
+<td><code>pd.pivot_table()</code></td>
+</tr>
+<tr>
+<td>重复值</td>
+<td><code>duplicated()</code> / <code>drop_duplicates()</code></td>
+</tr>
+<tr>
+<td>缺失值</td>
+<td><code>fillna()</code> / <code>isnull()</code></td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-1-zhang-editmoxinggaishu.html"><span>上一篇</span><strong>第 1 章 · EDIT模型概述</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-3-zhang-zhibiaotixiyushujukeshihua.html"><span>下一篇</span><strong>第 3 章 · 指标体系与数据可视化</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#2-1-pandasjichuyushujuduxie">2.1 pandas基础与数据读写</a></li><li class="toc-l2"><a href="#2-2-shujuzhenghe">2.2 数据整合</a></li><li class="toc-l2"><a href="#2-3-shujuqingxi">2.3 数据清洗</a></li><li class="toc-l2"><a href="#2-4-shujuleixingcaozuo">2.4 数据类型操作</a></li><li class="toc-l2"><a href="#benzhanghexingainianhuigu">本章核心概念回顾</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

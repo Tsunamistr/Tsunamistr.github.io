@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 20 · AI模型产品化实践 · 机器学习与大模型</title>
+<meta name="description" content="核心认知转变： 从&quot;以模型为中心&quot;→&quot;以用户价值为中心&quot;。">
+<meta property="og:title" content="Week 20 · AI模型产品化实践 · 机器学习与大模型">
+<meta property="og:description" content="核心认知转变： 从&quot;以模型为中心&quot;→&quot;以用户价值为中心&quot;。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-20-aimoxingchanpinhuashijian.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link is-current" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link is-current" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 20 · AI模型产品化实践</h1>
+      <p class="note-meta">3 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-ailuodidesidahonggou">一、AI落地的四大鸿沟</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>鸿沟</th>
+<th>表现</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>技术鸿沟</strong></td>
+<td>Benchmark好但真实场景差</td>
+<td>降低对SOTA的迷信，关注业务指标</td>
+</tr>
+<tr>
+<td><strong>需求错配</strong></td>
+<td>开发者追求参数规模，忽视用户痛点</td>
+<td>从用户高频场景反推技术方案</td>
+</tr>
+<tr>
+<td><strong>工程挑战</strong></td>
+<td>缺LLMOps体系，部署成本高、迭代难</td>
+<td>CI/CD+监控+自动化部署</td>
+</tr>
+<tr>
+<td><strong>预期失控</strong></td>
+<td>用户幻想&quot;全能助手&quot;，幻觉→信任崩塌</td>
+<td>场景收敛+透明度+反馈机制</td>
+</tr>
+</tbody>
+</table></div><p><strong>核心认知转变：</strong> 从&quot;以模型为中心&quot;→&quot;以用户价值为中心&quot;。</p>
+<hr />
+<h2 id="er-model-product-marketsanchongpipei">二、Model-Product-Market三重匹配</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>匹配层</th>
+<th>关键决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>模型匹配</strong></td>
+<td>非参数越大越好→平衡性能/成本/速度</td>
+</tr>
+<tr>
+<td><strong>产品匹配</strong></td>
+<td>模型能力→原子化功能→AI原生交互(非硬套旧UI)</td>
+</tr>
+<tr>
+<td><strong>市场匹配</strong></td>
+<td>避开通用竞争→垂直行业增量→验证模式(AI是提效还是重构?)</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="san-aichanpinquanshengmingzhouqi-llmops">三、AI产品全生命周期 (LLMOps)</h2>
+<pre class="code"><code>数据工程(Pipeline) → 模型迭代(Prompt→RAG→Fine-tuning) 
+→ CI/CD自动化部署(Docker/K8s) → 监控反馈(Tokens消耗+RLHF+自动评估)
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>核心工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据工程</strong></td>
+<td>高质量采集清洗标注，用户行为→训练资产</td>
+</tr>
+<tr>
+<td><strong>模型迭代</strong></td>
+<td>Prompt起步→RAG解决知识→微调提升精度</td>
+</tr>
+<tr>
+<td><strong>部署</strong></td>
+<td>Docker/K8s弹性伸缩，推理引擎优化延迟</td>
+</tr>
+<tr>
+<td><strong>监控</strong></td>
+<td>Token消耗ROI，线上效果→驱动持续进化</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="si-jishujiagou-aiyuanshengyingyongsiceng">四、技术架构：AI原生应用四层</h2>
+<pre class="code"><code>集成层: FastAPI(高性能异步) + Docker(容器化标准)
+应用层: Streamlit/Gradio(快速原型) + AI原生UI/UX
+逻辑层: LangChain/LlamaIndex(任务编排) + RAG Pipeline
+基础层: Ollama/LocalLLM(本地算力) + GPU/NPU加速
+</code></pre><hr />
+<h2 id="wu-jinjie-agentic-workflow">五、进阶：Agentic Workflow</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>能力</th>
+<th>从→到</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>规划</strong></td>
+<td>直接回答→先规划后执行</td>
+<td>复杂任务拆解为子任务链</td>
+</tr>
+<tr>
+<td><strong>工具调用</strong></td>
+<td>被动生成→主动判断调用时机</td>
+<td>计算器/搜索API/数据库</td>
+</tr>
+<tr>
+<td><strong>自我优化</strong></td>
+<td>一次输出→多步反思纠错</td>
+<td>降低逻辑错误与幻觉</td>
+</tr>
+<tr>
+<td><strong>协作</strong></td>
+<td>单人→Multi-Agent协作</td>
+<td>专家级思维结构化注入</td>
+</tr>
+</tbody>
+</table></div><p><strong>核心跨越：</strong> 从&quot;人机对话&quot;→&quot;任务自动化执行&quot;。</p>
+<hr />
+<h2 id="liu-xingnengyouhuayuchengbenkongzhi">六、性能优化与成本控制</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>策略</th>
+<th>方法</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>量化</strong></td>
+<td>4/8-bit量化降低显存</td>
+<td>消费级显卡部署大模型</td>
+</tr>
+<tr>
+<td><strong>语义缓存</strong></td>
+<td>相似请求识别→直接返回缓存</td>
+<td>零计算成本，降低API费用</td>
+</tr>
+<tr>
+<td><strong>并发+流式</strong></td>
+<td>FastAPI异步+Streaming</td>
+<td>降低首字延迟感</td>
+</tr>
+<tr>
+<td><strong>成本监控</strong></td>
+<td>Token消耗实时+分业务ROI</td>
+<td>动态路由平衡效果/开销</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="qi-anliyujiaofuxue">七、案例与交付学</h2>
+<p><strong>典型案例：</strong></p>
+<ul>
+<li>金融合规RAG：数万份监管文件精准问答，准确率+95%</li>
+<li>自动化报表Agent：跨平台抓取→清洗→可视化，人力成本-80%</li>
+<li>品牌LoRA微调：专属视觉风格模型，内容产出效率10x</li>
+</ul>
+<p><strong>AI产品交付学：</strong></p>
+<ol>
+<li><strong>场景收敛</strong>：承诺&quot;特定领域专家&quot;，不承诺&quot;全能助手&quot;</li>
+<li><strong>展示思考过程(CoT)</strong>：用户理解推理→即使偏差也能建立信任</li>
+<li><strong>抱怨即资产</strong>：负面反馈→微调数据→越用越聪明</li>
+</ol>
+<p><strong>行动指南：</strong> 小步快跑(先用Coze/Trae验证)→低成本验证业务收益→再投入核心研发产品化。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：为什么不一开始就微调？→ Prompt→RAG→Fine-tuning是递进路径。Prompt零成本验证方向，RAG低成本解决知识，Fine-tuning是真有明确ROI时才投入。</li>
+<li><strong>业界实践</strong>：AI产品失败率高的根本原因是&quot;有模型无产品&quot;。真正成功的AI产品(Notion AI、GitHub Copilot)都是将模型能力无缝嵌入用户现有工作流。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<ol>
+<li><strong>四鸿沟</strong>：技术/需求错配/工程/预期失控</li>
+<li><strong>三重匹配</strong>：Model-Product-Market Fit</li>
+<li><strong>LLMOps</strong>：数据→迭代→部署→监控闭环</li>
+<li><strong>Agentic</strong>：规划+工具调用+自我优化+协作</li>
+<li><strong>成本优化</strong>：量化+语义缓存+并发流式+Token监控</li>
+<li><strong>交付学</strong>：场景收敛+展示CoT+反馈即资产</li>
+</ol>
+<h3 id="mianshiti">🔥 面试题</h3>
+<ul>
+<li>AI产品化最大的挑战是什么？如何应对？</li>
+<li>Prompt→RAG→Fine-tuning的递进关系？</li>
+<li>Agentic Workflow相比传统RAG的升级？</li>
+<li>如何向非技术管理者解释AI产品的ROI？</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-19-bendihuabushuzhinan.html"><span>上一篇</span><strong>Week 19 · 本地化部署指南</strong></a>
+        <a class="page-nav-link page-nav-next" href="1-6zhishidianshuli.html"><span>下一篇</span><strong>1-6知识点梳理</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-ailuodidesidahonggou">一、AI落地的四大鸿沟</a></li><li class="toc-l2"><a href="#er-model-product-marketsanchongpipei">二、Model-Product-Market三重匹配</a></li><li class="toc-l2"><a href="#san-aichanpinquanshengmingzhouqi-llmops">三、AI产品全生命周期 (LLMOps)</a></li><li class="toc-l2"><a href="#si-jishujiagou-aiyuanshengyingyongsiceng">四、技术架构：AI原生应用四层</a></li><li class="toc-l2"><a href="#wu-jinjie-agentic-workflow">五、进阶：Agentic Workflow</a></li><li class="toc-l2"><a href="#liu-xingnengyouhuayuchengbenkongzhi">六、性能优化与成本控制</a></li><li class="toc-l2"><a href="#qi-anliyujiaofuxue">七、案例与交付学</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

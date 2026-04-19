@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 大数据搬迁方案与实践 · 华为云大数据</title>
+<meta name="description" content="HBase 快速迁移三步">
+<meta property="og:title" content="6 大数据搬迁方案与实践 · 华为云大数据">
+<meta property="og:description" content="HBase 快速迁移三步">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/huawei/notes/6-dashujubanqianfanganyushijian.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">华为云大数据 · 10 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>华为云大数据 · 目录（10 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link is-current" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link is-current" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">华为云大数据</a><span aria-hidden="true">/</span>认证章节</p>
+      <h1>6 大数据搬迁方案与实践</h1>
+      <p class="note-meta">21 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p><strong>信息</strong> 使用说明</p>
+<ul>
+<li>本笔记覆盖<strong>整份文件 35 页</strong>，由原文转录归纳整合而成，按「<strong>工具（CDM）→ 调研 → 分层方案 → 组件迁移 → 一致性校验</strong>」贯通</li>
+<li><strong>★ 高频考点</strong>｜<strong>★★ 必考</strong></li>
+<li>本章是<strong>方案设计型</strong>章节：重点在<strong>分层判断、组件选型、方案对比表、核对维度</strong></li>
+<li>原文转录见 <a class="wikilink" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践 - 笔记</a></li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ling-quanjingkuangjia">〇、全景框架</h2>
+<pre class="code"><code> ┌──── 一、迁移工具：CDM（P4–P10）─────────────┐
+ │ 定位（MRS 迁移主力工具）→ 4 特点 → 8 类数据源  │
+ │ → 场景迁移（HBase/Hive 快速迁移）→ 任务配置     │
+ │ → 增量宏变量 → 脏数据归档 → 监控能力           │
+ └──────────────────────┬──────────────────────┘
+                        ▼
+ ┌──── 二、数据调研（P13–P14）──────────────────┐
+ │ 集群规格 / 平台业务 / 数据规格（三类调研项）    │
+ └──────────────────────┬──────────────────────┘
+                        ▼
+ ┌──── 三、分层迁移方案（P16–P18）──────────────┐
+ │ 冷（快递/专线）· 热（CDM 专线 + 多次增量）      │
+ │ · 实时（MirrorMaker / Replication / 双写）      │
+ │ → 六步平滑迁移环                              │
+ └──────────────────────┬──────────────────────┘
+                        ▼
+ ┌──── 四、计划与组件迁移（P19–P27）────────────┐
+ │ 六阶段 + 工具 + 人力（7/5/30-45/10 天）        │
+ │ → HDFS / Hive / HBase / Kafka 分别怎么迁       │
+ └──────────────────────┬──────────────────────┘
+                        ▼
+ ┌──── 五、一致性校验（P29–P30）────────────────┐
+ │ 两维度核对 → 三类数据核对 → 组件校验            │
+ │ → 失败重试 → 业务逻辑结果对比                  │
+ └───────────────────────────────────────────────┘
+</code></pre><p><strong>一句话主线</strong>：</p>
+<blockquote>
+<p><strong>CDM 是主力搬运工具</strong>（30+ 数据源、免编程、按需付费）→ 迁前先做<strong>三类调研</strong>（集群/业务/数据）→ 按<strong>冷热实时</strong>分层选通道（快递/专线/复制）→ 按<strong>六阶段计划</strong>分工推进（含人力与周期）→ 每个组件用<strong>专用工具与方案</strong>（HDFS/Hive/HBase/Kafka）→ 最后用<strong>条数与内容双重校验</strong>收口</p>
+</blockquote>
+<blockquote>
+<p><strong>重要</strong> 本章的方法论内核
+<strong>不是「怎么点按钮」，而是「怎么决策」</strong>：先分层 → 再选通道 → 再排计划 → 再验数据。</p>
+</blockquote>
+<hr />
+<h2 id="yi-qianyigongju-cdm-p4-p11">一、迁移工具：CDM（P4–P11）</h2>
+<h3 id="1-1-dingweiyusidatedian-p4">1.1 定位与四大特点（P4）★★★</h3>
+<blockquote>
+<p><strong>CDM（Cloud Data Migration）</strong> 是<strong>同构/异构数据源之间批量数据迁移</strong>的服务，帮助客户实现<strong>数据的自由流动</strong>；支持<strong>云上的文件系统、关系数据库、数据仓库、NoSQL、大数据云服务、对象存储</strong>等数据源，是 <strong>MRS 服务大数据迁移方案的主力迁移工具</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>特点</th>
+<th>原文要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>支持多种异构数据源</strong></td>
+<td>支持 <strong>30 多种</strong>常用数据源，满足<strong>云上云下</strong>不同迁移场景</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>迁移效率高</strong></td>
+<td>基于<strong>分布式计算框架</strong>执行数据任务与传输优化，并<strong>针对特定数据源写入做专项优化</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>简单易用</strong></td>
+<td><strong>免编程</strong>、<strong>向导式</strong>任务开发界面，简单配置<strong>几分钟</strong>即可完成作业开发</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>成本低</strong></td>
+<td><strong>按需付费</strong>，按资源使用量计费，<strong>无须自建专用软硬件</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 四个关键词
+<strong>30+ 数据源 · 分布式高效 · 免编程向导 · 按需付费</strong></p>
+</blockquote>
+<h3 id="1-2-baleishujuyuan-p5">1.2 八类数据源（P5）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类别</th>
+<th>支持的数据源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据仓库</strong></td>
+<td><strong>DWS</strong>、FusionInsight LibrA、<strong>DLI</strong></td>
+</tr>
+<tr>
+<td><strong>Hadoop</strong></td>
+<td><strong>MRS HDFS / HBase / Hive</strong>、FusionInsight HDFS / HBase、Apache HDFS / HBase / Hadoop</td>
+</tr>
+<tr>
+<td><strong>对象存储</strong></td>
+<td><strong>OBS</strong>、阿里云 <strong>OSS</strong>、七牛 <strong>KODO</strong>、亚马逊 <strong>S3</strong>、腾讯 <strong>COS</strong></td>
+</tr>
+<tr>
+<td><strong>文件系统</strong></td>
+<td><strong>FTP、SFTP、HTTP、NAS、SFS Turbo</strong></td>
+</tr>
+<tr>
+<td><strong>关系型数据库</strong></td>
+<td>云数据库 <strong>MySQL / PostgreSQL / SQL Server</strong>、<strong>DDM</strong>、自建 MySQL / PostgreSQL / SQL Server / <strong>Oracle</strong> / <strong>IBM Db2</strong> / <strong>GaussDB</strong> / <strong>SAP HANA</strong></td>
+</tr>
+<tr>
+<td><strong>NoSQL</strong></td>
+<td><strong>DCS</strong>、<strong>DDS</strong>、<strong>CloudTable</strong>、CloudTable <strong>OpenTSDB</strong>、Redis、MongoDB</td>
+</tr>
+<tr>
+<td><strong>消息系统</strong></td>
+<td><strong>DIS</strong>、Apache Kafka、DMS Kafka</td>
+</tr>
+<tr>
+<td><strong>搜索</strong></td>
+<td>云搜索服务、Elasticsearch</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 与第 3.3 章的区别
+第 3.3 章的 CDM 讲「<strong>功能与边界</strong>（能不能导/入）」；本章的 CDM 讲「<strong>作为迁移主力工具怎么用</strong>（场景迁移、宏变量、脏数据）」。</p>
+</blockquote>
+<h3 id="1-3-changjingqianyi-liangge-kuaisuqianyi-p6">1.3 场景迁移：两个「快速迁移」（P6）★★★</h3>
+<blockquote>
+<p>CDM <strong>场景迁移</strong>提供 <strong>HBase 快速迁移</strong> 和 <strong>Hive 快速迁移</strong> 两个场景的<strong>全库迁移</strong>功能。</p>
+</blockquote>
+<p><strong>HBase 快速迁移三步</strong></p>
+<pre class="code"><code>① 源 HBase 执行 snapshot 命令 → 创建「表级快照」
+② 把快照对应的 HDFS 文件 → 迁移到 MRS HDFS
+③ MRS HBase 执行 restore_snapshot → 数据恢复
+</code></pre><p><strong>Hive 快速迁移三步</strong></p>
+<pre class="code"><code>① 导出 Hive DDL 语句
+② 把 Hive 表对应的数据文件 → 从源 HDFS 迁到 MRS HDFS
+③ MRS Hive 执行 DDL 建表 → 元数据恢复
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>对比</th>
+<th>HBase</th>
+<th>Hive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>元数据载体</strong></td>
+<td><strong>快照（Snapshot）</strong></td>
+<td><strong>DDL 语句</strong></td>
+</tr>
+<tr>
+<td><strong>中间动作</strong></td>
+<td>迁 <strong>快照对应的 HDFS 文件</strong></td>
+<td>迁 <strong>表数据文件</strong></td>
+</tr>
+<tr>
+<td><strong>收尾</strong></td>
+<td><strong><code>restore_snapshot</code></strong></td>
+<td><strong>执行 DDL 建表</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 必考顺序
+<strong>HBase：snapshot → 迁文件 → restore_snapshot</strong>
+<strong>Hive：导 DDL → 迁文件 → 执行 DDL</strong></p>
+</blockquote>
+<h3 id="1-4-renwuguanli-yi-hbase-weilidepeizhixiang-p7">1.4 任务管理：以 HBase 为例的配置项（P7）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>侧</th>
+<th>字段</th>
+<th>示例/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>源端</strong></td>
+<td>源连接名称</td>
+<td><code>apache_hbase</code></td>
+</tr>
+<tr>
+<td></td>
+<td>表名</td>
+<td>必填</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>整表迁移</strong></td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td></td>
+<td>列族</td>
+<td>选填</td>
+</tr>
+<tr>
+<td>源端高级</td>
+<td><strong>切分 RowKey</strong></td>
+<td>是 / 否（决定并行切分）</td>
+</tr>
+<tr>
+<td></td>
+<td>起始时间 / 终止时间</td>
+<td>选填</td>
+</tr>
+<tr>
+<td><strong>目的端</strong></td>
+<td>目的连接名称</td>
+<td><code>mrs_hbase</code></td>
+</tr>
+<tr>
+<td></td>
+<td>表名</td>
+<td>必填</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>导入前清空数据</strong></td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td>目的端高级</td>
+<td>RowKey 拼接分隔符</td>
+<td>选填</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Rowkey 冗余</strong></td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>压缩算法</strong></td>
+<td><code>NONE</code>（可选其他）</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>WAL 开关</strong></td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>匹配数据类型</strong></td>
+<td>是 / 否</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 三个「HBase 专属」参数
+<strong>切分 RowKey（并行度）· Rowkey 冗余 · WAL 开关</strong></p>
+</blockquote>
+<h3 id="1-5-zengliangqianyi-jiugeshijianhongbianliang-p8">1.5 增量迁移：九个时间宏变量（P8）★★★</h3>
+<blockquote>
+<p>增量迁移的核心是<strong>用宏变量在 SQL/Where 条件里动态生成时间</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>宏变量</th>
+<th>含义</th>
+<th>示例结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>${dateformat(yyyy-MM-dd)}</code> | 当前时间，格式 yyyy-MM-dd | <code>2017-10-16</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${dateformat(yyyy/MM/dd)}</code> | 当前时间，格式 yyyy/MM/dd | <code>2017/10/16</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${dateformat(yyyy_MM_dd HH:mm:ss)}</code> | 当前时间，带时分秒 | <code>2017_10_16 09:00:00</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${dateformat(yyyy-MM-dd HH:mm:ss, -1, DAY)}</code> | <strong>当前时间的前一天</strong> | <code>2017-10-15 09:00:00</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${timestamp()}</code> | 当前<strong>毫秒时间戳</strong>（1970-01-01 起） | <code>1508115600000</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${timestamp(-10, MINUTE)}</code> | <strong>10 分钟前</strong>的时间戳 | <code>1508115000000</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${timestamp(dateformat(yyyyMMdd))}</code> | <strong>今天 0 点</strong>的时间戳 | <code>1508083200000</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${timestamp(dateformat(yyyyMMdd,-1,DAY))}</code> | <strong>昨天 0 点</strong>的时间戳 | <code>1507996800000</code> |</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>${timestamp(dateformat(yyyyMMddHH))}</code> | <strong>当前整小时</strong>的时间戳 | <code>1508115600000</code> |</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p><strong>两类函数的组合规律</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>函数</th>
+<th>作用</th>
+<th>参数形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>dateformat(格式, 偏移量, 单位)</code></strong></td>
+<td>返回<strong>格式化时间字符串</strong></td>
+<td>偏移可正可负（<code>-1, DAY</code>）</td>
+</tr>
+<tr>
+<td><strong><code>timestamp(args)</code></strong></td>
+<td>返回<strong>毫秒时间戳</strong></td>
+<td>可传<strong>偏移</strong>（<code>-10, MINUTE</code>）或<strong>嵌套 dateformat</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 最常考两个
+<strong><code>${dateformat(yyyy-MM-dd, -1, DAY)}</code>＝昨天</strong>（按天增量）
+<strong><code>${timestamp(dateformat(yyyyMMdd))}</code>＝今天 0 点</strong>（按小时/按天切片）</p>
+</blockquote>
+<h3 id="1-6-zangshujuguidang-p9">1.6 脏数据归档（P9）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作业失败重试</td>
+<td>不重试</td>
+</tr>
+<tr>
+<td>是否定时执行</td>
+<td>是 / <strong>否</strong></td>
+</tr>
+<tr>
+<td>抽取并发数</td>
+<td>1</td>
+</tr>
+<tr>
+<td>加载（写入）并发数</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>是否写入脏数据</strong></td>
+<td><strong>是</strong> / 否</td>
+</tr>
+<tr>
+<td><strong>脏数据写入连接</strong></td>
+<td><code>obs</code></td>
+</tr>
+<tr>
+<td>OBS 桶 / <strong>脏数据目录</strong></td>
+<td>选择桶与目录</td>
+</tr>
+<tr>
+<td><strong>单个分片的最大错误记录数</strong></td>
+<td>数值</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 脏数据的三个配置位
+<strong>开关 → 写入连接（通常 OBS）→ 单分片最大错误数（阈值）</strong></p>
+</blockquote>
+<h3 id="1-7-xitongjiankongyuguanlinengli-p10">1.7 系统监控与管理能力（P10）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>监控报警</strong>：支持<strong>集群资源占用等指标预警</strong></td>
+</tr>
+<tr>
+<td><strong>通知能力</strong>：作业失败时 <strong>email、短信通知</strong></td>
+</tr>
+<tr>
+<td><strong>定时/自动关机</strong>：无作业运行时关机，<strong>节省成本</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="er-qianyifanganshujudiaoyan-p13-p14">二、迁移方案数据调研（P13–P14）★★</h2>
+<blockquote>
+<p>调研分<strong>三大块</strong>：<strong>集群规格 → 平台业务 → 数据规格</strong></p>
+</blockquote>
+<h3 id="2-1-qianyijiqunguigediaoyan-p12">2.1 迁移集群规格调研（P12）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>统计平台规模</strong></td>
+<td><strong>总共多少集群、每个集群功能、集群节点数</strong></td>
+</tr>
+<tr>
+<td><strong>统计集群详情</strong></td>
+<td><strong>节点规格</strong>（CPU / 内存 / 磁盘类型与容量 / 网络）；<strong>安装的大数据产品</strong>（CDH、HDP、自建等）；<strong>组件与版本号</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="2-2-qianyipingtaiyewudiaoyan-p12">2.2 迁移平台业务调研（P12）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>调研内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>识别数据接入源</strong>：数据流入方式（<strong>实时上报 / 批量抽取</strong>）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>分析业务模型</strong>：各集群/各组件<strong>负责什么业务、处理什么类型数据</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>分析数据流向</strong>：数据在平台内<strong>各组件间的流向</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>识别业务优先级</strong>：区分<strong>不能中断 / 可短时中断</strong>的业务，确认<strong>可接受的迁移时长</strong>，梳理<strong>迁移顺序</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>分析写入是否幂等</strong>：防止<strong>实时数据与热数据迁移相互覆盖</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 第 5 条最容易被忽略
+<strong>写入是否幂等</strong>决定了「双写/重跑」会不会造成数据错乱——这是实时迁移的隐形杀手。</p>
+</blockquote>
+<h3 id="2-3-qianyishujuguigediaoyan-p13">2.3 迁移数据规格调研（P13）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>统计项</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>冷数据总量</strong>（HDFS / Hive 表 / HBase 表）</td>
+<td>预估 <strong>DES 大小</strong>或<strong>专线带宽</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>热数据总量</strong>（HDFS / Hive 表 / HBase 表）</td>
+<td>预估<strong>专线带宽</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>实时接入每日增量及峰值流量</strong></td>
+<td>预估<strong>专线带宽</strong>与<strong>迁移时间窗</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>数据文件大小分布百分比</strong></td>
+<td>小文件越多<strong>耗时越长</strong>；<strong>通常小于 2M 的文件可直接按 2M 估算迁移时间</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>源集群磁盘 IO 及带宽使用率</strong></td>
+<td>防止<strong>迁移压力过大影响原集群业务</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>冷数据看快递箱多大，热数据看专线多宽，实时数据看窗口多长，小文件看 2M 基准。</strong></p>
+</blockquote>
+<hr />
+<h2 id="san-fencengqianyifangan-p16-p18">三、分层迁移方案（P16–P18）</h2>
+<h3 id="3-1-lengshuju-p15">3.1 冷数据（P15）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>规模</strong></td>
+<td><strong>百 TB 级或以上</strong></td>
+</tr>
+<tr>
+<td><strong>特征</strong></td>
+<td><strong>不更新、偶尔访问</strong>（如大量历史详单）</td>
+</tr>
+<tr>
+<td><strong>首选方式</strong></td>
+<td>通过<strong>加密的数据盒</strong>将数据<strong>快递至华为云机房</strong>（DES）</td>
+</tr>
+<tr>
+<td><strong>备选方式</strong></td>
+<td>不具备快递条件时（如<strong>从友商云迁移</strong>），可走<strong>专线</strong>，<strong>成本较高</strong></td>
+</tr>
+<tr>
+<td><strong>典型对象</strong></td>
+<td>HDFS 上的<strong>归档业务数据</strong>、<strong>Hive 历史表/历史分区</strong>、<strong>HBase 历史表</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-reshuju-p16">3.2 热数据（P16）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>规模</strong></td>
+<td>通常<strong>几十 TB 级或以下</strong></td>
+</tr>
+<tr>
+<td><strong>特征</strong></td>
+<td><strong>多数为增量数据</strong>、<strong>频繁更新、经常访问</strong></td>
+</tr>
+<tr>
+<td><strong>方式</strong></td>
+<td><strong>对数据目录打快照</strong>后，通过 <strong>CDM 走专线</strong>传输上云</td>
+</tr>
+<tr>
+<td><strong>迭代</strong></td>
+<td>视更新频率，<strong>第一次基础迁移后还需多次增量传输</strong></td>
+</tr>
+<tr>
+<td><strong>典型对象</strong></td>
+<td><strong>近期业务访问的 HDFS 数据目录</strong>、<strong>Hive 表近期分区目录</strong>、<strong>HBase 活动表目录</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="3-3-shishishuju-p17">3.3 实时数据（P17）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>特征</strong></td>
+<td>实时上报到 <strong>Kafka</strong> 或写入 <strong>HBase</strong>，且<strong>需实时访问/处理</strong></td>
+</tr>
+<tr>
+<td><strong>三种同步方式</strong></td>
+<td>① <strong>Kafka MirrorMaker</strong> ② <strong>HBase Replication</strong> ③ <strong>业务侧数据双写</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="3-4-sancengduizhaozongbiao-bibei">3.4 三层对照总表（★ 必背）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th><strong>冷数据</strong></th>
+<th><strong>热数据</strong></th>
+<th><strong>实时数据</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>量级</strong></td>
+<td><strong>百 TB+</strong></td>
+<td><strong>几十 TB−</strong></td>
+<td>持续增量</td>
+</tr>
+<tr>
+<td><strong>更新</strong></td>
+<td><strong>不更新</strong></td>
+<td><strong>频繁更新</strong></td>
+<td>持续写入</td>
+</tr>
+<tr>
+<td><strong>访问</strong></td>
+<td><strong>偶尔</strong></td>
+<td><strong>经常</strong></td>
+<td><strong>实时</strong></td>
+</tr>
+<tr>
+<td><strong>通道</strong></td>
+<td><strong>数据快递 DES（首选）/ 专线</strong></td>
+<td><strong>快照 + CDM 专线</strong></td>
+<td><strong>MirrorMaker / Replication / 双写</strong></td>
+</tr>
+<tr>
+<td><strong>次数</strong></td>
+<td>1 次</td>
+<td><strong>1 + N 次增量</strong></td>
+<td>持续同步</td>
+</tr>
+<tr>
+<td><strong>典型对象</strong></td>
+<td>归档 HDFS、Hive 历史表/分区、HBase 历史表</td>
+<td>近期 HDFS 目录、Hive 近期分区、HBase 活动表</td>
+<td>Kafka Topic、HBase 实时表</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-5-yewupinghuaqianyiliubuhuan-p17">3.5 业务平滑迁移六步环（P17）★★</h3>
+<pre class="code"><code>开通云上相应资源 ➜ 迁移历史存量数据 ➜ 集群测试功能性能
+        ▲                                    │
+        │                                    ▼
+   流量切换业务验证 ◀ 流量复制业务双活 ◀ 实时导入追平增量
+</code></pre><blockquote>
+<p><strong>重要</strong> 顺序逻辑
+<strong>先开资源 → 搬存量 → 测功能 → 追增量 → 双活复制 → 切流量验证</strong>
+核心是**「追平增量后再切流量」**，避免切换时丢数据。</p>
+</blockquote>
+<hr />
+<h2 id="si-qianyijihuayuzujianfangan-p19-p27">四、迁移计划与组件方案（P19–P27）</h2>
+<h3 id="4-1-liujieduanjihua-gongju-renli-p18">4.1 六阶段计划 × 工具 × 人力（P18）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>阶段</th>
+<th>关键工作</th>
+<th>对应工具</th>
+<th>周期</th>
+<th>华为/客户人力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>迁移实施准备</strong></td>
+<td>现有业务系统调研、<strong>迁移方案设计</strong>、<strong>复杂度分析</strong>、确认<strong>核心业务表</strong></td>
+<td><strong>迁移方案模板</strong>、<strong>复杂度分析工具</strong></td>
+<td><strong>7 天</strong></td>
+<td><strong>2 / 2</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>服务开通打通典型流程</strong></td>
+<td>开通测试环境、选<strong>典型场景端到端功能测试</strong>、迁少量数据与作业、验证、<strong>准备专线</strong></td>
+<td>典型场景<strong>操作文档/视频</strong>、<strong>权限设计</strong></td>
+<td><strong>5 天</strong></td>
+<td><strong>1 / 1</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>作业迁移 / 元数据迁移 / 增量数据接入 / 历史数据迁移</strong></td>
+<td><strong>元数据迁移</strong>（Hive meta → MRS 外置元数据）｜<strong>调度系统迁移</strong>（部署客户调度平台）｜<strong>权限迁移（可选）</strong>｜<strong>数据迁移</strong>（HDFS/Hive/HBase → DLI 表）｜<strong>数据校验</strong>｜<strong>作业迁移</strong>（→ MRS）</td>
+<td><strong>DRS</strong>（Hive 元数据）｜<strong>CDM</strong>（数据与增量）｜<strong>数据正确性校验工具</strong></td>
+<td><strong>30–45 天</strong></td>
+<td><strong>2 / 2</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>业务割接 / 业务双跑</strong></td>
+<td>配置<strong>监控、权限</strong>；新系统<strong>割接上线</strong>；<strong>新老双跑</strong>一段时间，稳定后<strong>老系统下线</strong></td>
+<td><strong>权限迁移指导、监控迁移指导、割接 Runbook 模板</strong></td>
+<td><strong>10 天</strong></td>
+<td><strong>1 / 0.5</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 四个周期数字
+<strong>7 · 5 · 30–45 · 10（天）</strong>
+人力：<strong>2+2 / 1+1 / 2+2 / 1+0.5</strong></p>
+</blockquote>
+<h3 id="4-2-shujuqianyideyingsheguanxi-p19">4.2 数据迁移的映射关系（P19）★★</h3>
+<pre class="code"><code>开源大数据                    华为云 MRS
+HDFS        ──CDM──▶          OBS
+Hive 元数据  ──工具──▶         MRS 外置元数据
+HBase 数据   ──CDM──▶          MRS HBase
+MySQL 数据   ──DRS──▶          自建 MySQL
+对象存储     ──OMS──▶          OBS
+                （专线网络打通）
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>源</th>
+<th>工具</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDFS</strong></td>
+<td><strong>CDM</strong></td>
+<td><strong>OBS</strong></td>
+</tr>
+<tr>
+<td><strong>Hive 元数据</strong></td>
+<td><strong>专用工具（DRS）</strong></td>
+<td><strong>MRS 外置元数据</strong></td>
+</tr>
+<tr>
+<td><strong>HBase 数据</strong></td>
+<td><strong>CDM</strong></td>
+<td><strong>MRS HBase</strong></td>
+</tr>
+<tr>
+<td><strong>MySQL</strong></td>
+<td><strong>DRS</strong></td>
+<td>自建 MySQL</td>
+</tr>
+<tr>
+<td><strong>对象存储</strong></td>
+<td><strong>OMS</strong></td>
+<td>OBS</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 三个「专用工具」别混
+<strong>CDM = 批量数据</strong>｜<strong>DRS = 数据库/元数据</strong>｜<strong>OMS = 对象存储迁移</strong></p>
+</blockquote>
+<h3 id="4-3-zuoyeqianyifangan-p20">4.3 作业迁移方案（P20）★★</h3>
+<p><strong>六步流程</strong>：<code>调度平台/依赖系统部署 → 历史作业全量迁移 → 作业调测 → 定期同步增量作业 → 作业双跑 → 割接作业双跑</code></p>
+<p><strong>三类迁移内容（★ 原文三条）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>内容</th>
+<th>方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>作业的表数据</strong></td>
+<td>作业涉及的所有表<strong>都在 Hive 上</strong> → <strong>统一通过 CDM 迁移</strong>（ODS/DWD/DWS/ADS 各层）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>调度平台</strong></td>
+<td>需在华为云上<strong>重新部署一个</strong>（平台本身 + 作业依赖的<strong>脚本/客户端</strong>）</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>作业元数据</strong></td>
+<td>作业实例定义保存在 <strong>MySQL 元数据</strong>中 → <strong>统一采用 MySQL 迁移方案（主机迁移）</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>增量作业同步</strong>：可通过<strong>原调度平台审计</strong>获取每天增量作业，在云侧调度平台<strong>持续同步</strong>。</p>
+<h3 id="4-4-zhuanxianqianyifangan-p21">4.4 专线迁移方案（P21）★★</h3>
+<blockquote>
+<p>前提：<strong>源集群与 MRS 集群之间通过专线打通网络</strong>；这是<strong>最全面高效的方案</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDFS</strong></td>
+<td>用 <strong>CDM</strong> 迁移</td>
+</tr>
+<tr>
+<td><strong>Hive</strong></td>
+<td><strong>首选 CDM「场景迁移」整库迁移</strong>；有新增表时做 <strong>Hive 增量元数据迁移 + 表数据迁移</strong></td>
+</tr>
+<tr>
+<td><strong>HBase</strong></td>
+<td><strong>无需增量 → 首选 CDM「场景迁移」</strong>；需要增量 → <strong>CopyTable（增量）</strong> 或 <strong>Replication（实时同步）</strong></td>
+</tr>
+<tr>
+<td><strong>Kafka</strong></td>
+<td>配置 <strong>MirrorMaker</strong>，经专线做<strong>实时同步</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="4-5-hdfs-shujuqianyi-p22">4.5 HDFS 数据迁移（P22）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDFS 数据三类</strong></td>
+<td><strong>业务数据文件</strong>、<strong>Hive 表数据文件</strong>、<strong>HBase 表数据文件</strong></td>
+</tr>
+<tr>
+<td><strong>两个目的地</strong></td>
+<td><strong>MRS 集群上的 HDFS</strong>、<strong>华为云 OBS</strong></td>
+</tr>
+<tr>
+<td><strong>工具</strong></td>
+<td><strong>CDM / DistCP</strong>；大规模冷数据可走 <strong>DES</strong></td>
+</tr>
+<tr>
+<td><strong>网络要求</strong></td>
+<td>同<strong>安全组 + 同 VPC + 同子网</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="4-6-hive-shujuqianyi-p23">4.6 Hive 数据迁移（P23）★★</h3>
+<p><strong>Hive 数据分两部分</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>部分</th>
+<th>存储位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>表数据</strong></td>
+<td>通常存 <strong>HDFS 或对象存储</strong></td>
+</tr>
+<tr>
+<td><strong>元数据</strong></td>
+<td>可能存 <strong>MySQL 等关系型数据库</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>两条路径</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>路径</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>整库迁移</strong></td>
+<td>CDM <strong>「场景迁移」→ Hive 快速迁移</strong>，<strong>同时完成元数据 + 表数据两阶段</strong>，操作简单</td>
+</tr>
+<tr>
+<td><strong>分步迁移</strong></td>
+<td><strong>元数据</strong>：用 <strong><code>mysqldump</code></strong> 迁移元数据库；<strong>表数据</strong>：按 <strong>HDFS/OBS 数据文件</strong>迁移（参见 HDFS 迁移）</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>能整库就整库（场景迁移），不能就「mysqldump + 迁文件」两步走。</strong></p>
+</blockquote>
+<h3 id="4-7-hbase-shujuqianyi-p24">4.7 HBase 数据迁移（P24）★★★</h3>
+<p><strong>三类方法</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① CDM 场景迁移</strong></td>
+<td>支持 <strong>「HBase 快速迁移」</strong>，内部<strong>封装 HBase Snapshots</strong>，界面化提供<strong>批量表迁移</strong></td>
+</tr>
+<tr>
+<td><strong>② 离线表数据迁移</strong></td>
+<td><strong>关闭 HBase 服务</strong>后直接迁移其存储在 <strong>HDFS/OBS</strong> 上的表数据；迁完用<strong>元数据修复命令</strong>重建表元数据</td>
+</tr>
+<tr>
+<td><strong>③ 工具实时/增量迁移</strong></td>
+<td><strong>Snapshots、Replication、Export/Import、CopyTable</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="4-8-liuzhong-hbase-qianyifangshiduibi-p25">4.8 六种 HBase 迁移方式对比（P25）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>迁移方式</th>
+<th>性能影响</th>
+<th>空间消耗</th>
+<th>业务中断</th>
+<th>增量迁移</th>
+<th>易用性</th>
+<th>迁移效率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Snapshots</strong></td>
+<td><strong>低</strong></td>
+<td><strong>小</strong></td>
+<td><strong>目标集群恢复时短暂中断</strong></td>
+<td><strong>不支持</strong></td>
+<td><strong>易</strong></td>
+<td><strong>高</strong></td>
+</tr>
+<tr>
+<td><strong>Replication</strong></td>
+<td><strong>低</strong></td>
+<td><strong>大</strong></td>
+<td><strong>无</strong></td>
+<td><strong>固有（原生支持）</strong></td>
+<td><strong>难</strong></td>
+<td><strong>高</strong></td>
+</tr>
+<tr>
+<td><strong>Export/Import</strong></td>
+<td><strong>高</strong></td>
+<td><strong>大</strong></td>
+<td>无</td>
+<td><strong>支持</strong></td>
+<td>中</td>
+<td>大数据集：中<br>小数据集：低</td>
+</tr>
+<tr>
+<td><strong>CopyTable</strong></td>
+<td><strong>高</strong></td>
+<td><strong>大</strong></td>
+<td>无</td>
+<td><strong>支持</strong></td>
+<td><strong>易</strong></td>
+<td>大数据集：<strong>低</strong><br>小数据集：<strong>高</strong></td>
+</tr>
+<tr>
+<td><strong>HBase 场景迁移</strong></td>
+<td><strong>低</strong></td>
+<td><strong>小</strong></td>
+<td><strong>恢复期间业务中断</strong></td>
+<td><strong>不支持</strong></td>
+<td><strong>易</strong></td>
+<td><strong>高</strong></td>
+</tr>
+<tr>
+<td><strong>离线表数据迁移</strong></td>
+<td>—</td>
+<td><strong>大</strong></td>
+<td><strong>长时间中断</strong></td>
+<td><strong>不支持</strong></td>
+<td><strong>难</strong></td>
+<td><strong>高</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>三条选型结论</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>选谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>不想中断、要实时</strong></td>
+<td><strong>Replication</strong>（唯一「无中断 + 增量」）</td>
+</tr>
+<tr>
+<td><strong>一次性全量、要快</strong></td>
+<td><strong>Snapshots / 场景迁移</strong>（低影响、小空间、高效率，但<strong>会短暂中断、不支持增量</strong>）</td>
+</tr>
+<tr>
+<td><strong>要增量但不想用 Replication</strong></td>
+<td><strong>CopyTable / Export-Import</strong>（支持增量，但<strong>性能影响高</strong>）</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 唯一「增量 + 无中断」的组合
+<strong>Replication</strong>：低性能影响 + 无业务中断 + 固有增量，代价是<strong>空间消耗大、配置难</strong>。</p>
+</blockquote>
+<h3 id="4-9-kafka-shujutongbu-mirrormaker-p26">4.9 Kafka 数据同步：MirrorMaker（P26）★★★</h3>
+<blockquote>
+<p><strong>MirrorMaker</strong> 是 <strong>Kafka 内嵌的数据同步工具</strong>，实际上<strong>集成了 Kafka 的 Consumer 和 Producer</strong>：从一个 Kafka 集群<strong>消费</strong>数据，<strong>写入</strong>另一个 Kafka 集群，实现<strong>集群间实时同步</strong>。</p>
+</blockquote>
+<pre class="code"><code>Source Kafka Cluster ──▶ ┌─ MirrorMaker ─┐ ──▶ Dest Kafka Cluster
+                          │ Consumer       │
+                          │ Producer       │
+                          └────────────────┘
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>部署位置</strong></td>
+<td>可部署在<strong>源端或目的端</strong>，只要<strong>与另一侧 Kafka 接口兼容且网络连通</strong></td>
+</tr>
+<tr>
+<td><strong>MRS 实践</strong></td>
+<td>MRS 提供<strong>界面化配置</strong>的 MirrorMaker 组件；<strong>建议在 MRS 侧配置</strong></td>
+</tr>
+<tr>
+<td><strong>前提</strong></td>
+<td><strong>专线打通</strong>（跨机房/跨云）</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="wu-shujuyizhixingbaozhengjijiaoyan-p29-p30">五、数据一致性保证及校验（P29–P30）</h2>
+<h3 id="5-1-lianggeheduiweidu-p28">5.1 两个核对维度（P28）★★★</h3>
+<blockquote>
+<p><strong>P28 原文（两维度）</strong>：
+① 数据<strong>条数</strong>严格一致
+② 数据<strong>内容</strong>严格一致</p>
+</blockquote>
+<blockquote>
+<p><strong>P19 原文（另一处表述）</strong>：
+① 数据<strong>文件严格一致</strong>
+② <strong>业务侧验证</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>注意</strong> 两页表述不同，答题写全
+两处是<strong>同一思想的不同切面</strong>：<strong>文件级（大小/个数/MD5）+ 记录级（条数/内容）+ 业务级（结果对比）</strong>。答题时三种都写上最稳。</p>
+</blockquote>
+<h3 id="5-2-sanleishujudeheduifangshi-p19-p28">5.2 三类数据的核对方式（P19、P28）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>数据类型</th>
+<th>核对方式（P28 版）</th>
+<th>补充（P19 版）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>历史数据</strong></td>
+<td>核对<strong>文件大小、MD5、数据表条数</strong></td>
+<td><strong>CDM 输出迁移文件信息</strong>，比对工具输出<strong>不一致文件列表</strong></td>
+</tr>
+<tr>
+<td><strong>增量数据</strong></td>
+<td>核对<strong>增量条数、MD5、增量文件大小</strong></td>
+<td><strong>每日核对</strong>，输出<strong>数据核对报告</strong></td>
+</tr>
+<tr>
+<td><strong>实时数据</strong></td>
+<td>核对<strong>上一周期全量数据条数</strong>（最终一致性）</td>
+<td>迁移过程中输出<strong>监控报告</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>业务级校验（P19）</strong></p>
+<ol>
+<li><strong>华为云上查询结果 vs 自建集群查询结果比对</strong> → <strong>关键表数据核对报告</strong></li>
+<li><strong>离线数仓 ADS 层结果数据比对</strong></li>
+</ol>
+<h3 id="5-3-butongzujiandejiaoyanshouduan-p28">5.3 不同组件的校验手段（P28）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>校验手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hive / SparkSQL 表</strong></td>
+<td><strong>脚本工具</strong>比对<strong>文件大小、MD5</strong>；用 <strong>SQL 统计任务</strong>核对<strong>数据条数</strong></td>
+</tr>
+<tr>
+<td><strong>Kafka 实时数据</strong></td>
+<td>通过<strong>监控数据核对对应 Topic 的转发流量条数</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 课后第 2 题的陷阱就在这
+「脚本比对文件大小/MD5 + SQL 统计条数」是 <strong>Hive/SparkSQL</strong> 的方法；<strong>Kafka 看的是 Topic 转发流量条数</strong>（靠监控，不是脚本）。</p>
+</blockquote>
+<h3 id="5-4-shibaichuliyuyewuyanzheng-p29">5.4 失败处理与业务验证（P29）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>手段</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>迁移失败文件重试</strong></td>
+<td>① 配置<strong>脏数据阈值</strong>，容忍少量失败文件，提高效率与成功率<br>② 配置<strong>脏数据归档日志</strong>，对失败文件<strong>重试</strong>；<strong>反复失败的文件分析</strong>，或<strong>备案后剔除</strong></td>
+</tr>
+<tr>
+<td><strong>典型业务逻辑执行结果对比</strong></td>
+<td>迁移中/后，选<strong>特定数据集</strong>的业务逻辑<strong>运行测试</strong>，对比输出<strong>是否与原集群一致或符合预期</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="liu-shuziyucanshusuji-kaoqian-5-fenzhong">六、数字与参数速记（考前 5 分钟）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>数字/参数</th>
+<th>含义</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>30 多种</strong></td>
+<td>CDM 支持的数据源数量</td>
+<td>P4</td>
+</tr>
+<tr>
+<td><strong>8 类</strong></td>
+<td>CDM 数据源分类（数仓/Hadoop/对象/文件/关系库/NoSQL/消息/搜索）</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>2 个</strong></td>
+<td>场景迁移的快速迁移场景（HBase / Hive）</td>
+<td>P6</td>
+</tr>
+<tr>
+<td><strong>9 个</strong></td>
+<td>增量宏变量</td>
+<td>P8</td>
+</tr>
+<tr>
+<td><strong>百 TB+</strong></td>
+<td>冷数据量级</td>
+<td>P15</td>
+</tr>
+<tr>
+<td><strong>几十 TB−</strong></td>
+<td>热数据量级</td>
+<td>P16</td>
+</tr>
+<tr>
+<td><strong>2 M</strong></td>
+<td>小文件估算基准（小于 2M 按 2M 估）</td>
+<td>P13</td>
+</tr>
+<tr>
+<td><strong>3 种</strong></td>
+<td>实时数据同步方式</td>
+<td>P17</td>
+</tr>
+<tr>
+<td><strong>6 步</strong></td>
+<td>业务平滑迁移环</td>
+<td>P17</td>
+</tr>
+<tr>
+<td><strong>7 / 5 / 30–45 / 10 天</strong></td>
+<td>四阶段周期</td>
+<td>P18</td>
+</tr>
+<tr>
+<td><strong>2+2 / 1+1 / 2+2 / 1+0.5</strong></td>
+<td>四阶段人力（华为/客户）</td>
+<td>P18</td>
+</tr>
+<tr>
+<td><strong>5 类</strong></td>
+<td>数据迁移映射（HDFS/Hive 元数据/HBase/MySQL/对象存储）</td>
+<td>P19</td>
+</tr>
+<tr>
+<td><strong>6 步</strong></td>
+<td>作业迁移流程</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>3 类</strong></td>
+<td>作业迁移内容（表数据/调度平台/元数据）</td>
+<td>P20</td>
+</tr>
+<tr>
+<td><strong>3 类</strong></td>
+<td>HDFS 数据文件（业务/Hive/HBase）</td>
+<td>P22</td>
+</tr>
+<tr>
+<td><strong>2 条</strong></td>
+<td>Hive 迁移路径（整库/分步）</td>
+<td>P23</td>
+</tr>
+<tr>
+<td><strong>3 类 + 4 工具</strong></td>
+<td>HBase 方法（场景/离线/工具：Snapshots/Replication/Export-Import/CopyTable）</td>
+<td>P24</td>
+</tr>
+<tr>
+<td><strong>6 种</strong></td>
+<td>HBase 迁移方式对比</td>
+<td>P25</td>
+</tr>
+<tr>
+<td><strong>1 个</strong></td>
+<td>由 Consumer+Producer 组成的同步工具（MirrorMaker）</td>
+<td>P26</td>
+</tr>
+<tr>
+<td><strong>2 维度 / 3 类 / 2 组件</strong></td>
+<td>一致性校验的维度、数据分类、组件差异</td>
+<td>P28</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="qi-yihundianbianxi-benzhangzuirongyicuo">七、易混点辨析（本章最容易错）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>易混</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CDM 在本章的角色</strong></td>
+<td><strong>MRS 大数据迁移方案的主力迁移工具</strong>（不是唯一工具）</td>
+</tr>
+<tr>
+<td><strong>CDM vs DRS vs OMS vs DES</strong></td>
+<td><strong>CDM 批量数据</strong>｜<strong>DRS 数据库/元数据</strong>｜<strong>OMS 对象存储</strong>｜<strong>DES 物理寄盘（数据快递）</strong></td>
+</tr>
+<tr>
+<td><strong>冷/热/实时的分界</strong></td>
+<td>冷＝<strong>百 TB+ 不更新</strong>；热＝<strong>几十 TB− 频繁更</strong>；实时＝<strong>持续上报 Kafka/HBase</strong></td>
+</tr>
+<tr>
+<td><strong>冷数据首选通道</strong></td>
+<td><strong>加密数据盒快递（DES）</strong>；<strong>专线是备选</strong>（成本更高）</td>
+</tr>
+<tr>
+<td><strong>热数据为什么要「快照 + CDM」</strong></td>
+<td>打快照保证<strong>一致性</strong>，再走专线传，<strong>避免边写边传导致数据漂移</strong></td>
+</tr>
+<tr>
+<td><strong>热数据迁几次</strong></td>
+<td><strong>1 次基础 + N 次增量</strong>（按更新频率）</td>
+</tr>
+<tr>
+<td><strong>实时数据三种方式</strong></td>
+<td><strong>Kafka MirrorMaker / HBase Replication / 业务双写</strong></td>
+</tr>
+<tr>
+<td><strong>「幂等」为什么必须调研</strong></td>
+<td>防止<strong>实时数据与热数据迁移相互覆盖</strong>（重复写入导致错乱）</td>
+</tr>
+<tr>
+<td><strong>HBase 场景迁移的内部实现</strong></td>
+<td><strong>封装 HBase Snapshots</strong>（本质是快照）</td>
+</tr>
+<tr>
+<td><strong>Snapshots 的短板</strong></td>
+<td><strong>不支持增量</strong>，且<strong>目标集群恢复时短暂中断</strong></td>
+</tr>
+<tr>
+<td><strong>哪个方式「无中断 + 支持增量」</strong></td>
+<td><strong>Replication</strong>（但空间消耗大、配置难）</td>
+</tr>
+<tr>
+<td><strong>CopyTable 的适用</strong></td>
+<td><strong>支持增量</strong>，但<strong>性能影响高</strong>；<strong>小数据集效率高、大数据集低</strong></td>
+</tr>
+<tr>
+<td><strong>离线表迁移的代价</strong></td>
+<td><strong>长时间中断</strong>（要关闭 HBase 服务）</td>
+</tr>
+<tr>
+<td><strong>Hive 整库迁移用什么</strong></td>
+<td><strong>CDM「场景迁移」的 Hive 快速迁移</strong>（元数据 + 表数据一起）</td>
+</tr>
+<tr>
+<td><strong>Hive 分步迁移的元数据怎么做</strong></td>
+<td><strong><code>mysqldump</code> 迁元数据库</strong>（不是 CDM）</td>
+</tr>
+<tr>
+<td><strong>Hive 快速迁移三步</strong></td>
+<td><strong>导 DDL → 迁数据文件 → 执行 DDL</strong></td>
+</tr>
+<tr>
+<td><strong>HBase 快速迁移三步</strong></td>
+<td><strong>snapshot → 迁快照文件 → restore_snapshot</strong></td>
+</tr>
+<tr>
+<td><strong>MirrorMaker 的组成</strong></td>
+<td><strong>Kafka 的 Consumer + Producer</strong>（不是独立中间件）</td>
+</tr>
+<tr>
+<td><strong>MirrorMaker 部署位置</strong></td>
+<td><strong>源端或目的端都可</strong>；<strong>MRS 建议部署在 MRS 侧</strong></td>
+</tr>
+<tr>
+<td><strong>作业「元数据」怎么迁</strong></td>
+<td><strong>MySQL 元数据 → 主机迁移（DRS）</strong>，不是 CDM</td>
+</tr>
+<tr>
+<td><strong>作业「表数据」怎么迁</strong></td>
+<td><strong>都在 Hive 上 → 统一用 CDM</strong></td>
+</tr>
+<tr>
+<td><strong>调度平台怎么迁</strong></td>
+<td><strong>在云上重新部署一个</strong>（平台 + 脚本/客户端），不是复制</td>
+</tr>
+<tr>
+<td><strong>数据核对的两个维度（P28）</strong></td>
+<td><strong>条数严格一致 + 内容严格一致</strong></td>
+</tr>
+<tr>
+<td><strong>数据核对的两个维度（P19）</strong></td>
+<td><strong>文件严格一致 + 业务侧验证</strong>（两页表述不同，答题写全）</td>
+</tr>
+<tr>
+<td><strong>历史 / 增量 / 实时的核对重点</strong></td>
+<td>历史＝<strong>大小+MD5+条数</strong>；增量＝<strong>条数+MD5+大小（每日）</strong>；实时＝<strong>上一周期全量条数</strong></td>
+</tr>
+<tr>
+<td><strong>Kafka 怎么校验</strong></td>
+<td><strong>监控 Topic 转发流量条数</strong>（不是脚本比对文件）</td>
+</tr>
+<tr>
+<td><strong>Hive/SparkSQL 怎么校验</strong></td>
+<td><strong>脚本比文件大小/MD5 + SQL 统计条数</strong></td>
+</tr>
+<tr>
+<td><strong>脏数据阈值的作用</strong></td>
+<td><strong>容忍少量失败</strong>以提升效率与成功率，而<strong>不是忽略错误</strong></td>
+</tr>
+<tr>
+<td><strong>迁移「最全面高效」的方案</strong></td>
+<td><strong>专线迁移方案</strong>（前提：专线打通）</td>
+</tr>
+<tr>
+<td><strong>HDFS 迁移的网络要求</strong></td>
+<td><strong>同安全组 + 同 VPC + 同子网</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="ba-ziceti-dianjizhankaidaan">八、自测题（点击展开答案）</h2>
+<p><strong>1. CDM 的定位与四大特点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>同构/异构数据源之间批量数据迁移</strong>的服务，是 <strong>MRS 大数据迁移方案的主力迁移工具</strong>
+特点：<strong>支持 30 多种异构数据源</strong>、<strong>迁移效率高</strong>（分布式框架 + 写入专项优化）、<strong>简单易用</strong>（免编程、向导式、几分钟完成）、<strong>成本低</strong>（按需付费、无需自建软硬件）</p>
+</blockquote>
+<p><strong>2. CDM 支持哪八类数据源？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>数据仓库</strong>（DWS/LibrA/DLI）、<strong>Hadoop</strong>（MRS/FusionInsight/Apache 的 HDFS/HBase/Hive）、<strong>对象存储</strong>（OBS/OSS/KODO/S3/COS）、<strong>文件系统</strong>（FTP/SFTP/HTTP/NAS/SFS Turbo）、<strong>关系型数据库</strong>（云数据库/DDM/自建/Oracle/Db2/GaussDB/SAP HANA）、<strong>NoSQL</strong>（DCS/DDS/CloudTable/OpenTSDB/Redis/MongoDB）、<strong>消息系统</strong>（DIS/Kafka）、<strong>搜索</strong>（CSS/ES）</p>
+</blockquote>
+<p><strong>3. HBase 快速迁移的三步？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 源 HBase 执行 <strong>snapshot</strong> 创建<strong>表级快照</strong>
+② 把<strong>快照对应的 HDFS 文件</strong>迁到 <strong>MRS HDFS</strong>
+③ MRS HBase 执行 <strong>restore_snapshot</strong> 恢复数据</p>
+</blockquote>
+<p><strong>4. Hive 快速迁移的三步？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>导出 Hive DDL 语句</strong>
+② 把 <strong>Hive 表对应的数据文件</strong>从源 HDFS 迁到 <strong>MRS HDFS</strong>
+③ 在 MRS Hive 上<strong>执行 DDL 建表</strong>完成元数据恢复</p>
+</blockquote>
+<p><strong>5. 增量迁移时「昨天」与「今天 0 点」分别怎么写？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>昨天</strong>：<code>${dateformat(yyyy-MM-dd, -1, DAY)}</code>
+<strong>今天 0 点</strong>：<code>${timestamp(dateformat(yyyyMMdd))}</code>
+（另有 <code>${timestamp(-10, MINUTE)}</code> 表示 10 分钟前、<code>${timestamp(dateformat(yyyyMMdd,-1,DAY))}</code> 表示昨天 0 点）</p>
+</blockquote>
+<p><strong>6. 脏数据归档的关键配置有哪几个？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>是否写入脏数据（开关）</strong>、<strong>脏数据写入连接（如 OBS）</strong>、<strong>OBS 桶与脏数据目录</strong>、<strong>单个分片的最大错误记录数</strong>；另有<strong>作业失败重试、抽取/加载并发数</strong></p>
+</blockquote>
+<p><strong>7. CDM 的系统监控与管理能力三项？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>监控报警</strong>（集群资源占用等指标预警）、<strong>通知能力</strong>（作业失败 email/短信）、<strong>定时/自动关机</strong>（无作业时关机省成本）</p>
+</blockquote>
+<p><strong>8. 迁移调研分哪三大块？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>迁移集群规格调研、迁移平台业务调研、迁移数据规格调研</strong></p>
+</blockquote>
+<p><strong>9. 平台业务调研的五个要点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>识别数据接入源</strong>（实时上报/批量抽取）② <strong>分析业务模型</strong>（各集群/组件负责什么业务与数据类型）③ <strong>分析数据流向</strong>（组件间流向）④ <strong>识别业务优先级</strong>（可否中断、可接受时长、迁移顺序）⑤ <strong>分析写入是否幂等</strong>（防实时与热数据相互覆盖）</p>
+</blockquote>
+<p><strong>10. 数据规格调研五项分别用于什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>冷数据总量</strong> → 预估 <strong>DES 大小/专线带宽</strong>
+② <strong>热数据总量</strong> → 预估<strong>专线带宽</strong>
+③ <strong>实时日增量与峰值</strong> → 预估<strong>带宽与迁移时间窗</strong>
+④ <strong>文件大小分布</strong> → 小文件更耗时，<strong>&lt;2M 按 2M 估</strong>
+⑤ <strong>源集群磁盘 IO/带宽使用率</strong> → 防迁移影响<strong>原集群业务</strong></p>
+</blockquote>
+<p><strong>11. 冷/热/实时三类数据的划分与迁移方式？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>冷</strong>：百 TB+、不更新、偶尔访问 → <strong>加密数据盒快递（首选）/ 专线</strong>
+<strong>热</strong>：几十 TB−、频繁更新、经常访问 → <strong>打快照 + CDM 专线</strong>，需<strong>多次增量</strong>
+<strong>实时</strong>：实时上报 Kafka 或写 HBase → <strong>MirrorMaker / HBase Replication / 业务双写</strong></p>
+</blockquote>
+<p><strong>12. 哪些最可能是冷数据、热数据？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>冷</strong>：HDFS <strong>归档业务数据</strong>、Hive <strong>历史表/历史分区</strong>、HBase <strong>历史表</strong>
+<strong>热</strong>：<strong>近期业务访问的 HDFS 目录</strong>、Hive <strong>近期分区</strong>、HBase <strong>活动表目录</strong></p>
+</blockquote>
+<p><strong>13. 业务平滑迁移的六步环？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>开通云上资源 → 迁移历史存量 → 集群测试功能性能 → 实时导入追平增量 → 流量复制业务双活 → 流量切换业务验证</strong></p>
+</blockquote>
+<p><strong>14. 迁移计划六阶段与四个周期？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+阶段：<strong>实施准备 → 服务开通打通典型流程 → 作业/元数据迁移 + 增量接入 + 历史迁移 → 业务割接 → 业务双跑</strong>
+周期：<strong>7 天 / 5 天 / 30–45 天 / 10 天</strong>；人力 <strong>2+2 / 1+1 / 2+2 / 1+0.5</strong></p>
+</blockquote>
+<p><strong>15. 数据迁移的五条映射关系及工具？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>HDFS → OBS（CDM）</strong>；<strong>Hive 元数据 → MRS 外置元数据（专用工具/DRS）</strong>；<strong>HBase → MRS HBase（CDM）</strong>；<strong>MySQL → 自建 MySQL（DRS）</strong>；<strong>对象存储 → OBS（OMS）</strong>；前提<strong>专线打通</strong></p>
+</blockquote>
+<p><strong>16. 作业迁移的三类内容与各自方案？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>作业表数据</strong>：都在 Hive 上 → <strong>统一 CDM 迁移</strong>
+② <strong>调度平台</strong>：<strong>在华为云重新部署</strong>（平台 + 脚本/客户端）
+③ <strong>作业元数据</strong>：存于 <strong>MySQL</strong> → <strong>MySQL 主机迁移（DRS）</strong></p>
+</blockquote>
+<p><strong>17. 专线迁移方案对四个组件的做法？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>HDFS</strong>：CDM 迁移
+<strong>Hive</strong>：首选 <strong>CDM 场景迁移整库</strong>，新增表做增量元数据 + 表数据迁移
+<strong>HBase</strong>：无增量首选<strong>场景迁移</strong>；需增量用 <strong>CopyTable（增量）</strong> 或 <strong>Replication（实时）</strong>
+<strong>Kafka</strong>：配置 <strong>MirrorMaker</strong> 实时同步</p>
+</blockquote>
+<p><strong>18. HDFS 数据包含哪三类？可迁到哪两个目的地？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+三类：<strong>业务数据文件、Hive 表数据文件、HBase 表数据文件</strong>
+目的地：<strong>MRS 集群 HDFS、华为云 OBS</strong></p>
+</blockquote>
+<p><strong>19. Hive 数据的两部分与两条迁移路径？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+两部分：<strong>表数据（HDFS/对象存储）+ 元数据（MySQL 等关系库）</strong>
+路径：<strong>整库</strong>＝CDM 场景迁移（Hive 快速迁移，元数据+表数据一次完成）；<strong>分步</strong>＝<strong>mysqldump 迁元数据</strong> + 按 <strong>HDFS/OBS 文件</strong>迁表数据</p>
+</blockquote>
+<p><strong>20. HBase 的三类迁移方法？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>CDM 场景迁移</strong>（封装 Snapshots，界面化批量迁移）
+② <strong>离线表数据迁移</strong>（停 HBase 服务后迁 HDFS/OBS 数据，再用<strong>元数据修复命令</strong>重建）
+③ <strong>工具实时/增量迁移</strong>（<strong>Snapshots、Replication、Export/Import、CopyTable</strong>）</p>
+</blockquote>
+<p><strong>21. 六种 HBase 迁移方式的关键差异（背三行）？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Snapshots / 场景迁移</strong>：影响低、空间小、效率高，但<strong>不支持增量</strong>、<strong>恢复时短暂中断</strong>
+<strong>Replication</strong>：<strong>唯一「无中断 + 固有增量」</strong>，但<strong>空间大、配置难</strong>
+<strong>CopyTable / Export-Import</strong>：<strong>支持增量</strong>，但<strong>性能影响高</strong>（CopyTable 小数据集效率高、大数据集低）
+<strong>离线表迁移</strong>：<strong>长时间中断</strong>、空间大、难</p>
+</blockquote>
+<p><strong>22. MirrorMaker 是什么？部署在哪？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Kafka 内嵌的数据同步工具</strong>，<strong>集成 Consumer + Producer</strong>，从一个集群消费再写入另一个集群
+可部署在<strong>源端或目的端</strong>（只要接口兼容、网络通）；<strong>MRS 提供界面化配置，建议部署在 MRS 侧</strong></p>
+</blockquote>
+<p><strong>23. 数据核对的两个维度（两页表述）？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+P28：<strong>数据条数严格一致 + 数据内容严格一致</strong>
+P19：<strong>数据文件严格一致 + 业务侧验证</strong>
+综合：<strong>文件级（大小/个数/MD5）+ 记录级（条数/内容）+ 业务级（结果对比）</strong></p>
+</blockquote>
+<p><strong>24. 历史/增量/实时数据各自怎么核对？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>历史</strong>：文件<strong>大小、MD5、数据表条数</strong>（CDM 输出迁移文件信息，比对工具出不一致列表）
+<strong>增量</strong>：<strong>增量条数、MD5、增量文件大小</strong>，<strong>每日</strong>核对并输出报告
+<strong>实时</strong>：核对<strong>上一周期全量数据条数</strong>（最终一致），迁移中输出<strong>监控报告</strong></p>
+</blockquote>
+<p><strong>25. Hive/SparkSQL 与 Kafka 的校验手段差别？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Hive/SparkSQL</strong>：<strong>脚本工具</strong>比对<strong>文件大小、MD5</strong> + <strong>SQL 统计任务</strong>算<strong>条数</strong>
+<strong>Kafka</strong>：通过<strong>监控数据核对对应 Topic 的转发流量条数</strong></p>
+</blockquote>
+<p><strong>26. 迁移失败怎么处理？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 配置<strong>脏数据阈值</strong>，容忍少量失败文件以提升效率与成功率
+② 配置<strong>脏数据归档日志</strong>进行<strong>重试</strong>；<strong>反复失败的文件分析</strong>或<strong>备案后剔除</strong></p>
+</blockquote>
+<p><strong>27. 业务逻辑层面的验证怎么做？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+迁移中/后选<strong>特定数据集</strong>的<strong>业务处理逻辑运行测试</strong>，对比输出<strong>是否与原集群一致或符合预期</strong>（如<strong>关键表核对报告</strong>、<strong>ADS 层结果比对</strong>）</p>
+</blockquote>
+<p><strong>28. 为什么「专线迁移方案」被称为最全面高效？前提是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+因为它可覆盖 <strong>HDFS/Hive/HBase/Kafka</strong> 全组件、全类型数据，且支持<strong>增量与实时同步</strong>
+前提：<strong>源集群与 MRS 集群之间专线打通</strong></p>
+</blockquote>
+<hr />
+<h2 id="jiu-kehousikaoti-p32-p33">九、课后思考题（P32–P33）</h2>
+<p><strong>1. 云上大数据分层迁移方案包含以下哪些内容？（　　）</strong>
+A. 冷数据迁移　B. 热数据迁移　C. 实时数据迁移　D. 社区云部署</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>A、B、C</strong>
+P15–P17 明确：分层方法论把平台数据分为<strong>冷数据、热数据、实时数据</strong>三类，分别以不同方式迁移。
+<strong>D「社区云部署」是部署形态</strong>，不属于分层迁移的内容。</p>
+</blockquote>
+<p><strong>2. 数据核对有以下哪几种可行方案？（　　）</strong>
+A. 历史数据：核对数据文件大小、MD5 和数据表的数据条数
+B. 增量数据：核对增量数据的条数、MD5 和增量文件的大小
+C. 实时数据：核对最终数据的一致性即可，即核对上一周期的全量数据条数
+D. 针对 Kafka 实时数据：通过脚本工具进行比对文件大小，MD5 值以及通过 SQL 计算任务统计数据条数</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>A、B、C</strong>
+D 错在<strong>把 Hive/SparkSQL 的校验手段套给了 Kafka</strong>：P28 原文明确——「<strong>针对 Hive 和 SparkSQL 数据表</strong>，通过脚本工具比对文件大小、MD5 以及用 SQL 统计条数；<strong>针对 Kafka 实时数据，通过监控数据核对对应 topic 转发流量条数</strong>」。
+所以 <strong>D 应改为「通过监控核对 Topic 转发流量条数」</strong> 才对。</p>
+</blockquote>
+<hr />
+<h2 id="fu-guanjiangongjuduizhaosucha">附：关键工具对照速查</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>工具</th>
+<th>全称/性质</th>
+<th>在本章的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CDM</strong></td>
+<td>Cloud Data Migration</td>
+<td><strong>批量数据迁移主力</strong>（HDFS/Hive/HBase/跨源表、增量、脏数据、场景迁移）</td>
+</tr>
+<tr>
+<td><strong>DES</strong></td>
+<td>Data Express Service</td>
+<td><strong>冷数据物理快递</strong>（加密数据盒）</td>
+</tr>
+<tr>
+<td><strong>DRS</strong></td>
+<td>Data Replication Service</td>
+<td><strong>数据库迁移</strong>：Hive 元数据 / MySQL 作业元数据（主机迁移）</td>
+</tr>
+<tr>
+<td><strong>OMS</strong></td>
+<td>Object Migration Service</td>
+<td><strong>对象存储迁移</strong>（→ OBS）</td>
+</tr>
+<tr>
+<td><strong>DistCP</strong></td>
+<td>Hadoop 分布式拷贝</td>
+<td>HDFS 间大规模拷贝（与 CDM 并列出现于 HDFS 迁移）</td>
+</tr>
+<tr>
+<td><strong>Snapshots</strong></td>
+<td>HBase 快照</td>
+<td>全量迁移，<strong>不支持增量</strong></td>
+</tr>
+<tr>
+<td><strong>Replication</strong></td>
+<td>HBase 复制</td>
+<td><strong>实时/增量</strong>，无中断</td>
+</tr>
+<tr>
+<td><strong>Export/Import</strong></td>
+<td>HBase 导出导入</td>
+<td>支持增量，性能影响高</td>
+</tr>
+<tr>
+<td><strong>CopyTable</strong></td>
+<td>HBase 拷贝工具</td>
+<td>支持增量，小数据量效率高</td>
+</tr>
+<tr>
+<td><strong>MirrorMaker</strong></td>
+<td>Kafka 内置同步</td>
+<td><strong>Kafka 集群间实时同步</strong>（Consumer + Producer）</td>
+</tr>
+<tr>
+<td><strong>mysqldump</strong></td>
+<td>MySQL 导出工具</td>
+<td><strong>Hive 元数据</strong>分步迁移</td>
+</tr>
+</tbody>
+</table></div><hr />
+<blockquote>
+<p><strong>注</strong> 笔记说明</p>
+<ul>
+<li>本笔记为<strong>复习导向的归纳整合</strong>，覆盖整份文件 <strong>35 页</strong>，非原文转录</li>
+<li>所有周期、人力、宏变量、对比结论均取自 <a class="wikilink" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践 - 笔记</a> 的原文转录，未做改写</li>
+<li>源文件疑点已标注：P16「第一<strong>次</strong>」含不可见字符（疑为「第一次」）</li>
+<li><strong>两处表述差异</strong>（P19 vs P28 的数据核对维度）已在正文明确并列，答题建议三种都写</li>
+<li>与全课程的接口：
+<ul>
+<li><strong>CDM 的功能/边界/数据源矩阵</strong> → <a class="wikilink" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操 - 复习笔记</a></li>
+<li><strong>DGC 中的数据集成模块</strong> → <a class="wikilink" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用 - 复习笔记</a></li>
+<li><strong>MRS 存算分离与搬迁案例（福田 400T/一周、大众、蒙牛）</strong> → <a class="wikilink" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案 - 复习笔记</a>、<a class="wikilink" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍 - 复习笔记</a></li>
+<li><strong>HDFS/Hive/HBase/Kafka 原理</strong> → <a class="wikilink" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操 - 复习笔记</a></li>
+<li>至此《华为云大数据工作级认证》全部 10 份笔记均已完成复习笔记配套</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="5-huaweiyundlifuwukaifayuyingyong.html"><span>上一篇</span><strong>5 华为云DLI服务开发与应用</strong></a>
+        
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#ling-quanjingkuangjia">〇、全景框架</a></li><li class="toc-l2"><a href="#yi-qianyigongju-cdm-p4-p11">一、迁移工具：CDM（P4–P11）</a></li><li class="toc-l2"><a href="#er-qianyifanganshujudiaoyan-p13-p14">二、迁移方案数据调研（P13–P14）★★</a></li><li class="toc-l2"><a href="#san-fencengqianyifangan-p16-p18">三、分层迁移方案（P16–P18）</a></li><li class="toc-l2"><a href="#si-qianyijihuayuzujianfangan-p19-p27">四、迁移计划与组件方案（P19–P27）</a></li><li class="toc-l2"><a href="#wu-shujuyizhixingbaozhengjijiaoyan-p29-p30">五、数据一致性保证及校验（P29–P30）</a></li><li class="toc-l2"><a href="#liu-shuziyucanshusuji-kaoqian-5-fenzhong">六、数字与参数速记（考前 5 分钟）</a></li><li class="toc-l2"><a href="#qi-yihundianbianxi-benzhangzuirongyicuo">七、易混点辨析（本章最容易错）</a></li><li class="toc-l2"><a href="#ba-ziceti-dianjizhankaidaan">八、自测题（点击展开答案）</a></li><li class="toc-l2"><a href="#jiu-kehousikaoti-p32-p33">九、课后思考题（P32–P33）</a></li><li class="toc-l2"><a href="#fu-guanjiangongjuduizhaosucha">附：关键工具对照速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

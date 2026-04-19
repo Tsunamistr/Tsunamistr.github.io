@@ -1,0 +1,33 @@
+[
+  {
+    "id": "cda",
+    "name": "商业数据分析",
+    "desc": "描述统计、推断检验、用户画像、指标体系与数据治理。CDA Level II 的 14 章系统笔记，另附 30 张概念卡片。",
+    "count": 48,
+    "groups": [
+      "chapters",
+      "concepts",
+      "overview"
+    ]
+  },
+  {
+    "id": "ai",
+    "name": "机器学习与大模型",
+    "desc": "从机器学习基础到 NLP、Transformer，再到大模型微调对齐、RAG 与部署落地，20 周课程笔记。",
+    "count": 55,
+    "groups": [
+      "concepts",
+      "extras",
+      "weeks"
+    ]
+  },
+  {
+    "id": "huawei",
+    "name": "华为云大数据",
+    "desc": "华为云大数据工作级认证：MRS、DGC、DLI 等组件部署与实操的复习笔记。",
+    "count": 10,
+    "groups": [
+      "chapters"
+    ]
+  }
+]

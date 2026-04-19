@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>核密度估计 · 商业数据分析</title>
+<meta name="description" content="在每个数据点位置放置一个核函数（光滑的&quot;小鼓包&quot;），将所有鼓包叠加并归一化，得到一条连续光滑的概率密度曲线。">
+<meta property="og:title" content="核密度估计 · 商业数据分析">
+<meta property="og:description" content="在每个数据点位置放置一个核函数（光滑的&quot;小鼓包&quot;），将所有鼓包叠加并归一化，得到一条连续光滑的概率密度曲线。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/hemiduguji.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link is-current" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link is-current" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>核密度估计</h1>
+      <p class="note-meta">1 分钟阅读</p>
+      <div class="prose">
+        <h2 id="hexinsixiang">核心思想</h2>
+<p>在每个数据点位置放置一个核函数（光滑的&quot;小鼓包&quot;），将所有鼓包叠加并归一化，得到一条连续光滑的概率密度曲线。</p>
+<h2 id="gongshi">公式</h2>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mrow><mi>f</mi></mrow><mo>&#x0005E;</mo></mover><mi>h</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mi>h</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mi>K</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><mi>h</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>：样本量</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span>：<strong>带宽</strong>（光滑程度的关键参数）</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>：<strong>核函数</strong>（通常是高斯核，即标准正态密度函数）</li>
+</ul>
+<h2 id="guanjiancanshu-daikuan-h">关键参数——带宽 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span></h2>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 越大 → 每个鼓包越胖 → 曲线越光滑（但可能丢失细节，欠拟合）</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 越小 → 每个鼓包越瘦 → 曲线越锯齿（但可能过拟合噪声）</li>
+</ul>
+<h2 id="hemidutujiedu">核密度图解读</h2>
+<ul>
+<li>曲线高 → 数据密集；曲线低 → 数据稀疏</li>
+<li>曲线下总面积 = 1（概率密度性质）</li>
+<li>适合观察分布形态：单峰/多峰、偏态、尾部厚度</li>
+<li>与直方图趋势一致，但更光滑，适合多组分布叠加对比</li>
+</ul>
+<h2 id="yuzhifangtuduibi">与直方图对比</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>直方图</th>
+<th>核密度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光滑度</td>
+<td>锯齿状，受组距影响大</td>
+<td>连续光滑曲线</td>
+</tr>
+<tr>
+<td>纵轴含义</td>
+<td>频率密度（面积=频率）</td>
+<td>概率密度（曲线下面积=1）</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>换一组距，形状可能大变</td>
+<td>有带宽参数，但通常更稳定</td>
+</tr>
+<tr>
+<td>多组对比</td>
+<td>叠在一起容易乱</td>
+<td>曲线叠加清晰易读</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="xianzhuxing.html"><span>上一篇</span><strong>显著性</strong></a>
+        <a class="page-nav-link page-nav-next" href="gaihua.html"><span>下一篇</span><strong>概化</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#hexinsixiang">核心思想</a></li><li class="toc-l2"><a href="#gongshi">公式</a></li><li class="toc-l2"><a href="#guanjiancanshu-daikuan-h">关键参数——带宽 h</a></li><li class="toc-l2"><a href="#hemidutujiedu">核密度图解读</a></li><li class="toc-l2"><a href="#yuzhifangtuduibi">与直方图对比</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

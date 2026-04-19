@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4 高级组件赋能实操 · 华为云大数据</title>
+<meta name="description" content="与 Spark 的根本差异（★ 必考） ：">
+<meta property="og:title" content="3.4 高级组件赋能实操 · 华为云大数据">
+<meta property="og:description" content="与 Spark 的根本差异（★ 必考） ：">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/huawei/notes/3-4-gaojizujianfunengshicao.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">华为云大数据 · 10 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>华为云大数据 · 目录（10 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link is-current" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link is-current" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">华为云大数据</a><span aria-hidden="true">/</span>认证章节</p>
+      <h1>3.4 高级组件赋能实操</h1>
+      <p class="note-meta">33 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p><strong>信息</strong> 使用说明</p>
+<ul>
+<li>本笔记覆盖<strong>整份文件 94 页</strong>，由原文转录归纳整合而成，按四个组件分块：<strong>Flink → ClickHouse → Kudu → Impala</strong></li>
+<li><strong>★ 高频考点</strong>｜<strong>★★ 必考</strong></li>
+<li>Flink 按「原理 → Time/Window → Watermark → 容错」四段；ClickHouse 按「简介 → 架构 → 表引擎 → 存储层/计算层特性」四段</li>
+<li>文末附<strong>四组件定位对照</strong>与<strong>OLAP 三件套选型表</strong></li>
+<li>原文转录见 <a class="wikilink" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操 - 笔记</a></li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ling-quanjingkuangjia">〇、全景框架</h2>
+<pre class="code"><code>        实时计算                    交互式 OLAP 分析
+    ┌──────────────┐        ┌───────────┬───────────┬───────────┐
+    │    Flink     │        │ClickHouse │   Kudu    │  Impala   │
+    │ 流为主·批为辅 │        │ 列式 MPP  │ 存储引擎  │  MPP 查询 │
+    └──────┬───────┘        └─────┬─────┘└─────┬─────┘└─────┬─────┘
+           │                      │            │            │
+     Source→Trans→Sink      宽表极速聚合   随机写+批量读   低延迟SQL
+           │                      │            │            │
+     Time/Window/           MergeTree 族   Tablet/RowSet  Catalog/State-
+     Watermark/Checkpoint   向量化+SIMD     Raft 高可用    store/Impalad
+</code></pre><p><strong>一句话主线</strong>：</p>
+<blockquote>
+<p><strong>Flink 解决「流怎么算准」</strong>（事件时间 + 水位线 + 快照）→ <strong>ClickHouse 解决「宽表怎么查得快」</strong>（列存 + 有序 + 向量化）→ <strong>Kudu 解决「既要随机写又要批量读」</strong>（Range/Hash 分区 + delta 存储）→ <strong>Impala 解决「SQL 怎么低延迟」</strong>（MPP + 无 MR 冷启动）</p>
+</blockquote>
+<p><strong>四组件定位速览</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>类别</th>
+<th>一句话</th>
+<th>是否存数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flink</strong></td>
+<td>流计算引擎</td>
+<td>基于<strong>流</strong>模拟批，高吞吐 + <strong>exactly-once</strong></td>
+<td>否（有状态）</td>
+</tr>
+<tr>
+<td><strong>ClickHouse</strong></td>
+<td>OLAP 列式数据库</td>
+<td><strong>极致压缩 + 极速查询</strong>，宽表聚合利器</td>
+<td><strong>是</strong>（自有存储）</td>
+</tr>
+<tr>
+<td><strong>Kudu</strong></td>
+<td>存储引擎</td>
+<td>HDFS 与 HBase 的<strong>折中</strong>：随机写 + 批量读</td>
+<td><strong>是</strong></td>
+</tr>
+<tr>
+<td><strong>Impala</strong></td>
+<td>MPP 查询引擎</td>
+<td>抛弃 MR，<strong>不存数据只做分析</strong></td>
+<td><strong>否</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 本章小结原话（P90）
+学完本章应注意对比：<strong>Spark 与 Flink 两种内存计算引擎</strong>；<strong>ClickHouse、Kudu、Impala 三种 OLAP 工具</strong>的架构原理与应用场景区别。</p>
+</blockquote>
+<hr />
+<h2 id="yi-flink-liuchulikuangjia-p4-p26">一、Flink：流处理框架（P4–P26）</h2>
+<h3 id="1-1-jianjie-p4">1.1 简介（P4）★★</h3>
+<blockquote>
+<p>Apache Flink 是为<strong>分布式、高性能的流处理应用程序</strong>打造的开源流处理框架。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>实时计算</strong></td>
+<td>同时支持<strong>高吞吐</strong>与 <strong>exactly-once</strong> 语义</td>
+</tr>
+<tr>
+<td><strong>批量处理</strong></td>
+<td>也能提供批量数据处理</td>
+</tr>
+</tbody>
+</table></div><p><strong>与 Spark 的根本差异（★ 必考）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>引擎</th>
+<th>理念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spark</strong></td>
+<td><strong>基于批处理来模拟流的计算</strong>（微批）</td>
+</tr>
+<tr>
+<td><strong>Flink</strong></td>
+<td><strong>完全相反，基于流计算来模拟批处理</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 一句话
+<strong>Spark 是「批做流」，Flink 是「流做批」。</strong></p>
+</blockquote>
+<h3 id="1-2-sigeguanjiangainian-p5">1.2 四个关键概念（P5）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>流数据的连续处理</strong></td>
+<td>数据不停到达，持续计算</td>
+</tr>
+<tr>
+<td><strong>事件时间（Event Time）</strong></td>
+<td>用事件自身发生时间而非系统时间</td>
+</tr>
+<tr>
+<td><strong>有状态流处理</strong></td>
+<td>算子需维护中间状态</td>
+</tr>
+<tr>
+<td><strong>状态快照</strong></td>
+<td>通过快照实现容错</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>图中环绕文字：<strong>Stateful Computations Over Streams</strong></p>
+</blockquote>
+<h3 id="1-3-runtime-sicengjiagou-p6">1.3 Runtime 四层架构（P6）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>API 层（上层，黄）</strong></td>
+<td>流侧：<code>CEP</code>（复杂事件处理）、<code>Table API &amp; SQL</code>；批侧：<code>FlinkML</code>（机器学习）、<code>Gelly</code>（图计算）、<code>Table API &amp; SQL</code></td>
+</tr>
+<tr>
+<td><strong>API 层（核心，橙）</strong></td>
+<td><strong><code>DataStream API</code>（Stream Processing）</strong> ｜ <strong><code>DataSet API</code>（Batch Processing）</strong></td>
+</tr>
+<tr>
+<td><strong>Runtime 层（绿）</strong></td>
+<td><strong>Distributed Streaming Dataflow</strong>（横跨整宽）</td>
+</tr>
+<tr>
+<td><strong>部署层（灰）</strong></td>
+<td><strong>Local</strong>（单 JVM）｜ <strong>Cluster</strong>（Standalone、YARN）｜ <strong>Cloud</strong>（GCE、EC2）</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注</strong> 原文错字
+P6 标题「Flink Runtime 整体架构<strong>架构</strong>」——「架构」重复。</p>
+</blockquote>
+<h3 id="1-4-datastream-yuleixingzhuanhuan-p7">1.4 DataStream 与类型转换（P7）★</h3>
+<blockquote>
+<p>Flink 用 <strong>DataStream</strong> 表示程序中的流式数据；可视为<strong>含重复数据的不可修改集合</strong>，<strong>元素数量是无限的</strong>。</p>
+</blockquote>
+<p>核心转换关系（★ 认图题）：</p>
+<pre class="code"><code>DataStream ──keyBy()──▶ KeyedStream ──window()──▶ WindowedStream ──reduce/fold/sum/max──▶ DataStream
+DataStream ──windowAll()──▶ AllWindowedStream
+DataStream ──connect()──▶ ConnectedStreams
+DataStream ──coGroup()──▶ CoGroupedStreams ──window().apply()──▶ ...
+DataStream ──join()──▶ JoinedStreams
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>流类型</th>
+<th>产生方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>KeyedStream</strong></td>
+<td><code>keyBy()</code></td>
+</tr>
+<tr>
+<td><strong>WindowedStream</strong></td>
+<td><code>KeyedStream.window()</code></td>
+</tr>
+<tr>
+<td><strong>AllWindowedStream</strong></td>
+<td><code>windowAll()</code></td>
+</tr>
+<tr>
+<td><strong>ConnectedStreams</strong></td>
+<td><code>connect()</code></td>
+</tr>
+<tr>
+<td><strong>JoinedStreams</strong></td>
+<td><code>join()</code></td>
+</tr>
+<tr>
+<td><strong>CoGroupedStreams</strong></td>
+<td><code>coGroup()</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="1-5-chengxusanduanshi-p8">1.5 程序三段式（P8）★★</h3>
+<blockquote>
+<p>Flink 程序由 <strong>Source、Transformation、Sink</strong> 三部分组成，中间流转的数据称为<strong>流（stream）</strong>。</p>
+</blockquote>
+<pre class="code"><code>Data Source ──▶ Transformations ──▶ Data Sink
+（HDFS/Kafka/文本）  （转换操作）      （HDFS/Kafka/文本输出）
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>部分</th>
+<th>职责</th>
+<th>支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source</strong></td>
+<td>读取数据</td>
+<td>HDFS、Kafka、文本等</td>
+</tr>
+<tr>
+<td><strong>Transformation</strong></td>
+<td>数据转换</td>
+<td>map/filter/keyBy/window…</td>
+</tr>
+<tr>
+<td><strong>Sink</strong></td>
+<td>最终输出</td>
+<td>HDFS、Kafka、文本输出等</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-6-yunxingshijiagou-p9">1.6 运行时架构（P9）★★</h3>
+<pre class="code"><code>Program code ─▶ Program Dataflow ─▶ Optimizer / Graph Builder ─▶ Dataflow graph
+                                                                     │
+                                                              ┌─ Client ─┐
+                                                              │ Actor System │──提交 job──▶ JobManager
+                                                              └───────────┘
+JobManager（Master / YARN Application Master）
+ ├ Dataflow Graph
+ ├ Scheduler
+ └ Checkpoint Coordinator
+        │ 部署/停止/取消任务、触发 Checkpoint
+        ▼
+TaskManager（Worker）
+ ├ Task Slot（TS ● ● ●）
+ ├ Memory &amp; I/O Manager
+ ├ Network Manager
+ └ Actor System
+        ↕ Status updates / Task Status / Heartbeats / Statistics
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Client</strong></td>
+<td>构建 Dataflow Graph，<strong>提交作业</strong></td>
+</tr>
+<tr>
+<td><strong>JobManager</strong></td>
+<td><strong>调度、协调、检查点</strong>（含 Dataflow Graph、Scheduler、Checkpoint Coordinator）</td>
+</tr>
+<tr>
+<td><strong>TaskManager</strong></td>
+<td><strong>实际执行</strong> Task Slot，管理内存/IO/网络</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-7-liuyupideliangtaojizhi-p10">1.7 流与批的两套机制（P10）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>API</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DataStream API</strong></td>
+<td><strong>数据驱动应用程序和数据管道</strong>的主要 API（流）</td>
+</tr>
+<tr>
+<td><strong>DataSet API</strong></td>
+<td>批处理 API</td>
+</tr>
+<tr>
+<td><strong>Table API / SQL</strong></td>
+<td><strong>流批统一的 API</strong>，正成为<strong>分析型用例的主要 API</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>关键限制：<strong>创建作业时不能把两套 API 混合使用</strong>来同时利用 Flink 全部功能。</p>
+</blockquote>
+<h3 id="1-8-shijianfenlei-p12">1.8 时间分类（P12）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>时间</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>event time</strong></td>
+<td><strong>事件发生时</strong>的时间（数据自带）</td>
+</tr>
+<tr>
+<td><strong>ingestion time</strong></td>
+<td>事件<strong>到达流处理系统</strong>的时间</td>
+</tr>
+<tr>
+<td><strong>processing time</strong></td>
+<td>事件<strong>被系统处理</strong>的时间</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>用 processing time 的问题：它是<strong>强加给事件的时间</strong>，受网络延迟影响，<strong>不能很好反映事件真实先后</strong>。</p>
+</blockquote>
+<h3 id="1-9-flink-zhichideliangzhongshijianyuyi-p13">1.9 Flink 支持的两种时间语义（P13）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Processing Time</th>
+<th>Event Time（Row Time）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>真实世界的时间</strong></td>
+<td><strong>数据世界的时间</strong></td>
+</tr>
+<tr>
+<td>处理数据节点的<strong>本地时间</strong></td>
+<td>记录<strong>携带的 Timestamp</strong></td>
+</tr>
+<tr>
+<td><strong>处理简单</strong></td>
+<td>处理复杂</td>
+</tr>
+<tr>
+<td><strong>结果不确定（无法重现）</strong></td>
+<td><strong>结果确定（可重现）</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>用 Processing Time 图省事但结果不可复现；用 Event Time 复杂但结果可重放。</strong></p>
+</blockquote>
+<h3 id="1-10-window-p14">1.10 Window（P14）★★</h3>
+<blockquote>
+<p>流式计算处理<strong>无限数据集</strong>；<strong>Window 是把无限数据切成有限块</strong>进行处理的手段——把无限 stream 拆成有限大小的「buckets」桶。</p>
+</blockquote>
+<p><strong>按判断条件分两类</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>驱动方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CountWindow</strong></td>
+<td><strong>数据驱动</strong>，按<strong>数据条数</strong>生成窗口，<strong>与时间无关</strong></td>
+</tr>
+<tr>
+<td><strong>TimeWindow</strong></td>
+<td><strong>时间驱动</strong>，按<strong>时间</strong>生成窗口</td>
+</tr>
+</tbody>
+</table></div><p><strong>按实现原理分三类</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>滚动窗口（Tumbling）</strong></td>
+<td>不重叠、等长</td>
+</tr>
+<tr>
+<td><strong>滑动窗口（Sliding）</strong></td>
+<td>有步长、可重叠</td>
+</tr>
+<tr>
+<td><strong>会话窗口（Session）</strong></td>
+<td>按活动间隙切分</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 4 个关键词
+<strong>Count（按条数）· Time（按时间）· Tumbling（不重叠）· Sliding（可重叠）· Session（按间隙）</strong></p>
+</blockquote>
+<h3 id="1-11-luanxuyu-watermark-p16-p20">1.11 乱序与 Watermark（P16–P20）★★</h3>
+<p><strong>乱序定义</strong>：Flink 接收到事件的先后顺序<strong>不严格按 Event Time 排列</strong>。</p>
+<pre class="code"><code>理想：⑥ ⑤ ④ ③ ② ①
+实际：⑥ ③ ② ⑤ ④ ①
+</code></pre><p><strong>典型例子（P17）</strong>：A 用户 11:02 操作但网络差、日志延迟回传；B 用户 11:03 操作先到 → 服务端<strong>先收到 11:03，后收到 11:02</strong>。</p>
+<p><strong>为什么需要 Watermark（P18）★★</strong></p>
+<blockquote>
+<p>对无穷数据集，<strong>缺乏判断数据完整性的有效方式</strong>。Watermark 建立在<strong>事件时间</strong>上，用来<strong>刻画数据流的完整性</strong>：</p>
+<ul>
+<li>若按处理时间衡量，一切有序完美，<strong>不需要 Watermark</strong></li>
+<li><strong>事件时间带来乱序，Watermark 就是用来解决乱序</strong></li>
+<li>对延迟元素<strong>不可能无限等</strong>，必须有机制保证特定时间后<strong>触发 Window 计算</strong></li>
+<li>Watermark <strong>告诉算子：延迟到达的消息不应再被接收</strong></li>
+</ul>
+</blockquote>
+<p><strong>Watermark 原理（P19）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>设置</th>
+<th>图示含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>有序流</strong></td>
+<td><strong>Watermark = 0</strong></td>
+<td><code>⑥⑤④③②① ┊ W(10)</code> —— 无延迟，水位线紧贴已到数据</td>
+</tr>
+<tr>
+<td><strong>乱序流</strong></td>
+<td><strong>Watermark = 2</strong></td>
+<td><code>⑤⑥④③ ┊ W(10)</code>、<code>⑫⑧⑪⑨⑩⑥ ┊ W(5)</code> —— 容忍 2 个单位的乱序</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 一句话
+<strong>Watermark = 允许的迟到容忍度</strong>；它推进到哪里，就代表「这个时间之前的数据基本到齐了」。</p>
+</blockquote>
+<h3 id="1-12-yanchishujudesanzhongchuli-p20">1.12 延迟数据的三种处理（P20）★★</h3>
+<blockquote>
+<p><strong>延迟事件 = 乱序事件的特例</strong>：乱序程度<strong>超出水位线预计</strong>，窗口在它们到达前<strong>已关闭</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>重新激活已关闭窗口并重新计算</strong>以修正结果</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>收集起来另外处理</strong>（side output）</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>视为错误消息并丢弃</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>Flink 默认采用第 3 种：直接丢弃。</strong></p>
+</blockquote>
+<h3 id="1-13-checkpoint-rongcuojizhi-p22">1.13 Checkpoint 容错机制（P22）★★</h3>
+<blockquote>
+<p>Flink 基于<strong>异步轻量级分布式快照</strong>提供 Checkpoint 容错：把<strong>同一时间点</strong> Task/Operator 的状态做<strong>全局统一快照</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>切分方式</strong></td>
+<td>在输入数据集上<strong>间隔性生成 checkpoint barrier（栅栏）</strong>，用 barrier 把间隔时段的数据<strong>划分到相应 checkpoint</strong></td>
+</tr>
+<tr>
+<td><strong>恢复</strong></td>
+<td>异常时 Operator 从<strong>上次快照</strong>恢复所有算子状态，<strong>保证数据一致性</strong></td>
+</tr>
+<tr>
+<td><strong>成本</strong></td>
+<td>状态小的应用，快照<strong>非常轻量</strong>，可<strong>高频创建</strong>且对性能影响小</td>
+</tr>
+<tr>
+<td><strong>存放位置</strong></td>
+<td>一般保存在<strong>可配置环境</strong>：通常是 <strong>JobManager 节点或 HDFS</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="1-14-sanzhong-statebackend-p23-p25">1.14 三种 StateBackend（P23–P25）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th><strong>MemoryStateBackend</strong></th>
+<th><strong>FsStateBackend</strong></th>
+<th><strong>RocksDBStateBackend</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>构造</strong></td>
+<td><code>MemoryStateBackend(maxStateSize, asynchronousSnapshots)</code></td>
+<td><code>FsStateBackend(checkpointDataUri, asynchronousSnapshots)</code></td>
+<td><code>RocksDBStateBackend(checkpointDataUri, enableIncrementalCheckpointing)</code></td>
+</tr>
+<tr>
+<td><strong>State 存哪</strong></td>
+<td><strong>TaskManager 内存</strong></td>
+<td><strong>TaskManager 内存</strong></td>
+<td><strong>TaskManager 上的 KV 数据库</strong>（内存 + 磁盘）</td>
+</tr>
+<tr>
+<td><strong>Checkpoint 存哪</strong></td>
+<td><strong>JobManager 内存</strong></td>
+<td><strong>外部文件系统</strong>（本地或 HDFS）</td>
+<td><strong>外部文件系统</strong>（本地或 HDFS）</td>
+</tr>
+<tr>
+<td><strong>容量限制</strong></td>
+<td>单 State <strong>默认 5M</strong>；<code>maxStateSize ≤ akka.framesize</code>（默认 <strong>10M</strong>）；总大小<strong>不超过 JM 内存</strong></td>
+<td>单 TM 上 State 总量<strong>不超过其内存</strong>；总大小不超过<strong>文件系统容量</strong></td>
+<td>单 TM 上 State 总量不超过<strong>内存 + 磁盘</strong>；<strong>单 Key 最大 2G</strong>；总大小不超过文件系统容量</td>
+</tr>
+<tr>
+<td><strong>推荐场景</strong></td>
+<td><strong>本地测试</strong>；几乎无状态的作业（如 ETL）</td>
+<td><strong>常规有状态作业</strong>（分钟级窗口聚合、Join）；需 HA；<strong>可生产</strong></td>
+<td><strong>超大状态作业</strong>（天级窗口聚合）；需 HA；<strong>对状态读写性能要求不高</strong>；<strong>可生产</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 三个「看什么选」
+<strong>有没有状态 → 状态多大 → 要不要生产</strong>
+无状态/测试 = Memory；常规 = Fs；超大状态 = RocksDB（单 Key 上限 <strong>2G</strong>）</p>
+</blockquote>
+<hr />
+<h2 id="er-clickhouse-olap-lieshishujuku-p28-p58">二、ClickHouse：OLAP 列式数据库（P28–P58）</h2>
+<h3 id="2-1-jianjie-p27">2.1 简介（P27）★★</h3>
+<blockquote>
+<p>ClickHouse 是 <strong>Yandex</strong> 开发的开源<strong>面向 OLAP 的列式数据库</strong>，<strong>独立于 Hadoop 大数据体系</strong>，最核心特点是<strong>极致压缩率</strong>和<strong>极速查询性能</strong>。</p>
+</blockquote>
+<p><strong>五个特点</strong>：</p>
+<ol>
+<li><strong>完备的 DBMS 功能</strong></li>
+<li><strong>列式存储与数据压缩</strong></li>
+<li><strong>向量化执行引擎 + SIMD</strong>（Single Instruction Multiple Data）</li>
+<li><strong>关系模型与 SQL 查询</strong></li>
+<li><strong>数据分片与分布式查询</strong></li>
+</ol>
+<blockquote>
+<p>特别擅长<strong>基于大宽表的分析查询</strong>。</p>
+</blockquote>
+<h3 id="2-2-olap-changjingdewugetedian-p28">2.2 OLAP 场景的五个特点（P28）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>读多于写</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>大宽表</strong>，读<strong>大量行但少量列</strong>，<strong>结果集较小</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>数据<strong>批量写入</strong>，<strong>不更新或少更新</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>无需事务</strong>，数据<strong>一致性要求低</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>灵活多变，不适合预先建模</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 这五条解释了 ClickHouse 为什么「不支持事务、不支持高并发」
+<strong>不是缺陷，是场景选择。</strong></p>
+</blockquote>
+<h3 id="2-3-zai-mrs-zhongdeweizhi-p29">2.3 在 MRS 中的位置（P29）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层</th>
+<th>组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>融合处理 · 数据接入</strong></td>
+<td>Kafka、Flume、Sqoop</td>
+</tr>
+<tr>
+<td>融合处理 · 离线分析</td>
+<td>Hive、Spark、Tez、MR</td>
+</tr>
+<tr>
+<td>融合处理 · <strong>交互式分析</strong></td>
+<td><strong>ClickHouse</strong>、HetuEngine（Presto）</td>
+</tr>
+<tr>
+<td>融合处理 · KV 存储</td>
+<td>HBase、<strong>Kudu</strong></td>
+</tr>
+<tr>
+<td>融合处理 · 实时计算</td>
+<td><strong>Flink</strong>、SparkStreaming</td>
+</tr>
+<tr>
+<td><strong>Scheduler 调度</strong></td>
+<td>YARN ｜ Superior</td>
+</tr>
+<tr>
+<td><strong>数据管理</strong></td>
+<td>元数据 <strong>DLC（Data Lake Catalog）</strong>；安全 <strong>Ranger</strong></td>
+</tr>
+<tr>
+<td><strong>数据存储</strong></td>
+<td>Hudi｜CarbonData｜ORC｜Parquet ｜ HDFS｜OBS</td>
+</tr>
+<tr>
+<td><strong>多元算力</strong></td>
+<td>物理机/虚拟机；<strong>x86（Intel、AMD）/ ARM（鲲鹏）</strong></td>
+</tr>
+<tr>
+<td><strong>Manager 八项</strong></td>
+<td>自动化部署、大集群管理、租户管理、精细化监控、集中告警、日志在线检索、容灾备份、滚动升级</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 一句话定位
+<strong>ClickHouse 在 MRS 里就是「交互式分析」这一格</strong>，与 Presto/HetuEngine 同类。</p>
+</blockquote>
+<h3 id="2-4-shishishucangfangan-p31">2.4 实时数仓方案（P31）★</h3>
+<pre class="code"><code>① 应用层：埋点系统 | 用户行为分析平台 | BI
+② 服务层：SCF 服务(RPC) | Client 工具
+③ 存储层：Nginx ─┬─ replica01 [shard1 | shard2 | …] ─┐
+                  └─ replica02 [shard1 | shard2 | …] ─┴─ Distributed（绿色横条）
+                  ZooKeeper 做副本协调
+④ 接入层：Taskplus（应用数据）| Spark（多维明细宽表）| Flink（实时明细宽表）
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>关键点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distributed 表</strong></td>
+<td>逻辑表，<strong>不存数据</strong>，负责分发查询到各 shard</td>
+</tr>
+<tr>
+<td><strong>Nginx</strong></td>
+<td>写入口（负载均衡）</td>
+</tr>
+<tr>
+<td><strong>ZooKeeper</strong></td>
+<td>副本同步协调</td>
+</tr>
+<tr>
+<td><strong>两副本</strong></td>
+<td>写入一边，同步另一边</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-5-kaiyuanjiagouyu-ha-p32-p33">2.5 开源架构与 HA（P32–P33）★★</h3>
+<p><strong>开源架构</strong>：多个节点组成集群，<strong>没有中心节点</strong>，是<strong>静态资源池</strong>的概念；要用集群模式，需<strong>预先在各节点配置文件中定义 cluster 信息</strong>。</p>
+<p><strong>MRS 高可用部署（★ 关键理解）</strong>：</p>
+<blockquote>
+<p>集群发放后，<strong>每个 ClickHouse 实例节点对应一个 replica，两个副本组成一个 shard 逻辑分片</strong>。创建 <strong>ReplicatedMergeTree</strong> 引擎表时指定分片，<strong>相同分片内的两个副本自动同步</strong>。</p>
+</blockquote>
+<pre class="code"><code>              ┌──── ELB ────┐
+Write ───────▶│  （负载均衡） │──────────▶ Read
+  Local Table └──────┬──────┘  Distributed Table
+                     │
+        ┌────────────┼────────────┐
+     shard1       shard2       shard3
+   （节点+节点）（节点+节点）（节点+节点）
+      每 shard = 2 个 replica
+</code></pre><blockquote>
+<p><strong>重要</strong> 三个概念的关系（★ 必考）
+<strong>Replica（副本）= 一个实例节点</strong>
+<strong>Shard（分片）= 两个 replica 组成</strong>
+<strong>Partition（分区）= 表内按表达式切的数据块</strong>
+<strong>Shard 是「横向分片」，Partition 是「纵向切分」</strong></p>
+</blockquote>
+<h3 id="2-6-biaoyinqingsidalei-p35">2.6 表引擎四大类（P35）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类别</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MergeTree</strong></td>
+<td><strong>最通用、功能最强大</strong>，适用高负载任务；支持数据复制（<strong>Replicated*</strong> 前缀）</td>
+</tr>
+<tr>
+<td><strong>日志</strong></td>
+<td>最小功能的轻量引擎；适合**快速写许多小表（最多约 100 万行）**后整体读取</td>
+</tr>
+<tr>
+<td><strong>集成引擎</strong></td>
+<td>与其他系统集成：<strong>Kafka 引擎、MySQL 引擎、ODBC 引擎、HDFS 引擎</strong>等</td>
+</tr>
+<tr>
+<td><strong>其他特定功能</strong></td>
+<td><strong>分布式引擎（Distributed）、内存引擎、关联表引擎、URL 引擎、文件引擎</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> MergeTree 的地位
+<strong>相当于 InnoDB 之于 MySQL</strong>——默认答案就是它。</p>
+</blockquote>
+<h3 id="2-7-mergetree-desidatezheng-p36">2.7 MergeTree 的四大特征（P36）★★</h3>
+<ol>
+<li>基于<strong>分区键（partitioning key）<strong>的数据</strong>分区分块存储</strong></li>
+<li><strong>数据索引排序</strong>（基于 <strong>primary key</strong> 和 <strong>order by</strong>）</li>
+<li><strong>支持数据复制</strong>（带 <strong>Replicated</strong> 前缀的引擎）</li>
+<li><strong>支持数据抽样（SAMPLE）</strong></li>
+</ol>
+<p><strong>写入时的物理结构</strong>：</p>
+<pre class="code"><code>按分区键 → 不同文件夹
+  └─ 文件夹内：每列一个独立文件 + 数据的序列化索引排序记录文件
+</code></pre><blockquote>
+<p>效果：读取时<strong>减少检索的数据量</strong>，极大提高查询效率。</p>
+</blockquote>
+<h3 id="2-8-replacingmergetree-p37">2.8 ReplacingMergeTree（P37）★★</h3>
+<blockquote>
+<p>MergeTree 的变种，<strong>具备去重功能</strong>。MergeTree 虽可设主键，但 <strong>primary key 没有唯一约束</strong>，此时用 ReplacingMergeTree。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>去重时机</strong></td>
+<td><strong>只在合并（merge）过程中</strong>出现 → 查询时<strong>可能有些数据仍未被处理</strong></td>
+</tr>
+<tr>
+<td><strong>去重范围</strong></td>
+<td><strong>只在一个分区内部</strong>，<strong>不能跨分区去重</strong></td>
+</tr>
+<tr>
+<td><strong>去重对象</strong></td>
+<td>参数填<strong>版本字段</strong>时，保留<strong>版本值最大</strong>的；<strong>不填则按插入顺序保留最后一条</strong></td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code class="language-sql"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">ReplacingMergeTreeTable</span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="n">Uint32</span><span class="p">,</span>
+<span class="w">  </span><span class="n">name</span><span class="w"> </span><span class="n">String</span><span class="p">,</span>
+<span class="w">  </span><span class="n">create_time</span><span class="w"> </span><span class="n">Datetime</span>
+<span class="p">)</span><span class="w"> </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReplacingMergeTree</span><span class="p">(</span><span class="n">create_time</span><span class="p">)</span>
+<span class="w">  </span><span class="n">partition</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">toYYYYMMDD</span><span class="p">(</span><span class="n">create_time</span><span class="p">)</span>
+<span class="w">  </span><span class="k">primary</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">  </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+</code></pre><blockquote>
+<p><strong>重要</strong> 三个「只」
+<strong>只在 merge 时去重、只在本分区内去重、只保留版本最大的那条。</strong></p>
+</blockquote>
+<h3 id="2-9-cunchucengtexing-lieshiyuyouxu-p39-p40">2.9 存储层特性：列式与有序（P39–P40）★★</h3>
+<p><strong>① 列式存储</strong></p>
+<pre class="code"><code>行存：1 845 2 3 1 | 2 851 5 2 2 | 3 872 4 4 1 …   （横向切片）
+列存：1 2 3 4 … | 845 851 872 878 … | 2 5 4 1 …  （纵向切片）
+</code></pre><p><strong>② 数据有序存储（sort by）</strong></p>
+<blockquote>
+<p>建表时指定 <code>sort by</code>，保证<strong>相同 sort key 的数据在磁盘上连续有序</strong>。
+效果：等值/范围查询命中的数据<strong>紧密存储在一个或若干连续 Block</strong>，而非分散在任意多个 Block → <strong>大幅减少需要 IO 的 Block 数量</strong>；连续 IO 还能<strong>充分利用 page cache 预取</strong>，<strong>减少 page fault</strong>。</p>
+</blockquote>
+<h3 id="2-10-zhujiansuoyin-p41">2.10 主键索引（P41）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>索引粒度</strong></td>
+<td>每列按 <strong>Index granularity</strong> 划分，<strong>默认 8192 行</strong></td>
+</tr>
+<tr>
+<td><strong>mark 行</strong></td>
+<td>每个粒度块的<strong>第一行</strong>称为 <strong>mark 行</strong></td>
+</tr>
+<tr>
+<td><strong>索引内容</strong></td>
+<td>存储该 mark 行对应的 <strong>primary key 值</strong></td>
+</tr>
+<tr>
+<td><strong>加速方式</strong></td>
+<td>对主键索引<strong>二分查找</strong> → 直接定位 Index granularity → <strong>避免全表扫描</strong></td>
+</tr>
+<tr>
+<td><strong>关键区别</strong></td>
+<td><strong>不同于 MySQL：不用于去重</strong>，primary key 相同的行<strong>可同时存在</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 数字 + 一句判断
+<strong>8192 行 = 一个索引粒度</strong>；<strong>ClickHouse 主键不去重</strong>（要不去重 → ReplacingMergeTree）。</p>
+</blockquote>
+<h3 id="2-11-partition-yu-shard-deguanxi-p42">2.11 Partition 与 Shard 的关系（P42）★★</h3>
+<pre class="code"><code>ClickHouse ──┬─▶ Partition1 ─┐
+             ├─▶ Partition2 ─┼─┬─▶ Shard1 ──▶ Replica1
+             └─▶ Partition3 ─┘ └─▶ Shard2 ──▶ Replica2
+</code></pre><blockquote>
+<p><strong>重要</strong> 两级切分
+<strong>Partition 是「一张表内部按表达式切」（纵向/逻辑）</strong>
+<strong>Shard 是「数据分布到不同节点」（横向/物理）</strong>
+两者是<strong>交叉映射</strong>关系，不是同一层概念。</p>
+</blockquote>
+<h3 id="2-12-sizhongfenpiancelve-p43">2.12 四种分片策略（P43）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>策略</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>random 随机分片</strong></td>
+<td>写入数据<strong>随机</strong>分发到集群某节点</td>
+</tr>
+<tr>
+<td><strong>constant 固定分片</strong></td>
+<td>写入<strong>固定一个节点</strong></td>
+</tr>
+<tr>
+<td><strong>column value 分片</strong></td>
+<td>按<strong>某一列的值</strong>做 hash 分片</td>
+</tr>
+<tr>
+<td><strong>自定义表达式分片</strong></td>
+<td>指定<strong>任意合法表达式</strong>，按计算结果 hash 分片</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-13-fenqu-partition-delianggeyongtu-p44">2.13 分区（Partition）的两个用途（P44）★★</h3>
+<blockquote>
+<p>支持 <code>PARTITION BY</code>，可指定任意合法表达式：<code>toYYYYMM()</code> 按月、<code>toMonday()</code> 按周、Enum 列<strong>每种取值一个分区</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分区裁剪（partition pruning）</strong></td>
+<td>只查询必要数据；灵活分区可<strong>贴合 SQL Pattern</strong></td>
+</tr>
+<tr>
+<td><strong>TTL 管理</strong></td>
+<td><strong>淘汰过期的分区数据</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="2-14-ttl-sanzhonglidu-p45">2.14 TTL 三种粒度（P45）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>粒度</th>
+<th>过期后的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>列级别 TTL</strong></td>
+<td>部分数据过期 → 替换成<strong>默认值</strong>；<strong>全列过期 → 删除该列</strong></td>
+</tr>
+<tr>
+<td><strong>行级别 TTL</strong></td>
+<td>该行过期 → <strong>直接删除该行</strong></td>
+</tr>
+<tr>
+<td><strong>分区级别 TTL</strong></td>
+<td>该分区过期 → <strong>直接删除该分区</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="2-15-youxianzhichi-delete-update-p46">2.15 有限支持 delete / update（P46）★★</h3>
+<blockquote>
+<p>OLAP 场景中删除/更新不是核心需求，ClickHouse <strong>没有直接支持 delete/update</strong>，而是<strong>变相支持 mutation</strong>：</p>
+</blockquote>
+<pre class="code"><code class="language-sql"><span class="k">alter</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="o">&lt;</span><span class="n">tablename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">delete</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">filter_expr</span><span class="p">;</span>
+<span class="k">alter</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="o">&lt;</span><span class="n">tablename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">update</span><span class="w"> </span><span class="n">col</span><span class="o">=</span><span class="n">val</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">filter_expr</span><span class="p">;</span>
+</code></pre><blockquote>
+<p><strong>注意：删除、更新是异步操作，需要后台 compaction 之后才能生效。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>注意</strong> 两个坑
+① 用 <strong><code>ALTER TABLE ... DELETE/UPDATE</code>（mutation）</strong>，不是标准 DML
+② <strong>异步生效</strong>，不是立刻可见</p>
+</blockquote>
+<h3 id="2-16-zhubeitongbudelianggetese-p47">2.16 主备同步的两个特色（P47）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特色</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>副本都是 active</strong></td>
+<td>默认配置下，<strong>任何副本都处于 active 模式，都可以对外提供查询服务</strong></td>
+</tr>
+<tr>
+<td><strong>副本数可任意</strong></td>
+<td>副本数量<strong>可从 0 个到任意多个</strong>，用于<strong>解决单个 shard 的查询热点</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>附加价值：主备架构下<strong>支持无缝升级</strong>等运维操作。</p>
+</blockquote>
+<h3 id="2-17-jisuanceng-duohebingxingyufenbushi-p48-p49">2.17 计算层：多核并行与分布式（P48–P49）★★</h3>
+<p><strong>单机并行</strong></p>
+<pre class="code"><code>数据 → Partition → Index granularity → 多个 CPU 核心分别处理
+</code></pre><blockquote>
+<p><strong>单条 Query 就能利用整机所有 CPU</strong>，极大降低查询延时。</p>
+</blockquote>
+<p><strong>分布式</strong></p>
+<blockquote>
+<p>自动把查询<strong>拆解为多个 task 下发到集群</strong>，多机并行处理，最后<strong>汇聚结果</strong>；具备<strong>可线性拓展</strong>能力。</p>
+</blockquote>
+<p><strong>多副本下的四种查询下发策略（★ 顺序题）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>策略</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>随机下发</strong></td>
+<td>多个副本中<strong>随机选一个</strong></td>
+</tr>
+<tr>
+<td><strong>最近 hostname 原则</strong></td>
+<td>选与当前机器<strong>最相近</strong>的节点，降低网络延时；且<strong>固定副本</strong>可<strong>充分利用系统缓存</strong></td>
+</tr>
+<tr>
+<td><strong>in order</strong></td>
+<td><strong>按特定顺序逐个尝试</strong>，前一个不可用则顺延下一个</td>
+</tr>
+<tr>
+<td><strong>first or random</strong></td>
+<td>解决 in order 的<strong>负载不均衡</strong>（第一个不可用时所有压力压到第二个）；第一个不可用则<strong>随机选其他副本</strong>；跨 region 时可把<strong>本 region 副本设为第一个</strong>以降延时</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-18-xianglianghuazhixingyu-simd-p50">2.18 向量化执行与 SIMD（P50）★★</h3>
+<blockquote>
+<p>对内存中的列式数据，<strong>一个批处理调用一次 SIMD 指令</strong>（单指令操作多条数据）。</p>
+</blockquote>
+<p><strong>收益</strong>：<strong>减少函数调用次数</strong>、<strong>降低 cache miss</strong>、<strong>发挥 SIMD 并行能力</strong> → <strong>大幅缩短计算耗时</strong>，通常带来<strong>数倍性能提升</strong>。</p>
+<h3 id="2-19-sizhong-join-p51-p54">2.19 四种 JOIN（P51–P54）★★</h3>
+<p><strong>① 单机 JOIN</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>算法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HASH JOIN（默认）</strong></td>
+<td>从 <strong>right_table 读全量</strong>在内存构建 <strong>HASH MAP</strong>；再<strong>分批读 left_table</strong>，按 JOIN KEY 查哈希表，命中即输出</td>
+</tr>
+<tr>
+<td><strong>MERGE JOIN（可选）</strong></td>
+<td>数据<strong>会溢出到磁盘</strong>，性能较差，<strong>较少使用</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>② 普通分布式 JOIN</strong></p>
+<pre class="code"><code>① 客户端 S（含 JOIN）→ initiator（Node-0）
+② Node-0 把 S&#39; 分发到各节点（自环 + 下游）
+③ 各节点执行 S&#39;&#39;：SELECT b_i, b_t FROM b_local
+④ 各节点执行 S&#39;&#39;&#39;：本地 JOIN（a 与 b 均已分发到本地）
+</code></pre><blockquote>
+<p>特点：<strong>右表数据要分发到所有节点</strong>，开销随节点数增长。</p>
+</blockquote>
+<p><strong>③ GLOBAL JOIN</strong></p>
+<pre class="code"><code>① 客户端 S（GLOBAL JOIN）→ initiator
+② Node-0 执行 S&#39;：SELECT b_i, b_t FROM b_local（先只在 initiator 取右表）
+③ 把右表结果作为「子查询」随 S&#39;&#39; 下发：
+   各节点执行 SELECT a_i, a_s, b_t FROM a_all JOIN subquery b_ ON a_i=b_i
+</code></pre><blockquote>
+<p>特点：<strong>右表只取一次并随查询下发</strong>，避免每个节点各取一遍。</p>
+</blockquote>
+<p><strong>④ COLOCATE JOIN</strong></p>
+<pre class="code"><code>① 客户端 S（普通 JOIN，但两表已同分布）→ initiator
+② Node-0 执行 S&#39;：SELECT ... FROM a_local JOIN b_local
+③ 数据已在本地，无需跨节点搬移
+</code></pre><blockquote>
+<p>前提：两表<strong>分区/分片方式一致（colocate）</strong>，join key 与分区键对齐。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>JOIN 类型</th>
+<th>右表如何获得</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单机</strong></td>
+<td>本地读全量到内存</td>
+<td>单机/小表</td>
+</tr>
+<tr>
+<td><strong>普通分布式</strong></td>
+<td><strong>每节点各取一次右表</strong></td>
+<td>通用但开销大</td>
+</tr>
+<tr>
+<td><strong>GLOBAL</strong></td>
+<td><strong>initiator 取一次，随查询下发</strong></td>
+<td>大表 JOIN 小表</td>
+</tr>
+<tr>
+<td><strong>COLOCATE</strong></td>
+<td><strong>本地已有</strong></td>
+<td>两表同分布（最快）</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-20-chaxunyouhuasizhao-p55-p56">2.20 查询优化四招（P55–P56）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优化</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PREWHERE 替代 WHERE</strong></td>
+<td><strong>只支持 MergeTree 族</strong>；当<strong>查询列明显多于筛选列</strong>时，可显著提升性能</td>
+</tr>
+<tr>
+<td><strong>数据采样 SAMPLE</strong></td>
+<td><strong>只在 MergeTree 表有效</strong>；建表时需<strong>制定采样策略</strong>；可按<strong>百分比或条数</strong>采样</td>
+</tr>
+<tr>
+<td><strong>避免构建虚拟列</strong></td>
+<td>不在结果集上算虚拟列（如 <code>Income/Age</code>），非常耗资源；<strong>前端处理或在表中构造实际字段</strong></td>
+</tr>
+<tr>
+<td><strong>uniqCombined 替代 distinct</strong></td>
+<td>底层类似 <strong>HyperLogLog</strong>；可接受 <strong>约 2% 误差</strong>时用；<code>count(distinct)</code> 走 <strong>uniqExact 精准去重</strong></td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code class="language-sql"><span class="c1">-- PREWHERE</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TestTable</span><span class="w"> </span><span class="n">PREWHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="c1">-- SAMPLE 10%</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">company</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TestTable</span><span class="w"> </span><span class="n">SAMPLE</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">company</span><span class="p">;</span>
+<span class="c1">-- uniqCombined</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">uniqCombined</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TestTable</span><span class="p">;</span>
+</code></pre><blockquote>
+<p><strong>注</strong> 原文错字
+P55「当查询列明显<strong>对于</strong>筛选列时」→ 应为「明显<strong>多于</strong>筛选列」。</p>
+</blockquote>
+<h3 id="2-21-youquedian-p57">2.21 优缺点（P57）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据<strong>按列存储</strong>，非常适合<strong>聚合计算</strong></td>
+<td><strong>不支持事务</strong></td>
+</tr>
+<tr>
+<td><strong>数据压缩空间大</strong>，减少 IO 传输（但<strong>解压需要消耗 CPU</strong>）</td>
+<td><strong>不支持高并发</strong>，官方建议 <strong>QPS 约 100</strong></td>
+</tr>
+<tr>
+<td><strong>写入速度非常快</strong>，建议<strong>写本地表</strong></td>
+<td>并行机制导致<strong>默认单查询使用服务器一半核数</strong>，高并发场景更吃紧</td>
+</tr>
+<tr>
+<td>—</td>
+<td>建议 <strong>1000 条以上批量写入</strong>；<strong>不建议单条记录修改和删除</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="san-kudu-zhezhongdecunchuyinqing-p60-p75">三、Kudu：折中的存储引擎（P60–P75）</h2>
+<h3 id="3-1-danshengqiandeliangzhongcunchufangshi-p59">3.1 诞生前的两种存储方式（P59）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>引擎</th>
+<th>优势</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>静态数据</strong></td>
+<td><strong>HDFS</strong></td>
+<td><strong>高吞吐</strong>离线大数据分析</td>
+<td><strong>数据无法随机读写</strong></td>
+</tr>
+<tr>
+<td><strong>动态数据</strong></td>
+<td><strong>HBase、Cassandra</strong></td>
+<td><strong>随机读写</strong></td>
+<td><strong>批量读取吞吐远不如 HDFS</strong>，不适合批量分析</td>
+</tr>
+</tbody>
+</table></div><p><strong>当时的混合架构</strong>：</p>
+<pre class="code"><code>插入/更新 ──▶ HBase ──▶ Parquet File ──▶ Impala on HDFS（历史数据/较新分区/新分区）──▶ 查询结果
+                        （T+1 或 T+H 定时导出）
+</code></pre><h3 id="3-2-qianqijiagoudesangequedian-p60">3.2 前期架构的三个缺点（P60）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缺点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>架构复杂</strong></td>
+<td>数据在 HBase、消息队列、HDFS 间流转，<strong>环节多、运维成本高</strong>；每环节都要<strong>高可用 + 多副本</strong>，<strong>存储浪费</strong>；<strong>安全策略、监控</strong>都成挑战</td>
+</tr>
+<tr>
+<td><strong>时效性低</strong></td>
+<td>从 HBase 导出静态文件是<strong>周期性</strong>的</td>
+</tr>
+<tr>
+<td><strong>难以应对后续更新</strong></td>
+<td><strong>迟到数据</strong>如果已经导出到 HDFS，新变更<strong>难以处理</strong>；重写一遍<strong>代价很高</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="3-3-kudu-dedingwei-p61">3.3 Kudu 的定位（P61）★★</h3>
+<blockquote>
+<p>Kudu 是<strong>既支持随机读写、又支持 OLAP 分析</strong>的大数据存储引擎；是一个「<strong>折中</strong>」产品，在 <strong>HDFS 和 HBase 中平衡了随机读写和批量分析的性能</strong>。</p>
+</blockquote>
+<pre class="code"><code>           Analytics (Fast Scans) ↑
+   HDFS with Parquet ┤ ●（分析快，随机访问慢）
+                    │
+                  KUDU ●（两者折中）
+                    │
+     APACHE HBASE ──┴──────────────▶ Online (Fast Random Access)
+                 ●（随机快，分析慢）
+</code></pre><h3 id="3-4-yizhixingmoxing-p62">3.4 一致性模型（P62）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>隔离机制</strong></td>
+<td>通过 <strong>MVCC（多版本并发控制）</strong> 实现内部事务隔离</td>
+</tr>
+<tr>
+<td><strong>默认模型</strong></td>
+<td><strong>Snapshot Consistency</strong>——客户端可一致访问<strong>某个时间点的快照</strong></td>
+</tr>
+<tr>
+<td><strong>更高外部一致性两方案</strong></td>
+<td>① <strong>各 Client 之间传播带时间戳的 token</strong><br>② <strong>类似 Google Spanner 的 commit-wait 机制</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="3-5-jibenjiagou-p64">3.5 基本架构（P64）★</h3>
+<pre class="code"><code>           Master tablet       Tablet 1      Tablet 2    …   Tablet n
+Server A  [Master LEADER]   [Tablet1 LEADER]              [Tablet n FOLLOWER]
+Server B  [Master FOLLOW]   [Tablet1 FOLLOW] [Tablet2 FOLLOW]
+Server C  [Master FOLLOW]   [Tablet1 FOLLOW] [Tablet2 FOLLOW] [Tablet n LEADER]
+Server D                    [Tablet2 LEADER]              [Tablet n FOLLOW]
+               黄色 = LEADER    灰色 = FOLLOWER
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>角色</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Master Server</strong></td>
+<td>管理元数据、协调；<strong>Master tablet 也有 leader/follower</strong></td>
+</tr>
+<tr>
+<td><strong>Tablet Server</strong></td>
+<td>承载 Tablet；<strong>每个 Tablet 有 leader + 多个 follower</strong></td>
+</tr>
+<tr>
+<td>高可用</td>
+<td><strong>Raft 协议</strong>保证数据高可靠</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-6-sanzhongfenqucelve-p65-p67">3.6 三种分区策略（P65–P67）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>策略</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Range Partitioning</strong></td>
+<td>批量读时<strong>大部分读变成同一 Tablet 内的顺序读 → 提升读吞吐</strong>；<strong>方便分区扩展</strong></td>
+<td><strong>同一范围写入都落单个 Tablet</strong>，<strong>写压力大、速度慢</strong></td>
+</tr>
+<tr>
+<td><strong>Hash Partitioning</strong></td>
+<td>写入<strong>均匀分散</strong>到各 Tablet，<strong>写速度快</strong></td>
+<td>顺序读<strong>需读取各 Tablet 再组合</strong>，<strong>吞吐低</strong>；<strong>无法应对分区扩展</strong></td>
+</tr>
+<tr>
+<td><strong>组合分区</strong></td>
+<td>取长补短：<strong>一个 Range 规则 + 多个 Hash 规则</strong></td>
+<td>结构更复杂</td>
+</tr>
+</tbody>
+</table></div><p><strong>Range 示例</strong></p>
+<ul>
+<li>Bounds=default，Splits=2015/2016 → Tablet1（2015 前）、Tablet2（2015 年）、Tablet3（2015 后）</li>
+<li>Bounds=2014~2017，Splits=2015/2016 → Tablet1（2014）、Tablet2（2015）、Tablet3（2016）</li>
+</ul>
+<p><strong>Hash 示例</strong>：<code>HASH(host, metric)</code> → bucket 0/1/2/3 对应 Tablet 1~4</p>
+<p><strong>组合示例</strong>：<code>HASH(host, metric)</code> × <code>RANGE(time)</code> → <strong>4 × 3 = 12 个 Tablet</strong>（Tablet1~12）</p>
+<h3 id="3-7-cunchujiegou-p69">3.7 存储结构（P69）★★</h3>
+<pre class="code"><code>Table
+ └─ Tablet ─┬─ MetaData
+            └─ RowSet ─┬─ MemRowSet（内存）
+                       └─ DiskRowSet ─┬─ BloomFile
+                                      ├─ AdhocIndex
+                                      ├─ UndoFile
+                                      ├─ RedoFile
+                                      ├─ BaseData
+                                      └─ DeltaMem
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>层级</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Table</strong></td>
+<td>逻辑表</td>
+</tr>
+<tr>
+<td><strong>Tablet</strong></td>
+<td>分区后的物理单元</td>
+</tr>
+<tr>
+<td><strong>RowSet</strong></td>
+<td>一批行的集合；<strong>MemRowSet 在内存</strong>，<strong>DiskRowSet 落盘</strong></td>
+</tr>
+<tr>
+<td><strong>DiskRowSet 内部</strong></td>
+<td><strong>BloomFile</strong>（快判不存在）、<strong>AdhocIndex</strong>（索引）、<strong>UndoFile / RedoFile</strong>（变更回滚/重放）、<strong>BaseData</strong>（基础数据）、<strong>DeltaMem</strong>（增量）</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-8-xieguocheng-zhujiansanjiguolv-p70">3.8 写过程：主键三级过滤（P70）★★</h3>
+<blockquote>
+<p>Kudu 表<strong>有主键约束</strong>，写入前必须判断主键是否已存在。</p>
+</blockquote>
+<pre class="code"><code>写请求 → 按分区策略路由到对应 Tablet
+   └─ ① 用每个 RowSet 记录的「主键最大最小范围」过滤掉不可能命中的 RowSet
+      └─ ② 用 RowSet 中的「布隆过滤器」过滤掉确定不存在的 RowSet
+         └─ ③ 用 RowSet 中的「B-树索引」精确定位主键是否存在
+              ├─ 存在 → 报错：主键重复
+              └─ 不存在 → 写 MemRowSet
+</code></pre><blockquote>
+<p><strong>重要</strong> 三级过滤的顺序必背
+<strong>主键范围 → 布隆过滤器 → B- 树索引</strong>（由粗到精，逐层减少 IO）</p>
+</blockquote>
+<h3 id="3-9-gengxinguocheng-p71">3.9 更新过程（P71）★</h3>
+<pre class="code"><code>更新请求 → 按主键路由到 Tablet → 判断是否存在
+   ├─ 否 → 报错
+   └─ 是 → 根据索引定位具体 row_offset → 把变更写到 delta store
+</code></pre><blockquote>
+<p><strong>更新核心：定位待更新数据的位置，把变更写到对应的 delta store</strong>（不直接改写 BaseData）。</p>
+</blockquote>
+<h3 id="3-10-duguocheng-p72">3.10 读过程（P72）★★</h3>
+<pre class="code"><code>读请求 → 按主键范围定位目标 Tablet
+   → 读 RowSet：
+      ① 按主键过滤 scan 范围
+      ② 加载范围内的 base data
+      ③ 找到对应 delta stores，应用所有变更
+      ④ 合并 MemRowSet 内容
+   → 返回 Client
+</code></pre><blockquote>
+<p><strong>提示</strong> 读的公式
+<strong>base data + 应用 delta + 合并 MemRowSet = 最新结果</strong></p>
+</blockquote>
+<h3 id="3-11-yanchiwuhua-p73">3.11 延迟物化（P73）★★</h3>
+<blockquote>
+<p>当查询带<strong>列过滤条件</strong>时，Kudu 用**延迟物化（Lazy Materialization）**提升性能。</p>
+</blockquote>
+<pre class="code"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tb</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sex</span><span class="o">=</span><span class="s1">&#39;男&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">age</span><span class="o">&gt;</span><span class="mi">20</span><span class="p">;</span>
+</code></pre><pre class="code"><code>① 扫描 sex 列 → 过滤出 [1, 3]
+② 扫描 age 列 → 过滤出 [3, 4]
+③ 两个结果相交 → 只有 id=3
+④ 只物理读取 id=3 这一行的所有列 → 减少 IO
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>age</th>
+<th>sex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>张三</td>
+<td>10</td>
+<td>男</td>
+</tr>
+<tr>
+<td>2</td>
+<td>李四</td>
+<td>20</td>
+<td>女</td>
+</tr>
+<tr>
+<td>3</td>
+<td>王五</td>
+<td>30</td>
+<td>男</td>
+</tr>
+<tr>
+<td>4</td>
+<td>赵六</td>
+<td>40</td>
+<td>女</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注</strong> 原文错字
+P73 SQL 写成 <code>ADN</code>（应为 AND）；P72「合并 <strong>Men</strong>RowSet」（应为 MemRowSet）。</p>
+</blockquote>
+<h3 id="3-12-youquedian-p74">3.12 优缺点（P74）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C++ 开发</strong>，高效处理类 OLAP 负载</td>
+<td><strong>读数据通常依赖主键</strong>，否则<strong>扫描非主键列导致高 CPU 消耗</strong></td>
+</tr>
+<tr>
+<td>与 <strong>MapReduce、Spark 及 Hadoop 生态</strong>友好集成</td>
+<td><strong>大量写是牺牲写性能换读性能</strong>，<strong>批量更新时会有大量读</strong></td>
+</tr>
+<tr>
+<td>可与 <strong>Cloudera Impala</strong> 集成</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>灵活的一致性模型</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>顺序写与随机写并存</strong>场景仍有良好性能</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>高可用</strong>，<strong>Raft 协议</strong>保证高可靠存储</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="si-impala-mpp-chaxunyinqing-p77-p89">四、Impala：MPP 查询引擎（P77–P89）</h2>
+<h3 id="4-1-jianjie-p76">4.1 简介（P76）★★</h3>
+<blockquote>
+<p><strong>Cloudera</strong> 推出，提供对 <strong>HDFS、HBase</strong> 数据的<strong>高性能、低延迟交互式 SQL 查询</strong>能力。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础</td>
+<td><strong>基于 Hive</strong>，使用<strong>内存计算</strong></td>
+</tr>
+<tr>
+<td>特点</td>
+<td>兼顾数据仓库，具有<strong>实时、批处理、多并发</strong>优点</td>
+</tr>
+<tr>
+<td>地位</td>
+<td><strong>CDH 平台首选 PB 级大数据实时查询分析引擎</strong></td>
+</tr>
+<tr>
+<td><strong>关键性质</strong></td>
+<td><strong>不存储数据，只是分析</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="4-2-mpp-jiagou-p77">4.2 MPP 架构（P77）★★</h3>
+<blockquote>
+<p><strong>MPP（Massively Parallel Processing，大规模并行处理）</strong>：集群中<strong>每个节点资源独立享有（独立磁盘和内存）</strong>，节点间<strong>通过网络互相连接、协同计算</strong>，作为整体提供数据服务。</p>
+</blockquote>
+<p><strong>为何诞生</strong>：Hive 与 MR 适合离线批处理，但<strong>对快速响应的交互式查询无能为力</strong>；Cloudera 依据 <strong>Google Dremel</strong> 开发 Impala，<strong>抛弃 MapReduce、改用类 MPP 数据库技术</strong>。</p>
+<h3 id="4-3-zaidashujuyingyongzhongdedingwei-p78">4.3 在大数据应用中的定位（P78）★</h3>
+<pre class="code"><code>数据源：结构化 | 非结构化 | 离线数据 | 实时数据
+   ▼
+数据交换：NAS | 自定义程序 | ETL 工具
+   ▼
+数据仓库（工具）：Hive（蓝） | Impala（红）  ← 同一层，可并存
+   ▼
+计算：离线计算 | 实时计算
+   ▼
+数据仓库（存储）：HDFS | HBase | Kudu
+   ▼
+下游：离线查询 | 联机分析 | 数据挖掘 | 数据集市
+</code></pre><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>Impala 与 Hive 并列在「查询引擎」层，共享底层 HDFS/HBase/Kudu 存储。</strong></p>
+</blockquote>
+<h3 id="4-4-sidazujianjiagou-p80">4.4 四大组件架构（P80）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Catalog</strong></td>
+<td>把 <strong>Impala 表的 metadata 信息分发到各个 Impalad</strong></td>
+</tr>
+<tr>
+<td><strong>Statestore</strong></td>
+<td>① 收集集群中各 <strong>Impalad 的资源信息、节点健康状况</strong>，同步节点信息<br>② 负责 <strong>query 的协调调度</strong></td>
+</tr>
+<tr>
+<td><strong>Impalad</strong>（内含 <strong>Query Planner / Query Coordinator / Query Executor</strong>）</td>
+<td>① <strong>协调客户端提交的查询执行</strong><br>② <strong>与 HDFS 的 DataNode 运行在同一节点</strong>（数据本地性）<br>③ 给其他 Impalad <strong>分配任务</strong>，并<strong>汇总</strong>其结果<br>④ 也<strong>执行</strong>其他 Impalad 分配的任务，主要操作<strong>本地 HDFS 和 HBase</strong> 的部分数据</td>
+</tr>
+<tr>
+<td><strong>Hive Metastore + HDFS</strong></td>
+<td>存储<strong>元数据</strong>与<strong>数据地址</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="4-5-yunxingyuanlibabu-p81">4.5 运行原理八步（P81）★★</h3>
+<pre class="code"><code>SQL APP / ODBC
+ ① 发送 SQL → Impalad（协调节点：Query Planner / Coordinator / Executor）
+ ② 解析后交给协调器（Coordinator）
+ ③ 向 Hive Metastore 与 HDFS NameNode 获取元数据与数据地址
+ ④ 分配任务给其他 Impalad
+ ⑤ 各 Impalad 访问本地数据（HDFS DataNode / HBase）
+ ⑥ Impalad 之间交换信息
+ ⑦ 各 Impalad 返回数据给协调节点
+ ⑧ 返回查询结果集给客户端
+（顶部：Statestore / Catalog 注册订阅）
+</code></pre><blockquote>
+<p><strong>重要</strong> 三个「谁」
+<strong>谁解析规划 → Query Planner｜谁协调汇总 → Query Coordinator｜谁干活 → Query Executor（各 Impalad）</strong></p>
+</blockquote>
+<h3 id="4-6-danjizhixingjihua-p82">4.6 单机执行计划（P82）★</h3>
+<pre class="code"><code class="language-sql"><span class="k">select</span><span class="w"> </span><span class="n">t1</span><span class="p">.</span><span class="n">n1</span><span class="p">,</span><span class="w"> </span><span class="n">t2</span><span class="p">.</span><span class="n">n2</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="k">c</span>
+<span class="k">from</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">join</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">t1</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t2</span><span class="p">.</span><span class="n">id</span>
+<span class="k">join</span><span class="w"> </span><span class="n">t3</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">t1</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t3</span><span class="p">.</span><span class="n">id</span>
+<span class="k">where</span><span class="w"> </span><span class="n">t3</span><span class="p">.</span><span class="n">n3</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="s1">&#39;a&#39;</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="s1">&#39;f&#39;</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">t1</span><span class="p">.</span><span class="n">n1</span><span class="p">,</span><span class="w"> </span><span class="n">t2</span><span class="p">.</span><span class="n">n2</span>
+<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">desc</span>
+<span class="k">limit</span><span class="w"> </span><span class="mi">100</span>
+</code></pre><p><strong>执行计划树（自下而上）</strong>：</p>
+<pre class="code"><code>Sort/Top100
+     ▲
+Aggregation
+     ▲
+   Join ◀── SCAN:t3(id, n3) + Filter:n3
+     ▲
+   Join ◀── SCAN:t2(id, n2)
+     ▲
+SCAN:t1(id, n1)
+</code></pre><h3 id="4-7-fenbushibingxingzhixingjihua-p83">4.7 分布式并行执行计划（P83）★</h3>
+<pre class="code"><code>                    ┌─ Sort/Top100 │ Merge ─┐        （coordinator）
+                    └──────────▲───────────┘
+        ┌──────────────────────┴──────────────────────┐
+  ┌─ Sort/Top100 │ Merge-Aggr ─┐        ┌─ 同上 ─┐     （intermediate）
+  └──────────▲────────────────┘        └───▲────┘
+      ┌──────┴──────┐                ┌──────┴──────┐
+  ┌─ Pre-Aggr ─┐ ┌─ Pre-Aggr ─┐   ┌─ Pre-Aggr ─┐ …   （worker）
+  │ JOIN◀SCAN(T3)                    │
+  │ JOIN◀SCAN(T2)                    │
+  │ SCAN(T1)                         │
+  └──────────────┘                   └──────────────┘
+        ▲                                  ▲
+   HDFS(T1,T2)                       HDFS(T1,T2,T3)
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>层级</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>worker</strong></td>
+<td>扫描本地分片、<strong>Pre-Aggr 预聚合</strong>、局部 JOIN</td>
+</tr>
+<tr>
+<td><strong>intermediate</strong></td>
+<td><strong>Merge-Aggr 合并聚合</strong>、Sort/TopN 局部归并</td>
+</tr>
+<tr>
+<td><strong>coordinator</strong></td>
+<td><strong>最终 Merge</strong>，返回结果</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 三阶段聚合
+<strong>Pre-Aggr（局部）→ Merge-Aggr（中继）→ Merge（全局）</strong></p>
+</blockquote>
+<h3 id="4-8-impala-vs-hive-p85-p86">4.8 Impala vs Hive（P85–P86）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比项</th>
+<th><strong>Hive</strong></th>
+<th><strong>Impala</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>执行计划</strong></td>
+<td>依赖 <strong>MapReduce</strong>，一个查询编译成<strong>多轮 MR</strong>，有<strong>更多中间结果写盘</strong></td>
+<td>更像 <strong>MPP 数据库</strong>，执行计划是<strong>一棵完整的计划树</strong>，分发到各 Impalad；<strong>更好的并发性</strong>，<strong>避免不必要的中间 sort 与 shuffle</strong></td>
+</tr>
+<tr>
+<td><strong>数据流</strong></td>
+<td><strong>推（push）</strong>：每个节点算完<strong>主动推</strong>给后续节点；<strong>全部处理完才展示结果</strong></td>
+<td><strong>拉（pull）</strong>：后续节点用 <strong>getNext 主动要</strong>数据；<strong>流式返回</strong>，<strong>处理完 1 条即可立即展现</strong></td>
+</tr>
+<tr>
+<td><strong>内存使用</strong></td>
+<td>内存不够用<strong>外存</strong>，保证查询能跑完；每轮 MR 结束<strong>中间结果写 HDFS</strong></td>
+<td>内存不够时，<strong>开了溢写开关则溢写磁盘</strong>，否则 <strong>OOM</strong></td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td><strong>复杂批处理、数据转换</strong>，实时性要求不高、数据量大</td>
+<td><strong>实时数据分析</strong>；对 Hive 结果集做实时分析</td>
+</tr>
+<tr>
+<td><strong>启动过程</strong></td>
+<td>每个查询都有<strong>冷启动</strong>（申请/释放资源）</td>
+<td><strong>避免启动开销</strong>，守护进程<strong>集群启动后即就绪</strong></td>
+</tr>
+<tr>
+<td><strong>容错</strong></td>
+<td><strong>容错</strong>（通过 MR &amp; YARN）</td>
+<td><strong>没有容错</strong>；遇错<strong>重新执行一次查询</strong></td>
+</tr>
+<tr>
+<td><strong>查询速度</strong></td>
+<td>基准</td>
+<td><strong>比 Hive 快 3–90 倍</strong></td>
+</tr>
+<tr>
+<td><strong>扩展能力</strong></td>
+<td>可扩展到<strong>上千节点</strong></td>
+<td>MPP 架构，<strong>只能百节点级</strong>；<strong>并发约 20 时吞吐已满负荷</strong>，加节点也难提升；<strong>PB 级数据量最佳</strong></td>
+</tr>
+<tr>
+<td><strong>资源共享</strong></td>
+<td>资源可与 <strong>YARN</strong> 上其他组件<strong>共享</strong></td>
+<td><strong>不能通过 YARN 统一调度</strong>，<strong>无法实现 Impala/Spark/Hive 动态资源共享</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="4-9-impala-sql-dexianzhi-p87">4.9 Impala SQL 的限制（P87）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类别</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DML 导入</strong></td>
+<td><strong>不支持 <code>load data local inpath</code></strong>，只能从 <strong>HDFS</strong> 加载，且需<strong>给 impala 写权限</strong>；<strong>建议用 Hive 加载数据</strong></td>
+</tr>
+<tr>
+<td><strong>DML 导出</strong></td>
+<td><strong>不支持 <code>insert overwrite</code></strong></td>
+</tr>
+<tr>
+<td><strong>DQL 语法</strong></td>
+<td><strong>不支持 <code>CLUSTER BY</code>、<code>DISTRIBUTE BY</code>、<code>SORT BY</code></strong></td>
+</tr>
+<tr>
+<td><strong>表类型</strong></td>
+<td><strong>不支持分桶表</strong></td>
+</tr>
+<tr>
+<td><strong>函数</strong></td>
+<td><strong>不支持 <code>COLLECT_SET(col)</code> 和 <code>explode(col)</code></strong></td>
+</tr>
+<tr>
+<td><strong>支持项</strong></td>
+<td><strong>支持开窗函数</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 一句话
+<strong>Impala 能查不能「整」</strong>——写入/覆盖/分桶/复杂函数都受限，所以实践中<strong>用 Hive 写、用 Impala 查</strong>。</p>
+</blockquote>
+<h3 id="4-10-impala-youquedian-p88">4.10 Impala 优缺点（P88）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>基于内存运算</strong>，无需转 MR，<strong>不写中间结果到磁盘</strong>，省大量 IO</td>
+<td><strong>对内存依赖大</strong></td>
+</tr>
+<tr>
+<td>支持 <strong>Data Locality 的 I/O 调度</strong>，尽量数据与计算同机，<strong>减少网络开销</strong></td>
+<td><strong>分区超过 1 万，性能严重下降</strong></td>
+</tr>
+<tr>
+<td>可访问 <strong>Hive metastore</strong>，<strong>直接分析 Hive 数据</strong></td>
+<td><strong>只能读文本文件</strong>，不能直接读自定义二进制文件</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>HDFS 数据目录新增记录/文件时，表需刷新（refresh）</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="wu-sizujianhengxiangduizhao-zhuanzhihunxiao">五、四组件横向对照（专治混淆）</h2>
+<h3 id="5-1-dingweiyushijianduizhao">5.1 定位与实践对照</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th><strong>Flink</strong></th>
+<th><strong>ClickHouse</strong></th>
+<th><strong>Kudu</strong></th>
+<th><strong>Impala</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>类别</strong></td>
+<td>流计算引擎</td>
+<td>OLAP 列式 DB</td>
+<td>存储引擎</td>
+<td>MPP 查询引擎</td>
+</tr>
+<tr>
+<td><strong>是否存数据</strong></td>
+<td>否（有状态）</td>
+<td><strong>是</strong></td>
+<td><strong>是</strong></td>
+<td><strong>否</strong></td>
+</tr>
+<tr>
+<td><strong>主键约束</strong></td>
+<td>—</td>
+<td><strong>无（不去重）</strong></td>
+<td><strong>有（严格）</strong></td>
+<td>继承 Hive</td>
+</tr>
+<tr>
+<td><strong>事务/一致性</strong></td>
+<td><strong>exactly-once</strong>（checkpoint）</td>
+<td><strong>不支持事务</strong></td>
+<td><strong>MVCC + Snapshot</strong></td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>典型延迟</strong></td>
+<td>毫秒–秒</td>
+<td><strong>亚秒–秒（宽表聚合）</strong></td>
+<td>随机读写毫秒级</td>
+<td><strong>秒级交互查询</strong></td>
+</tr>
+<tr>
+<td><strong>写入特性</strong></td>
+<td>流式持续写</td>
+<td><strong>批量写最好（≥1000 条）</strong></td>
+<td><strong>随机写 + 顺序写并存</strong></td>
+<td>不写（用 Hive 写）</td>
+</tr>
+<tr>
+<td><strong>扩展方式</strong></td>
+<td>TaskManager 水平扩</td>
+<td><strong>Shard 分片（线性）</strong></td>
+<td>Tablet 分区 + Raft</td>
+<td>百节点级（有限）</td>
+</tr>
+<tr>
+<td><strong>高可用</strong></td>
+<td>Checkpoint + HA</td>
+<td><strong>副本（都 active）</strong></td>
+<td><strong>Raft</strong></td>
+<td>无容错（重试）</td>
+</tr>
+<tr>
+<td><strong>资源调度</strong></td>
+<td>YARN / Standalone</td>
+<td>静态资源池（ELB）</td>
+<td>自带</td>
+<td><strong>不走 YARN</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="5-2-sanzhong-olap-gongjuzenmexuan-zonghetimuban">5.2 三种 OLAP 工具怎么选（★ 综合题模板）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>需求</th>
+<th>选谁</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大宽表<strong>极速聚合</strong>、日志/埋点分析</td>
+<td><strong>ClickHouse</strong></td>
+<td>列存 + 有序 + 向量化 + 高压缩</td>
+</tr>
+<tr>
+<td>既要<strong>实时随机写</strong>又要<strong>批量分析</strong>（如实时明细 + 报表）</td>
+<td><strong>Kudu</strong></td>
+<td>HDFS 与 HBase 的折中，支持 upsert</td>
+</tr>
+<tr>
+<td>已有 <strong>Hive/HDFS 数据</strong>，要<strong>低延迟 SQL</strong></td>
+<td><strong>Impala</strong></td>
+<td>直接读 Hive metastore，MPP 无冷启动</td>
+</tr>
+<tr>
+<td>秒级<strong>去重后的最新值</strong>查询</td>
+<td><strong>Kudu</strong>（主键）或 ClickHouse <strong>ReplacingMergeTree</strong></td>
+<td>前者强约束，后者合并去重</td>
+</tr>
+<tr>
+<td>需要<strong>流式 ETW/窗口/水位线</strong></td>
+<td><strong>Flink</strong></td>
+<td>事件时间 + Watermark + Checkpoint</td>
+</tr>
+<tr>
+<td>需要<strong>流批一体 SQL</strong></td>
+<td><strong>Flink Table API/SQL</strong> 或 Spark</td>
+<td>流批统一语义</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-3-sheidemorenzhishiduoshao-sucha">5.3 「谁的默认值是多少」速查</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>值</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flink Watermark（有序流示例）</td>
+<td><strong>0</strong></td>
+<td>P19</td>
+</tr>
+<tr>
+<td>Flink Watermark（乱序流示例）</td>
+<td><strong>2</strong></td>
+<td>P19</td>
+</tr>
+<tr>
+<td>MemoryStateBackend 单 State</td>
+<td><strong>默认 5M</strong></td>
+<td>P23</td>
+</tr>
+<tr>
+<td><code>akka.framesize</code> 默认</td>
+<td><strong>10M</strong></td>
+<td>P23</td>
+</tr>
+<tr>
+<td>RocksDB 单 Key 上限</td>
+<td><strong>2G</strong></td>
+<td>P25</td>
+</tr>
+<tr>
+<td>ClickHouse 索引粒度</td>
+<td><strong>默认 8192 行</strong></td>
+<td>P41</td>
+</tr>
+<tr>
+<td>ClickHouse 官方建议 QPS</td>
+<td><strong>约 100</strong></td>
+<td>P57</td>
+</tr>
+<tr>
+<td>ClickHouse 建议批量写入</td>
+<td><strong>≥1000 条</strong></td>
+<td>P57</td>
+</tr>
+<tr>
+<td>uniqCombined 误差</td>
+<td><strong>约 2%</strong></td>
+<td>P56</td>
+</tr>
+<tr>
+<td>Impala 相对 Hive 提速</td>
+<td><strong>3–90 倍</strong></td>
+<td>P86</td>
+</tr>
+<tr>
+<td>Impala 并发满负荷</td>
+<td><strong>约 20</strong></td>
+<td>P86</td>
+</tr>
+<tr>
+<td>Impala 分区性能红线</td>
+<td><strong>超过 1 万</strong></td>
+<td>P88</td>
+</tr>
+<tr>
+<td>Kudu 组合分区示例</td>
+<td><strong>4 Hash × 3 Range = 12 Tablet</strong></td>
+<td>P67</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="liu-yihundianbianxi-benzhangzuirongyicuo">六、易混点辨析（本章最容易错）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>易混</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spark vs Flink 的流批观</strong></td>
+<td>Spark <strong>用批模拟流</strong>（微批）；Flink <strong>用流模拟批</strong></td>
+</tr>
+<tr>
+<td><strong>DataStream API vs DataSet API</strong></td>
+<td>两套机制<strong>不能混用</strong>；<strong>Table API/SQL 才是流批统一</strong></td>
+</tr>
+<tr>
+<td><strong>event time / ingestion time / processing time</strong></td>
+<td>事件发生 / 到达系统 / 被处理</td>
+</tr>
+<tr>
+<td><strong>Processing Time vs Event Time 结果</strong></td>
+<td>前者<strong>不确定、不可重现</strong>；后者<strong>确定、可重现</strong></td>
+</tr>
+<tr>
+<td><strong>CountWindow vs TimeWindow</strong></td>
+<td>按<strong>条数</strong>（数据驱动）vs 按<strong>时间</strong>（时间驱动）</td>
+</tr>
+<tr>
+<td><strong>三类窗口</strong></td>
+<td><strong>Tumbling（不重叠）/ Sliding（可重叠）/ Session（按间隙）</strong></td>
+</tr>
+<tr>
+<td><strong>Watermark 的用途</strong></td>
+<td>刻画<strong>数据流完整性</strong>、<strong>触发窗口</strong>、<strong>拒收迟到消息</strong>；<strong>不是</strong>数据本身</td>
+</tr>
+<tr>
+<td><strong>迟到数据默认处理</strong></td>
+<td><strong>直接丢弃</strong>（另两种：重算已关窗口、旁路收集）</td>
+</tr>
+<tr>
+<td><strong>Checkpoint 的机制</strong></td>
+<td><strong>异步分布式快照</strong>，用 **barrier（栅栏）**切分；不是「逐条记录日志」</td>
+</tr>
+<tr>
+<td><strong>三种 StateBackend 的 State 位置</strong></td>
+<td>Memory/Fs 的 <strong>State 都在 TM 内存</strong>；只有 <strong>RocksDB 的 State 在内存+磁盘</strong></td>
+</tr>
+<tr>
+<td><strong>ClickHouse 主键</strong></td>
+<td><strong>不是唯一约束、不去重</strong>；要去重用 <strong>ReplacingMergeTree</strong></td>
+</tr>
+<tr>
+<td><strong>ReplacingMergeTree 去重范围</strong></td>
+<td><strong>仅分区内、仅 merge 时</strong>，查询时<strong>可能尚未去重</strong></td>
+</tr>
+<tr>
+<td><strong>Partition vs Shard</strong></td>
+<td>Partition = 表内按表达式<strong>切块</strong>；Shard = 数据<strong>分布到不同节点</strong></td>
+</tr>
+<tr>
+<td><strong>副本数可以是多少</strong></td>
+<td><strong>0 到任意多个</strong>；且<strong>所有副本都 active 可查</strong></td>
+</tr>
+<tr>
+<td><strong>delete/update</strong></td>
+<td>只能 <code>ALTER TABLE ... DELETE/UPDATE</code>（<strong>mutation</strong>），<strong>异步生效</strong>（需 compaction）</td>
+</tr>
+<tr>
+<td><strong>MergeTree vs 日志引擎</strong></td>
+<td>MergeTree 通用强大；日志引擎适合<strong>小表（≤约 100 万行）快速写后整体读</strong></td>
+</tr>
+<tr>
+<td><strong>PREWHERE/SAMPLE 的适用范围</strong></td>
+<td><strong>仅 MergeTree 族</strong></td>
+</tr>
+<tr>
+<td><strong>uniqCombined vs uniqExact</strong></td>
+<td>前者 <strong>HyperLogLog、约 2% 误差</strong>；后者<strong>精准</strong>（<code>count(distinct)</code> 走它）</td>
+</tr>
+<tr>
+<td><strong>ClickHouse 高并发</strong></td>
+<td><strong>不支持</strong>，官方建议 QPS <strong>100</strong>；单查询默认吃<strong>一半 CPU 核</strong></td>
+</tr>
+<tr>
+<td><strong>Kudu 与 HDFS/HBase 的关系</strong></td>
+<td>HDFS 分析快随机慢；HBase 随机快分析慢；<strong>Kudu 折中</strong></td>
+</tr>
+<tr>
+<td><strong>Kudu 写前三步过滤</strong></td>
+<td><strong>主键范围 → 布隆过滤器 → B- 树索引</strong></td>
+</tr>
+<tr>
+<td><strong>Kudu 更新写哪里</strong></td>
+<td>写到 <strong>delta store</strong>，不直接改 BaseData</td>
+</tr>
+<tr>
+<td><strong>Kudu 读的合并顺序</strong></td>
+<td>base data → 应用 delta → 合并 <strong>MemRowSet</strong></td>
+</tr>
+<tr>
+<td><strong>Range vs Hash 分区</strong></td>
+<td>Range：读快写集中、易扩展；Hash：写均匀、顺序读慢、难扩展</td>
+</tr>
+<tr>
+<td><strong>延迟物化</strong></td>
+<td>先按过滤列筛出行号，<strong>只物化必要行的所有列</strong></td>
+</tr>
+<tr>
+<td><strong>Impala 与 Hive 的关系</strong></td>
+<td>同一「查询引擎」层，<strong>共享 Hive metastore 与 HDFS/HBase/Kudu</strong></td>
+</tr>
+<tr>
+<td><strong>Impala 数据流方向</strong></td>
+<td><strong>拉（getNext）</strong>，可流式返回；Hive 是<strong>推（push）</strong></td>
+</tr>
+<tr>
+<td><strong>Impala 容错</strong></td>
+<td><strong>没有容错</strong>，出错<strong>重跑一次</strong></td>
+</tr>
+<tr>
+<td><strong>Impala 与 YARN</strong></td>
+<td><strong>不走 YARN</strong>，无法与 Spark/Hive <strong>动态共享资源</strong></td>
+</tr>
+<tr>
+<td><strong>Impala 扩展上限</strong></td>
+<td><strong>百节点级</strong>，并发约 <strong>20</strong> 即满负荷</td>
+</tr>
+<tr>
+<td><strong>Impala 支持的写法</strong></td>
+<td><strong>不支持</strong> <code>load data local inpath</code>、<code>insert overwrite</code>、<code>CLUSTER/DISTRIBUTE/SORT BY</code>、分桶表、<code>COLLECT_SET/explode</code>；<strong>支持开窗函数</strong></td>
+</tr>
+<tr>
+<td><strong>Impala 刷新</strong></td>
+<td>HDFS 新增文件后<strong>必须 refresh 表</strong>才能看到</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="qi-ziceti-dianjizhankaidaan">七、自测题（点击展开答案）</h2>
+<h3 id="flink">Flink</h3>
+<p><strong>1. Flink 与 Spark 在流批理念上的根本差异？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Spark：基于批处理模拟流</strong>（微批）；<strong>Flink：基于流计算模拟批</strong>。Flink 同时提供<strong>高吞吐 + exactly-once</strong> 实时计算与批量处理能力。</p>
+</blockquote>
+<p><strong>2. Flink 的四个关键概念？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>流数据的连续处理、事件时间、有状态流处理、状态快照</strong>（Stateful Computations Over Streams）</p>
+</blockquote>
+<p><strong>3. Flink Runtime 的四层架构？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>API 层</strong>（CEP/Table API&amp;SQL/FlinkML/Gelly + <strong>DataStream API/DataSet API</strong>）→ <strong>Runtime 层</strong>（Distributed Streaming Dataflow）→ <strong>部署层</strong>（Local / Cluster(Standalone、YARN) / Cloud(GCE、EC2)）</p>
+</blockquote>
+<p><strong>4. Flink 程序的三段式与流转数据名称？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Source（读取，支持 HDFS/Kafka/文本）→ Transformation（转换）→ Sink（输出）</strong>；中间数据称 <strong>stream（流）</strong></p>
+</blockquote>
+<p><strong>5. 运行时架构里 Client、JobManager、TaskManager 各管什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Client</strong>：构建 Dataflow Graph 并<strong>提交作业</strong>
+<strong>JobManager</strong>：<strong>调度（Scheduler）+ 协调 + Checkpoint Coordinator</strong>
+<strong>TaskManager</strong>：<strong>执行 Task</strong>（Task Slot、Memory &amp; I/O Manager、Network Manager）</p>
+</blockquote>
+<p><strong>6. 三种时间的定义？为什么用 processing time 不可靠？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>event time</strong>＝事件发生时间；<strong>ingestion time</strong>＝到达系统时间；<strong>processing time</strong>＝被处理时间
+processing time 是<strong>强加给事件的时间</strong>，受<strong>网络延迟</strong>影响，<strong>不能反映真实先后顺序</strong>，结果<strong>不可重现</strong></p>
+</blockquote>
+<p><strong>7. Window 的两种分类维度？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+按<strong>判断条件</strong>：<strong>CountWindow（数据驱动，按条数）</strong>、<strong>TimeWindow（时间驱动）</strong>
+按<strong>实现原理</strong>：<strong>滚动（Tumbling）、滑动（Sliding）、会话（Session）</strong></p>
+</blockquote>
+<p><strong>8. 什么是乱序？举一个业务例子。</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+Flink 接收事件的顺序<strong>不严格按 Event Time 排列</strong>
+例：A 用户 11:02 操作但网络差、日志延迟回传，B 用户 11:03 先到 → 服务端<strong>先收 11:03 再收 11:02</strong></p>
+</blockquote>
+<p><strong>9. 为什么需要 Watermark？它的作用是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+无穷数据集<strong>无法判断数据完整性</strong>；<strong>事件时间带来乱序</strong>，而延迟元素<strong>不能无限等</strong>
+Watermark 建立在<strong>事件时间</strong>上，<strong>刻画数据流完整性</strong>、<strong>保证特定时间后触发窗口计算</strong>、<strong>告诉算子迟到的消息不应再被接收</strong>；按处理时间衡量则不需要它</p>
+</blockquote>
+<p><strong>10. 有序流与乱序流的 Watermark 示例值？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>有序流 Watermark = 0</strong>；<strong>乱序流 Watermark = 2</strong>（容忍 2 个单位乱序）</p>
+</blockquote>
+<p><strong>11. 延迟事件的三种处理方式？Flink 默认哪种？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>重新激活已关闭窗口并重算</strong> ② <strong>收集起来另外处理</strong> ③ <strong>视为错误丢弃</strong>
+<strong>Flink 默认第 3 种：直接丢弃</strong></p>
+</blockquote>
+<p><strong>12. Checkpoint 的实现原理？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+基于<strong>异步轻量级分布式快照</strong>：在输入数据上<strong>间隔生成 checkpoint barrier（栅栏）</strong>，用 barrier 把间隔时段数据划入对应 checkpoint；异常时从<strong>上次快照恢复全部算子状态</strong>，<strong>保证一致性</strong>；快照通常存 <strong>JobManager 或 HDFS</strong>；状态小则<strong>非常轻量、可高频</strong></p>
+</blockquote>
+<p><strong>13. 三种 StateBackend 的 State 与 Checkpoint 存放位置？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Memory</strong>：State 在 <strong>TM 内存</strong>，Checkpoint 在 <strong>JM 内存</strong>
+<strong>FsStateBackend</strong>：State 在 <strong>TM 内存</strong>，Checkpoint 在<strong>外部文件系统</strong>
+<strong>RocksDB</strong>：State 在 <strong>TM 上的 KV 数据库（内存+磁盘）</strong>，Checkpoint 在<strong>外部文件系统</strong></p>
+</blockquote>
+<p><strong>14. 三种 StateBackend 的容量限制与推荐场景？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Memory</strong>：单 State 默认 <strong>5M</strong>、<code>≤ akka.framesize</code>（默认 <strong>10M</strong>）、不超过 JM 内存 → <strong>本地测试 / 几乎无状态（ETL）</strong>
+<strong>Fs</strong>：不超过 TM 内存与文件系统容量 → <strong>分钟级窗口聚合、Join；需 HA；可生产</strong>
+<strong>RocksDB</strong>：不超过内存+磁盘，<strong>单 Key 最大 2G</strong> → <strong>超大状态（天级窗口）；需 HA；对状态读写性能要求不高；可生产</strong></p>
+</blockquote>
+<h3 id="clickhouse">ClickHouse</h3>
+<p><strong>15. ClickHouse 是什么？五个特点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+Yandex 开源的<strong>面向 OLAP 的列式数据库</strong>，<strong>独立于 Hadoop 体系</strong>，核心是<strong>极致压缩率 + 极速查询</strong>
+特点：<strong>完备 DBMS 功能、列式存储与压缩、向量化执行 + SIMD、关系模型与 SQL、数据分片与分布式查询</strong></p>
+</blockquote>
+<p><strong>16. OLAP 场景的五个特点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>读多于写</strong> ② <strong>大宽表、读多行少列、结果集小</strong> ③ <strong>批量写入、少更新</strong> ④ <strong>无需事务、一致性要求低</strong> ⑤ <strong>灵活多变、不适合预先建模</strong></p>
+</blockquote>
+<p><strong>17. ClickHouse 在 MRS 架构中属于哪一类？同层还有谁？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>交互式分析</strong>；同层为 <strong>HetuEngine（Presto）</strong>。（数据接入 Kafka/Flume/Sqoop；离线分析 Hive/Spark/Tez/MR；KV 存储 HBase/Kudu；实时计算 Flink/SparkStreaming）</p>
+</blockquote>
+<p><strong>18. MRS ClickHouse 的副本与分片关系？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>每个实例节点 = 一个 replica；两个副本组成一个 shard 逻辑分片</strong>；创建 <strong>ReplicatedMergeTree</strong> 表时指定分片，<strong>同分片内两副本自动同步</strong>；查询经 <strong>ELB</strong>，写 <strong>Local Table</strong>、读 <strong>Distributed Table</strong></p>
+</blockquote>
+<p><strong>19. ClickHouse 开源集群架构的特点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>没有中心节点</strong>，是<strong>静态资源池</strong>；要使用集群模式需<strong>预先在各节点配置文件定义 cluster 信息</strong></p>
+</blockquote>
+<p><strong>20. 四类表引擎？MergeTree 的四特征？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>MergeTree、日志、集成引擎（Kafka/MySQL/ODBC/HDFS）、其他特定功能（Distributed/内存/关联/URL/文件）</strong>
+MergeTree 四特征：<strong>按分区键分区分块存储、索引排序（primary key + order by）、支持复制（Replicated*）、支持抽样</strong></p>
+</blockquote>
+<p><strong>21. ReplacingMergeTree 的去重时机、范围、对象？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>时机</strong>：<strong>只在合并过程中</strong>，查询时可能尚未去重
+<strong>范围</strong>：<strong>只在分区内部</strong>，不跨分区
+<strong>对象</strong>：填版本字段则<strong>保留版本最大</strong>；不填则<strong>保留最后插入的一条</strong></p>
+</blockquote>
+<p><strong>22. ClickHouse 主键索引的粒度、查找方式与「不去重」特点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+按 <strong>Index granularity（默认 8192 行）</strong> 划分，每块首行为 <strong>mark 行</strong>，索引存 mark 行的 primary key
+通过<strong>二分查找</strong>直接定位粒度块 → 避免全表扫描
+<strong>与 MySQL 不同：主键不用于去重</strong>，相同主键的行可共存</p>
+</blockquote>
+<p><strong>23. Partition 与 Shard 的区别？各自作用？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Partition</strong>：表内按 <code>PARTITION BY</code> 表达式切的数据块 → 用于<strong>分区裁剪</strong>与 <strong>TTL 淘汰</strong>
+<strong>Shard</strong>：数据<strong>分布到不同节点</strong>（水平分片）→ 用于<strong>分布式并行与扩展</strong>
+两者是<strong>交叉的两级切分</strong>，不是同一层概念</p>
+</blockquote>
+<p><strong>24. 四种分片策略？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>random 随机</strong>、<strong>constant 固定</strong>、<strong>column value 按列值 hash</strong>、<strong>自定义表达式分片</strong></p>
+</blockquote>
+<p><strong>25. TTL 的三种粒度分别怎么处理过期数据？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>列级</strong>：部分过期→替换默认值；全列过期→<strong>删除该列</strong>
+<strong>行级</strong>：过期→<strong>删除该行</strong>
+<strong>分区级</strong>：过期→<strong>删除该分区</strong></p>
+</blockquote>
+<p><strong>26. ClickHouse 如何「变相」支持 delete / update？有什么注意？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+通过 <strong>mutation</strong>：<code>ALTER TABLE ... DELETE WHERE ...</code>、<code>ALTER TABLE ... UPDATE col=val WHERE ...</code>
+<strong>异步操作</strong>，需<strong>后台 compaction 之后才生效</strong></p>
+</blockquote>
+<p><strong>27. 主备同步的两个特色？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 默认<strong>任何副本都处于 active，都能对外提供查询</strong> ② <strong>副本数可 0 到任意多个</strong>，用于解决单 shard 的<strong>查询热点</strong></p>
+</blockquote>
+<p><strong>28. 多副本下四种查询下发策略？first or random 解决什么问题？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>随机下发、最近 hostname 原则、in order、first or random</strong>
+first or random 解决 <strong>in order 模式下第一个副本不可用时压力全压到第二个副本导致负载不均衡</strong>；跨 region 可把本 region 副本设为第一个以<strong>降低网络延时</strong></p>
+</blockquote>
+<p><strong>29. 向量化执行 + SIMD 带来什么收益？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+对列式数据<strong>一次批处理调用一次 SIMD 指令</strong>：<strong>减少函数调用次数、降低 cache miss、发挥 SIMD 并行能力</strong>，通常带来<strong>数倍性能提升</strong></p>
+</blockquote>
+<p><strong>30. 四种 JOIN 的差别？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>单机</strong>：默认 <strong>HASH JOIN</strong>（右表全量建 hash，左表分批探测）；可选 MERGE JOIN（溢写磁盘，少用）
+<strong>普通分布式 JOIN</strong>：右表<strong>分发到每个节点</strong>
+<strong>GLOBAL JOIN</strong>：initiator <strong>只取一次右表</strong>，作为子查询随查询下发
+<strong>COLOCATE JOIN</strong>：两表<strong>同分布</strong>，数据已在本地，<strong>无需搬移</strong></p>
+</blockquote>
+<p><strong>31. 四招查询优化？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>PREWHERE 替代 WHERE</strong>（仅 MergeTree 族，查询列明显多于筛选列时）② <strong>SAMPLE 采样</strong>（仅 MergeTree，需建表时定义采样策略）③ <strong>避免构建虚拟列</strong>（前端算或落实际字段）④ <strong>uniqCombined 替代 distinct</strong>（HyperLogLog，约 2% 误差；精准用 uniqExact）</p>
+</blockquote>
+<p><strong>32. ClickHouse 三条优点与四条缺点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+优点：<strong>列存适合聚合</strong>、<strong>压缩大减少 IO（但解压耗 CPU）</strong>、<strong>写入快（建议写本地表）</strong>
+缺点：<strong>不支持事务</strong>、<strong>不支持高并发（官方建议 QPS 100）</strong>、<strong>默认单查询用一半 CPU 核</strong>、<strong>建议 ≥1000 条批量写、不建议单条改删</strong></p>
+</blockquote>
+<h3 id="kudu">Kudu</h3>
+<p><strong>33. Kudu 诞生前的两种存储方式及局限？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>静态数据用 HDFS</strong>：高吞吐离线分析，但<strong>不能随机读写</strong>
+<strong>动态数据用 HBase/Cassandra</strong>：可随机读写，但<strong>批量读吞吐远低于 HDFS</strong></p>
+</blockquote>
+<p><strong>34. 前期混合架构（HBase + HDFS）的三个缺点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>架构复杂</strong>（环节多、运维成本高、多副本浪费、安全监控成挑战）、<strong>时效性低</strong>（周期导出）、<strong>难以应对后续更新</strong>（迟到数据需重写，代价高）</p>
+</blockquote>
+<p><strong>35. Kudu 的定位？在二维图上处于什么位置？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>既支持随机读写、又支持 OLAP 分析</strong>的存储引擎，是 HDFS 与 HBase 的<strong>折中</strong>
+二维图：<strong>HDFS with Parquet 在左上（分析快/随机慢）</strong>，<strong>HBase 在右下（随机快/分析慢）</strong>，<strong>KUDU 在中部</strong></p>
+</blockquote>
+<p><strong>36. Kudu 的一致性模型？提高外部一致性的两个方案？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+通过 <strong>MVCC</strong> 实现内部事务隔离，默认 <strong>Snapshot Consistency</strong>（可一致访问某时间点快照）
+两方案：① <strong>Client 间传播带时间戳的 token</strong> ② <strong>类 Spanner 的 commit-wait 机制</strong></p>
+</blockquote>
+<p><strong>37. Kudu 三种分区策略的优劣？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Range</strong>：批量读变成同 Tablet 顺序读，<strong>读吞吐高、易扩展</strong>；但<strong>同范围写压力集中、写得慢</strong>
+<strong>Hash</strong>：<strong>写入均匀、写得快</strong>；但<strong>顺序读需跨 Tablet 组合、吞吐低</strong>，且<strong>无法扩展分区</strong>
+<strong>组合</strong>：<strong>一个 Range + 多个 Hash</strong>，取长补短</p>
+</blockquote>
+<p><strong>38. Kudu 的四级存储结构？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Table → Tablet → RowSet → 文件</strong>
+RowSet 分 <strong>MemRowSet（内存）</strong> 与 <strong>DiskRowSet（含 BloomFile、AdhocIndex、UndoFile、RedoFile、BaseData、DeltaMem）</strong></p>
+</blockquote>
+<p><strong>39. 写入时如何判断主键是否已存在？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+三级由粗到精过滤：① 用 <strong>RowSet 记录的主键最大最小范围</strong>过滤 ② 用 <strong>布隆过滤器</strong>过滤确定不存在 ③ 用 <strong>B- 树索引</strong>精确定位
+存在 → <strong>报错主键重复</strong>；不存在 → <strong>写 MemRowSet</strong></p>
+</blockquote>
+<p><strong>40. Kudu 更新与读取的核心流程？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>更新</strong>：按主键路由 Tablet → 判断存在 → <strong>按索引定位 row_offset</strong> → 变更写到 <strong>delta store</strong>
+<strong>读取</strong>：按主键范围定位 Tablet → 读 RowSet（<strong>过滤 scan 范围 → 加载 base data → 应用 delta stores → 合并 MemRowSet</strong>）→ 返回</p>
+</blockquote>
+<p><strong>41. 什么是延迟物化？举例说明。</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+有列过滤条件时，<strong>先只用过滤列筛出行号，再只物化必要行的所有列</strong>
+例 <code>WHERE sex='男' AND age&gt;20</code>：扫 sex 得 [1,3]，扫 age 得 [3,4]，<strong>相交得 id=3</strong>，<strong>只物理读第 3 行</strong> → 减少 IO</p>
+</blockquote>
+<p><strong>42. Kudu 的优缺点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+优点：<strong>C++ 开发、类 OLAP 高效、生态集成好、可与 Impala 集成、一致性灵活、顺序+随机写并存表现好、Raft 高可用</strong>
+缺点：<strong>读依赖主键</strong>（否则扫非主键列高 CPU）；<strong>大量写牺牲写性能换读性能</strong>，<strong>批量更新有大量读</strong></p>
+</blockquote>
+<h3 id="impala">Impala</h3>
+<p><strong>43. Impala 的定位与关键性质？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+Cloudera 推出，对 <strong>HDFS/HBase</strong> 提供<strong>高性能、低延迟交互式 SQL</strong>；<strong>基于 Hive、内存计算</strong>；CDH <strong>首选 PB 级实时查询引擎</strong>；<strong>不存储数据，只做分析</strong></p>
+</blockquote>
+<p><strong>44. MPP 的含义？Impala 依据什么开发、抛弃了什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>MPP（大规模并行处理）</strong>：每节点<strong>资源独立（独立磁盘与内存）</strong>，通过网络互联协同，整体提供服务
+依据 <strong>Google Dremel</strong> 开发，<strong>抛弃 MapReduce</strong>，改用类 MPP 数据库技术</p>
+</blockquote>
+<p><strong>45. Impala 四大组件及职责？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Catalog</strong>：分发 Impala 表 metadata 到各 Impalad
+<strong>Statestore</strong>：收集资源与健康信息、同步节点信息；协调 query 调度
+<strong>Impalad</strong>（Query Planner/Coordinator/Executor）：协调查询执行、<strong>与 DataNode 同节点</strong>、分配任务并汇总、执行本地任务
+<strong>Hive Metastore + HDFS</strong>：存元数据与数据地址</p>
+</blockquote>
+<p><strong>46. Impala 的运行八步？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 客户端发 SQL → ② 解析后交协调器 → ③ 取元数据与数据地址（Metastore/NameNode）→ ④ 分配任务给各 Impalad → ⑤ 各节点访问本地数据 → ⑥ Impalad 间交换信息 → ⑦ 返回数据给协调节点 → ⑧ 返回结果集给客户端</p>
+</blockquote>
+<p><strong>47. 分布式执行计划的三层分工？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>worker</strong>：扫描本地分片、<strong>Pre-Aggr 预聚合</strong>、局部 JOIN
+<strong>intermediate</strong>：<strong>Merge-Aggr 合并聚合</strong>、局部 Sort/TopN
+<strong>coordinator</strong>：<strong>最终 Merge 并返回</strong></p>
+</blockquote>
+<p><strong>48. Impala 与 Hive 在数据流方向上的差异？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Hive 推（push）</strong>：节点算完主动推给下游，<strong>全部完成才展示</strong>；<strong>Impala 拉（pull）</strong>：下游用 <strong>getNext 主动要</strong>，<strong>可流式返回</strong>，处理完 1 条即可展现</p>
+</blockquote>
+<p><strong>49. Impala 的容错、扩展与资源共享三方面的短板？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>容错</strong>：<strong>没有容错</strong>，出错重跑一次
+<strong>扩展</strong>：MPP 架构<strong>只能百节点级</strong>，<strong>并发约 20 即满负荷</strong>，PB 级最佳
+<strong>资源共享</strong>：<strong>不走 YARN</strong>，无法与 Spark/Hive <strong>动态共享资源</strong></p>
+</blockquote>
+<p><strong>50. Impala SQL 的六条限制与一条支持？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+不支持：<strong><code>load data local inpath</code></strong>、<strong><code>insert overwrite</code></strong>、<strong><code>CLUSTER BY/DISTRIBUTE BY/SORT BY</code></strong>、<strong>分桶表</strong>、<strong><code>COLLECT_SET</code>/<code>explode</code></strong>，且<strong>只能读文本文件</strong>
+支持：<strong>开窗函数</strong></p>
+</blockquote>
+<hr />
+<h2 id="ba-kehousikaoti-p91">八、课后思考题（P91）</h2>
+<p><strong>1. Flink 采用微批处理的思想来模拟数据流处理。（ T/F ）</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>F（错误）</strong>
+<strong>采用微批模拟流的是 Spark（Spark Streaming）</strong>；Flink <strong>恰恰相反——基于流计算来模拟批处理</strong>。这正是本章 P4 强调的「技术理念完全相反」。</p>
+</blockquote>
+<p><strong>2. 以下哪些 OLAP 组件采用 MPP 架构？（　　）</strong>
+A. Flink　B. ClickHouse　C. Kudu　D. Impala</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>B、D</strong>
+<strong>ClickHouse</strong>：多核并行 + <strong>分布式查询</strong>，属于 MPP 型列式引擎
+<strong>Impala</strong>：明确采用 <strong>MPP 架构</strong>（P77 原文）
+排除：<strong>Flink</strong> 是流计算引擎；<strong>Kudu</strong> 是<strong>存储引擎</strong>（本身不做 MPP 查询执行）</p>
+</blockquote>
+<hr />
+<h2 id="fu-suolveyusucha-p92-p93">附：缩略语速查（P92–P93）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CEP</strong></td>
+<td>Complex Event Processing</td>
+<td>复杂事件处理</td>
+</tr>
+<tr>
+<td><strong>SIMD</strong></td>
+<td>Single Instruction Multiple Data</td>
+<td><strong>单指令多数据</strong></td>
+</tr>
+<tr>
+<td><strong>MPP</strong></td>
+<td>Massively Parallel Processing</td>
+<td><strong>大规模并行处理</strong></td>
+</tr>
+<tr>
+<td><strong>MVCC</strong></td>
+<td>Multi-Version Concurrency Control</td>
+<td>多版本并发控制</td>
+</tr>
+<tr>
+<td><strong>OLAP</strong></td>
+<td>On-Line Analytical Processing</td>
+<td>在线<strong>分析</strong>处理</td>
+</tr>
+<tr>
+<td><strong>OLTP</strong></td>
+<td>On-Line Transaction Processing</td>
+<td>在线<strong>事务</strong>处理</td>
+</tr>
+<tr>
+<td><strong>TTL</strong></td>
+<td>Time To Live</td>
+<td>数据生命周期</td>
+</tr>
+<tr>
+<td><strong>QPS</strong></td>
+<td>Queries Per Second</td>
+<td>每秒查询数</td>
+</tr>
+<tr>
+<td><strong>RPC</strong></td>
+<td>Remote Procedure Call</td>
+<td>远程过程调用</td>
+</tr>
+<tr>
+<td><strong>ODBC</strong></td>
+<td>Open Database Connectivity</td>
+<td>开放数据库互连</td>
+</tr>
+<tr>
+<td><strong>OOM</strong></td>
+<td>Out Of Memory</td>
+<td>内存耗尽</td>
+</tr>
+<tr>
+<td><strong>ETL</strong></td>
+<td>Extract-Transform-Load</td>
+<td>抽取-转换-加载</td>
+</tr>
+<tr>
+<td><strong>BI</strong></td>
+<td>Business Intelligence</td>
+<td>商业智能</td>
+</tr>
+<tr>
+<td><strong>NAS</strong></td>
+<td>Network Attached Storage</td>
+<td>网络附加存储</td>
+</tr>
+<tr>
+<td><strong>DLC</strong></td>
+<td>Data Lake Catalog</td>
+<td>数据湖目录</td>
+</tr>
+<tr>
+<td><strong>HA</strong></td>
+<td>High Availability</td>
+<td>高可用</td>
+</tr>
+<tr>
+<td><strong>ELB</strong></td>
+<td>Elastic Load Balance</td>
+<td>弹性负载均衡</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 原文错字（P93）
+原文写「<strong>OLAP：On-line Transaction Processing 在线分析处理</strong>」——<strong>全称与中文对不上</strong>。
+<strong>OLAP = On-Line Analytical Processing（在线分析处理）</strong>；<strong>OLTP = On-Line Transaction Processing（在线事务处理）</strong>。另「NAS：Network Attached <strong>Server</strong>」通常为 <strong>Storage</strong>。</p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>注</strong> 笔记说明</p>
+<ul>
+<li>本笔记为<strong>复习导向的归纳整合</strong>，覆盖整份文件 <strong>94 页</strong>，非原文转录</li>
+<li>所有参数、默认值、组件名、对比结论均取自 <a class="wikilink" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操 - 笔记</a> 的原文转录，未做改写</li>
+<li>源文件疑点已标注：P6「架构架构」、P46「compation」、P55「明显对于筛选列」、P72「MenRowSet」、P73「ADN」、P86「提升不了了吞吐量 / 无无法」、P93「OLAP 全称错位」</li>
+<li>与相邻章节的接口：
+<ul>
+<li>HDFS/HBase/Hive/Spark 基础 → <a class="wikilink" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操 - 复习笔记</a></li>
+<li>Kafka/Flume/Sqoop 接入 → <a class="wikilink" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操 - 复习笔记</a></li>
+<li>ClickHouse / Hudi 在解决方案中的位置 → <a class="wikilink" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案 - 复习笔记</a></li>
+<li>下一节「3.5 MRS 特性介绍」将讲 MRS 的平台级特性（多租户、容灾、安全等）</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="3-3-shujujieruzujianfunengshicao.html"><span>上一篇</span><strong>3.3 数据接入组件赋能实操</strong></a>
+        <a class="page-nav-link page-nav-next" href="3-5-mrstexingjieshao.html"><span>下一篇</span><strong>3.5 MRS特性介绍</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#ling-quanjingkuangjia">〇、全景框架</a></li><li class="toc-l2"><a href="#yi-flink-liuchulikuangjia-p4-p26">一、Flink：流处理框架（P4–P26）</a></li><li class="toc-l2"><a href="#er-clickhouse-olap-lieshishujuku-p28-p58">二、ClickHouse：OLAP 列式数据库（P28–P58）</a></li><li class="toc-l2"><a href="#san-kudu-zhezhongdecunchuyinqing-p60-p75">三、Kudu：折中的存储引擎（P60–P75）</a></li><li class="toc-l2"><a href="#si-impala-mpp-chaxunyinqing-p77-p89">四、Impala：MPP 查询引擎（P77–P89）</a></li><li class="toc-l2"><a href="#wu-sizujianhengxiangduizhao-zhuanzhihunxiao">五、四组件横向对照（专治混淆）</a></li><li class="toc-l2"><a href="#liu-yihundianbianxi-benzhangzuirongyicuo">六、易混点辨析（本章最容易错）</a></li><li class="toc-l2"><a href="#qi-ziceti-dianjizhankaidaan">七、自测题（点击展开答案）</a></li><li class="toc-l2"><a href="#ba-kehousikaoti-p91">八、课后思考题（P91）</a></li><li class="toc-l2"><a href="#fu-suolveyusucha-p92-p93">附：缩略语速查（P92–P93）</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

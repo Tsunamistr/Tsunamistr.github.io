@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 · RNN、LSTM、GRU讲解 · 机器学习与大模型</title>
+<meta name="description" content="序列数据是在时间或空间维度上具有严格顺序关系的数据结构，每个元素的语义与其所处位置密切相关。">
+<meta property="og:title" content="Week 6 · RNN、LSTM、GRU讲解 · 机器学习与大模型">
+<meta property="og:description" content="序列数据是在时间或空间维度上具有严格顺序关系的数据结构，每个元素的语义与其所处位置密切相关。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-6-rnn-lstm-grujiangjie.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link is-current" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link is-current" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 6 · RNN、LSTM、GRU讲解</h1>
+      <p class="note-meta">11 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-xuliejianmogaishu">一、序列建模概述</h2>
+<h3 id="1-1-shenmeshixulieshuju">1.1 什么是序列数据</h3>
+<p>序列数据是在时间或空间维度上具有严格顺序关系的数据结构，每个元素的语义与其所处位置密切相关。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>顺序依赖</strong></td>
+<td>元素顺序改变→含义改变</td>
+<td>&quot;我爱AI&quot; vs &quot;AI爱我&quot;</td>
+</tr>
+<tr>
+<td><strong>变长输入</strong></td>
+<td>长度从几个到数百个元素不等</td>
+<td>电商评论 5-500 词</td>
+</tr>
+<tr>
+<td><strong>时序相关性</strong></td>
+<td>相邻元素间存在强相关性</td>
+<td>语音信号帧与帧之间高度相关</td>
+</tr>
+<tr>
+<td><strong>上下文依赖</strong></td>
+<td>当前元素的解释依赖前后文</td>
+<td>&quot;bank&quot;（银行/河岸）由上下文决定</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-2-weishenmechuantongshenjingwangluobugouyong">1.2 为什么传统神经网络不够用？</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>问题</th>
+<th>详情</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>输入维度固定</strong></td>
+<td>CNN/MLP 要求固定输入大小，无法处理变长序列</td>
+</tr>
+<tr>
+<td><strong>无法捕捉时序依赖</strong></td>
+<td>CNN 的固定感受野无法建立跨位置的远程关联</td>
+</tr>
+<tr>
+<td><strong>参数爆炸</strong></td>
+<td>1000 步序列展开为向量→输入维度超 1 万→内存不足</td>
+</tr>
+<tr>
+<td><strong>缺乏记忆机制</strong></td>
+<td>传统网络每次输入独立处理，无历史信息记忆</td>
+</tr>
+<tr>
+<td><strong>顺序不敏感</strong></td>
+<td>全连接/CNN 对输入顺序不敏感（或仅局部敏感）</td>
+</tr>
+</tbody>
+</table></div><p><strong>RNN 的核心突破：</strong> 通过循环连接维护隐藏状态，像传送带般持续传递信息，同时处理当前输入和历史记忆。参数在不同时间步<strong>共享</strong>，使得处理 100 步序列时参数仅增加 0.01%。</p>
+<h3 id="1-3-xuliemoxingfazhanshi">1.3 序列模型发展史</h3>
+<pre class="code"><code>1980s 马尔可夫链 → 1990s 隐马尔可夫(HMM) → 1997 LSTM → 2014 GRU → 2017 Transformer
+  局部依赖          首次端到端         门控机制      简化LSTM      自注意力革命
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：序列模型是 NLP（机器翻译、情感分析）、语音识别、时间序列预测、视频分析的核心架构。</li>
+<li><strong>常见追问</strong>：为什么 CNN 加一堆池化不能解决序列问题？→ CNN 的感受野是局部的、固定的，需要通过多层堆叠才能扩大；但长距离依赖（100+位置）需要非常深的 CNN，且池化会损失位置信息。</li>
+<li><strong>对比概念</strong>：HMM vs RNN——HMM 假设当前状态仅依赖前一时刻（一阶马尔可夫），RNN 通过隐藏状态理论上有无限记忆，但实际受限于梯度消失。</li>
+<li><strong>业界实践</strong>：2017年之前 RNN/LSTM 是 NLP 的绝对主角，Attention 作为辅助；2017年 Transformer 提出后格局改变，但 RNN 在语音、时序预测等场景仍有不可替代的地位。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="er-rnn-shenduyuanlipouxi-zuoyezhongdian">二、RNN 深度原理剖析 <strong>（作业重点）</strong></h2>
+<h3 id="2-1-rnn-jibenjiegou">2.1 RNN 基本结构</h3>
+<p><strong>核心公式：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><mo>&#x000B7;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><mo>&#x000B7;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>h</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mtext>softmax</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub><mo>&#x000B7;</mo><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>y</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<pre class="code"><code class="language-python"><span class="c1"># PyTorch 中的 RNN 单元</span>
+<span class="n">rnn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">RNN</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">output</span><span class="p">,</span> <span class="n">hidden</span> <span class="o">=</span> <span class="n">rnn</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>  <span class="c1"># output: [batch, seq_len, hidden]</span>
+</code></pre><p><strong>RNN 的展开特性：</strong> 将循环结构按时间步展开后，T 步序列形成深度为 T 的前馈网络。关键参数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></mrow></math></span> 在所有时间步<strong>共享</strong>，显著减少参数量。</p>
+<h3 id="2-2-yincangzhuangtaideyiyi">2.2 隐藏状态的意义</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>语义编码</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span> 逐步编码源语言语义</td>
+<td>翻译 &quot;Je t'aime&quot; → <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>3</mn></msub></mrow></math></span> 包含主语+动词关系</td>
+</tr>
+<tr>
+<td><strong>记忆特性</strong></td>
+<td>有限容量记忆体</td>
+<td>分析 &quot;中国足球队&quot; → <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>3</mn></msub></mrow></math></span> 需记住修饰关系</td>
+</tr>
+<tr>
+<td><strong>状态演化</strong></td>
+<td>不同时间尺度信息分层编码</td>
+<td>前 10 步存短期趋势，后 50 步反映周期规律</td>
+</tr>
+<tr>
+<td><strong>应用差异</strong></td>
+<td>序列标注 vs 文本分类</td>
+<td>NER 用每个 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span>，分类仅用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>T</mi></msub></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><h3 id="2-3-rnn-dejisuanjuxian">2.3 RNN 的计算局限</h3>
+<p><strong>梯度消失问题：</strong></p>
+<p>Tanh 激活函数导数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>tanh</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>tanh</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，取值范围 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>。当 T &gt; 10 时：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><msub><mi>h</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0221D;</mo><msubsup><mo>&#x0220F;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></msubsup><mfrac><mrow><mo>&#x02202;</mo><msub><mi>h</mi><mi>t</mi></msub></mrow><mrow><mo>&#x02202;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>&#x02248;</mo><mo stretchy="false">&#x00028;</mo><mn>0.25</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup><mover><mstyle scriptlevel="0"><mo>&#x2192;</mo></mstyle><mpadded width="+0.833em" lspace="0.556em" voffset="-.2em" height="-.2em"><mrow><mi>T</mi><mo>&#x02192;</mo><mo>&#x0221E;</mo></mrow><mspace depth=".25em" /></mpadded></mover><mn>0</mn></mrow></math></div>
+<p><strong>后果：</strong> 10 步以上的长期依赖 → 梯度近乎消失 → 无法学习。</p>
+<h3 id="2-4-bptt-shijianfanxiangchuanbo-zuoyezhongdian">2.4 BPTT（时间反向传播）<strong>（作业重点）</strong></h3>
+<p>BPTT 将展开的 RNN 视为深度为 T 的网络，沿时间轴逐层反向传播梯度。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>实现细节</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>计算复杂度</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>T</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>（每个时间步需反向遍历所有历史步）</td>
+</tr>
+<tr>
+<td><strong>截断 BPTT</strong></td>
+<td>设置 truncate=10-20，限制反向传播长度，内存和计算量可控</td>
+</tr>
+<tr>
+<td><strong>PyTorch 实现</strong></td>
+<td><code>autograd</code> 自动实现，无需手动编写时间展开</td>
+</tr>
+<tr>
+<td><strong>梯度累积效应</strong></td>
+<td>长序列下浅层时间步的梯度可能消失或爆炸</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：尽管原始 RNN 现在很少直接使用，但理解其原理是掌握 LSTM/GRU/Transformer 的必经之路。</li>
+<li><strong>常见追问</strong>：RNN 的参数共享是什么意思？→ <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub></mrow></math></span> 在所有时间步使用同一组参数，类似于 CNN 的卷积核滑窗。这使得 RNN 处理任意长度序列时参数量不随长度增长。</li>
+<li><strong>对比概念</strong>：BPTT vs 截断 BPTT——标准 BPTT 需要存储所有中间状态（内存 O(T)），截断 BPTT 只存储最近的 K 步（如 20 步），牺牲一点效果换内存效率。</li>
+<li><strong>业界实践</strong>：PyTorch 的 <code>nn.RNN</code> 内部已经实现了高效的 BPTT，开发者只需调用 <code>loss.backward()</code>。梯度裁剪（<code>torch.nn.utils.clip_grad_norm_</code>）是 RNN 训练的标配。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-lstm-changduanqijiyiwangluo-zuoyezhongdian">三、LSTM — 长短期记忆网络 <strong>（作业重点）</strong></h2>
+<h3 id="3-1-hexinshejisixiang">3.1 核心设计思想</h3>
+<p>LSTM 通过引入<strong>细胞状态</strong>（Cell State）和<strong>三个门控</strong>，解决了 RNN 的梯度消失问题。</p>
+<pre class="code"><code>        遗忘门 f_t          输入门 i_t          输出门 o_t
+           ↓                  ↓                  ↓
+    c_{t-1} ────────→ c_t ────────→ c_{t+1}
+           ↑        ↗   ↑
+              x_t  h_{t-1}
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>公式</th>
+<th>功能</th>
+<th>优势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>遗忘门</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>f</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mi>f</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>决定丢弃多少旧记忆</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>f</mi></msub></mrow></math></span> 初始化为 1→训练初期不遗忘</td>
+</tr>
+<tr>
+<td><strong>输入门</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>i</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>i</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>决定存储多少新信息</td>
+<td>双路机制（筛选+生成）</td>
+</tr>
+<tr>
+<td><strong>候选记忆</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mrow><mi>C</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub><mo>&#x0003D;</mo><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>C</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mi>C</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>生成新候选信息</td>
+<td>-1~1 范围平衡</td>
+</tr>
+<tr>
+<td><strong>细胞状态更新</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>f</mi><mi>t</mi></msub><mo>&#x02299;</mo><msub><mi>C</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>i</mi><mi>t</mi></msub><mo>&#x02299;</mo><msub><mover><mrow><mi>C</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub></mrow></math></span></td>
+<td>混合遗忘和新信息</td>
+<td><strong>信息高速公路：梯度直接穿越</strong></td>
+</tr>
+<tr>
+<td><strong>输出门</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>o</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>o</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mi>o</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>决定暴露多少信息</td>
+<td>控制隐藏状态的输出强度</td>
+</tr>
+<tr>
+<td><strong>隐藏状态</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>o</mi><mi>t</mi></msub><mo>&#x02299;</mo><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>最终输出</td>
+<td>压缩 + 门控</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-weishenme-lstm-nengjiejuetiduxiaoshi">3.2 为什么 LSTM 能解决梯度消失？</h3>
+<p><strong>关键：</strong> 细胞状态 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub></mrow></math></span> 的更新是<strong>线性加法</strong>（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>t</mi></msub><mo>&#x02299;</mo><msub><mi>C</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>i</mi><mi>t</mi></msub><mo>&#x02299;</mo><msub><mover><mrow><mi>C</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub></mrow></math></span>），没有激活函数的导数衰减。</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo>&#x02202;</mo><msub><mi>C</mi><mi>t</mi></msub></mrow><mrow><mo>&#x02202;</mo><msub><mi>C</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>f</mi><mi>t</mi></msub></mrow></math></div>
+<p>当遗忘门 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>t</mi></msub><mo>&#x02248;</mo><mn>1</mn></mrow></math></span> 时，梯度可以<strong>无损地沿时间轴传播</strong>，实现 100+ 步的长期记忆。</p>
+<h3 id="3-3-pytorch-lstm-shixian-zuoyezhongdian">3.3 PyTorch LSTM 实现 <strong>（作业重点）</strong></h3>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="c1"># 基础 LSTM</span>
+<span class="n">lstm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LSTM</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> 
+               <span class="n">num_layers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dropout</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="c1"># 双向 LSTM</span>
+<span class="n">bilstm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LSTM</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+                 <span class="n">num_layers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bidirectional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># hidden_dim 变成 256*2 = 512!</span>
+
+<span class="n">output</span><span class="p">,</span> <span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="n">cell</span><span class="p">)</span> <span class="o">=</span> <span class="n">bilstm</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<span class="c1"># output: [batch, seq_len, hidden_dim*2]</span>
+<span class="c1"># hidden: [num_layers*2, batch, hidden_dim]</span>
+
+<span class="c1"># 拼接双向隐藏状态</span>
+<span class="n">final</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">hidden</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="n">hidden</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># [batch, hidden_dim*2]</span>
+</code></pre><h3 id="3-4-bilstm-shuangxiang-lstm">3.4 BiLSTM（双向 LSTM）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>前向层</strong></td>
+<td>从左到右处理，捕捉&quot;前文&quot;信息</td>
+</tr>
+<tr>
+<td><strong>反向层</strong></td>
+<td>从右到左处理，捕捉&quot;后文&quot;信息</td>
+</tr>
+<tr>
+<td><strong>拼接</strong></td>
+<td>前向+反向的隐藏状态拼接（维度翻倍）</td>
+</tr>
+<tr>
+<td><strong>效果</strong></td>
+<td>NER 任务 F1 提升 ~7%，解决&quot;有限公司&quot;和&quot;股份有限公司&quot;的前后缀问题</td>
+</tr>
+<tr>
+<td><strong>代价</strong></td>
+<td>参数量增加约 110%，需要完整句子（不能流式处理）</td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code class="language-python"><span class="c1"># 作业中的双向 GRU</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">gru</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">GRU</span><span class="p">(</span><span class="n">embedding_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bidirectional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">fc</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_dim</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">output_dim</span><span class="p">)</span>  <span class="c1"># 注意维度翻倍！</span>
+
+<span class="c1"># 拼接前向和反向的隐藏状态</span>
+<span class="n">hidden_forward</span> <span class="o">=</span> <span class="n">hidden</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>   <span class="c1"># 前向最后一层</span>
+<span class="n">hidden_backward</span> <span class="o">=</span> <span class="n">hidden</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>  <span class="c1"># 反向最后一层</span>
+<span class="n">final_hidden</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">hidden_forward</span><span class="p">,</span> <span class="n">hidden_backward</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre><h3 id="3-5-lstm-biantiyugaijin">3.5 LSTM 变体与改进</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>变体</th>
+<th>改进</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>窥视孔连接</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span> 也输入到所有门控</td>
+<td>语音识别 WER 降低 3%</td>
+</tr>
+<tr>
+<td><strong>深层 LSTM</strong></td>
+<td>3 层堆叠 + 残差连接</td>
+<td>机器翻译 BLEU 提升 12%</td>
+</tr>
+<tr>
+<td><strong>CuDNN-LSTM</strong></td>
+<td>NVIDIA GPU 优化实现</td>
+<td>比原生 PyTorch 快 2.1 倍</td>
+</tr>
+<tr>
+<td><strong>LayerNorm LSTM</strong></td>
+<td>每层加层归一化</td>
+<td>训练更稳定，收敛更快</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：LSTM 广泛用于机器翻译、语音识别、时间序列预测。2015-2018 年是 LSTM 的黄金时代。</li>
+<li><strong>常见追问</strong>：为什么遗忘门偏置 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>f</mi></msub></mrow></math></span> 初始化为 1？→ 如果初始化为 0，sigmoid(0)=0.5，训练初期约一半的历史信息被遗忘；初始化为 1 使 sigmoid(1)≈0.73，训练初期倾向于保留信息，避免过早遗忘重要特征。</li>
+<li><strong>对比概念</strong>：LSTM vs ResNet——两者用类似的思想（加法跳跃连接）解决不同问题：LSTM 用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>C</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mi>&#x00394;</mi></mrow></math></span> 跨越时间，ResNet 用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>x</mi></mrow></math></span> 跨越层深。</li>
+<li><strong>业界实践</strong>：PyTorch 的 LSTM 在 <code>batch_first=True</code> 时输入形状为 [batch, seq_len, feature]，比默认的 [seq_len, batch, feature] 更直观。训练 LSTM 时梯度裁剪 (<code>clip_grad_norm_</code>) 几乎是必须的。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="si-gru-menkongxunhuandanyuan-zuoyezhongdian">四、GRU — 门控循环单元 <strong>（作业重点）</strong></h2>
+<h3 id="4-1-hexinshejisixiang">4.1 核心设计思想</h3>
+<p>GRU 将 LSTM 的三个门简化为两个：<strong>重置门</strong> + <strong>更新门</strong>，并取消独立的细胞状态。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比维度</th>
+<th>LSTM</th>
+<th>GRU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>门控数量</strong></td>
+<td>3（遗忘+输入+输出）</td>
+<td>2（重置+更新）</td>
+</tr>
+<tr>
+<td><strong>状态数量</strong></td>
+<td>2（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub></mrow></math></span> 细胞状态 + <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span> 隐藏状态）</td>
+<td>1（仅 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span>，合并两者）</td>
+</tr>
+<tr>
+<td><strong>参数量</strong></td>
+<td>较多</td>
+<td><strong>减少 33%</strong></td>
+</tr>
+<tr>
+<td><strong>训练速度</strong></td>
+<td>较慢</td>
+<td><strong>快 35%</strong></td>
+</tr>
+<tr>
+<td><strong>内存占用</strong></td>
+<td>较高（~2.7MB）</td>
+<td>更低（~1.8MB，适合 IoT）</td>
+</tr>
+<tr>
+<td><strong>长序列精度</strong></td>
+<td>更优（&gt;100 步）</td>
+<td>略低但可接受</td>
+</tr>
+<tr>
+<td><strong>短序列</strong></td>
+<td>与 GRU 相当</td>
+<td>推荐首选（&lt;50 步）</td>
+</tr>
+</tbody>
+</table></div><h3 id="4-2-gru-shuxuegongshi">4.2 GRU 数学公式</h3>
+<p><strong>重置门 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub></mrow></math></span>（决定忽略多少历史）：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>r</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mi>r</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><strong>更新门 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>t</mi></msub></mrow></math></span>（平衡新旧记忆）：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>z</mi></msub><mo>&#x000B7;</mo><mo stretchy="false">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mi>z</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><strong>候选隐藏状态 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mrow><mi>h</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub></mrow></math></span>：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mrow><mi>h</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub><mo>&#x0003D;</mo><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><mi>W</mi><mo>&#x000B7;</mo><mo stretchy="false">[</mo><msub><mi>r</mi><mi>t</mi></msub><mo>&#x02299;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><strong>最终隐藏状态（凸组合）：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02299;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>z</mi><mi>t</mi></msub><mo>&#x02299;</mo><msub><mover><mrow><mi>h</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub></mrow></math></div>
+<h3 id="4-3-pytorch-gru-shixian">4.3 PyTorch GRU 实现</h3>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="c1"># 基础 GRU（作业要求）</span>
+<span class="n">gru</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">GRU</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="n">embedding_dim</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="n">hidden_dim</span><span class="p">,</span>
+             <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 双向 GRU（作业要求 + 可选）</span>
+<span class="n">bigru</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">GRU</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="n">embedding_dim</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="n">hidden_dim</span><span class="p">,</span>
+               <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bidirectional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">output</span><span class="p">,</span> <span class="n">hidden</span> <span class="o">=</span> <span class="n">gru</span><span class="p">(</span><span class="n">embedded</span><span class="p">)</span>  <span class="c1"># hidden shape: [1, batch, hidden_dim]</span>
+
+<span class="c1"># 对 hidden 应用 Dropout（作业要求）</span>
+<span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">dropped</span> <span class="o">=</span> <span class="n">dropout</span><span class="p">(</span><span class="n">hidden</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_dim</span><span class="p">,</span> <span class="n">output_dim</span><span class="p">)(</span><span class="n">dropped</span><span class="p">)</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>  <span class="c1"># 二分类情感分析</span>
+</code></pre><h3 id="4-4-gru-vs-lstm-xuanzezhinan">4.4 GRU vs LSTM 选择指南</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>推荐</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短文本（&lt;50词）</td>
+<td><strong>GRU</strong></td>
+<td>更快、参数更少、效果相当</td>
+</tr>
+<tr>
+<td>长文档（&gt;500词）</td>
+<td><strong>LSTM</strong></td>
+<td>精细门控更好处理长距离依赖</td>
+</tr>
+<tr>
+<td>移动端/IoT部署</td>
+<td><strong>GRU</strong></td>
+<td>内存仅 1.8MB，LSTM 2.7MB</td>
+</tr>
+<tr>
+<td>低质量数据（含噪声）</td>
+<td><strong>LSTM</strong></td>
+<td>鲁棒性更好（噪声 20%→准确率仅降 5.8% vs GRU 降 9.3%）</td>
+</tr>
+<tr>
+<td>快速实验/原型</td>
+<td><strong>GRU</strong></td>
+<td>训练快 35%，适合快速迭代</td>
+</tr>
+<tr>
+<td>精度优先</td>
+<td><strong>LSTM</strong></td>
+<td>多 0.5-2% 准确率提升</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：GRU 在中文短文本分类、IoT 设备情感分析、实时对话系统中流行。</li>
+<li><strong>常见追问</strong>：GRU 为什么比 LSTM 参数少 33%？→ GRU 去掉了一个门（输出门），没有独立的细胞状态。LSTM 有 4 个权重矩阵（f,i,o,g），GRU 只有 3 个（r,z,n）。</li>
+<li><strong>对比概念</strong>：更新门 vs LSTM 的遗忘门+输入门——更新门 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>t</mi></msub></mrow></math></span> 同时控制&quot;保留旧信息&quot;和&quot;写入新信息&quot;，两者通过 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>t</mi></msub></mrow></math></span> 互补，类似 LSTM 中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>t</mi></msub></mrow></math></span> 和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>i</mi><mi>t</mi></msub></mrow></math></span> 但更耦合。</li>
+<li><strong>业界实践</strong>：实践发现大多数任务中 GRU 和 LSTM 的性能差距不到 1%，因此通常建议：先跑 GRU（快），如果效果不够再换 LSTM。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="wu-moxingduibiyuyingyonganli">五、模型对比与应用案例</h2>
+<h3 id="5-1-rnn-lstm-gru-zongheduibi">5.1 RNN / LSTM / GRU 综合对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>RNN</th>
+<th>LSTM</th>
+<th>GRU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>有效记忆长度</strong></td>
+<td>~10 步</td>
+<td>100+ 步</td>
+<td>50-100 步</td>
+</tr>
+<tr>
+<td><strong>参数量（基准）</strong></td>
+<td>1×</td>
+<td>4×</td>
+<td>3×</td>
+</tr>
+<tr>
+<td><strong>训练速度</strong></td>
+<td>最快</td>
+<td>较慢</td>
+<td>快 35%</td>
+</tr>
+<tr>
+<td><strong>梯度消失</strong></td>
+<td>严重</td>
+<td>有效解决</td>
+<td>有效解决</td>
+</tr>
+<tr>
+<td><strong>最佳场景</strong></td>
+<td>简单时序学习</td>
+<td>长序列、高精度</td>
+<td>短序列、高效率</td>
+</tr>
+<tr>
+<td><strong>PyTorch 类</strong></td>
+<td><code>nn.RNN</code></td>
+<td><code>nn.LSTM</code></td>
+<td><code>nn.GRU</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="5-2-shijiyingyongxiaoguo">5.2 实际应用效果</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>应用场景</th>
+<th>模型方案</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能客服</td>
+<td>GRU → 意图分类 89%</td>
+<td>响应时间缩短 40%</td>
+</tr>
+<tr>
+<td>视频弹幕情感</td>
+<td>CNN+LSTM 混合</td>
+<td>实时准确率 82%</td>
+</tr>
+<tr>
+<td>商品评论分类</td>
+<td>GRU 88.3% vs LSTM 89.0%</td>
+<td>GRU 训练快 35%，差距仅 0.7%</td>
+</tr>
+<tr>
+<td>金融风控</td>
+<td>LSTM 时序预测</td>
+<td>欺诈检测召回提升</td>
+</tr>
+<tr>
+<td>机器翻译</td>
+<td>3 层 LSTM</td>
+<td>BLEU 提升 12%</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：2023 年后，Transformer 在多数 NLP 任务中超越 RNN，但在语音识别（RNN-T）、时间序列预测（DeepAR）、低功耗设备（GRU）中 RNN 仍有重要地位。</li>
+<li><strong>常见追问</strong>：什么时候该用 RNN 而不是 Transformer？→ 1) 长序列且计算资源受限（Transformer 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 复杂度）；2) 流式/在线处理（Transformer 需要完整上下文）；3) 极低延迟场景。</li>
+<li><strong>对比概念</strong>：RNN vs WaveNet——WaveNet 用因果卷积+扩张卷积处理时序，是 RNN 时间预测的卷积替代方案，在语音合成中更优。</li>
+<li><strong>业界实践</strong>：现代 RNN 训练标配——梯度裁剪 (<code>clip_grad_norm_</code>)、学习率 warmup、混合精度训练 (FP16)、梯度累积。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="liu-changjianwentiyujiejuefangan">六、常见问题与解决方案</h2>
+<h3 id="6-1-xunlianwentizhenduan">6.1 训练问题诊断</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>问题</th>
+<th>表现</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>梯度爆炸</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>g</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003E;</mo><mn>100</mn></mrow></math></span>，loss 变 NaN</td>
+<td>梯度裁剪到 5.0，稳定性提升 80%</td>
+</tr>
+<tr>
+<td><strong>梯度消失</strong></td>
+<td>浅层参数不更新</td>
+<td>改用 LSTM/GRU，批归一化</td>
+</tr>
+<tr>
+<td><strong>过拟合</strong></td>
+<td>验证准确率比训练低 15%+</td>
+<td>Dropout(0.3-0.5)，L2 正则(1e-4)，减少 60% 过拟合</td>
+</tr>
+<tr>
+<td><strong>长序列失效</strong></td>
+<td>&gt;200 步准确率骤降 40%</td>
+<td>切换 LSTM/GRU + 注意力机制</td>
+</tr>
+<tr>
+<td><strong>内存不足</strong></td>
+<td>OOM</td>
+<td>梯度累积、减少 batch_size、截断 BPTT</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-2-gaojiyouhuajiqiao">6.2 高级优化技巧</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>技巧</th>
+<th>方法</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>混合精度训练</strong></td>
+<td>FP16 训练 + 动态损失缩放</td>
+<td>显存减 50%，V100 上提速 1.8x</td>
+</tr>
+<tr>
+<td><strong>知识蒸馏</strong></td>
+<td>BERT 教师 → BiLSTM 学生</td>
+<td>准确率 72%→85%，推理保持 10x 优势</td>
+</tr>
+<tr>
+<td><strong>余弦退火</strong></td>
+<td>学习率周期性衰减</td>
+<td>收敛更好，泛化更强</td>
+</tr>
+<tr>
+<td><strong>模型量化</strong></td>
+<td>TensorRT 量化压缩</td>
+<td>模型大小减至 15%，50ms 延迟</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-dropout-zai-rnn-zhongdeyingyong-zuoyezhongdi">6.3 Dropout 在 RNN 中的应用 <strong>（作业重点）</strong></h3>
+<pre class="code"><code class="language-python"><span class="c1"># 作业三：在 LSTM/GRU 的隐藏状态之后加 Dropout</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SentimentClassifier</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">,</span> <span class="n">output_dim</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="p">,</span> <span class="n">padding_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gru</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">GRU</span><span class="p">(</span><span class="n">embedding_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bidirectional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>  <span class="c1"># 作业：添加 Dropout 层</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_dim</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">output_dim</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="n">embedded</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">hidden</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gru</span><span class="p">(</span><span class="n">embedded</span><span class="p">)</span>
+        <span class="c1"># 拼接双向 → 应用 Dropout → 分类</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">hidden</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">hidden</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>  <span class="c1"># 作业：在此应用 Dropout</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+</code></pre><p><strong>Dropout 放置位置：</strong></p>
+<ul>
+<li>RNN 层的 dropout 参数：在<strong>层间</strong>添加（多层 RNN 的层与层之间）</li>
+<li>手动 Dropout：在<strong>全连接层之前</strong>对隐藏状态添加</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：这些优化技巧适用于所有深度学习模型，不仅限于 RNN。</li>
+<li><strong>常见追问</strong>：为什么 RNN 的 Dropout 不能用在时间步之间？→ RNN 的时间步 Dropout 会破坏时序连续性。但变分 Dropout（2015）通过在同一时间步的所有循环连接中使用相同的 Dropout 掩码解决了这个问题。</li>
+<li><strong>对比概念</strong>：梯度裁剪 vs 调学习率——梯度裁剪是&quot;防止爆炸&quot;的安全阀（不应频繁触发），学习率调度是&quot;控制速度&quot;的油门。两者互补。</li>
+<li><strong>业界实践</strong>：PyTorch 1.6+ 的自动混合精度（<code>torch.cuda.amp</code>）只需添加 3 行代码即可启用 FP16 训练，是性价比最高的优化。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<h3 id="hexinzhishidianqingdan">⭐ 核心知识点清单</h3>
+<ol>
+<li><strong>RNN 公式</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>h</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，参数跨时间步共享</li>
+<li><strong>梯度消失根源</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>tanh</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>1</mn></mrow></math></span>，T 步后梯度衰减至 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.25</mn><mi>T</mi></msup><mo>&#x02248;</mo><mn>0</mn></mrow></math></span></li>
+<li><strong>BPTT</strong>：时间维度的链式法则，计算复杂度 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>T</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，截断 BPTT 限制反向步数</li>
+<li><strong>LSTM 三门</strong>：遗忘门（丢）、输入门（存）、输出门（露），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>t</mi></msub></mrow></math></span> 线性更新消除梯度消失</li>
+<li><strong>遗忘门偏置</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>f</mi></msub></mrow></math></span> 初始化为 <strong>1</strong>（非 0），训练初期倾向于保留信息</li>
+<li><strong>GRU 两门</strong>：重置门 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub></mrow></math></span>（忽略历史） + 更新门 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>t</mi></msub></mrow></math></span>（平衡新旧）→ 参数少 33%</li>
+<li><strong>双向 RNN</strong>：前向+反向拼接 → 隐藏维度翻倍 → FC 层输入 dim×2</li>
+<li><strong>GRU vs LSTM</strong>：短序列（&lt;50）选 GRU，长序列（&gt;100）选 LSTM，IoT 选 GRU（内存小）</li>
+<li><strong>Dropout</strong>：在隐藏状态→FC 之间添加，丢弃率 0.3-0.5</li>
+<li><strong>梯度裁剪</strong>：LSTM/GRU 训练标配，<code>clip_grad_norm_</code> 限制在 5.0</li>
+</ol>
+<h3 id="gaopinmianshiti">🔥 高频面试题</h3>
+<ul>
+<li>RNN 为什么会出现梯度消失？数学推导？</li>
+<li>LSTM 的三个门分别做什么？为什么能解决梯度消失？</li>
+<li>GRU 与 LSTM 的区别？什么时候选 GRU？</li>
+<li>BPTT 是什么？截断 BPTT 解决的问题？</li>
+<li>双向 LSTM 如何工作？为什么全连接层维度要翻倍？</li>
+<li>Dropout 在 RNN 中怎么加？为什么不能跨时间步 dropout？</li>
+<li>Padding 在 RNN 序列处理中的意义？<code>pad_packed_sequence</code> 的作用？</li>
+<li>怎么处理变长序列输入？</li>
+</ul>
+<h3 id="shijianjianyi">📝 实践建议</h3>
+<ul>
+<li>用 PyTorch 实现一个完整的 LSTM/GRU 情感分类器（从 embedding 到 FC）</li>
+<li>对比 RNN、LSTM、GRU 在同一长文本分类任务上的效果和训练速度</li>
+<li>实现截断 BPTT，理解梯度流</li>
+<li>尝试双向 + 多层 + Dropout + LayerNorm 的 LSTM 组合</li>
+<li>用 <code>torch.nn.utils.rnn.pad_sequence</code> + <code>pack_padded_sequence</code> 处理变长序列</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-5-cixiangliangyujuxiangliang.html"><span>上一篇</span><strong>Week 5 · 词向量与句向量</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-7-zhuyilijizhiyutransformer.html"><span>下一篇</span><strong>Week 7 · 注意力机制与Transformer</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-xuliejianmogaishu">一、序列建模概述</a></li><li class="toc-l2"><a href="#er-rnn-shenduyuanlipouxi-zuoyezhongdian">二、RNN 深度原理剖析 （作业重点）</a></li><li class="toc-l2"><a href="#san-lstm-changduanqijiyiwangluo-zuoyezhongdian">三、LSTM — 长短期记忆网络 （作业重点）</a></li><li class="toc-l2"><a href="#si-gru-menkongxunhuandanyuan-zuoyezhongdian">四、GRU — 门控循环单元 （作业重点）</a></li><li class="toc-l2"><a href="#wu-moxingduibiyuyingyonganli">五、模型对比与应用案例</a></li><li class="toc-l2"><a href="#liu-changjianwentiyujiejuefangan">六、常见问题与解决方案</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

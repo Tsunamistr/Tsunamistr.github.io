@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章 · EDIT模型概述 · 商业数据分析</title>
+<meta name="description" content="本书的理论基础来源于《感知型企业》（Data-Driven）一书，将企业数据应用能力分为五个递进阶段：">
+<meta property="og:title" content="第 1 章 · EDIT模型概述 · 商业数据分析">
+<meta property="og:description" content="本书的理论基础来源于《感知型企业》（Data-Driven）一书，将企业数据应用能力分为五个递进阶段：">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-1-zhang-editmoxinggaishu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link is-current" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link is-current" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 1 章 · EDIT模型概述</h1>
+      <p class="note-meta">5 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>本章核心：介绍EDIT数字化模型的基本思想——探索（Explore）、诊断（Diagnose）、指导（Guide）、工具（Tool）四阶段闭环。</p>
+</blockquote>
+<hr />
+<h2 id="1-ganzhixingqiyedewujieduanyanhua">1. 感知型企业的五阶段演化</h2>
+<p>本书的理论基础来源于《感知型企业》（Data-Driven）一书，将企业数据应用能力分为五个递进阶段：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>英文名</th>
+<th>核心能力</th>
+<th>主力用户</th>
+<th>支撑平台</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>敏捷分析</strong></td>
+<td>One Data Platform</td>
+<td>数据整合、统计分析、运营报表</td>
+<td>BI工程师</td>
+<td>数据仓库</td>
+</tr>
+<tr>
+<td><strong>行为数据</strong></td>
+<td>Digital Twins</td>
+<td>数据支撑计算与存储、行为追踪</td>
+<td>数据科学家</td>
+<td>数据平台与用户画像</td>
+</tr>
+<tr>
+<td><strong>协同思维</strong></td>
+<td>Domain Oriented</td>
+<td>数据挖掘、数据驱动业务</td>
+<td>数据科学家 + 业务人员</td>
+<td>数据平台</td>
+</tr>
+<tr>
+<td><strong>分析应用</strong></td>
+<td>Data Service Platform</td>
+<td>数据业务化、应用闭环</td>
+<td>业务人员</td>
+<td>数据中台</td>
+</tr>
+<tr>
+<td><strong>自主决策</strong></td>
+<td>AI Platform</td>
+<td>数据自适应、智能自动化</td>
+<td>业务系统</td>
+<td>智能平台</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_1-1_.webp" alt="图1-1 感知型企业五阶段演进图" /></p>
+<p><strong>关键分界线：</strong></p>
+<ul>
+<li>前三个阶段属于 <strong>&quot;人看数据，人解决问题&quot;（Human-Machine）</strong> 模式</li>
+<li>后两个阶段进入 <strong>&quot;数据驱动系统自动解决&quot;（Machine-Machine）</strong> 模式</li>
+</ul>
+<h3 id="gejieduanxiangjie">各阶段详解</h3>
+<p><strong>① 敏捷分析阶段</strong>：企业需要一个统一的部门负责数据采集、整理和指标计算，典型产物是数据仓库。主要解决宏观层面的经营分析问题（财务报表、经营分析等）。</p>
+<p><strong>② 行为数据阶段</strong>：从宏观进入微观，通过用户行为数据（交易、浏览、申请等）进行个体层面的分析预测，建立数据平台和用户标签体系。标签体系的建立既需要编程能力，也需要统计学和机器学习知识。</p>
+<p><strong>③ 协同思维阶段</strong>：数据科学家与业务运营人员深度合作建模，解决&quot;数据科学家不懂业务，业务人员不懂数据&quot;的鸿沟。</p>
+<p><strong>④ 分析应用阶段</strong>：数据产品化管理，通过数据中台提供指标、标签、知识图谱和算法模型等资产化数据，集成 DataOps 和 MLOps 工具，让业务人员能自主建立数据产品。</p>
+<p><strong>⑤ 自主决策阶段</strong>：系统自动识别业务异常、定位根因、触发模型重训，实现完全自动化的数据自适应。</p>
+<hr />
+<h2 id="2-editmoxingsijieduan">2. EDIT模型四阶段</h2>
+<p>EDIT模型是将企业数字化工作模式浓缩为一个四阶段闭环：</p>
+<pre class="code"><code>┌─────────────────────────────────┐
+│                                 │
+│   探索 ──→ 诊断 ──→ 指导         │
+│   ↑                    │        │
+│   └────────────────────┘        │
+│          工具（核心支撑）          │
+└─────────────────────────────────┘
+</code></pre><p>探索、诊断、指导三节点形成循环，工具（Tool）居于中心，用虚线连接三者，表示工具是贯穿全程的赋能基础。</p>
+<p><img src="../../assets/img/cda/chapters/_1-2_EDIT_.webp" alt="图1-2 EDIT数字化模型" /></p>
+<hr />
+<h2 id="3-tansuojieduan-explore">3. 探索阶段（Explore）</h2>
+<p><strong>定义</strong>：利用基于KPI逐级分解的精益指标体系，构建可视化业务运营监控看板，支撑治理、管理、运营三个层面。</p>
+<p><img src="../../assets/img/cda/chapters/_1-3_.webp" alt="图1-3 可视化业务运营监控看板" /></p>
+<h3 id="anliyinru">案例引入</h3>
+<p>某线上消费金融贷款产品的<strong>申请完成率</strong>突然发生明显波动：</p>
+<ul>
+<li>申请完成率是关键KPI，直接影响获客成本</li>
+<li>当申请完成率从80%降至50%，单个客户的获客成本从125元升至200元</li>
+<li>因此申请完成率的下降对盈利能力影响巨大</li>
+</ul>
+<p><strong>图1-4 申请完成率波动图</strong></p>
+<p><img src="../../assets/img/cda/chapters/_1-4_.webp" alt="图1-4 申请完成率波动图" /></p>
+<p>折线图显示2018/10/1-10/9期间，申请完成率在10/5-10/6期间从约85%大幅跌至50%左右，之后在50%附近波动。</p>
+<hr />
+<h2 id="4-zhenduanjieduan-diagnose">4. 诊断阶段（Diagnose）</h2>
+<p>当发现指标异常后，需要从宏观到微观、从定性到定量进行分析。</p>
+<h3 id="4-1-fenxiweidu">4.1 分析维度</h3>
+<ul>
+<li><strong>外部因素</strong>：国家政策变化、市场需求变化、运营策略变化</li>
+<li><strong>内部因素</strong>：业务合作方变化（本案例中发现与某物业公司进行了一次联合获客）</li>
+<li><strong>画像分群分析</strong>：用户特征分布变化</li>
+<li><strong>趋势分析</strong>：时间维度上的变化模式</li>
+<li><strong>漏斗洞察</strong>：各环节转化率对比</li>
+<li><strong>行为轨迹分析</strong>：用户操作路径</li>
+<li><strong>留存分析</strong>：用户持续使用情况</li>
+</ul>
+<h3 id="4-2-dingliangfenxiguocheng">4.2 定量分析过程</h3>
+<p><strong>步骤一：用户画像分析</strong></p>
+<blockquote>
+<p><strong>图1-5 年龄段发生偏移</strong></p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_1-5_.webp" alt="图1-5 年龄段发生偏移" /></p>
+<p>堆叠柱状图对比&quot;4号以前&quot;和&quot;5号以后&quot;两组数据。22-25岁占比从21%降至14%，25-30岁从45%升至49%，30-35岁从18%升至21%。年轻用户群体明显减少，中青年群体增加——与新合作渠道（物业公司）的用户画像吻合。</p>
+<p><strong>步骤二：漏斗分析</strong></p>
+<blockquote>
+<p><strong>图1-6 漏斗分析对比</strong></p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_1-6_.webp" alt="图1-6 漏斗分析对比" /></p>
+<p>两个时间段的注册流程漏斗（打开注册网站→注册完成提交→人工审批）。起始人数均为500人，但6月5日以后的&quot;注册完成提交&quot;仅75人（此前为158人），&quot;人工审批&quot;仅67人（此前为130人），转化率大幅下降。</p>
+<p><img src="../../assets/img/cda/chapters/_1-1_.webp" alt="表1-1 审批步骤转化率对比" /></p>
+<p>生物信息采集环节的转化率降幅最大（22%），说明新用户不愿提供人脸识别等生物信息。</p>
+<p><strong>步骤三：结合调研验证</strong></p>
+<p>通过电话回访中途放弃的用户，发现：</p>
+<ul>
+<li>用户本身有贷款需求</li>
+<li>但产品额度偏低（仅几万元）</li>
+<li>申请流程繁琐（需采集大量信息）</li>
+<li>利率偏高</li>
+</ul>
+<p><strong>结论</strong>：问题根因是新获客渠道引入的用户群体与现有产品不匹配。</p>
+<hr />
+<h2 id="5-zhidaojieduan-guide">5. 指导阶段（Guide）</h2>
+<p>诊断出问题后，进入策略优化阶段。</p>
+<h3 id="5-1-shenduyonghuhuaxiang">5.1 深度用户画像</h3>
+<blockquote>
+<p><strong>图1-7 深度用户画像</strong></p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_1-7_.webp" alt="图1-7 深度用户画像" /></p>
+<p>以中心人物图标+周围多维度图标展示新用户特征——女性、已婚有子女、有车、有购物消费习惯、注重时间效率。</p>
+<p>结合数据得出新用户群体特征：</p>
+<ul>
+<li>年龄段偏年长，男性居多</li>
+<li>资产状况良好（有车贷/房贷）</li>
+<li>已婚居多，有一定理财经验</li>
+</ul>
+<h3 id="5-2-xuqiutuice">5.2 需求推测</h3>
+<ol>
+<li><strong>贷款额度需求</strong>：这类用户的消费金融需求不会满足于几万元额度</li>
+<li><strong>贷款类型需求</strong>：可能更需要小微企业经营贷款，而非个人消费贷款</li>
+</ol>
+<h3 id="5-3-youhuacelve">5.3 优化策略</h3>
+<ul>
+<li>发现新用户未完成消费贷申请时，自动发送<strong>个人经营贷款</strong>产品邀请短信</li>
+<li>提供更低利率、更高额度的贷款产品</li>
+<li>专人服务、现场办理，简化申请流程</li>
+<li>小数据调研 + 大数据画像，双轨辅助策略制定</li>
+</ul>
+<h3 id="5-4-kequn-chanpin-qudaopipei">5.4 客群-产品-渠道匹配</h3>
+<blockquote>
+<p><strong>图1-8 客群-产品-渠道图</strong></p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_1-8_-_-_.webp" alt="图1-8 客群-产品-渠道图" /></p>
+<p>以&quot;现金贷客户（个体商户为主）&quot;为核心，展示多维度标签分类——年龄（26-45岁为主）、性别（男性为主）、职业（民企老板）、资产状况（有房有贷、有车无车贷）、家庭情况（夫妻+多孩）、主要支出（还房贷/租金+投资理财）等。</p>
+<hr />
+<h2 id="6-gongjuzhichi-tool">6. 工具支持（Tool）</h2>
+<p>EDIT模型的每个阶段都依赖数据资产和算法支撑：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>所需工具/数据资产</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>探索</td>
+<td>指标库（KPI体系）</td>
+</tr>
+<tr>
+<td>诊断</td>
+<td>用户标签、产品标签、渠道标签、文档标签</td>
+</tr>
+<tr>
+<td>指导</td>
+<td>策略引擎、精准营销模型</td>
+</tr>
+</tbody>
+</table></div><p>此外还需要：</p>
+<ul>
+<li><strong>流程库</strong>：记录各产品业务流程，方便跨产品/跨部门协作时调用</li>
+<li><strong>算法模型</strong>：精准营销模型、推荐模型等，部署在核心数据资产层</li>
+<li><strong>数据湖→数据加工</strong>：数据湖存储源系统的原始数据，经加工后提供给上层</li>
+</ul>
+<p><strong>图1-9 理财产品的推荐策略</strong></p>
+<p><img src="../../assets/img/cda/chapters/_1-9_.webp" alt="图1-9 理财产品推荐的策略案例" /></p>
+<p>金融机构基于客户动账行为设计推荐策略的框架图。</p>
+<hr />
+<h2 id="benzhanghexingainianhuigu">本章核心概念回顾</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>概念</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EDIT模型</strong></td>
+<td>探索→诊断→指导→工具，四阶段循环</td>
+</tr>
+<tr>
+<td><strong>探索</strong></td>
+<td>KPI看板监控，发现异常</td>
+</tr>
+<tr>
+<td><strong>诊断</strong></td>
+<td>定性分析+定量分析，漏斗/画像/趋势多维定位根因</td>
+</tr>
+<tr>
+<td><strong>指导</strong></td>
+<td>基于诊断结果制定优化策略</td>
+</tr>
+<tr>
+<td><strong>工具</strong></td>
+<td>指标库/标签体系/算法模型/流程库支撑全流程</td>
+</tr>
+<tr>
+<td><strong>感知型企业五阶段</strong></td>
+<td>敏捷分析→行为数据→协同思维→分析应用→自主决策</td>
+</tr>
+<tr>
+<td><strong>人机协作 ↔ 自动决策</strong></td>
+<td>前三个阶段以人为主，后两个阶段以机器自动决策为核心</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="cda-level-ii-kaodianzhutiaoxiangjie.html"><span>上一篇</span><strong>CDA Level II 考点逐条详解</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-2-zhang-shujuchuli.html"><span>下一篇</span><strong>第 2 章 · 数据处理</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#1-ganzhixingqiyedewujieduanyanhua">1. 感知型企业的五阶段演化</a></li><li class="toc-l2"><a href="#2-editmoxingsijieduan">2. EDIT模型四阶段</a></li><li class="toc-l2"><a href="#3-tansuojieduan-explore">3. 探索阶段（Explore）</a></li><li class="toc-l2"><a href="#4-zhenduanjieduan-diagnose">4. 诊断阶段（Diagnose）</a></li><li class="toc-l2"><a href="#5-zhidaojieduan-guide">5. 指导阶段（Guide）</a></li><li class="toc-l2"><a href="#6-gongjuzhichi-tool">6. 工具支持（Tool）</a></li><li class="toc-l2"><a href="#benzhanghexingainianhuigu">本章核心概念回顾</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

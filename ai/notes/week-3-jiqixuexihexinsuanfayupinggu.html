@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 · 机器学习核心算法与评估 · 机器学习与大模型</title>
+<meta name="description" content="线性回归的目标是找到最佳拟合直线（或超平面）： y = wx + b">
+<meta property="og:title" content="Week 3 · 机器学习核心算法与评估 · 机器学习与大模型">
+<meta property="og:description" content="线性回归的目标是找到最佳拟合直线（或超平面）： y = wx + b">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-3-jiqixuexihexinsuanfayupinggu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link is-current" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link is-current" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 3 · 机器学习核心算法与评估</h1>
+      <p class="note-meta">12 分钟阅读</p>
+      <div class="prose">
+        <h2 id="yi-xuexifanshihuigu">一、学习范式回顾</h2>
+<p>三种核心范式：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>范式</th>
+<th>特点</th>
+<th>代表算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>监督学习</td>
+<td>有目标标签</td>
+<td>线性回归、逻辑回归、决策树、SVM</td>
+</tr>
+<tr>
+<td>无监督学习</td>
+<td>仅输入特征，无标签</td>
+<td>K-Means、PCA、层次聚类</td>
+</tr>
+<tr>
+<td>强化学习</td>
+<td>Agent + 动作 + 奖励</td>
+<td>Q-learning、Deep Q-Network</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="er-xianxinghuigui-congshuxuedaoyingyong">二、线性回归：从数学到应用</h2>
+<p><strong>（作业重点）</strong></p>
+<h3 id="shuxueyuanli">数学原理</h3>
+<p>线性回归的目标是找到最佳拟合直线（或超平面）：<strong>y = wx + b</strong></p>
+<ul>
+<li>w（权重/系数）：每个特征对预测值的贡献</li>
+<li>b（截距/偏置）：基准预测值</li>
+</ul>
+<p><strong>房价预测案例</strong>：</p>
+<ul>
+<li>公式：售价 = 120 + 2.6 × 面积</li>
+<li>面积80m² → 预测320万，残差=320-328=-8</li>
+<li>面积100m² → 预测380万，残差=380-380=0</li>
+</ul>
+<p>加入更多特征可提升R²：单特征（面积）R²=0.75 → 多特征（面积+房龄）R²=0.88</p>
+<h3 id="duoyuanxianxinghuiguishizhan-jiazhoufangjia">多元线性回归实战（加州房价）</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_california_housing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_squared_error</span><span class="p">,</span> <span class="n">r2_score</span>
+
+<span class="c1"># 加载数据</span>
+<span class="n">housing</span> <span class="o">=</span> <span class="n">fetch_california_housing</span><span class="p">()</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">housing</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">housing</span><span class="o">.</span><span class="n">feature_names</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">housing</span><span class="o">.</span><span class="n">target</span>
+
+<span class="c1"># 训练集/测试集 8:2划分</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># 训练模型</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># 预测与评估</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>  <span class="c1"># 均方误差</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>             <span class="c1"># R²决定系数</span>
+</code></pre><h3 id="tezhengzhongyaoxingfenxi">特征重要性分析</h3>
+<pre class="code"><code class="language-python"><span class="c1"># 系数绝对值越大 → 该特征对房价影响越大</span>
+<span class="n">feature_importance</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;feature&#39;</span><span class="p">:</span> <span class="n">housing</span><span class="o">.</span><span class="n">feature_names</span><span class="p">,</span>
+    <span class="s1">&#39;coefficient&#39;</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">coef_</span>
+<span class="p">})</span>
+<span class="n">feature_importance</span> <span class="o">=</span> <span class="n">feature_importance</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;coefficient&#39;</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">abs</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;线性回归的假设条件有哪些？&quot; → ①线性关系（X和Y之间基本是线性的）；②误差项服从正态分布；③误差项独立同分布（无自相关）；④同方差性（误差方差恒定）；⑤无多重共线性（特征之间不高度相关）。这些假设违反时会影响模型可靠性</li>
+<li><strong>常见追问</strong>：&quot;R²=0.6意味着什么？这个模型能用吗？&quot; → R²=0.6表示模型解释了60%的数据变异。能否用取决于业务场景：股票预测0.6算是很好，物理实验0.6可能太差。关键是和Baseline比较，以及看业务收益是否覆盖模型误差成本</li>
+<li><strong>业界实践</strong>：线性回归在金融领域仍然广泛使用——信用评分卡、准备金测算，原因不是精度最高，而是可解释、可审计、满足监管要求</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-luojihuigui-fenleiwentidegailvjianmo">三、逻辑回归：分类问题的概率建模</h2>
+<h3 id="sigmoidhanshu">Sigmoid函数</h3>
+<p>逻辑回归 = 线性回归 + Sigmoid函数：</p>
+<pre class="code"><code>Sigmoid(z) = 1 / (1 + e^(-z))
+</code></pre><p><strong>核心作用</strong>：</p>
+<ol>
+<li>将线性输出(-∞, +∞)压缩到(0, 1)概率区间</li>
+<li>解决线性回归无法处理的二分类问题</li>
+</ol>
+<h3 id="yuxianxinghuiguideduibi">与线性回归的对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比维度</th>
+<th>线性回归</th>
+<th>逻辑回归</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输出类型</td>
+<td>连续数值</td>
+<td>0-1概率</td>
+</tr>
+<tr>
+<td>目标函数</td>
+<td>MSE（均方误差）</td>
+<td>交叉熵损失</td>
+</tr>
+<tr>
+<td>应用场景</td>
+<td>房价预测</td>
+<td>疾病诊断、风险评估</td>
+</tr>
+<tr>
+<td>决策边界</td>
+<td>无</td>
+<td>有（如P≥0.5预测正类）</td>
+</tr>
+</tbody>
+</table></div><p><strong>疾病诊断案例</strong>：IgG4相关疾病(IgG4-RD)诊断模型特征 → IgG4&gt;135mg/dl、IgG4阳性细胞&gt;10/HPF、IgG4/IgG&gt;40%</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;为什么逻辑回归不用MSE作为<a class="wikilink" href="sunshihanshu.html">损失函数</a>？&quot; → ①MSE+Sigmoid会导致非凸损失函数，梯度下降容易陷入局部最优；②交叉熵损失（Log Loss）在数学上是凸函数，梯度下降能保证找到全局最优；③交叉熵来自最大似然估计，有概率论基础</li>
+<li><strong>常见追问</strong>：&quot;逻辑回归是线性模型还是非线性模型？&quot; → 决策边界是线性的（w·x+b=0决定的超平面），但输出是非线性的（经过Sigmoid）。所以逻辑回归本质是线性分类器，无法处理XOR这样的非线性可分问题</li>
+<li><strong>业界实践</strong>：阿里、美团的风控系统中，逻辑回归仍有大量应用——可解释性强（系数即特征权重）、推理速度快（线上毫秒级）、部署简单</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="si-zhichixiangliangji-svm">四、<a class="wikilink" href="zhichixiangliangji.html">支持向量机</a>（SVM）</h2>
+<p><strong>核心思想</strong>：找到最大间隔超平面，使分类边界到最近样本点的距离最大化。</p>
+<p><strong>关键概念</strong>：</p>
+<ul>
+<li>支持向量：距离决策边界最近的训练样本，决定了超平面的位置</li>
+<li>间隔（Margin）：正负类支持向量到超平面的最小距离</li>
+<li>核函数：将数据映射到高维空间，使线性不可分变得可分</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;SVM的核函数有哪些？什么场景选什么核？&quot; → 线性核：特征维度高、样本少时（如文本分类的TF-IDF特征）；RBF核：最常用默认选择，适合大多数情况；多项式核：数据有明显多项式结构时。工业界线性SVM用得最广（效率高、可解释）</li>
+<li><strong>业界实践</strong>：文本分类中SVM+TF-IDF曾是标准方案，现在逐步被BERT等预训练模型取代</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="wu-kjinlin-knn">五、K近邻（KNN）</h2>
+<p><strong>核心思想</strong>：&quot;近朱者赤，近墨者黑&quot;——一个样本的类别由其K个最近邻居的多数类别决定。</p>
+<p><strong>关键参数</strong>：</p>
+<ul>
+<li><strong>K值</strong>：K太小 → 对噪声敏感（过拟合），K太大 → 决策边界过平滑（欠拟合）</li>
+<li><strong>距离度量</strong>：欧氏距离（最常用）、曼哈顿距离、余弦相似度</li>
+</ul>
+<p><strong>特点</strong>：懒惰学习（Lazy Learning）——不需要训练过程，预测时才计算。计算量大，需要特征缩放。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;KNN为什么不叫'训练'？&quot; → KNN没有显式训练阶段，只是&quot;记住&quot;所有训练数据，预测时才计算距离。这是Lazy Learning vs Eager Learning的典型对比——KNN是懒惰的，线性回归是急切的。优点是新增数据不需要重新训练，缺点是预测慢</li>
+<li><strong>业界实践</strong>：推荐系统中KNN用于协同过滤的近似——找K个最相似用户推荐他们喜欢的内容</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="liu-jueceshu">六、决策树</h2>
+<h3 id="hexingainian">核心概念</h3>
+<p><strong>（作业重点）</strong></p>
+<p>决策树模拟人类决策过程，通过递归分裂特征空间构建树状结构。</p>
+<p><strong>三大算法对比</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特征</th>
+<th>ID3</th>
+<th>C4.5</th>
+<th>CART</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>划分准则</td>
+<td>信息增益</td>
+<td>信息增益率</td>
+<td>基尼系数（分类）/ MSE（回归）</td>
+</tr>
+<tr>
+<td>特征类型</td>
+<td>仅离散</td>
+<td>离散+连续</td>
+<td>离散+连续</td>
+</tr>
+<tr>
+<td>缺失值处理</td>
+<td>弱</td>
+<td>较好</td>
+<td>自动处理</td>
+</tr>
+<tr>
+<td>应用范围</td>
+<td>分类</td>
+<td>分类</td>
+<td>分类+回归</td>
+</tr>
+<tr>
+<td>树结构</td>
+<td>多叉树</td>
+<td>多叉树</td>
+<td>二叉树</td>
+</tr>
+</tbody>
+</table></div><p><strong>决策路径示例</strong>：</p>
+<pre class="code"><code>学习时长 &gt; 3小时/天？
+  ├── 是 → 平时成绩 &gt; 85%？
+  │         ├── 是 → 不挂科
+  │         └── 否 → 可能挂科
+  └── 否 → 可能挂科
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;信息增益、信息增益率和基尼系数的区别？&quot; → 信息增益（ID3）偏向选择取值多的特征（如&quot;学号&quot;信息增益最大但没用）；信息增益率（C4.5）除以特征本身的信息熵来惩罚多值特征；基尼系数（CART）计算速度更快，是二叉树。实践中CART最常用</li>
+<li><strong>常见追问</strong>：&quot;决策树怎么防止过拟合？&quot; → ①预剪枝：限制最大深度、最小样本分裂数、最小叶子节点样本数；②后剪枝：先生成完整树再剪枝（悲观剪枝/代价复杂度剪枝）；③集成：随机森林或梯度提升</li>
+<li><strong>业界实践</strong>：信用评分场景中决策树+规则引擎混合——决策树发现规则模式，人工审核后上线为确定性规则</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="qi-jichengxuexi-suijisenlinyutidutisheng">七、集成学习：随机森林与梯度提升</h2>
+<p><strong>（作业重点）</strong></p>
+<h3 id="hexinsixiang-sangechoupijiang-dinggezhugeliang-d">核心思想：&quot;三个臭皮匠，顶个诸葛亮&quot;——多个弱模型组合成强模型</h3>
+<p><strong>实践价值</strong>：Kaggle 80%冠军方案使用集成方法（XGBoost/LightGBM/CatBoost）</p>
+<h3 id="suijisenlin-bagging">随机森林（Bagging）</h3>
+<ul>
+<li><strong>核心</strong>：并行训练多棵决策树，投票/平均得出结果</li>
+<li><strong>随机性来源</strong>：
+<ul>
+<li>行采样：Bootstrap抽样（有放回随机抽样）</li>
+<li>列采样：每次分裂随机选择特征子集</li>
+</ul>
+</li>
+<li><strong>目标</strong>：降低方差（减少过拟合）</li>
+</ul>
+<h3 id="tidutisheng-boosting-gbdt-xgboost-lightgbm">梯度提升（Boosting：GBDT/XGBoost/LightGBM）</h3>
+<ul>
+<li><strong>核心</strong>：串行训练，每棵树修正前一棵的错误</li>
+<li><strong>目标</strong>：降低偏差（提升拟合能力）</li>
+<li><strong>优势</strong>：高预测精度、特征组合能力强</li>
+</ul>
+<h3 id="bagging-vs-boosting">Bagging vs Boosting</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比维度</th>
+<th>Bagging（随机森林）</th>
+<th>Boosting（GBDT）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练方式</td>
+<td>并行独立</td>
+<td>顺序依赖</td>
+</tr>
+<tr>
+<td>样本权重</td>
+<td>均匀抽样</td>
+<td>错误样本权重增加</td>
+</tr>
+<tr>
+<td>模型权重</td>
+<td>均等投票</td>
+<td>按性能加权</td>
+</tr>
+<tr>
+<td>核心目标</td>
+<td>降低方差</td>
+<td>降低偏差</td>
+</tr>
+<tr>
+<td>代表算法</td>
+<td>随机森林</td>
+<td>XGBoost, LightGBM</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;XGBoost比GBDT好在哪里？&quot; → ①加入正则化项防止过拟合；②二阶泰勒展开，用到了目标函数的二阶导数信息；③支持列抽样（类似随机森林）；④block结构支持并行计算；⑤自动处理缺失值。简单说：更快、更准、更不容易过拟合</li>
+<li><strong>常见追问</strong>：&quot;LightGBM和XGBoost选哪个？&quot; → 数据量中等+特征不多→XGBoost（更稳定）；数据量超大+高维稀疏特征→LightGBM（更快、内存更省）；LightGBM使用Histogram直方图算法+Leaf-wise生长策略，速度比XGBoost快几倍</li>
+<li><strong>业界实践</strong>：排序/推荐/风控场景表格数据竞赛中，LightGBM是首选——训练快、精度高、支持类别特征</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ba-wujianduxuexi">八、无监督学习</h2>
+<h3 id="k-meansjulei">K-Means聚类</h3>
+<p><strong>（作业重点）</strong></p>
+<p><strong>算法步骤</strong>：</p>
+<ol>
+<li><strong>初始化</strong>：随机选择K个中心点</li>
+<li><strong>分配</strong>：每个样本分配到最近的中心点</li>
+<li><strong>更新</strong>：重新计算每个簇的质心</li>
+<li><strong>迭代</strong>：重复2-3直到收敛</li>
+</ol>
+<p><strong>客户分群案例</strong>：K=6，将客户分为6个不同群体，针对性制定营销策略</p>
+<p><strong>关键问题</strong>：</p>
+<ul>
+<li>K值选择：肘部法则（Elbow Method）—SSE随K增加的拐点</li>
+<li>初始中心敏感性：K-Means++改进初始化</li>
+</ul>
+<h3 id="cengcijulei">层次聚类</h3>
+<ul>
+<li><strong>凝聚式</strong>：从每个样本单独一簇开始，逐步合并</li>
+<li><strong>分裂式</strong>：从全部样本一大簇开始，逐步分裂</li>
+<li><strong>优势</strong>：不需要预设K值，可以生成树状图可视化</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;K-Means的局限性？&quot; → ①需要预设K值；②对初始中心敏感（可能收敛到局部最优）；③假设簇是球形的（各方向方差相同），无法处理非球形簇；④对异常值敏感；⑤不适合类别型特征。DBSCAN可以解决非球形和异常值问题</li>
+<li><strong>业界实践</strong>：用户分群、异常检测、图像压缩、文档聚类是K-Means四大应用场景。实际项目中通常先跑K-Means快速了解数据结构，再决定是否用更复杂的聚类方法</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="jiu-hunxiaojuzhenyupingguzhibiao">九、混淆矩阵与评估指标</h2>
+<p><strong>（作业重点）</strong></p>
+<h3 id="shoudongjisuananli">手动计算案例</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实际正例</td>
+<td>120</td>
+</tr>
+<tr>
+<td>实际负例</td>
+<td>80</td>
+</tr>
+<tr>
+<td>预测正例</td>
+<td>100</td>
+</tr>
+<tr>
+<td>预测负例</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div><p><strong>混淆矩阵计算</strong>（TP=85, TN=65, FP=15, FN=35）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>计算过程</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>准确率</td>
+<td>(85+65)/200</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>精确率</td>
+<td>85/(85+15)</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>召回率</td>
+<td>85/(85+35)</td>
+<td>0.71</td>
+</tr>
+<tr>
+<td>F1分数</td>
+<td>2×0.85×0.71/(0.85+0.71)</td>
+<td>0.77</td>
+</tr>
+</tbody>
+</table></div><h3 id="guonihezhenduan-mse-r-duibi">过拟合诊断（MSE + R²对比）</h3>
+<p><strong>特征</strong>：训练集R²接近1但测试集大幅下降 → 过拟合</p>
+<p><strong>诊断方法</strong>：训练集与测试集指标差距 &gt; 15% → 严重过拟合</p>
+<p><strong>解决方案</strong>：正则化、增加数据、特征选择</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;为什么MSE在有些场景不合适？&quot; → MSE对大误差平方后惩罚极重，如果数据中有异常值，MSE会被少数点主导。金融预测中如果MSE被一个极端事件拖垮可能导致错误决策。此时用MAE或Huber Loss更合适</li>
+<li><strong>常见追问</strong>：&quot;R²调整版和原始R²的区别？&quot; → 原始R²添加任何特征（即使随机噪声）都会提升，调整R²会惩罚多余特征。特征选择时应该看调整R²而非原始R²</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="shi-kzhejiaochayanzheng">十、K折交叉验证</h2>
+<p><strong>（作业重点）</strong></p>
+<h3 id="liucheng">流程</h3>
+<ol>
+<li><strong>数据划分</strong>：将数据分成K个大小相等的子集</li>
+<li><strong>迭代训练</strong>：每次用K-1个子集训练，1个验证</li>
+<li><strong>性能评估</strong>：在验证集上计算指标</li>
+<li><strong>重复K次</strong>：每个子集都当一次验证集</li>
+<li><strong>结果聚合</strong>：K次结果的均值作为最终评估</li>
+</ol>
+<h3 id="daimashixian">代码实现</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">KFold</span><span class="p">,</span> <span class="n">cross_val_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">kf</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">train_index</span><span class="p">,</span> <span class="n">val_index</span> <span class="ow">in</span> <span class="n">kf</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
+    <span class="n">X_train</span><span class="p">,</span> <span class="n">X_val</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">train_index</span><span class="p">],</span> <span class="n">X</span><span class="p">[</span><span class="n">val_index</span><span class="p">]</span>
+    <span class="n">y_train</span><span class="p">,</span> <span class="n">y_val</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">train_index</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">val_index</span><span class="p">]</span>
+    
+    <span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_val</span><span class="p">,</span> <span class="n">y_val</span><span class="p">)</span>  <span class="c1"># R²</span>
+    <span class="n">scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;平均R²分数: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 更简洁的写法</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">LinearRegression</span><span class="p">(),</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</code></pre><p><strong>优势</strong>：解决数据划分偏差、充分利用所有样本、提供更稳健的性能估计</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;K选多少合适？&quot; → K=5或10最常用。K越小偏差越大（训练集小）但方差小，K越大偏差小但方差大。极端K=n（留一法LOOCV）几乎无偏但计算量大。小数据集用LOOCV，大数据集K=5足够</li>
+<li><strong>业界实践</strong>：Kaggle中几乎人人都用交叉验证，但生产环境更多用简单的train/val/test划分——因为交叉验证太慢且数据量大时收益有限</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="shiyi-tezhenggongchengjinjie">十一、特征工程进阶</h2>
+<h3 id="biaozhunhua-vs-guiyihua">标准化 vs 归一化</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>公式</th>
+<th>效果</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z-Score标准化</td>
+<td>(x-μ)/σ</td>
+<td>均值0，标准差1</td>
+<td>SVM、神经网络、逻辑回归</td>
+</tr>
+<tr>
+<td>Min-Max归一化</td>
+<td>(x-min)/(max-min)</td>
+<td>[0,1]区间</td>
+<td>KNN等需要边界的算法</td>
+</tr>
+</tbody>
+</table></div><p><strong>鸢尾花数据示例</strong>：</p>
+<ul>
+<li>花萼长度 4.3-7.9cm → 标准化 -1.86~2.48，归一化 0~1</li>
+<li>花瓣特征比花萼特征更具判别力</li>
+</ul>
+<h3 id="tezhengzuhe">特征组合</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特征组合</th>
+<th>SVM准确率</th>
+<th>决策树准确率</th>
+<th>KNN准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>花萼特征</td>
+<td>82.2%</td>
+<td>76.7%</td>
+<td>78.9%</td>
+</tr>
+<tr>
+<td>花瓣特征</td>
+<td>96.7%</td>
+<td>94.4%</td>
+<td>95.6%</td>
+</tr>
+<tr>
+<td>花瓣+花萼长度</td>
+<td>98.9%</td>
+<td>97.8%</td>
+<td>98.9%</td>
+</tr>
+</tbody>
+</table></div><p><strong>关键发现</strong>：花瓣特征比花萼更具判别力；适当组合可提升2-3%准确率；特征选择可减少20-30%训练时间</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;标准化和归一化选哪个？&quot; → ①涉及距离计算的算法（KNN、K-Means、SVM）→ 标准化；②需要严格范围限制的（图像像素值）→ 归一化；③梯度下降类算法 → 都可以，标准化更常用；④树模型 → 都不需要（决策树不受特征尺度影响）</li>
+<li><strong>业界实践</strong>：工业界Pipeline中标准化是默认首选项，因为大多数模型都对特征尺度敏感且标准化对异常值比归一化更鲁棒</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="shier-zhengzehua">十二、正则化</h2>
+<p><strong>（作业重点）</strong></p>
+<h3 id="l1-vs-l2">L1 vs L2</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>正则化</th>
+<th>别称</th>
+<th>效果</th>
+<th>几何解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>Lasso</td>
+<td>产生稀疏解，自动特征选择</td>
+<td>菱形约束域，解常在顶点（某些权重=0）</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Ridge</td>
+<td>收缩权重但不为0</td>
+<td>圆形约束域，解在圆周上</td>
+</tr>
+</tbody>
+</table></div><h3 id="sklearnshixian">sklearn实现</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ridge</span><span class="p">,</span> <span class="n">Lasso</span><span class="p">,</span> <span class="n">LogisticRegression</span>
+
+<span class="c1"># L2 (Ridge回归)</span>
+<span class="n">ridge</span> <span class="o">=</span> <span class="n">Ridge</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>  <span class="c1"># alpha为正则化强度，越大惩罚越重</span>
+<span class="n">ridge</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># L1 (Lasso回归) — 自动特征选择</span>
+<span class="n">lasso</span> <span class="o">=</span> <span class="n">Lasso</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">lasso</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># 逻辑回归的正则化</span>
+<span class="n">log_reg_l2</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">penalty</span><span class="o">=</span><span class="s1">&#39;l2&#39;</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>   <span class="c1"># C=1/alpha，越大正则化越弱</span>
+<span class="n">log_reg_l1</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">penalty</span><span class="o">=</span><span class="s1">&#39;l1&#39;</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s1">&#39;saga&#39;</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># 用GridSearchCV找最优正则化强度</span>
+<span class="c1"># C的候选值: 0.001, 0.01, 0.1, 1, 10</span>
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;L1为什么能产生稀疏解？&quot; → 几何角度：L1约束域是菱形（带尖角），目标函数等值线容易在顶点相切——顶点意味着某些权重恰好=0。L2约束域是圆形，没有尖角，最优解几乎不可能在坐标轴上</li>
+<li><strong>常见追问</strong>：&quot;什么时候用L1什么时候用L2？&quot; → 特征很多但怀疑只有少数重要→L1（自动特征选择）；特征都有一定作用→L2（保留所有特征，只是缩小权重）。不确定时用ElasticNet（L1+L2混合）</li>
+<li><strong>业界实践</strong>：逻辑回归+L1正则化在风控建模中很常见——几百个特征中自动选出几十个最重要的，保证模型简洁可解释</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="shisan-shidamoxingxunlianwenti">十三、十大模型训练问题</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>问题</th>
+<th>诊断</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据泄露</td>
+<td>测试集信息混入训练，评估虚高</td>
+<td>预处理在训练集上完成；使用Pipeline</td>
+</tr>
+<tr>
+<td>多重共线性</td>
+<td>特征间高度相关</td>
+<td>计算VIF；PCA降维</td>
+</tr>
+<tr>
+<td>过拟合</td>
+<td>训练好测试差</td>
+<td>学习曲线诊断；正则化</td>
+</tr>
+<tr>
+<td>特征缩放缺失</td>
+<td>距离类算法失效</td>
+<td>标准化/归一化</td>
+</tr>
+<tr>
+<td>类别不平衡</td>
+<td>少数类被忽略</td>
+<td>SMOTE；代价敏感；F1代替准确率</td>
+</tr>
+</tbody>
+</table></div><p><strong>调试工具</strong>：SHAP可解释性分析、学习曲线、混淆矩阵</p>
+<h3 id="qizhajianceanli">欺诈检测案例</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>处理方法</th>
+<th>精确率</th>
+<th>召回率</th>
+<th>F1分数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始数据</td>
+<td>0.62</td>
+<td>0.85</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>SMOTE过采样</td>
+<td>0.78</td>
+<td>0.82</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>代价敏感学习</td>
+<td>0.75</td>
+<td>0.91</td>
+<td>0.82</td>
+</tr>
+<tr>
+<td>组合方法</td>
+<td>0.83</td>
+<td>0.89</td>
+<td>0.86</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;什么是数据泄露？举一个实际例子？&quot; → 数据泄露是测试集信息混入了训练过程，导致评估虚高。典型例子：在划分训练/测试集之前对整个数据集做标准化（用了测试集的均值和方差）。正确做法：先划分，再用训练集的统计量去标准化测试集，或使用Pipeline</li>
+<li><strong>常见追问</strong>：&quot;Pipeline怎么防止数据泄露？&quot; → <code>sklearn.pipeline.Pipeline</code>确保<code>.fit()</code>只在训练集上调用，<code>.transform()</code>使用训练集上学到的参数。<code>make_pipeline(StandardScaler(), LogisticRegression())</code>会自动保证不会泄露</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="shisi-mlxuexiluxiantu">十四、ML学习路线图</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入门阶段</td>
+<td>Python、NumPy/Pandas、Scikit-learn、监督学习基础、模型评估</td>
+<td>2-3个月</td>
+</tr>
+<tr>
+<td>进阶阶段</td>
+<td>特征工程深度、集成学习、神经网络基础、模型部署</td>
+<td>3-4个月</td>
+</tr>
+<tr>
+<td>实战阶段</td>
+<td>完整项目、论文复现、Kaggle竞赛、领域知识融合</td>
+<td>持续</td>
+</tr>
+</tbody>
+</table></div><p><strong>优质资源</strong>：Kaggle、UCI数据集、Google ML Crash Course；框架：Scikit-learn、TensorFlow、PyTorch、XGBoost、LightGBM、MLflow</p>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<h3 id="benzhouyaodiansucha">本周要点速查</h3>
+<ol>
+<li><strong>线性回归</strong>：y=wx+b，最小二乘，MSE/R²评估；房价预测经典模型</li>
+<li><strong>逻辑回归</strong>：Sigmoid(线性输出)→概率，交叉熵损失；分类问题基准模型</li>
+<li><strong>SVM</strong>：最大间隔分类器，核函数处理非线性；文本分类利器</li>
+<li><strong>KNN</strong>：Lazy Learning，K个最近邻居投票；需要标准化</li>
+<li><strong>决策树</strong>：信息增益/C4.5/基尼系数划分；ID3→C4.5→CART演进</li>
+<li><strong>随机森林（Bagging）</strong>：并行训练多棵树+投票；降低方差</li>
+<li><strong>GBDT（Boosting）</strong>：串行训练，每棵树修正前一棵错误；降低偏差</li>
+<li><strong>K-Means</strong>：选K→分配→更新中心→迭代；肘部法则选K</li>
+<li><strong>混淆矩阵</strong>：TP/TN/FP/FN → 准确率/精确率/召回率/F1</li>
+<li><strong>K折交叉验证</strong>：数据分K份轮换验证；K=5或10最常用</li>
+<li><strong>标准化 vs 归一化</strong>：Z-Score（均值0标准差1）、Min-Max（[0,1]）</li>
+<li><strong>L1(Lasso) vs L2(Ridge)</strong>：L1稀疏自动选特征，L2收缩权重</li>
+<li><strong>数据泄露</strong>：测试集信息混入训练→使用Pipeline防止</li>
+<li><strong>类别不平衡</strong>：SMOTE+代价敏感+不看准确率看F1</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-2-jiqixuexijichu.html"><span>上一篇</span><strong>Week 2 · 机器学习基础</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html"><span>下一篇</span><strong>Week 4 · 深度学习基础与文本表示</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-xuexifanshihuigu">一、学习范式回顾</a></li><li class="toc-l2"><a href="#er-xianxinghuigui-congshuxuedaoyingyong">二、线性回归：从数学到应用</a></li><li class="toc-l2"><a href="#san-luojihuigui-fenleiwentidegailvjianmo">三、逻辑回归：分类问题的概率建模</a></li><li class="toc-l2"><a href="#si-zhichixiangliangji-svm">四、支持向量机（SVM）</a></li><li class="toc-l2"><a href="#wu-kjinlin-knn">五、K近邻（KNN）</a></li><li class="toc-l2"><a href="#liu-jueceshu">六、决策树</a></li><li class="toc-l2"><a href="#qi-jichengxuexi-suijisenlinyutidutisheng">七、集成学习：随机森林与梯度提升</a></li><li class="toc-l2"><a href="#ba-wujianduxuexi">八、无监督学习</a></li><li class="toc-l2"><a href="#jiu-hunxiaojuzhenyupingguzhibiao">九、混淆矩阵与评估指标</a></li><li class="toc-l2"><a href="#shi-kzhejiaochayanzheng">十、K折交叉验证</a></li><li class="toc-l2"><a href="#shiyi-tezhenggongchengjinjie">十一、特征工程进阶</a></li><li class="toc-l2"><a href="#shier-zhengzehua">十二、正则化</a></li><li class="toc-l2"><a href="#shisan-shidamoxingxunlianwenti">十三、十大模型训练问题</a></li><li class="toc-l2"><a href="#shisi-mlxuexiluxiantu">十四、ML学习路线图</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

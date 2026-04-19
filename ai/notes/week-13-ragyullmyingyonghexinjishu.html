@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 13 · RAG与LLM应用核心技术 · 机器学习与大模型</title>
+<meta name="description" content="RAG（Retrieval-Augmented Generation）= 检索增强生成。四步流程替代传统两步：">
+<meta property="og:title" content="Week 13 · RAG与LLM应用核心技术 · 机器学习与大模型">
+<meta property="og:description" content="RAG（Retrieval-Augmented Generation）= 检索增强生成。四步流程替代传统两步：">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-13-ragyullmyingyonghexinjishu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link is-current" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link is-current" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 13 · RAG与LLM应用核心技术</h1>
+      <p class="note-meta">5 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-ragjishushendujiexi">一、RAG技术深度解析</h2>
+<h3 id="1-1-ragdehexinjiazhi">1.1 RAG的核心价值</h3>
+<p>RAG（Retrieval-Augmented Generation）= 检索增强生成。四步流程替代传统两步：</p>
+<pre class="code"><code>传统LLM: 提问 → 回答（模型凭记忆回复）
+RAG:     提问 → 检索 → 增强 → 生成（模型查阅资料后回复）
+</code></pre><p><strong>本质变化：</strong> LLM从依赖固有知识的&quot;博学家&quot;转变为具备实时资料查阅能力的&quot;智能图书管理员&quot;。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优势</th>
+<th>vs 微调</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识更新</td>
+<td>仅需更新文档库，无需重新训练</td>
+</tr>
+<tr>
+<td>数据接入</td>
+<td>支持海量外部数据源</td>
+</tr>
+<tr>
+<td>答案溯源</td>
+<td>可追溯引用来源，降低幻觉 52%</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>低（Embedding+向量库 vs GPU训练）</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-2-ragwanzhenggongzuoliu">1.2 RAG完整工作流</h3>
+<pre class="code"><code>① 文档加载 → ② 文本切分 → ③ 向量化编码 → ④ 存入向量库
+                                         ↓
+⑧ 答案生成 ← ⑦ Prompt整合 ← ⑥ 相似检索 ← ⑤ 用户问题向量化
+</code></pre><p><strong>各环节技术选型：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>环节</th>
+<th>技术选择</th>
+<th>关键参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>文档加载</strong></td>
+<td>PyPDFLoader, UnstructuredLoader</td>
+<td>支持PDF/HTML/Word等20+格式</td>
+</tr>
+<tr>
+<td><strong>文本切分</strong></td>
+<td>RecursiveCharacterTextSplitter</td>
+<td>chunk_size=512, chunk_overlap=10-20%</td>
+</tr>
+<tr>
+<td><strong>向量化</strong></td>
+<td>bge-large-zh(1024维), m3e-base(768维)</td>
+<td>精度优先 vs 速度优先</td>
+</tr>
+<tr>
+<td><strong>向量库</strong></td>
+<td>FAISS(本地), ChromaDB(嵌入式), Milvus(分布式)</td>
+<td>不同规模不同选择</td>
+</tr>
+<tr>
+<td><strong>检索</strong></td>
+<td>余弦相似度/点积, ANN近邻搜索</td>
+<td>Top-K=3-5</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-3-wenbenqiefencelve">1.3 文本切分策略</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>策略</th>
+<th>原理</th>
+<th>优缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>字符分割</strong></td>
+<td>固定字符数切割</td>
+<td>简单但可能破坏语义</td>
+</tr>
+<tr>
+<td><strong>递归分割</strong></td>
+<td>层级式分割，优先按段落/句子边界</td>
+<td>语义感知，推荐</td>
+</tr>
+<tr>
+<td><strong>Markdown分割</strong></td>
+<td>保留文档结构(标题/列表)</td>
+<td>结构化文档最优</td>
+</tr>
+<tr>
+<td><strong>语义分割</strong></td>
+<td>按语义相似度变化切分</td>
+<td>精度最高但慢</td>
+</tr>
+</tbody>
+</table></div><p><strong>chunk_overlap为什么重要？</strong>
+文档切分时关键信息可能正好跨在两个chunk的边界上。10-20%的重叠保留了边界处的上下文，防止&quot;关键信息被切断&quot;。</p>
+<h3 id="1-4-ragyouhuacelve-zuoyezhongdian">1.4 RAG优化策略 <strong>（作业重点）</strong></h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优化方向</th>
+<th>技术手段</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>查询改写</strong></td>
+<td>HyDE(生成假设文档→用假设文档检索)</td>
+<td>召回率+10-12%</td>
+</tr>
+<tr>
+<td><strong>多路召回</strong></td>
+<td>向量检索+BM25关键词→合并→重排序</td>
+<td>兼顾语义和关键词</td>
+</tr>
+<tr>
+<td><strong>重排序</strong></td>
+<td>BERT/Cross-Encoder对Top-K二次排序</td>
+<td>Precision+15-20%</td>
+</tr>
+<tr>
+<td><strong>Self-querying</strong></td>
+<td>LLM自动解析查询中的元数据条件</td>
+<td>结构化检索更准确</td>
+</tr>
+<tr>
+<td><strong>缓存机制</strong></td>
+<td>高频查询缓存结果</td>
+<td>响应速度+30%</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-5-tiaoshijiqiao">1.5 调试技巧</h3>
+<pre class="code"><code class="language-python"><span class="c1"># 开启return_source_documents查看检索结果</span>
+<span class="n">qa_chain</span> <span class="o">=</span> <span class="n">RetrievalQA</span><span class="o">.</span><span class="n">from_chain_type</span><span class="p">(</span>
+    <span class="n">llm</span><span class="o">=</span><span class="n">llm</span><span class="p">,</span>
+    <span class="n">retriever</span><span class="o">=</span><span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(),</span>
+    <span class="n">return_source_documents</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># 关键参数！</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">qa_chain</span><span class="p">(</span><span class="s2">&quot;你的问题&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;source_documents&quot;</span><span class="p">])</span>  <span class="c1"># 检视检索到的原文片段</span>
+</code></pre><p>测试三类问题验证RAG质量：</p>
+<ol>
+<li><strong>文档内相关问题</strong> → 应准确回答</li>
+<li><strong>文档外无关问题</strong> → 应回答&quot;不知道&quot;</li>
+<li><strong>边界模糊问题</strong> → 考查系统的诚实性</li>
+</ol>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：RAG和长上下文窗口模型(Long Context LLM)谁更好？→ 长上下文是把所有文档塞进Prompt(贵+慢+可能超出窗口)，RAG只检索相关片段(高效+精准)。实际中先RAG粗筛+长上下文精读是最佳组合。</li>
+<li><strong>业界实践</strong>：企业级RAG = 文档版本管理 + 增量索引 + 访问控制 + 审计日志。不只是搭个demo，而是完整的工程体系。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="er-embeddinghexinjishu">二、Embedding核心技术</h2>
+<h3 id="2-1-embeddingdebenzhi">2.1 Embedding的本质</h3>
+<p>Embedding = 将离散的非结构化数据(文字/图像)转换为<strong>连续的、低维的数值向量</strong>的技术。</p>
+<pre class="code"><code>&quot;苹果&quot; → embedding → [0.23, -0.45, 0.78, ..., 0.12]  (768维)
+&quot;手机&quot; → embedding → [0.21, -0.43, 0.75, ..., 0.15]  (语义相近!)
+&quot;桌子&quot; → embedding → [-0.89, 0.32, -0.11, ..., -0.67] (语义较远)
+</code></pre><p>核心特性：语义相近的文本→向量空间中方向更接近→余弦相似度高。</p>
+<h3 id="2-2-zhongwenembeddingmoxingxuanxing">2.2 中文Embedding模型选型</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模型</th>
+<th>维度</th>
+<th>特点</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bge-large-zh</strong></td>
+<td>1024</td>
+<td>精度最高</td>
+<td>离线分析、精度优先</td>
+</tr>
+<tr>
+<td><strong>m3e-base</strong></td>
+<td>768</td>
+<td>推理比bge快40%</td>
+<td>实时系统、平衡方案</td>
+</tr>
+<tr>
+<td><strong>text2vec-large-chinese</strong></td>
+<td>1024</td>
+<td>HuggingFace生态友好</td>
+<td>通用场景</td>
+</tr>
+</tbody>
+</table></div><p><strong>选择原则：</strong></p>
+<ul>
+<li>精度优先→bge-large（需4GB显存）</li>
+<li>速度优先→m3e（仅2GB显存，延迟&lt;50ms）</li>
+<li>移动端→量化模型(&lt;100MB)</li>
+</ul>
+<h3 id="2-3-xiangliangshujuku">2.3 向量数据库</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方案</th>
+<th>类型</th>
+<th>适用规模</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FAISS</strong></td>
+<td>本地库</td>
+<td>百万-亿级</td>
+<td>Facebook开源，纯算法库</td>
+</tr>
+<tr>
+<td><strong>ChromaDB</strong></td>
+<td>嵌入式</td>
+<td>万-百万级</td>
+<td>开箱即用，Python原生</td>
+</tr>
+<tr>
+<td><strong>Milvus</strong></td>
+<td>分布式</td>
+<td>十亿级</td>
+<td>云原生，生产级</td>
+</tr>
+<tr>
+<td><strong>Pinecone</strong></td>
+<td>全托管</td>
+<td>任意</td>
+<td>零运维，按量付费</td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>传统数据库: SELECT * WHERE value = &#39;exact_match&#39;  → 精确匹配
+向量数据库: SELECT * ORDER BY cosine_similarity LIMIT 5  → 相似度搜索
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：为什么需要专门的向量数据库？→ 传统数据库B+树和哈希索引无法高效支持高维向量的ANN搜索。向量数据库使用HNSW/IVF等专用索引，在亿级向量中毫秒级返回Top-K。</li>
+<li><strong>业界实践</strong>：ANN常用算法对比——HNSW(召回高但内存大)、IVF+PQ(内存小但召回略低)、LSH(最快但召回最低)。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-langchainkuaisurumen">三、LangChain快速入门</h2>
+<h3 id="3-1-shejizhexue">3.1 设计哲学</h3>
+<p>LangChain将LLM应用的复杂流程分解为<strong>模块化组件</strong>，实现灵活组合与复用：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document Loaders</strong></td>
+<td>加载PDF/HTML/Word/Notion等20+格式</td>
+</tr>
+<tr>
+<td><strong>Text Splitters</strong></td>
+<td>8种分割策略，递归/字符/标记/Markdown</td>
+</tr>
+<tr>
+<td><strong>Embeddings</strong></td>
+<td>集成HuggingFace/OpenAI等300+模型</td>
+</tr>
+<tr>
+<td><strong>Vector Stores</strong></td>
+<td>统一接口对接Chroma/FAISS/Milvus</td>
+</tr>
+<tr>
+<td><strong>Retrievers</strong></td>
+<td>相似度搜索/近邻查找，百万级向量/秒</td>
+</tr>
+<tr>
+<td><strong>Chains</strong></td>
+<td>组合检索器+LLM实现&quot;提问→检索→生成&quot;完整流程</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-goujianragdezuixiaokexingdaima">3.2 构建RAG的最小可行代码</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyPDFLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">HuggingFaceEmbeddings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chains</span><span class="w"> </span><span class="kn">import</span> <span class="n">RetrievalQA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.llms</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="c1"># 1. 加载文档</span>
+<span class="n">loader</span> <span class="o">=</span> <span class="n">PyPDFLoader</span><span class="p">(</span><span class="s2">&quot;knowledge.pdf&quot;</span><span class="p">)</span>
+<span class="n">documents</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+
+<span class="c1"># 2. 切分文本</span>
+<span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+
+<span class="c1"># 3. 向量化存储</span>
+<span class="n">embeddings</span> <span class="o">=</span> <span class="n">HuggingFaceEmbeddings</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;m3e-base&quot;</span><span class="p">)</span>
+<span class="n">vectorstore</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span><span class="n">chunks</span><span class="p">,</span> <span class="n">embeddings</span><span class="p">)</span>
+
+<span class="c1"># 4. 构建问答链</span>
+<span class="n">qa_chain</span> <span class="o">=</span> <span class="n">RetrievalQA</span><span class="o">.</span><span class="n">from_chain_type</span><span class="p">(</span>
+    <span class="n">llm</span><span class="o">=</span><span class="n">OpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-3.5-turbo&quot;</span><span class="p">),</span>
+    <span class="n">retriever</span><span class="o">=</span><span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;k&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}),</span>
+    <span class="n">return_source_documents</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="c1"># 5. 问答</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">qa_chain</span><span class="p">(</span><span class="s2">&quot;你的问题&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;result&quot;</span><span class="p">])</span>           <span class="c1"># 生成的答案</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;source_documents&quot;</span><span class="p">])</span> <span class="c1"># 引用的原文片段</span>
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：LangChain vs LlamaIndex？→ LangChain更通用(支持各种LLM应用模式)，LlamaIndex更专注数据索引和检索。RAG任务中LlamaIndex的API更简洁，LangChain的生态更丰富。</li>
+<li><strong>业界实践</strong>：LangChain的链式调用在复杂场景下调试困难。2024年LangGraph(状态图)正在取代传统Chain架构，提供更好的可观察性和控制流。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="si-ocrguangxuezifushibie">四、OCR光学字符识别</h2>
+<h3 id="4-1-ocrgongzuoliucheng">4.1 OCR工作流程</h3>
+<pre class="code"><code>光学扫描(摄像头/扫描仪) → 图像预处理(去噪/二值化/倾斜校正) 
+→ 字符识别(ML模型) → 后处理(文本校正/格式整理)
+</code></pre><h3 id="4-2-ragzhongdeocryingyong">4.2 RAG中的OCR应用</h3>
+<p>当知识库包含扫描件PDF(图片而非文字)时，需要OCR提取文字：</p>
+<pre class="code"><code>扫描PDF → PaddleOCR/Tesseract → 文本提取 → 同RAG正常流程
+</code></pre><p><strong>六大应用场景：</strong> 机场护照识别、名片信息提取、手写笔记转换、交通标志识别、盲人辅助、商业文档录入</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：PDF中的文字可以直接提取还是需要OCR？→ 原生PDF(文字层)可直接PyPDFLoader加载，扫描件PDF(图片层)才需要OCR。判断方法：在PDF中尝试选中文字，选不中=扫描件=需要OCR。</li>
+<li><strong>业界实践</strong>：PaddleOCR是中文OCR的首选(PaddlePaddle生态)，支持80+语言，表格识别和版面分析能力强。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<h3 id="hexinzhishiqingdan">⭐ 核心知识清单</h3>
+<ol>
+<li><strong>RAG四步</strong>：提问→检索→增强→生成，大模型从&quot;博学家&quot;→&quot;图书管理员&quot;</li>
+<li><strong>文本切分</strong>：RecursiveCharacterTextSplitter, chunk_size=512, overlap=10-20%</li>
+<li><strong>Embedding对比</strong>：bge-large(精度) vs m3e(速度) vs text2vec(通用)</li>
+<li><strong>向量数据库</strong>：FAISS(本地)/ChromaDB(嵌入式)/Milvus(分布式)/Pinecone(全托管)</li>
+<li><strong>检索优化</strong>：查询改写(HyDE)+多路召回+重排序+缓存</li>
+<li><strong>调试方法</strong>：return_source_documents=True 检视检索来源</li>
+<li><strong>LangChain组件</strong>：Loaders+Splitters+Embeddings+VectorStores+Chains</li>
+<li><strong>OCR应用</strong>：扫描件→PaddleOCR提取文字→RAG流程</li>
+</ol>
+<h3 id="gaopinmianshiti">🔥 高频面试题</h3>
+<ul>
+<li>RAG如何解决大模型幻觉？完整工作流程？</li>
+<li>文本切分的chunk_size和overlap如何选择？</li>
+<li>向量数据库和传统数据库的核心区别？</li>
+<li>bge-large和m3e-base选哪个？为什么？</li>
+<li>RAG的检索优化策略有哪些？</li>
+<li>LangChain的核心组件和设计哲学？</li>
+<li>如何测试和调试RAG系统？</li>
+</ul>
+<h3 id="shijianjianyi">📝 实践建议</h3>
+<ul>
+<li>用LangChain+ChromaDB+bge构建一个本地PDF问答系统</li>
+<li>对比不同chunk_size对检索精度的影响</li>
+<li>实现查询改写(HyDE)提升RAG召回率</li>
+<li>用PaddleOCR处理扫描件并接入RAG</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-12-promptgongchengyurag.html"><span>上一篇</span><strong>Week 12 · Prompt工程与RAG</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-14-aiyingyongkaifajishu.html"><span>下一篇</span><strong>Week 14 · AI应用开发技术</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-ragjishushendujiexi">一、RAG技术深度解析</a></li><li class="toc-l2"><a href="#er-embeddinghexinjishu">二、Embedding核心技术</a></li><li class="toc-l2"><a href="#san-langchainkuaisurumen">三、LangChain快速入门</a></li><li class="toc-l2"><a href="#si-ocrguangxuezifushibie">四、OCR光学字符识别</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

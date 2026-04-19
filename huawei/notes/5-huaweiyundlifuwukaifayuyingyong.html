@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 华为云DLI服务开发与应用 · 华为云大数据</title>
+<meta name="description" content="硬件底座 ： x86 ｜ 鲲鹏 ｜ 昇腾 ｜ GPU">
+<meta property="og:title" content="5 华为云DLI服务开发与应用 · 华为云大数据">
+<meta property="og:description" content="硬件底座 ： x86 ｜ 鲲鹏 ｜ 昇腾 ｜ GPU">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/huawei/notes/5-huaweiyundlifuwukaifayuyingyong.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">华为云大数据 · 10 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>华为云大数据 · 目录（10 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link is-current" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link is-current" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">华为云大数据</a><span aria-hidden="true">/</span>认证章节</p>
+      <h1>5 华为云DLI服务开发与应用</h1>
+      <p class="note-meta">21 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p><strong>信息</strong> 使用说明</p>
+<ul>
+<li>本笔记覆盖<strong>整份文件 47 页</strong>，由原文转录归纳整合而成，按「<strong>定位 → 开通 → 能力 → 扩缩容 → 跨源 → 案例 → 场景</strong>」贯通</li>
+<li><strong>★ 高频考点</strong>｜<strong>★★ 必考</strong></li>
+<li>本章是<strong>操作型</strong>章节：重点在<strong>队列规格/计费规则/三类作业差异/扩缩容入口/跨源打通步骤</strong></li>
+<li>原文转录见 <a class="wikilink" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用 - 笔记</a></li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ling-quanjingkuangjia">〇、全景框架</h2>
+<pre class="code"><code> ┌──── 一、数据湖与 DLI 定位（P4–P8）────┐
+ │ 数据湖定义 → 智能数据湖全景 → DLI 在数据处理/分析两个位置
+ │ → Serverless 四大优势（存算分离/弹性/按量/免运维）
+ └──────────────────┬───────────────────┘
+                    ▼
+ ┌──── 二、开通：队列与计费（P9–P14）────┐
+ │ 五概念 → 三类计费 → 2 类队列 + 5 种模式
+ │ → 规格 16/64/256/512 CU → 网段 → 开通 5 步
+ └──────────────────┬───────────────────┘
+                    ▼
+ ┌──── 三、三类作业（P16–P20）──────────┐
+ │ SQL（All in SQL）｜ Spark（0 改动）｜ Flink（拖拽）
+ └──────────────────┬───────────────────┘
+                    ▼
+ ┌──── 四、扩缩容 + 五、跨源（P22–P36）──┐
+ │ 手动规格变更 / 定时任务 / 增强型跨源 7 步
+ └──────────────────┬───────────────────┘
+                    ▼
+ ┌──── 六、案例（P27–P36）+ 七、场景（P38–P40）────┐
+ │ OBS 上传 → 建队列 → 建库 → 建表 → 查询；日志/BI/资讯三场景
+ └─────────────────────────────────────────────────┘
+</code></pre><p><strong>一句话主线</strong>：</p>
+<blockquote>
+<p>数据湖要「存一切、算多样」→ DLI 做<strong>Serverless 计算层</strong>（存算分离、按量计费）→ 用<strong>队列</strong>提供算力（1 CU = 1 核 4G）→ 三类作业（<strong>SQL / Spark / Flink</strong>）覆盖批流交互 → 靠<strong>扩缩容</strong>匹配峰谷、靠<strong>增强型跨源</strong>打通异构数据源 → 落到<strong>日志分析、BI、资讯查询</strong>三大场景</p>
+</blockquote>
+<blockquote>
+<p><strong>重要</strong> DLI 与 MRS 的分工（贯穿全课）
+<strong>MRS = 集群式</strong>（自建/半托管，长期稳定负载）
+<strong>DLI = Serverless</strong>（即开即用、按量计费，波峰波谷明显）
+同一个数据湖里，<strong>DLI 占据「数据处理」和「数据分析」两个位置</strong>（P6 原文）。</p>
+</blockquote>
+<hr />
+<h2 id="yi-shujuhuyu-dli-dingwei-p4-p8">一、数据湖与 DLI 定位（P4–P8）</h2>
+<h3 id="1-1-shujuhushishenme-p4">1.1 数据湖是什么（P4）★★</h3>
+<blockquote>
+<p><strong>数据湖（Data Lake）</strong>：以<strong>自然格式</strong>存储数据的系统或存储库，通常是<strong>对象块或文件</strong>。它通常对<strong>所有企业数据统一存储</strong>，既含<strong>原始数据</strong>，也含用于<strong>报告、可视化、分析和机器学习</strong>的<strong>转换数据</strong>。</p>
+</blockquote>
+<p><strong>四种数据类型共存</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>结构化</strong>（行和列）</td>
+<td>关系数据库数据</td>
+</tr>
+<tr>
+<td><strong>半结构化</strong></td>
+<td><strong>CSV、XML、JSON 日志</strong></td>
+</tr>
+<tr>
+<td><strong>非结构化</strong></td>
+<td><strong>电子邮件、文档、PDF</strong></td>
+</tr>
+<tr>
+<td><strong>二进制</strong></td>
+<td><strong>图像、音频、视频</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>结果：形成一个<strong>集中式数据存储，容纳所有形式的数据</strong>。</p>
+</blockquote>
+<h3 id="1-2-huaweiyunzhinengshujuhuquanjing-p5">1.2 华为云智能数据湖全景（P5）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>顶层：智能数据湖运营平台 DAYU</strong></td>
+<td><strong>Integration 集成</strong> ｜ <strong>Development 开发</strong> ｜ <strong>Governance 治理</strong> ｜ <strong>Data services 数据服务</strong>；右侧独立块 <strong>DLV 数据可视化</strong></td>
+</tr>
+<tr>
+<td><strong>中层：多元计算</strong></td>
+<td><strong>MRS</strong>（一站式大数据平台）｜<strong>DLI</strong>（Serverless 分析服务）｜<strong>DWS</strong>（企业级数仓）｜<strong>CloudTable</strong>（NoSQL）｜<strong>CSS</strong>（云搜索）｜<strong>GES</strong>（图引擎）；右侧箭头 → <strong>+AI</strong></td>
+</tr>
+<tr>
+<td><strong>底层：存算分离 → OBS</strong></td>
+<td>数据类型：语音视频、图形图像、文本、时序、其他</td>
+</tr>
+</tbody>
+</table></div><p><strong>硬件底座</strong>：<code>x86</code> ｜ <code>鲲鹏</code> ｜ <code>昇腾</code> ｜ <code>GPU</code></p>
+<blockquote>
+<p><strong>提示</strong> 记忆：<strong>DAYU 管、六引擎算、OBS 存</strong></p>
+</blockquote>
+<h3 id="1-3-dli-zaishujuhuzhongdelianggeweizhi-p5">1.3 DLI 在数据湖中的两个位置（P5）★★</h3>
+<blockquote>
+<p><strong>DLI（Data Lake Insight，数据湖探索）</strong> 在整个数据湖中，主要在<strong>数据处理</strong>和<strong>数据分析</strong>两个位置。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>位置</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据处理</strong></td>
+<td>采用<strong>批流一体架构</strong>，<strong>发挥 Flink 的流处理 + Spark 的批处理</strong>优势；高效预处理海量数据，按需输出到 <strong>CloudTable、DWS、RDS、CSS</strong> 等</td>
+</tr>
+<tr>
+<td><strong>数据分析</strong></td>
+<td><strong>兼容标准 SQL 语法</strong>，用户<strong>无需关心底层计算框架</strong>，只需<strong>通过 JDBC 连上服务</strong>即可开始分析</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-4-dli-dechanpindingyiyuzongtijiagou-p6">1.4 DLI 的产品定义与总体架构（P6）★★</h3>
+<blockquote>
+<p>DLI <strong>完全兼容 Apache Flink / Apache Spark / openLooKeng 生态</strong>，是集<strong>实时分析、离线分析、交互式分析</strong>于一体的 <strong>Serverless 大数据计算分析服务</strong>。</p>
+</blockquote>
+<p><strong>架构四段</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>左侧：数据来源</strong></td>
+<td>线下 <strong>HDFS / 数据库 / LOG</strong> → 批量接入 <strong>CDM</strong>；其它云 <strong>对象存储 / 数据库 / LOG</strong> → 流式接入 <strong>DIS</strong></td>
+</tr>
+<tr>
+<td><strong>中部：主体</strong></td>
+<td><strong>统一 SQL 入口</strong> + <strong>统一元数据管理</strong>：<strong>Flink（实时清洗，2x 性能提升）→ Spark（批量计算，3x 性能提升）→ openLooKeng（毫秒级查询）</strong>；底座 <strong>Hadoop YARN + Kubernetes</strong></td>
+</tr>
+<tr>
+<td><strong>中下部：连接</strong></td>
+<td><strong>存算分离</strong>：OBS、NoSQL（HBase/Mongo/Redis）；<strong>跨源读写</strong>：OLTP（MySQL/PG）、OLAP（DWS）</td>
+</tr>
+<tr>
+<td><strong>右侧：行业场景</strong></td>
+<td>游戏（日志分析）、直播（大屏报表）、金融（实时风控）、基因（基因数据分析）</td>
+</tr>
+</tbody>
+</table></div><p><strong>四项核心能力（★★ 原话）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All in SQL</strong></td>
+<td>支持标准 <strong>ANSI SQL 2003</strong>、<strong>CEP SQL</strong>；<strong>会 SQL 就会大数据分析</strong></td>
+</tr>
+<tr>
+<td><strong>跨源查询</strong></td>
+<td><strong>数据无需搬迁</strong>，即可对<strong>云上云服务、云上自建数据库、线下数据库</strong>跨库分析</td>
+</tr>
+<tr>
+<td><strong>企业级多租户</strong></td>
+<td>对<strong>计算资源和数据按租户细粒度授权</strong>，满足中大型企业中台权限需求</td>
+</tr>
+<tr>
+<td><strong>Kubernetes 生态</strong></td>
+<td>基于 K8s <strong>自动扩缩容</strong>；支持运行 <strong>K8s 生态自定义镜像</strong>，快速构建行业库分析能力</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 三个性能标签
+<strong>Flink 2x ｜ Spark 3x ｜ openLooKeng 毫秒级</strong></p>
+</blockquote>
+<h3 id="1-5-jiyu-serverless-jiagoudesidayoushi-p7">1.5 基于 Serverless 架构的四大优势（P7）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优势</th>
+<th>关键点</th>
+<th>数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>存算分离</strong></td>
+<td>存储与计算<strong>解耦</strong>，<strong>分开申请和计费</strong>，降成本、提利用率</td>
+<td><strong>计算利用率 75%</strong>、<strong>存储利用率 140%</strong></td>
+</tr>
+<tr>
+<td><strong>自动扩缩容</strong></td>
+<td>通过 <strong>min/max</strong> 控制<strong>最小保障</strong>与<strong>最大弹性上限</strong>；支持<strong>定时</strong>、<strong>按业务负载</strong>、<strong>按历史负载预测</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>按量计费</strong></td>
+<td>真正按**使用量（扫描量 / CU 时）**计费，<strong>不运行作业时 0 费用</strong></td>
+<td>相比独占集群<strong>成本降低 50%+</strong>（波峰时长通常 <strong>&lt; 1/2</strong>）</td>
+</tr>
+<tr>
+<td><strong>免运维、高可用</strong></td>
+<td>用户只做<strong>业务开发</strong>，组件调优/容灾/扩容/补丁/安装/机房运维<strong>全归云厂商</strong>；<strong>透明升级 + 跨 AZ 双活</strong></td>
+<td>7 项对比里 DLI <strong>只留 1 项给用户</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>七项工作谁负责（★ 认表题）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>工作项</th>
+<th>线下集群</th>
+<th>DLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>业务开发</strong></td>
+<td>用户</td>
+<td><strong>用户</strong></td>
+</tr>
+<tr>
+<td>组件调优 / 集群容灾 / 集群扩容 / 补丁升级 / 集群安装 / 机房运维</td>
+<td>用户</td>
+<td><strong>云厂商</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="1-6-xianxia-spark-hive-flink-qianyiduibi-p8">1.6 线下 Spark/Hive/Flink 迁移对比（P8）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>自建机房</th>
+<th>DLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>机房</strong></td>
+<td>自建 DC，高额水电</td>
+<td><strong>无需建机房</strong>，<strong>即来即用、用完即走</strong></td>
+</tr>
+<tr>
+<td><strong>维护</strong></td>
+<td>人工维护，<strong>安装部署 3 天+、升级扩容 7 天+</strong></td>
+<td><strong>免运维</strong>，交给专业华为云</td>
+</tr>
+<tr>
+<td><strong>门槛</strong></td>
+<td><strong>数百参数</strong>、专业调优，社区升级<strong>中断业务</strong></td>
+<td><strong>低门槛</strong>，<strong>内置调优算法、一键智能调优</strong></td>
+</tr>
+<tr>
+<td><strong>成本</strong></td>
+<td>固定集群，<strong>低谷浪费</strong></td>
+<td><strong>按需取用、按需计费</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>中间背书四条</strong>：<strong>华为 10 年技术积累</strong> ｜ <strong>社区贡献全球 TOP4</strong> ｜ <strong>Spark 核心优化器 Committer</strong> ｜ <strong>Gartner 魔力象限中国 TOP1</strong></p>
+<hr />
+<h2 id="er-kaitong-gainian-jifei-duilie-p9-p14">二、开通：概念、计费、队列（P9–P14）</h2>
+<h3 id="2-1-wugejibengainian-p9">2.1 五个基本概念（P9）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>元数据（Metadata）</strong></td>
+<td><strong>用来定义数据类型的数据</strong>；描述数据自身信息（源、大小、格式等特征）；数据库字段中用于<strong>诠释数据仓库内容</strong></td>
+</tr>
+<tr>
+<td><strong>计算资源</strong></td>
+<td>DLI 中的<strong>队列</strong>即为计算资源，是使用 DLI 的基础；<strong>SQL 作业和 Spark 作业都需要</strong></td>
+</tr>
+<tr>
+<td><strong>存储资源</strong></td>
+<td>DLI <strong>内部存储</strong>资源，用于存<strong>数据库和 DLI 表</strong>，体现用户数据在 DLI 中的量</td>
+</tr>
+<tr>
+<td><strong>CU</strong></td>
+<td>DLI 计算资源的<strong>计价单位</strong>：<strong>1 CU = 1 Core 4G Mem</strong></td>
+</tr>
+<tr>
+<td><strong>表类型</strong></td>
+<td><strong>OBS 外表、DLI 内表、跨源外表</strong>——不同表类型代表<strong>不同数据存储位置</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 必背公式
+<strong>1 CU = 1 核 4 GB 内存</strong>（课后第 1 题原题）</p>
+</blockquote>
+<h3 id="2-2-jifeimoshi-p10">2.2 计费模式（P10）★★★</h3>
+<p><strong>三项计费</strong>：<strong>存储计费 + 计算计费 + 边缘鉴权码计费</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>计费项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>存储计费</strong></td>
+<td>按 <strong>DLI 表的数据存储量（GB）</strong> 收费；<strong>OBS / 跨源外表</strong>的存储费由<strong>对应服务</strong>收取</td>
+</tr>
+<tr>
+<td><strong>计算计费（按需或包周期队列）</strong></td>
+<td>按 <strong>「CU 时」</strong> 收费；<strong>1 CU = 1 核 4G</strong>；<strong>以小时结算，不足 1 小时按 1 小时，小时数按整点计算</strong></td>
+</tr>
+<tr>
+<td><strong>计算计费（default 队列）</strong></td>
+<td>按<strong>每个作业的数据扫描量（GB）</strong> 收费</td>
+</tr>
+<tr>
+<td><strong>边缘鉴权码计费</strong></td>
+<td>面向<strong>边缘计算场景</strong>，按<strong>计算节点个数</strong>；<strong>只支持按 1 年购买</strong>，<strong>可续费与退订</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>费用树（★ 认图题）</strong></p>
+<pre class="code"><code>DLI 费用
+├─ SQL 作业
+│   ├─ 存储计费：单价 × 存储数据量 × 小时数
+│   └─ 计算计费
+│       ├─ 包年包月：单价 × CU 数 × 月/年数
+│       ├─ 按 CU 时：单价 × CU 数 × 小时数
+│       └─ 按数据扫描量（仅 default 队列）：单价 × 扫描量（GB）
+├─ Spark 作业 ─ 计算计费：包年包月 / 按 CU 时
+└─ Flink 作业 ─ 计算计费：包年包月 / 按 CU 时
+</code></pre><blockquote>
+<p><strong>注意</strong> 唯一的「按扫描量」入口
+<strong>只有 default 队列按扫描量计费</strong>；其余队列一律<strong>按 CU 时</strong>（Spark/Flink 作业没有扫描量计费）。</p>
+</blockquote>
+<h3 id="2-3-duilieleixingyuwuzhongduiliemoshi-p11">2.3 队列类型与五种队列模式（P11）★★★</h3>
+<p><strong>两种队列类型（★ 与作业对应）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>队列类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQL 队列</strong></td>
+<td>运行 <strong>SQL 作业</strong></td>
+</tr>
+<tr>
+<td><strong>通用队列</strong></td>
+<td><strong>兼容老版本 Spark 队列</strong>，运行 <strong>Spark 作业和 Flink 作业</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>五种队列模式</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模式</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>按需队列</strong></td>
+<td>按需使用按需计费；<strong>空闲 1h 后自动释放</strong>；再次使用需<strong>冷启动重新申请</strong></td>
+</tr>
+<tr>
+<td><strong>包周期队列</strong></td>
+<td><strong>计算资源专属、不空闲释放</strong>，体验更佳；<strong>包年/包月</strong>计费</td>
+</tr>
+<tr>
+<td><strong>专属队列</strong></td>
+<td><strong>计算资源专属、不空闲释放</strong>；<strong>按需购买</strong>计费</td>
+</tr>
+<tr>
+<td><strong>跨 AZ 队列</strong></td>
+<td>在<strong>两个不同 AZ</strong> 下建立<strong>相同的计算资源</strong>（AZ＝可用区）</td>
+</tr>
+<tr>
+<td><strong>AI 增强型队列</strong></td>
+<td>运行 <strong>AI 相关 SQL 作业</strong>；通过<strong>自定义 AI 镜像</strong>，在 <strong>Spark 镜像</strong>上集成通用 <strong>AI 算法包</strong>，方便跑机器学习作业</td>
+</tr>
+</tbody>
+</table></div><p><strong>队列规格</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>计费模式</th>
+<th>可选规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>包年/包月</strong></td>
+<td><strong>固定规格</strong> 或 <strong>自定义规格</strong></td>
+</tr>
+<tr>
+<td><strong>按需计费</strong></td>
+<td><strong>只支持固定规格</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 两句话
+<strong>SQL 队列跑 SQL，通用队列跑 Spark/Flink</strong>
+<strong>按需只能选固定规格</strong>；<strong>按需空闲 1 小时释放</strong></p>
+</blockquote>
+<h3 id="2-4-gaojipeizhiyuwangduan-p12">2.4 高级配置与网段（P12）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>何时可自定义</strong></td>
+<td><strong>包年/包月</strong>，或**按需 + 勾选「专属资源模式」**时，可自定义「高级配置」</td>
+</tr>
+<tr>
+<td><strong>默认配置</strong></td>
+<td>系统<strong>自动分配</strong>队列网段</td>
+</tr>
+<tr>
+<td><strong>自定义配置</strong></td>
+<td>可自定义<strong>网段</strong>，支持指定网段范围</td>
+</tr>
+<tr>
+<td><strong>何时需改网段</strong></td>
+<td>使用<strong>增强型跨源</strong>时，若 <strong>DLI 队列网段与数据源网段冲突</strong>，可<strong>修改包年包月队列的网段</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>建议网段（★ 记忆）</strong>：<code>10.0.0.0–10.255.0.0/16</code>、<code>172.16.0.0–172.31.0.0/16</code>、<code>192.168.0.0/16</code>
+<strong>红线</strong>：<strong>使用增强型跨源时，DLI 队列网段与数据源网段不能重合。</strong></p>
+<p><strong>购买页关键字段</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>类型</strong></td>
+<td>SQL 队列 / 通用队列</td>
+</tr>
+<tr>
+<td><strong>AZ 策略</strong></td>
+<td><strong>单 AZ / 双 AZ</strong>（双 AZ 提升可用性，但<strong>按双倍计费</strong>，且<strong>启用后无法修改</strong>）</td>
+</tr>
+<tr>
+<td><strong>CPU 架构</strong></td>
+<td><strong>X86 / 鲲鹏</strong></td>
+</tr>
+<tr>
+<td><strong>规格</strong></td>
+<td><strong>16 CU（入门型）/ 64 CU（数字底座）/ 256 CU（生产）/ 512 CU（生产）</strong>，1 CU = 1 核 4GB</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-5-duiliekaitongwubu-p13">2.5 队列开通五步（P13）★★</h3>
+<pre class="code"><code>① 队列管理 → 选择「队列管理」
+② 页面右上角「购买队列」→ 资源选型
+③ 「立即购买」→ 确认配置
+④ 配置无误 → 「提交」
+⑤ 创建成功 → 在「队列管理」查看并使用
+</code></pre><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>执行作业前必须先创建队列</strong>——队列是 DLI 的算力入口。</p>
+</blockquote>
+<hr />
+<h2 id="san-jibennengli-sanleizuoye-p15-p20">三、基本能力：三类作业（P15–P20）</h2>
+<h3 id="3-1-jierufangshiyushujugeshi-p15">3.1 接入方式与数据格式（P15）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>接入方式（五种）</strong></td>
+<td><strong>可视化界面、RESTful API、JDBC、ODBC、Beeline</strong></td>
+</tr>
+<tr>
+<td><strong>可查询的异构数据源</strong></td>
+<td><strong>CloudTable、RDS、DWS</strong>（及 CSS、OBS、ECS 自建库、线下库）</td>
+</tr>
+<tr>
+<td><strong>兼容数据格式（五种）</strong></td>
+<td><strong>CSV、JSON、Parquet、Carbon、ORC</strong>（另支持 <strong>DTL</strong>）</td>
+</tr>
+</tbody>
+</table></div><p><strong>控制台底部四步引导（★ 顺序）</strong></p>
+<pre class="code"><code>① 购买队列 → ② 准备数据 → ③ 编辑并提交作业 → ④ 查看作业状态
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>步骤</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 购买队列</strong></td>
+<td>SQL 队列提交 SQL 作业；通用队列支持 <strong>Spark 程序、Flink SQL、Flink Jar</strong></td>
+</tr>
+<tr>
+<td><strong>② 准备数据</strong></td>
+<td>执行 Spark 作业需<strong>先建库建表</strong>；执行 Spark/Flink Jar 需<strong>上传程序包</strong></td>
+</tr>
+<tr>
+<td><strong>③ 编辑并提交</strong></td>
+<td>DLI 提供 <strong>Spark SQL、Spark 程序、Flink SQL、Flink Jar</strong> 编辑页</td>
+</tr>
+<tr>
+<td><strong>④ 查看状态</strong></td>
+<td>在「<strong>作业管理</strong>」查看</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-sandajichugongnengduizhao-p16">3.2 三大基础功能对照（P16）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th><strong>SQL</strong></th>
+<th><strong>Spark</strong></th>
+<th><strong>Flink</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>入口</strong></td>
+<td>JDBC / ODBC / SDK / RESTful</td>
+<td>可视化界面 + RESTful API</td>
+<td>无需感知计算集群</td>
+</tr>
+<tr>
+<td><strong>语法</strong></td>
+<td><strong>标准 ANSI SQL 2003</strong></td>
+<td><strong>兼容开源 Apache Spark 接口</strong></td>
+<td><strong>Stream SQL 或自定义作业</strong></td>
+</tr>
+<tr>
+<td><strong>能力</strong></td>
+<td>无需大数据背景，<strong>会 SQL 就能分析海量数据</strong></td>
+<td>支持 <strong>Spark Batch 和 Spark Streaming</strong> 代码；无需管集群部署运维；<strong>轻松完成 PB 级</strong>处理</td>
+<td><strong>实时处理流式大数据全栈能力</strong>；<strong>即时执行</strong></td>
+</tr>
+<tr>
+<td><strong>适合</strong></td>
+<td>分析人员</td>
+<td>已有 Spark 代码/需要复杂逻辑</td>
+<td>实时流处理</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-3-sql-zuoye-all-in-sql-p17">3.3 SQL 作业：All in SQL（P17）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>SQL on OBS</strong></td>
+<td>用 SQL <strong>直接分析 OBS 上的异构数据</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SQL on AI</strong></td>
+<td>把<strong>图片、视频、语言的处理分析能力嵌入 SQL</strong>，实现<strong>结构化 + 非结构化融合分析</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>SQL on DataSource</strong>（Redis / HBase / Elasticsearch…）</td>
+<td>通过<strong>跨源功能读取 NoSQL</strong>，用 SQL 分析</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 三个 SQL on
+<strong>on OBS（存）· on AI（智）· on DataSource（NoSQL）</strong></p>
+</blockquote>
+<h3 id="3-4-spark-zuoye-jianrongkaiyuanxiguan-p18">3.4 Spark 作业：兼容开源习惯（P18）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>兼容开源 Spark 所有接口，业务迁移 0 改动</strong>（Spark SQL / Streaming / MLlib / GraphX）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>统一资源包按组管理</strong>，不同应用可<strong>一键关联对应组</strong>（示例：datasource 组含 CSSTest.jar、DWSTest.jar、RDSTest.jar）</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>内置 TensorFlow、PyTorch 等 AI 框架</strong>，<strong>ETL 过程自动加载 AI 模型</strong>分析</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-5-flink-zuoye-tuozhuaishikaifa-p19">3.5 Flink 作业：拖拽式开发（P19）★★</h3>
+<p><strong>编辑器三栏</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>栏</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>左：可拖拽元素</strong></td>
+<td><strong>数据源</strong>：DIS、OBS、CloudTable；<strong>算子</strong>：Union、Filter、Window、Select；<strong>输出通道</strong>：DIS、CloudTable、SMN、RDS</td>
+</tr>
+<tr>
+<td><strong>中：画布</strong></td>
+<td><code>source_dis_1</code>、<code>source_cloudtable…</code> → <code>operator_union</code> → <code>operator_window</code> → <code>sink_smn</code></td>
+</tr>
+<tr>
+<td><strong>右：属性</strong></td>
+<td>源属性；<strong>窗口聚合参数</strong>（时间类型 <strong>Processing Time</strong>、时间属性 <code>proctime</code>、<strong>窗口类型＝滚动窗口</strong>、窗口周期 <strong>1 天</strong>）；Select 属性</td>
+</tr>
+</tbody>
+</table></div><p><strong>三组优势（★ 原文）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组</th>
+<th>点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>易用</strong></td>
+<td><strong>StreamSQL 编辑器</strong>、<strong>可视化拖拽</strong>、<strong>在线调试</strong>、<strong>作业可视化监控</strong></td>
+</tr>
+<tr>
+<td><strong>低延时高吞吐</strong></td>
+<td><strong>毫秒级时延</strong>、<strong>每秒处理百万消息</strong></td>
+</tr>
+<tr>
+<td><strong>完整生态开箱即用</strong></td>
+<td>开源生态、连通<strong>云存储与 AI 服务</strong>、<strong>无需关心基础设施</strong>、<strong>即时执行业务作业</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> Flink 两个性能数字
+<strong>毫秒级时延</strong> + <strong>每秒百万消息</strong></p>
+</blockquote>
+<hr />
+<h2 id="si-kuosuorong-p22-p23">四、扩缩容（P22–P23）</h2>
+<h3 id="4-1-shoudongkuosuorong-guigebiangeng-p21">4.1 手动扩缩容：规格变更（P21）★★</h3>
+<pre class="code"><code>① 队列管理 → ② 目标队列「操作 → 更多 → 规格变更」
+→ ③ 变更方式选「扩容 / 缩容」，设置 CU 值 → ④ 确认费用 → 提交
+</code></pre><p><strong>弹窗字段（示例）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>字段</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>队列名称</td>
+<td><code>xfk_dev_order</code></td>
+</tr>
+<tr>
+<td>计费模式</td>
+<td>包年/包月</td>
+</tr>
+<tr>
+<td>当前规格</td>
+<td><strong>16 CUs</strong></td>
+</tr>
+<tr>
+<td>变更方式</td>
+<td><strong>扩容 / 缩容</strong></td>
+</tr>
+<tr>
+<td>扩容数量</td>
+<td>±16</td>
+</tr>
+<tr>
+<td><strong>最终规格</strong></td>
+<td><strong>32 CUs</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 手动扩容 = <strong>改规格（CU 数）</strong>，立即生效、按新规格计费。</p>
+</blockquote>
+<h3 id="4-2-tanxingdingshikuosuorong-p23">4.2 弹性定时扩缩容（P23）★★</h3>
+<pre class="code"><code>① 队列管理 → ② 目标队列「操作 → 更多 → 弹性扩缩容定时任务」
+→ ③ 「创建定时任务」→ ④ 设置参数 → 确定
+</code></pre><p><strong>任务弹窗字段</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务名称</td>
+<td>必填</td>
+</tr>
+<tr>
+<td><strong>激活任务</strong></td>
+<td>开关</td>
+</tr>
+<tr>
+<td><strong>有效期</strong></td>
+<td>起止时间</td>
+</tr>
+<tr>
+<td><strong>实际 CUs</strong></td>
+<td><strong>32 CUs</strong></td>
+</tr>
+<tr>
+<td><strong>最终 CUs</strong></td>
+<td>±16（示例为 16）</td>
+</tr>
+<tr>
+<td><strong>重复规律</strong></td>
+<td>周一~周日可勾选</td>
+</tr>
+<tr>
+<td><strong>执行时间</strong></td>
+<td>如 <code>14:26</code></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 手动 vs 定时
+<strong>手动</strong>＝一次性改规格；<strong>定时</strong>＝<strong>按星期 + 时间点</strong>周期性把 CU 改成目标值（如白天扩容、夜间缩容）</p>
+</blockquote>
+<hr />
+<h2 id="wu-kuayuanfangwenshujuyuan-p25">五、跨源访问数据源（P25）</h2>
+<h3 id="5-1-liangtiaolujing-p25">5.1 两条路径（P25）★★</h3>
+<pre class="code"><code>创建跨源连接
+ ├─ 创建增强型跨源连接 → 绑定专属队列 → 配置主机信息（可选）
+ └─ 创建经典跨源连接（另一条路）
+        ↓ 创建跨源连接完成
+ ├─ 开发 SQL 作业：创建 DLI 关联表 → 注入数据 → 查询数据
+ ├─ 开发 Spark 作业：开发 Spark 跨源作业 → 选择 Module 资源包 → 提交
+ └─ 开发 Flink 作业：开发 Flink SQL 或自定义作业 → 定义 Source/Sink 及处理逻辑
+</code></pre><h3 id="5-2-zengqiangxingkuayuandejishubenzhi-p25">5.2 增强型跨源的技术本质（P25）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>底层技术</strong></td>
+<td>采用<strong>对等连接（Peering）</strong>，<strong>直接打通 DLI 集群与目的数据源的 VPC 网络</strong>，通过<strong>点对点</strong>方式实现数据互通</td>
+</tr>
+<tr>
+<td><strong>支持范围</strong></td>
+<td><strong>所有 DLI 已实现的跨源业务</strong>：<strong>CloudTable 的 HBase 和 OpenTSDB、MRS 的 OpenTSDB、DWS、RDS、CSS</strong></td>
+</tr>
+<tr>
+<td><strong>自建数据源</strong></td>
+<td>通过 <strong>UDF、Spark 作业、Flink 作业</strong>方式实现访问</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 一句话
+<strong>增强型跨源 = 对等连接打通 VPC，点对点直连，数据不搬迁。</strong></p>
+</blockquote>
+<hr />
+<h2 id="liu-anlikaifa-p27-p36">六、案例开发（P27–P36）</h2>
+<h3 id="6-1-sql-kaifasibu-p27-p31">6.1 SQL 开发四步（P27–P31）★★</h3>
+<pre class="code"><code>上传数据至 OBS → 创建 DLI 队列 → 创建数据库 → 创建表 → 查询数据
+</code></pre><p><strong>① 上传数据至 OBS（P27）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>步骤</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>导航栏输入「OBS」→ 进入对象存储服务</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>创建桶</strong>（桶名<strong>全局唯一</strong>，示例 <code>obs1</code>）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>单击桶 → 进入「概览」</td>
+</tr>
+<tr>
+<td>5</td>
+<td>左侧「对象」→ <strong>上传对象</strong></td>
+</tr>
+</tbody>
+</table></div><p>上传弹窗要点：<strong>存储类别</strong>（标准/低频/归档）；<strong>单对象最大 49.9 TB，表单上传最大 5 GB</strong>；可选 <strong>KMS 加密</strong>。</p>
+<p><strong>② 创建 DLI 队列（P28）</strong></p>
+<pre class="code"><code>① 输入「DLI」进入服务 → ② 左侧「队列管理」→ ③ 右上「购买队列」
+→ ④ 选规格与计费模式 → ⑤ 提交购买
+</code></pre><p>关键选项：<strong>SQL 队列 / 通用队列</strong>、<strong>单 AZ / 多 AZ</strong>、<strong>X86 / 鲲鹏</strong>、<strong>16/64/256/512 CU</strong>。</p>
+<p><strong>③ 创建数据库（P29）</strong></p>
+<pre class="code"><code class="language-sql"><span class="k">create</span><span class="w"> </span><span class="k">database</span><span class="w"> </span><span class="n">db1</span><span class="p">;</span>
+</code></pre><p>在「<strong>SQL 编辑器</strong>」右侧编辑区执行；成功后 <strong>db1 出现在左侧「数据库」列表</strong>。</p>
+<p><strong>④ 创建表（P30）</strong></p>
+<pre class="code"><code class="language-sql"><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">table1</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">int</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="n">string</span><span class="p">)</span>
+<span class="k">using</span><span class="w"> </span><span class="n">csv</span><span class="w"> </span><span class="k">options</span><span class="w"> </span><span class="p">(</span><span class="n">path</span><span class="w"> </span><span class="s1">&#39;obs://test-api/sampledata.csv&#39;</span><span class="p">);</span>
+</code></pre><p>选好<strong>队列</strong>与<strong>数据库 db1</strong> 后执行；成功后可在「<strong>库表</strong>」页签的 db1 下看到 table1。</p>
+<blockquote>
+<p><strong>重要</strong> 这是「OBS 外表」的典型写法
+<code>using csv options (path 'obs://...')</code> —— <strong>数据仍在 OBS，DLI 只建元数据</strong>。</p>
+</blockquote>
+<p><strong>⑤ 查询数据（P31）</strong></p>
+<pre class="code"><code class="language-sql"><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">db1</span><span class="p">.</span><span class="n">table1</span><span class="w"> </span><span class="k">limit</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+</code></pre><p>结果在「<strong>查看结果</strong>」页签；示例执行信息：<strong>查询耗时 15s、已扫描 0.01 KB、最多展示 1000 条</strong>。</p>
+<h3 id="6-2-chuangjianzengqiangxingkuayuanqibu-p33-p36">6.2 创建增强型跨源七步（P33–P36）★★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>步骤</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>在 MRS 中购买集群</strong></td>
+<td>准备目标数据源</td>
+</tr>
+<tr>
+<td>2</td>
+<td>左侧导航「<strong>跨源管理</strong>」</td>
+<td>入口</td>
+</tr>
+<tr>
+<td>3</td>
+<td>选「<strong>增强型跨源</strong>」页签 → 左上「创建」</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>填<strong>连接名称</strong>、<strong>绑定队列（可选）</strong>、<strong>虚拟私有云</strong>、<strong>子网</strong>、<strong>主机信息（可选）</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>「确定」完成创建</td>
+<td>系统会在用户网络<strong>创建对等连接并配置路由</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>在实例安全组下添加 DLI 网段的安全组规则</strong></td>
+<td>连接 Kafka、DWS、RDS 等<strong>必须</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>测试 DLI 队列与实例的连通性</strong></td>
+<td>验证</td>
+</tr>
+</tbody>
+</table></div><p><strong>创建连接弹窗字段</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接名称</td>
+<td>必填</td>
+</tr>
+<tr>
+<td>绑定队列</td>
+<td>下拉（可多选）</td>
+</tr>
+<tr>
+<td><strong>虚拟私有云</strong></td>
+<td><code>vpc-peering(10.1.0.0/16)</code></td>
+</tr>
+<tr>
+<td><strong>子网</strong></td>
+<td><code>subnet-03(10.1.0.0/24)</code></td>
+</tr>
+<tr>
+<td><strong>路由表</strong></td>
+<td><code>rtb-vpc-peering(默认)</code></td>
+</tr>
+<tr>
+<td>主机信息</td>
+<td>格式 <strong><code>hostIp hostName</code></strong>，多行分隔</td>
+</tr>
+<tr>
+<td>标签</td>
+<td>标签键 / 标签值</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-tianjiaanquanzuguize-p34">6.3 添加安全组规则（P34）★★★</h3>
+<pre class="code"><code>① DLI 队列管理 → 队列名旁 ▾ → 获取「队列网段」
+② RDS 控制台 → 实例「连接信息 → 数据库端口」→ 获取端口
+③ 「连接信息 → 安全组」→ 入方向规则 → 添加规则
+   协议 TCP ｜ 端口＝实例端口 ｜ 源地址＝DLI 队列网段 → 确定
+</code></pre><p><strong>规则示例</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>协议端口</th>
+<th>源地址</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TCP : 3306</strong></td>
+<td><strong>172.16.0.0/18</strong></td>
+<td>允许 DLI 队列访问 <strong>RDS MySQL</strong></td>
+</tr>
+<tr>
+<td><strong>TCP : 9092</strong></td>
+<td><strong>172.16.0.0/18</strong></td>
+<td>允许 DLI 队列访问 <strong>DMS Kafka</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 三条铁律
+<strong>① 源地址填「DLI 队列网段」不是 DLI 服务网段</strong>
+<strong>② 端口填「目标实例端口」（MySQL 3306、Kafka 9092）</strong>
+<strong>③ 方向是「入方向」</strong></p>
+</blockquote>
+<h3 id="6-4-bangdingduilieyuxiugaizhujixinxi-p35-p36">6.4 绑定队列与修改主机信息（P35–P36）★</h3>
+<p><strong>绑定队列</strong></p>
+<blockquote>
+<p><strong>使用增强型跨源连接之前，必须绑定队列</strong>，且<strong>对等连接状态必须为 <code>active</code></strong>。</p>
+</blockquote>
+<p>路径：增强型跨源 → 目标连接「操作 → 更多 → <strong>绑定队列</strong>」→ 选队列（<strong>支持多选</strong>）→ 确定
+弹窗字段：<strong>连接名称、队列、路由表</strong></p>
+<p><strong>修改主机信息</strong></p>
+<pre class="code"><code>① 登录 MRS FusionInsight Manager
+② 「主机」页获取 MRS 的「主机名称」与「业务IP」
+③ 增强型跨源 → 目标连接「操作 → 修改主机信息」→ 填写 → 确定
+</code></pre><blockquote>
+<p><strong>主机信息格式：<code>hostIp hostName</code></strong>（对应「业务 IP + 主机名称」）</p>
+</blockquote>
+<hr />
+<h2 id="qi-dianxingchangjing-p38-p40">七、典型场景（P38–P40）</h2>
+<h3 id="7-1-hailiangrizhifenxi-dichengben-p37">7.1 海量日志分析（低成本）（P37）★★</h3>
+<pre class="code"><code>服务器日志 ┐ 实时上传   ┌──────────┐ 流式清洗 ┌──────────┐ 指标计算 ┌────────┐
+埋点日志   ┘ ────────▶ │ DIS 数据接入 │───────▶│ DLI 数据湖 │───────▶│ 业务大屏 │
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>业务挑战</strong></td>
+<td>各部门靠数据运营平台分析<strong>每日新增日志</strong>辅助决策；运营人员白天会发起<strong>无规律的临时查询</strong>；<strong>包周期资源浪费多</strong>；<strong>固定资源无法满足临时查询性能</strong></td>
+</tr>
+<tr>
+<td><strong>解决方案</strong></td>
+<td><strong>存算分离</strong>（存储与计算灵活配比、单独扩缩容）｜<strong>极致弹性</strong>（按负载自动弹性）｜<strong>批流一体</strong>（批流共用一份资源，<strong>保流作业实时性的前提下批作业用空闲资源</strong>）</td>
+</tr>
+<tr>
+<td><strong>客户收益</strong></td>
+<td><strong>性能 ↑30%</strong>、<strong>成本 ↓50%</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="7-2-bi-shujufenxi-yiyongxing-p38">7.2 BI 数据分析（易用性）（P38）★★</h3>
+<pre class="code"><code>业务库 A ┐ 定时抽取 ┌────────┐ 清洗 ┌──────────┐ 实时查询 ┌──────────────┐ ┌─────┐
+业务库 B ┘ ───────▶│ CDM 迁移 │─────▶│ DLI 数据湖 │────────▶│ DLI-openLooKeng│→│ BI 工具│
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>业务挑战</strong></td>
+<td>直接在业务库分析<strong>影响在线业务、复杂查询出不来</strong>；分析师<strong>只会 SQL、无大数据技能</strong>；<strong>各部门模型与指标不统一</strong></td>
+</tr>
+<tr>
+<td><strong>解决方案</strong></td>
+<td><strong>生产与分析隔离</strong>｜<strong>纯 SQL 体验</strong>（把各部门模型与指标<strong>归一化、清洗成同一套定义</strong>）｜<strong>ETL 汇聚</strong>（内置 <strong>EB 级</strong>批处理，提前汇聚明细，<strong>加快后端实时查询</strong>）</td>
+</tr>
+<tr>
+<td><strong>客户收益</strong></td>
+<td><strong>会 SQL 就会大数据分析</strong>；<strong>明细 PB 级 → 汇总 GB 级</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 数字对照
+<strong>EB 级批处理能力</strong> → <strong>PB 明细</strong> 汇聚成 <strong>GB 汇总</strong></p>
+</blockquote>
+<h3 id="7-3-zixunlei-kelianjiaohushichaxun-p39">7.3 资讯类：可链交互式查询（P39）★★</h3>
+<pre class="code"><code>资讯信息 ┐ 爬虫抓取 ┌──────────┐ ─┬─▶ DLI-Flink ──定时统计服务器负载──▶ CloudTable ──▶ CSS ──▶ 资讯搜索
+交易数据 ┘ 实时上传 │    DIS   │  │
+                    └──────────┘  └─▶ DLI-openLooKeng ──交互式查询──▶ K 线展示
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>业务挑战</strong></td>
+<td><strong>扩展性差</strong>（业务增长快，性能跟不上）｜<strong>数据安全低</strong>（保密意识不足，运维可越权查看）｜<strong>运维成本高</strong>（自建开源集群、异构集群、组件升级兼容耗费精力）</td>
+</tr>
+<tr>
+<td><strong>解决方案</strong></td>
+<td><strong>极致弹性</strong>（按负载自动扩缩容）｜<strong>企业级多租户</strong>（计算资源<strong>按租户隔离、保障 SLA</strong>；<strong>数据权限控制到队列、作业</strong>，便于部门间共享与权限管理）</td>
+</tr>
+<tr>
+<td><strong>客户收益</strong></td>
+<td><strong>聚焦业务、减少运维成本</strong>（不再关心底层建设/扩容/维护/迁移）｜<strong>数据安全</strong>（数据加密）</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="ba-shuziyucanshusuji-kaoqian-5-fenzhong">八、数字与参数速记（考前 5 分钟）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>数字/参数</th>
+<th>含义</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 CU = 1 Core 4G Mem</strong></td>
+<td>CU 定义</td>
+<td>P9</td>
+</tr>
+<tr>
+<td><strong>75% / 140%</strong></td>
+<td>存算分离后计算/存储利用率</td>
+<td>P7</td>
+</tr>
+<tr>
+<td><strong>50%+</strong></td>
+<td>相比独占集群的成本降幅</td>
+<td>P7</td>
+</tr>
+<tr>
+<td><strong>1/2</strong></td>
+<td>波峰时长通常小于的比例</td>
+<td>P7</td>
+</tr>
+<tr>
+<td><strong>7 项运维 → 1 项</strong></td>
+<td>线下 7 项全担 vs DLI 只担业务开发</td>
+<td>P7</td>
+</tr>
+<tr>
+<td><strong>3 天 / 7 天</strong></td>
+<td>自建安装部署 / 升级扩容耗时</td>
+<td>P8</td>
+</tr>
+<tr>
+<td><strong>16 / 64 / 256 / 512 CU</strong></td>
+<td>四档规格（入门/数字底座/生产/生产）</td>
+<td>P12–P13</td>
+</tr>
+<tr>
+<td><strong>空闲 1h</strong></td>
+<td>按需队列自动释放时间</td>
+<td>P11</td>
+</tr>
+<tr>
+<td><strong>2 类队列 / 5 种模式</strong></td>
+<td>SQL+通用；按需/包周期/专属/跨AZ/AI增强</td>
+<td>P11</td>
+</tr>
+<tr>
+<td><strong>1 小时取整</strong></td>
+<td>CU 时计费不足 1 小时按 1 小时</td>
+<td>P10</td>
+</tr>
+<tr>
+<td><strong>1 年</strong></td>
+<td>边缘鉴权码唯一购买周期</td>
+<td>P10</td>
+</tr>
+<tr>
+<td><strong>10/172.16/192.168</strong></td>
+<td>三个建议网段</td>
+<td>P12</td>
+</tr>
+<tr>
+<td><strong>5 种数据格式</strong></td>
+<td>CSV、JSON、Parquet、Carbon、ORC（+DTL）</td>
+<td>P15</td>
+</tr>
+<tr>
+<td><strong>5 种接入方式</strong></td>
+<td>可视化、RESTful、JDBC、ODBC、Beeline</td>
+<td>P15</td>
+</tr>
+<tr>
+<td><strong>2x / 3x / 毫秒级</strong></td>
+<td>Flink / Spark / openLooKeng 性能标签</td>
+<td>P6</td>
+</tr>
+<tr>
+<td><strong>毫秒级 / 每秒百万</strong></td>
+<td>Flink 时延与吞吐</td>
+<td>P19</td>
+</tr>
+<tr>
+<td><strong>16 → 32 CU</strong></td>
+<td>手动扩容示例</td>
+<td>P22</td>
+</tr>
+<tr>
+<td><strong>32 → 16 CU</strong></td>
+<td>定时任务示例</td>
+<td>P23</td>
+</tr>
+<tr>
+<td><strong>49.9 TB / 5 GB</strong></td>
+<td>OBS 单对象上限 / 表单上传上限</td>
+<td>P27</td>
+</tr>
+<tr>
+<td><strong>4 项（3306/9092）</strong></td>
+<td>安全组要放通例子端口</td>
+<td>P34</td>
+</tr>
+<tr>
+<td><strong>15 s / 0.01 KB / 1000 条</strong></td>
+<td>案例查询耗时/扫描量/展示上限</td>
+<td>P31</td>
+</tr>
+<tr>
+<td><strong>↑30% / ↓50%</strong></td>
+<td>日志场景性能/成本</td>
+<td>P37</td>
+</tr>
+<tr>
+<td><strong>EB 级 / PB / GB</strong></td>
+<td>BI 场景批处理能力与数据量收敛</td>
+<td>P38</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="jiu-yihundianbianxi-benzhangzuirongyicuo">九、易混点辨析（本章最容易错）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>易混</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据湖 vs 数据仓库</strong></td>
+<td>数据湖存<strong>自然格式原始数据 + 转换数据</strong>，含结构/半结构/非结构/二进制；数仓是<strong>建模后的结构化数据</strong></td>
+</tr>
+<tr>
+<td><strong>DLI 在数据湖的位置</strong></td>
+<td>只在<strong>数据处理</strong>与<strong>数据分析</strong>两处，不负责存储（存储靠 <strong>OBS</strong>）</td>
+</tr>
+<tr>
+<td><strong>MRS vs DLI</strong></td>
+<td>MRS = <strong>集群式</strong>（长期稳定负载）；DLI = <strong>Serverless</strong>（波峰波谷、即开即用）</td>
+</tr>
+<tr>
+<td><strong>DLI 兼容的三套生态</strong></td>
+<td><strong>Flink + Spark + openLooKeng</strong>（openLooKeng 基于 <strong>Presto</strong>）</td>
+</tr>
+<tr>
+<td><strong>1 CU 的规格</strong></td>
+<td><strong>1 Core + 4 GB Mem</strong>（不是 1G，也不是 2 核）</td>
+</tr>
+<tr>
+<td><strong>SQL 队列 vs 通用队列</strong></td>
+<td>SQL 队列跑 <strong>SQL 作业</strong>；通用队列跑 <strong>Spark 作业 + Flink 作业</strong></td>
+</tr>
+<tr>
+<td><strong>按需队列 vs 专属队列</strong></td>
+<td>按需<strong>空闲 1h 释放</strong>、需冷启动；专属<strong>不释放</strong>、按需购买计费</td>
+</tr>
+<tr>
+<td><strong>包周期 vs 专属</strong></td>
+<td>都是<strong>资源专属不释放</strong>；差别在<strong>包年包月</strong> vs <strong>按需购买</strong></td>
+</tr>
+<tr>
+<td><strong>包年包月 vs 按需 可选规格</strong></td>
+<td>包年包月可选<strong>固定或自定义</strong>；<strong>按需只支持固定规格</strong></td>
+</tr>
+<tr>
+<td><strong>双 AZ 的代价</strong></td>
+<td><strong>计费翻倍</strong>，且<strong>启用后无法修改</strong></td>
+</tr>
+<tr>
+<td><strong>谁能改网段</strong></td>
+<td>只有<strong>包年包月队列</strong>可改（为解跨源网段冲突）</td>
+</tr>
+<tr>
+<td><strong>跨源网段红线</strong></td>
+<td><strong>DLI 队列网段与数据源网段不能重合</strong></td>
+</tr>
+<tr>
+<td><strong>哪类计费按扫描量</strong></td>
+<td><strong>只有 default 队列</strong>；Spark/Flink 作业<strong>没有</strong>扫描量计费</td>
+</tr>
+<tr>
+<td><strong>不足一小时怎么算</strong></td>
+<td><strong>按 1 小时</strong>，小时数<strong>按整点</strong></td>
+</tr>
+<tr>
+<td><strong>OBS 外表的存储费谁收</strong></td>
+<td>由 <strong>OBS</strong> 收取，不是 DLI</td>
+</tr>
+<tr>
+<td><strong>手动 vs 定时扩缩容</strong></td>
+<td>手动＝一次性改规格；定时＝<strong>按星期+时间点</strong>周期执行</td>
+</tr>
+<tr>
+<td><strong>增强型 vs 经典跨源</strong></td>
+<td>增强型底层是<strong>对等连接</strong>、打通 <strong>VPC</strong>、支持<strong>全部跨源业务</strong>；经典为旧方式</td>
+</tr>
+<tr>
+<td><strong>跨源必须做什么</strong></td>
+<td><strong>必须绑定队列</strong>，且<strong>对等连接状态为 active</strong></td>
+</tr>
+<tr>
+<td><strong>安全组源地址填什么</strong></td>
+<td>填 <strong>DLI 队列网段</strong>（从队列名旁 ▾ 获取），不是服务网段</td>
+</tr>
+<tr>
+<td><strong>主机信息格式</strong></td>
+<td><strong><code>hostIp hostName</code></strong>（业务 IP + 主机名称），来自 <strong>FusionInsight Manager</strong></td>
+</tr>
+<tr>
+<td><strong>三类作业迁移成本</strong></td>
+<td><strong>Spark 迁移 0 改动</strong>；SQL 只需会 SQL；Flink 可拖拽无需编程</td>
+</tr>
+<tr>
+<td><strong>Flink 窗口默认类型</strong></td>
+<td>示例为<strong>滚动窗口</strong>，时间类型 <strong>Processing Time</strong></td>
+</tr>
+<tr>
+<td><strong>日志场景为什么省钱</strong></td>
+<td><strong>存算分离 + 极致弹性 + 批流一体</strong>（不是简单「按量计费」）</td>
+</tr>
+<tr>
+<td><strong>BI 场景的关键收益</strong></td>
+<td><strong>明细 PB → 汇总 GB</strong>，实时查询变快</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="shi-ziceti-dianjizhankaidaan">十、自测题（点击展开答案）</h2>
+<p><strong>1. 数据湖的定义与容纳的数据类型？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+以<strong>自然格式</strong>存储数据的系统/存储库，通常是<strong>对象块或文件</strong>；统一存储<strong>所有企业数据</strong>（原始 + 转换后数据）
+类型：<strong>结构化（行列）、半结构化（CSV/XML/JSON 日志）、非结构化（邮件/文档/PDF）、二进制（图像/音视频）</strong></p>
+</blockquote>
+<p><strong>2. 智能数据湖全景的三层是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+顶层 <strong>DAYU 运营平台</strong>（集成/开发/治理/数据服务 + DLV 可视化）
+中层 <strong>多元计算</strong>（MRS、DLI、DWS、CloudTable、CSS、GES + AI）
+底层 <strong>存算分离 → OBS</strong>；底座 <strong>x86 / 鲲鹏 / 昇腾 / GPU</strong></p>
+</blockquote>
+<p><strong>3. DLI 在数据湖中承担哪两个位置？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>数据处理</strong>（批流一体，Flink 流 + Spark 批，输出到 CloudTable/DWS/RDS/CSS）
+<strong>数据分析</strong>（兼容标准 SQL，JDBC 连上即可分析，无需关心底层框架）</p>
+</blockquote>
+<p><strong>4. DLI 完全兼容哪三套生态？四项核心能力？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Apache Flink、Apache Spark、openLooKeng</strong>
+四能力：<strong>All in SQL（ANSI SQL 2003 + CEP SQL）、跨源查询（数据无需搬迁）、企业级多租户、Kubernetes 生态</strong></p>
+</blockquote>
+<p><strong>5. Serverless 的四大优势与关键数字？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>存算分离</strong>（计算利用率 <strong>75%</strong>、存储 <strong>140%</strong>）｜<strong>自动扩缩容</strong>（min/max、定时、按负载、按历史预测）｜<strong>按量计费</strong>（扫描量/CU 时，<strong>成本降 50%+</strong>）｜<strong>免运维高可用</strong>（七项运维只留业务开发；透明升级 + 跨 AZ 双活）</p>
+</blockquote>
+<p><strong>6. 线下集群与 DLI 在七项运维工作上的分工？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>业务开发归用户</strong>；<strong>组件调优、集群容灾、集群扩容、补丁升级、集群安装、机房运维六项归云厂商</strong></p>
+</blockquote>
+<p><strong>7. DLI 五个基本概念？CU 的定义？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>元数据、计算资源（队列）、存储资源、CU、表类型（OBS 外表/DLI 内表/跨源外表）</strong>
+<strong>1 CU = 1 Core 4G Mem</strong></p>
+</blockquote>
+<p><strong>8. DLI 的三项计费与各自规则？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>存储计费</strong>：按 DLI 表存储量（GB）；外表由对应服务收
+<strong>计算计费</strong>：按需/包周期按 <strong>CU 时</strong>（不足 1 小时按 1 小时，整点计）；<strong>default 队列按扫描量（GB）</strong>
+<strong>边缘鉴权码</strong>：按计算节点数，<strong>只支持 1 年</strong>，可续费退订</p>
+</blockquote>
+<p><strong>9. 两种队列类型与五种队列模式？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+类型：<strong>SQL 队列</strong>（跑 SQL）、<strong>通用队列</strong>（跑 Spark/Flink）
+模式：<strong>按需</strong>（空闲 1h 释放）、<strong>包周期</strong>（包年包月专属不释放）、<strong>专属</strong>（按需专属不释放）、<strong>跨 AZ</strong>（两个 AZ 同规格）、<strong>AI 增强型</strong>（Spark 镜像 + AI 算法包）</p>
+</blockquote>
+<p><strong>10. 队列规格的四档与计费模式限制？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>16 CU（入门）、64 CU（数字底座）、256 CU、512 CU（生产）</strong>
+包年包月可选<strong>固定或自定义规格</strong>；<strong>按需只支持固定规格</strong></p>
+</blockquote>
+<p><strong>11. 高级配置何时可用？网段冲突怎么解决？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>包年包月</strong>，或<strong>按需 + 勾选专属资源模式</strong>时可用「高级配置」（默认自动分配 / 自定义网段）
+网段冲突时：<strong>修改包年包月队列的网段</strong>；且<strong>队列网段与数据源网段不能重合</strong></p>
+</blockquote>
+<p><strong>12. 队列开通五步？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>队列管理 → 购买队列 → 资源选型 → 立即购买/确认配置 → 提交 → 在队列管理查看使用</strong></p>
+</blockquote>
+<p><strong>13. DLI 的五种接入方式与五种兼容数据格式？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+接入：<strong>可视化界面、RESTful API、JDBC、ODBC、Beeline</strong>
+格式：<strong>CSV、JSON、Parquet、Carbon、ORC</strong>（另支持 DTL）</p>
+</blockquote>
+<p><strong>14. 控制台四步引导是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>① 购买队列 ② 准备数据 ③ 编辑并提交作业 ④ 查看作业状态</strong>（在「作业管理」看状态）</p>
+</blockquote>
+<p><strong>15. SQL / Spark / Flink 三类作业各自的定位？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>SQL</strong>：标准 ANSI SQL 2003，<strong>会 SQL 就能分析</strong>，通过 JDBC/ODBC/SDK/REST
+<strong>Spark</strong>：兼容开源 Spark 接口，<strong>迁移 0 改动</strong>，支持 Batch + Streaming，<strong>轻松 PB 级</strong>
+<strong>Flink</strong>：<strong>Stream SQL 或自定义作业</strong>，实时流处理全栈，<strong>毫秒级时延、每秒百万消息</strong></p>
+</blockquote>
+<p><strong>16. SQL 作业的三个「SQL on」？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>SQL on OBS</strong>（直接分析 OBS 异构数据）、<strong>SQL on AI</strong>（图像/视频/语言能力嵌入 SQL）、<strong>SQL on DataSource</strong>（跨源读 Redis/HBase/ES 等 NoSQL）</p>
+</blockquote>
+<p><strong>17. Spark 作业的三项能力？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>兼容开源 Spark 所有接口，业务迁移 0 改动</strong>（SQL/Streaming/MLlib/GraphX）
+② <strong>统一资源包按组管理</strong>，一键关联对应组
+③ <strong>内置 TensorFlow、PyTorch</strong>，ETL 中自动加载 AI 模型</p>
+</blockquote>
+<p><strong>18. Flink 编辑器的三栏与三组优势？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+三栏：<strong>数据源（DIS/OBS/CloudTable）+ 算子（Union/Filter/Window/Select）+ 输出（DIS/CloudTable/SMN/RDS）</strong>；中间画布；右侧属性（Processing Time、滚动窗口、1 天）
+优势：<strong>易用（编辑器/拖拽/在线调试/可视化监控）</strong>、<strong>低延时高吞吐（毫秒级、每秒百万）</strong>、<strong>生态开箱即用</strong></p>
+</blockquote>
+<p><strong>19. 手动扩缩容的操作路径？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>队列管理 → 目标队列「操作 → 更多 → 规格变更」→ 选扩容/缩容并设置 CU → 确认费用 → 提交</strong>（示例 16 → 32 CU）</p>
+</blockquote>
+<p><strong>20. 弹性定时扩缩容的操作路径与字段？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>队列管理 → 「更多 → 弹性扩缩容定时任务」→ 创建定时任务</strong>
+字段：任务名称、激活开关、有效期、实际 CUs、<strong>最终 CUs</strong>、<strong>重复规律（周一~周日）</strong>、<strong>执行时间</strong></p>
+</blockquote>
+<p><strong>21. 增强型跨源的技术本质与支持范围？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>底层用对等连接打通 DLI 集群与数据源的 VPC</strong>，点对点互通
+支持<strong>所有已实现的跨源业务</strong>：<strong>CloudTable 的 HBase/OpenTSDB、MRS 的 OpenTSDB、DWS、RDS、CSS</strong>；自建源可用 <strong>UDF/Spark/Flink</strong> 访问</p>
+</blockquote>
+<p><strong>22. 创建增强型跨源的七步？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① MRS 购买集群 ② 跨源管理 ③ 增强型跨源 → 创建 ④ 填连接名/绑定队列/VPC/子网/主机信息 ⑤ 确定（自动建对等连接与路由）⑥ <strong>在实例安全组加 DLI 网段规则</strong> ⑦ <strong>测试连通性</strong></p>
+</blockquote>
+<p><strong>23. 添加安全组规则的三步与关键参数？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 队列名旁 ▾ 取 <strong>队列网段</strong> ② RDS「连接信息」取 <strong>数据库端口</strong> ③ 安全组 → <strong>入方向规则 → 添加规则</strong>
+参数：<strong>协议 TCP、端口＝实例端口（如 3306/9092）、源地址＝DLI 队列网段</strong></p>
+</blockquote>
+<p><strong>24. 使用增强型跨源前必须满足什么条件？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>必须绑定队列</strong>，且 <strong>对等连接状态为 <code>active</code></strong></p>
+</blockquote>
+<p><strong>25. 修改主机信息的步骤与格式？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 登录 <strong>FusionInsight Manager</strong> ② 「主机」页取 <strong>主机名称 + 业务 IP</strong> ③ 增强型跨源 → 「修改主机信息」→ 填写
+格式：<strong><code>hostIp hostName</code></strong></p>
+</blockquote>
+<p><strong>26. SQL 案例开发的完整五步与两条关键 SQL？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>上传数据至 OBS → 创建队列 → 创建数据库 → 创建表 → 查询</strong>
+<code>create database db1;</code> ｜ <code>create table table1 (id int, name string) using csv options (path 'obs://...');</code> ｜ <code>select * from db1.table1 limit 1000;</code></p>
+</blockquote>
+<p><strong>27. 日志分析场景的挑战、方案与收益？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+挑战：临时查询无规律、<strong>包周期资源浪费</strong>、固定资源不满足临时性能
+方案：<strong>存算分离 + 极致弹性 + 批流一体</strong>
+收益：<strong>性能 ↑30%、成本 ↓50%</strong></p>
+</blockquote>
+<p><strong>28. BI 场景的三个方案与核心收益数字？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+方案：<strong>生产与分析隔离、纯 SQL 体验、ETL 汇聚（EB 级批处理）</strong>
+收益：<strong>会 SQL 就会大数据分析</strong>；<strong>明细 PB 级 → 汇总 GB 级</strong></p>
+</blockquote>
+<p><strong>29. 资讯场景的两个 DLI 引擎分工？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>DLI-Flink</strong>：定时统计服务器负载 → CloudTable → CSS → 资讯搜索
+<strong>DLI-openLooKeng</strong>：交互式查询 → K 线展示</p>
+</blockquote>
+<p><strong>30. 资讯场景的三大挑战与两条方案？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+挑战：<strong>扩展性差、数据安全低、运维成本高</strong>
+方案：<strong>极致弹性</strong>、<strong>企业级多租户</strong>（计算按租户隔离保 SLA；数据权限控制到<strong>队列、作业</strong>）</p>
+</blockquote>
+<hr />
+<h2 id="shiyi-kehousikaoti-p42-p43">十一、课后思考题（P42–P43）</h2>
+<p><strong>1. DLI 计算资源的计价单位 CU 具体是指以下哪项？（　　）</strong>
+A. 1CU = 1Core 1GMem　B. 1CU = 1Core 4GMem　C. 1CU = 2Core 2GMem　D. 1CU = 2Core 4GMem</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>B. 1CU = 1Core 4GMem</strong>
+P9 与 P10 均明确：<strong>CU 是队列的计价单位，1CU = 1Core 4GMem</strong>，购买页提示亦为「1 CU = 1 核 4GB」。</p>
+</blockquote>
+<p><strong>2. DLI 服务包含以下哪几种队列模式？（　　）</strong>
+A. 按需队列　B. 包周期队列　C. 专属队列　D. 跨 AZ 队列　E. AI 增强型队列</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>A、B、C、D、E（全选）</strong>
+P11 原文列全五种：<strong>按需队列、包周期队列、专属队列、跨 AZ 队列、AI 增强型队列</strong>。
+注意与「<strong>队列类型</strong>」区分：类型只有 <strong>SQL 队列 / 通用队列</strong> 两种。</p>
+</blockquote>
+<hr />
+<h2 id="fu-suolveyusucha-p44-p45">附：缩略语速查（P44–P45）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DLI</strong></td>
+<td>Data Lake Insight</td>
+<td>数据湖探索</td>
+</tr>
+<tr>
+<td><strong>DLV</strong></td>
+<td>Data Lake Visualization</td>
+<td>数据可视化服务</td>
+</tr>
+<tr>
+<td><strong>DAYU</strong></td>
+<td>—</td>
+<td>智能数据湖运营平台</td>
+</tr>
+<tr>
+<td><strong>MRS</strong></td>
+<td>MapReduce Service</td>
+<td>MapReduce 服务</td>
+</tr>
+<tr>
+<td><strong>DWS</strong></td>
+<td>Data Warehouse Service</td>
+<td>数据仓库服务</td>
+</tr>
+<tr>
+<td><strong>CSS</strong></td>
+<td>Cloud Search Service</td>
+<td>云搜索服务</td>
+</tr>
+<tr>
+<td><strong>GES</strong></td>
+<td>Graph Engine Service</td>
+<td>图引擎服务</td>
+</tr>
+<tr>
+<td><strong>OBS</strong></td>
+<td>Object Storage Service</td>
+<td>对象存储服务</td>
+</tr>
+<tr>
+<td><strong>RDS</strong></td>
+<td>Relational Database Service</td>
+<td>关系数据库服务</td>
+</tr>
+<tr>
+<td><strong>CDM</strong></td>
+<td>Cloud Data Migration</td>
+<td>云数据迁移</td>
+</tr>
+<tr>
+<td><strong>DIS</strong></td>
+<td>Data Ingestion Service</td>
+<td>数据接入服务</td>
+</tr>
+<tr>
+<td><strong>JDBC</strong></td>
+<td>Java Database Connectivity</td>
+<td>Java 数据库连接</td>
+</tr>
+<tr>
+<td><strong>ODBC</strong></td>
+<td>Open Database Connectivity</td>
+<td>开放数据库互连</td>
+</tr>
+<tr>
+<td><strong>CU</strong></td>
+<td>Compute Unit</td>
+<td>计算单元（1 核 4G）</td>
+</tr>
+<tr>
+<td><strong>AZ</strong></td>
+<td>Availability Zone</td>
+<td>可用区</td>
+</tr>
+<tr>
+<td><strong>VPC</strong></td>
+<td>Virtual Private Cloud</td>
+<td>虚拟私有云</td>
+</tr>
+<tr>
+<td><strong>UDF</strong></td>
+<td>User-Defined Function</td>
+<td>用户自定义函数</td>
+</tr>
+<tr>
+<td><strong>CEP</strong></td>
+<td>Complex Event Processing</td>
+<td>复杂<strong>事件</strong>处理</td>
+</tr>
+<tr>
+<td><strong>HDFS</strong></td>
+<td>Hadoop Distributed File System</td>
+<td>Hadoop 分布式文件系统</td>
+</tr>
+<tr>
+<td><strong>BI</strong></td>
+<td>Business Intelligence</td>
+<td>商业智能</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Graphics Processing Unit</td>
+<td>图形处理器</td>
+</tr>
+<tr>
+<td><strong>DC</strong></td>
+<td>Data Center</td>
+<td>数据中心</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 原文译法/拼写问题（P44–P45）
+① 「CEP：Complex Event Processing 复杂<strong>时间</strong>处理」→ 应为「复杂<strong>事件</strong>处理」
+② 「DC：<strong>Date</strong> Center」→ 应为 <strong>Data</strong> Center</p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>注</strong> 笔记说明</p>
+<ul>
+<li>本笔记为<strong>复习导向的归纳整合</strong>，覆盖整份文件 <strong>47 页</strong>，非原文转录</li>
+<li>所有规格、计费规则、步骤顺序均取自 <a class="wikilink" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用 - 笔记</a> 的原文转录，未做改写</li>
+<li>与相邻章节的接口：
+<ul>
+<li><strong>DGC 平台中 DLI 的位置</strong>（数据开发可建 DLI SQL 脚本、作业节点含 DLI SQL/DLI Spark）→ <a class="wikilink" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用 - 复习笔记</a></li>
+<li><strong>MRS 与 DLI 的存算分离、OBS、ClickHouse 冷热分离</strong> → <a class="wikilink" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍 - 复习笔记</a>、<a class="wikilink" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案 - 复习笔记</a></li>
+<li><strong>Spark/Flink 原理</strong> → <a class="wikilink" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操 - 复习笔记</a>、<a class="wikilink" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操 - 复习笔记</a></li>
+<li>最后一份「6 大数据搬迁方案与实践」（35 页）将讲<strong>搬迁方法论与工具选型</strong>（CDM/DES/DRS 等）</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="4-huaweiyundgcfuwukaifayuyingyong.html"><span>上一篇</span><strong>4 华为云DGC服务开发与应用</strong></a>
+        <a class="page-nav-link page-nav-next" href="6-dashujubanqianfanganyushijian.html"><span>下一篇</span><strong>6 大数据搬迁方案与实践</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#ling-quanjingkuangjia">〇、全景框架</a></li><li class="toc-l2"><a href="#yi-shujuhuyu-dli-dingwei-p4-p8">一、数据湖与 DLI 定位（P4–P8）</a></li><li class="toc-l2"><a href="#er-kaitong-gainian-jifei-duilie-p9-p14">二、开通：概念、计费、队列（P9–P14）</a></li><li class="toc-l2"><a href="#san-jibennengli-sanleizuoye-p15-p20">三、基本能力：三类作业（P15–P20）</a></li><li class="toc-l2"><a href="#si-kuosuorong-p22-p23">四、扩缩容（P22–P23）</a></li><li class="toc-l2"><a href="#wu-kuayuanfangwenshujuyuan-p25">五、跨源访问数据源（P25）</a></li><li class="toc-l2"><a href="#liu-anlikaifa-p27-p36">六、案例开发（P27–P36）</a></li><li class="toc-l2"><a href="#qi-dianxingchangjing-p38-p40">七、典型场景（P38–P40）</a></li><li class="toc-l2"><a href="#ba-shuziyucanshusuji-kaoqian-5-fenzhong">八、数字与参数速记（考前 5 分钟）</a></li><li class="toc-l2"><a href="#jiu-yihundianbianxi-benzhangzuirongyicuo">九、易混点辨析（本章最容易错）</a></li><li class="toc-l2"><a href="#shi-ziceti-dianjizhankaidaan">十、自测题（点击展开答案）</a></li><li class="toc-l2"><a href="#shiyi-kehousikaoti-p42-p43">十一、课后思考题（P42–P43）</a></li><li class="toc-l2"><a href="#fu-suolveyusucha-p44-p45">附：缩略语速查（P44–P45）</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

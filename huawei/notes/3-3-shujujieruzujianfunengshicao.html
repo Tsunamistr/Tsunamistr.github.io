@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3 数据接入组件赋能实操 · 华为云大数据</title>
+<meta name="description" content="必须指定 split-by 参数">
+<meta property="og:title" content="3.3 数据接入组件赋能实操 · 华为云大数据">
+<meta property="og:description" content="必须指定 split-by 参数">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/huawei/notes/3-3-shujujieruzujianfunengshicao.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">华为云大数据 · 10 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>华为云大数据 · 目录（10 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link is-current" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link is-current" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">华为云大数据</a><span aria-hidden="true">/</span>认证章节</p>
+      <h1>3.3 数据接入组件赋能实操</h1>
+      <p class="note-meta">23 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p><strong>信息</strong> 使用说明</p>
+<ul>
+<li>本笔记覆盖<strong>整份文件 62 页</strong>，由原文转录归纳整合而成，按三大接入组件分块：<strong>Sqoop → Kafka → Flume</strong></li>
+<li><strong>★ 高频考点</strong>｜<strong>★★ 必考</strong></li>
+<li>每个组件统一按「<strong>定位 → 架构/概念 → 关键机制 → 命令与配置</strong>」组织</li>
+<li>文末附<strong>三组件横向对比</strong>与<strong>端到端选型链路</strong></li>
+<li>原文转录见 <a class="wikilink" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操 - 笔记</a></li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ling-quanjingkuangjia">〇、全景框架</h2>
+<pre class="code"><code>     业务数据库                     应用/系统日志                  埋点/传感器
+   （MySQL / Oracle）          （网银、服务器、Web 日志）        （REST / Syslog / Kafka）
+          │                              │                            │
+          ▼                              ▼                            ▼
+   ┌────────────┐                 ┌────────────┐              ┌────────────┐
+   │   Sqoop    │                 │   Flume    │              │   Kafka    │
+   │ 批量·关系库 │                 │ 流式·日志   │              │ 消息·缓冲   │
+   └─────┬──────┘                 └─────┬──────┘              └─────┬──────┘
+         │  MapReduce 并行             │ Source→Channel→Sink        │ Push/Pull
+         ▼                              ▼                            ▼
+   HDFS / Hive / HBase ──────────── HDFS / HBase / Kafka ────── Spark / Storm / Flink
+                                                          │
+                                                          ▼
+                                                   HBase / OBS / 报表
+</code></pre><p><strong>一句话主线</strong>：</p>
+<blockquote>
+<p><strong>Sqoop 搬存量</strong>（关系库 ↔ Hadoop，靠 MapReduce 并行）→ <strong>Flume 收日志</strong>（Source→Channel→Sink，可拦截可分流）→ <strong>Kafka 做管道</strong>（Topic→Partition→Leader/Follower，高吞吐、可重放）</p>
+</blockquote>
+<p><strong>三组件一句话对照</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>一句话定位</th>
+<th>数据形态</th>
+<th>底层执行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sqoop</strong></td>
+<td><strong>关系数据库 ↔ Hadoop</strong> 的批量搬运工具</td>
+<td><strong>批量、结构化</strong></td>
+<td><strong>MapReduce</strong></td>
+</tr>
+<tr>
+<td><strong>Kafka</strong></td>
+<td>分布式<strong>消息队列 / 流平台</strong></td>
+<td><strong>流式、消息</strong></td>
+<td>自研（ZK 协调 + 磁盘日志）</td>
+</tr>
+<tr>
+<td><strong>Flume</strong></td>
+<td><strong>流式日志采集</strong>工具</td>
+<td><strong>流式、Event</strong></td>
+<td>自研 Agent（Source/Channel/Sink）</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 最容易考的一道判断题
+<strong>Sqoop 底层是 MapReduce，不是 Spark。</strong>（课后思考题原题）</p>
+</blockquote>
+<hr />
+<h2 id="yi-sqoop-guanxikupiliangbanyun-p4-p10">一、Sqoop：关系库批量搬运（P4–P10）</h2>
+<h3 id="1-1-dingwei-p4">1.1 定位（P4）★★</h3>
+<blockquote>
+<p><strong>Apache Sqoop</strong> 是一种用于在 <strong>Apache Hadoop</strong> 和<strong>结构化数据存储（如关系数据库）</strong> 之间<strong>高效传输批量数据</strong>的工具。</p>
+</blockquote>
+<pre class="code"><code>MySQL  ┐                  ┌ Apache Hadoop
+       ├──⇦── Sqoop ──⇨──┤
+ORACLE ┘                  └ Hive
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>方向</th>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关系库 → Hadoop</td>
+<td><strong>Import</strong></td>
+<td>导入</td>
+</tr>
+<tr>
+<td>Hadoop → 关系库</td>
+<td><strong>Export</strong></td>
+<td>导出</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 记忆法
+<strong>以 Hadoop 为中心</strong>：进 Hadoop 叫 Import，出 Hadoop 叫 Export。</p>
+</blockquote>
+<h3 id="1-2-import-yuanli-p5">1.2 Import 原理（P5）★★</h3>
+<ol>
+<li><strong>必须指定 <code>split-by</code> 参数</strong></li>
+<li>Sqoop 按 <code>split-by</code> 的值<strong>切分数据区域</strong>，把各区域<strong>分配到不同 Map</strong></li>
+<li>每个 Map 逐行处理取回的数据，<strong>写入 HDFS</strong></li>
+<li>切分方式随字段类型不同；以 <strong>int 型</strong>为例：取 <strong>split-by 字段的最大值与最小值</strong>，再按 <strong><code>num-mappers</code></strong> 决定划分几个区域</li>
+</ol>
+<pre class="code"><code>关系库表 ──按 split-by 切分──▶ [区域1] [区域2] [区域3]
+                                  │       │       │
+                                Map1    Map2    Map3  ──▶ HDFS
+</code></pre><h3 id="1-3-export-yuanli-p5">1.3 Export 原理（P5）★★</h3>
+<ol>
+<li><strong>获取导出表的 schema、meta 信息</strong>，与 Hadoop 中的字段 <strong>match</strong></li>
+<li><strong>并行导入</strong>：把 HDFS 上的文件<strong>划分成若干分片</strong>，<strong>每个分片由一个 Map Task</strong> 完成导入</li>
+</ol>
+<p><strong>共同特性</strong>：<strong>并行操作（Parallel operation）</strong> + <strong>容错（Fault tolerance）</strong></p>
+<blockquote>
+<p><strong>重要</strong> Import 与 Export 的并行单位不同
+<strong>Import：按 split-by 字段值区间切</strong>；<strong>Export：按 HDFS 文件分片切</strong>。</p>
+</blockquote>
+<h3 id="1-4-changyongmingling-p7-p9">1.4 常用命令（P7–P9）★★</h3>
+<p><strong>① 列出所有数据库</strong></p>
+<pre class="code"><code class="language-bash">sqoop<span class="w"> </span>list-databases<span class="w"> </span>--connect<span class="w"> </span><span class="s1">&#39;jdbc:mysql://IP:3306&#39;</span><span class="w"> </span>--username<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--password<span class="w"> </span><span class="s2">&quot;xxx&quot;</span>
+</code></pre><p><strong>② 列出某库中的表</strong></p>
+<pre class="code"><code class="language-bash">sqoop<span class="w"> </span>list-tables<span class="w"> </span>--connect<span class="w"> </span><span class="s1">&#39;jdbc:mysql://IP:3306/vmall_pms&#39;</span><span class="w"> </span>--username<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--password<span class="w"> </span><span class="s2">&quot;xxx&quot;</span>
+</code></pre><p><strong>③ 关系库 → Hive（Import）</strong></p>
+<pre class="code"><code class="language-bash">sqoop<span class="w"> </span>import<span class="w"> </span>--hive-import<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--connect<span class="w"> </span><span class="s1">&#39;jdbc:mysql://IP:3306/vmall_pms&#39;</span><span class="w"> </span>--username<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--password<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--columns<span class="w"> </span><span class="s2">&quot;gbom_code,product_id&quot;</span><span class="w"> </span>--table<span class="w"> </span>t_pms_gbom<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hive-table<span class="w"> </span>dwi_etl_tmp.test_tzq_tmp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-mappers<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-fields-terminated-by<span class="w"> </span><span class="s1">&#39;\001&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-null-string<span class="w"> </span>NULL<span class="w"> </span>--input-null-non-string<span class="w"> </span>NULL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--delete-target-dir<span class="w"> </span>--hive-overwrite
+</code></pre><p><strong>④ Hive → Oracle（Export，textfile）</strong></p>
+<pre class="code"><code class="language-bash">sqoop<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--connect<span class="w"> </span><span class="s1">&#39;jdbc:oracle:thin:@(...)&#39;</span><span class="w"> </span>--username<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--password<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--table<span class="w"> </span>sdi.demo<span class="w"> </span>--columns<span class="w"> </span><span class="s2">&quot;ID&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--export-dir<span class="w"> </span><span class="s1">&#39;/user/hive/warehouse/dwi_etl_tmp.db/test_tzq&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-mappers<span class="w"> </span><span class="m">1</span><span class="w"> </span>--update-mode<span class="w"> </span>allowinsert<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-fields-terminated-by<span class="w"> </span><span class="s1">&#39;\001&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-null-string<span class="w"> </span>NULL<span class="w"> </span>--input-null-non-string<span class="w"> </span>NULL
+</code></pre><p><strong>⑤ Hive → Oracle（Export，ORC 格式 → 用 hcatalog）</strong></p>
+<pre class="code"><code class="language-bash">sqoop<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--connect<span class="w"> </span><span class="s1">&#39;jdbc:oracle:thin:@(...)&#39;</span><span class="w"> </span>--username<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--password<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--table<span class="w"> </span>sdi.demo<span class="w"> </span>--num-mappers<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-fields-terminated-by<span class="w"> </span><span class="s1">&#39;\001&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hcatalog-database<span class="w"> </span>dwi_etl_tmp<span class="w"> </span>--hcatalog-table<span class="w"> </span>test_tzq
+</code></pre><p><strong>⑥ eval：直接在库上执行 SQL（增删改查、探测连通）</strong></p>
+<pre class="code"><code class="language-bash">sqoop<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--connect<span class="w"> </span><span class="s1">&#39;jdbc:mysql://IP:3306&#39;</span><span class="w"> </span>--username<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--password<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--query<span class="w"> </span><span class="s2">&quot;select 1 from dual&quot;</span>
+sqoop<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--connect<span class="w"> </span><span class="s1">&#39;jdbc:mysql://IP:3306&#39;</span><span class="w"> </span>--username<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--password<span class="w"> </span><span class="s2">&quot;xxx&quot;</span><span class="w"> </span>--e<span class="w"> </span><span class="s2">&quot;insert ...&quot;</span>
+</code></pre><h3 id="1-5-guanjiancanshusucha-canshutigaopin">1.5 关键参数速查（★ 参数题高频）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--connect</code></td>
+<td>JDBC 连接串</td>
+</tr>
+<tr>
+<td><code>--username / --password</code></td>
+<td>数据库账号</td>
+</tr>
+<tr>
+<td><code>--table</code></td>
+<td>源表（Import）/ 目标表（Export）</td>
+</tr>
+<tr>
+<td><code>--columns</code></td>
+<td>指定列</td>
+</tr>
+<tr>
+<td><code>--split-by</code></td>
+<td><strong>Import 切分字段</strong>（决定并行度划分依据）</td>
+</tr>
+<tr>
+<td><code>--num-mappers</code>（<code>-m</code>）</td>
+<td><strong>并行 Map 数</strong></td>
+</tr>
+<tr>
+<td><code>--hive-import</code></td>
+<td>直接导入 Hive</td>
+</tr>
+<tr>
+<td><code>--hive-table</code></td>
+<td>指定 Hive 目标表（可带库名）</td>
+</tr>
+<tr>
+<td><code>--hive-overwrite</code></td>
+<td>覆盖写</td>
+</tr>
+<tr>
+<td><code>--delete-target-dir</code></td>
+<td>删除目标目录（避免已存在报错）</td>
+</tr>
+<tr>
+<td><code>--input-fields-terminated-by</code></td>
+<td>字段分隔符（<code>'\001'</code> 为 Hive 默认）</td>
+</tr>
+<tr>
+<td><code>--input-null-string / --input-null-non-string</code></td>
+<td>NULL 表示方式</td>
+</tr>
+<tr>
+<td><code>--export-dir</code></td>
+<td><strong>Export 的 HDFS 源目录</strong></td>
+</tr>
+<tr>
+<td><code>--update-mode allowinsert</code></td>
+<td>更新模式（存在则更新、不存在则插入）</td>
+</tr>
+<tr>
+<td><code>--hcatalog-database / --hcatalog-table</code></td>
+<td><strong>走 HCatalog，用于 ORC 等 Hive 专有格式</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 两个「格式相关」的坑
+<strong>textfile 用 <code>--export-dir</code></strong>；<strong>ORC/RC 等 Hive 格式用 <code>--hcatalog-*</code></strong>——否则读不出数据。</p>
+</blockquote>
+<hr />
+<h2 id="er-kafka-fenbushixiaoxiduilie-p12-p30">二、Kafka：分布式消息队列（P12–P30）</h2>
+<h3 id="2-1-dingwei-p11">2.1 定位（P11）★★</h3>
+<blockquote>
+<p>Kafka 最初由 <strong>LinkedIn</strong> 开发，是一个<strong>分布式、分区的、多副本的、多订阅者</strong>、基于 <strong>ZooKeeper 协调</strong>的<strong>分布式日志系统</strong>。</p>
+</blockquote>
+<p><strong>两大应用场景</strong>：<strong>日志收集系统</strong> + <strong>消息系统</strong></p>
+<p><strong>两种消息传递模式</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模式</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>点对点（P2P）</strong></td>
+<td>一条消息只被一个消费者消费</td>
+</tr>
+<tr>
+<td><strong>发布-订阅（Pub/Sub）</strong></td>
+<td>一条消息可被多个订阅者消费；<strong>Kafka 属于这种</strong>，大部分消息系统也选它</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-2-wudatedian-p12">2.2 五大特点（P12）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>以 <strong>O(1)</strong> 时间复杂度提供<strong>消息持久化</strong>能力，<strong>TB 级以上</strong>也能保证<strong>常数时间</strong>访问性能</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>高吞吐</strong>：廉价商用机器即可<strong>单机每秒 100K 条</strong>消息</td>
+</tr>
+<tr>
+<td>3</td>
+<td>支持<strong>消息分区</strong>与<strong>分布式消费</strong>，同时保证<strong>每个分区内消息顺序传输</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>同时支持<strong>离线</strong>与<strong>实时</strong>数据处理</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Scale out</strong>：支持<strong>在线水平扩展</strong></td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>Frontend Producer ┐        ┌ Storm
+Backend Producer  ┼─▶ Kafka ─┼ Spark
+Flume ────────────┘        └ Farmer
+Hadoop ───────────┘
+</code></pre><blockquote>
+<p><strong>提示</strong> 五个关键词
+<strong>持久（O(1)）· 快（100K/s）· 有序（分区内）· 双模（离线+实时）· 可扩（Scale out）</strong></p>
+</blockquote>
+<h3 id="2-3-tuopujiegou-p13">2.3 拓扑结构（P13）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层</th>
+<th>节点</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Producer</strong></td>
+<td>Front End × 3、Service</td>
+<td><strong>Push</strong> 写入</td>
+</tr>
+<tr>
+<td><strong>Kafka</strong></td>
+<td>Broker × N（依赖 <strong>ZooKeeper</strong>）</td>
+<td>存储</td>
+</tr>
+<tr>
+<td><strong>Consumer</strong></td>
+<td>Hadoop Cluster、Real-time Monitoring、Other Service、Data Warehouse</td>
+<td><strong>Pull</strong> 拉取</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 两个方向必背
+<strong>Producer 推（Push）→ Broker；Consumer 拉（Pull）← Broker。</strong>
+Kafka <strong>不是</strong>主动推给消费者——这是「消费积压可控」的根本原因。</p>
+</blockquote>
+<h3 id="2-4-liugejibengainian-p14">2.4 六个基本概念（P14）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Broker</strong></td>
+<td>集群中的一个<strong>服务实例</strong>（一个 Kafka 节点）</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>消息的<strong>类别</strong>（可理解为队列）</td>
+</tr>
+<tr>
+<td><strong>Partition</strong></td>
+<td>Topic 的分片；<strong>物理上对应一个文件夹</strong>，存放该分区的<strong>所有消息和索引文件</strong></td>
+</tr>
+<tr>
+<td><strong>Producer</strong></td>
+<td>负责<strong>发布消息</strong>到 Broker</td>
+</tr>
+<tr>
+<td><strong>Consumer</strong></td>
+<td>从 Broker <strong>读取消息</strong>的客户端</td>
+</tr>
+<tr>
+<td><strong>Consumer Group</strong></td>
+<td>每个 Consumer 属于一个特定消费组（可指定 group name）</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-5-topic-moxing-p15">2.5 Topic 模型（P15）★★</h3>
+<blockquote>
+<p>Topic 可理解为一个<strong>存储消息的队列</strong>（如「天气」Topic 存每天温度消息）。</p>
+</blockquote>
+<p>三条机制：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>机制</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Producer</strong></td>
+<td>总是<strong>在末尾追加</strong>消息</td>
+</tr>
+<tr>
+<td><strong>Consumer</strong></td>
+<td>使用 <strong>Offset</strong> 记录读取位置</td>
+</tr>
+<tr>
+<td><strong>Kafka</strong></td>
+<td>总是根据<strong>时间和大小</strong>进行修剪（trim）</td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>Consumer group 1 ──┐
+                   ├──▶ 读取位置由 Offset 记录
+Consumer group 2 ──┘
+   ⋯ [Older msgs → Newer msgs][new]  ◀ Producer 只在末尾追加
+</code></pre><h3 id="2-6-partition-yu-offset-p16">2.6 Partition 与 Offset（P16）★★</h3>
+<blockquote>
+<p>为提高吞吐量，<strong>物理上把 Topic 分成一个或多个 Partition</strong>，每个 Partition 都是<strong>有序且不可变</strong>的消息队列。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>物理形态</strong></td>
+<td>每个 Partition 对应<strong>一个文件夹</strong>，存放该分区的<strong>所有消息和索引文件</strong></td>
+</tr>
+<tr>
+<td><strong>offset</strong></td>
+<td>每条消息在文件中的<strong>位置</strong>，是 <strong>Long 型数字</strong>，<strong>唯一标记一条消息</strong></td>
+</tr>
+<tr>
+<td><strong>消费跟踪</strong></td>
+<td>消费者通过 <strong>（offset、partition、topic）</strong> 三元组跟踪记录</td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>Partition 0 [0][1][2][3][4][5][6][7][8][9][10][11][12]
+Partition 1 [0][1][2][3][4][5][6][7][8][9]
+Partition 2 [0][1][2][3][4][5][6][7][8][9][10][11][12]
+               Old ─────────────────────────────▶ New
+</code></pre><blockquote>
+<p><strong>重要</strong> 顺序性的边界
+<strong>Kafka 只保证「单个 Partition 内」有序</strong>，不保证 Topic 全局有序。要全局有序 → <strong>Topic 只设 1 个分区</strong>。</p>
+</blockquote>
+<h3 id="2-7-fubenjizhi-p17-p18">2.7 副本机制（P17–P18）★★</h3>
+<p><strong>副本以「分区」为单位</strong>：每个分区都有<strong>主副本</strong>和<strong>从副本</strong>。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Leader</strong></td>
+<td>主副本</td>
+</tr>
+<tr>
+<td><strong>Follower</strong></td>
+<td>从副本</td>
+</tr>
+<tr>
+<td><strong>ISR</strong></td>
+<td><strong>In-Sync Replicas</strong>，处于<strong>同步状态</strong>的副本集合</td>
+</tr>
+</tbody>
+</table></div><p><strong>三条铁律（原文）</strong>：</p>
+<ol>
+<li>副本以<strong>分区</strong>为单位，每个分区各有主从副本</li>
+<li><strong>Follower 通过「拉取」方式从 Leader 同步数据</strong></li>
+<li><strong>消费者和生产者都只与 Leader 读写，不与 Follower 交互</strong></li>
+</ol>
+<pre class="code"><code>4 Broker / 4 Partition 环形分布（副本错位摆放）：
+Broker1: P0(主) P3(副本)
+Broker2: P1(主) P0(副本)
+Broker3: P2(主) P1(副本)
+Broker4: P3(主) P2(副本)
+
+Follower ──Pull──▶ Leader ◀──write/ack── Producer
+</code></pre><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>读写找 Leader，同步靠 Follower 拉；ISR 就是「跟得上进度的那批副本」。</strong></p>
+</blockquote>
+<h3 id="2-8-jiushujuchuli-p19-p20">2.8 旧数据处理（P19–P20）★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分小文件段</strong></td>
+<td>把一个 Partition 的<strong>大文件分成多个小文件段</strong>，便于<strong>定期清除或删除已消费完的文件</strong>，减少磁盘占用</td>
+</tr>
+<tr>
+<td><strong>与传统 MQ 的差异</strong></td>
+<td>传统 MQ 一般<strong>删除已被消费的消息</strong>；<strong>Kafka 保留所有消息，无论是否被消费</strong></td>
+</tr>
+<tr>
+<td><strong>为什么仍要清理</strong></td>
+<td>磁盘有限，不可能永久保留（实际也没必要）</td>
+</tr>
+<tr>
+<td><strong>配置位置</strong></td>
+<td><strong><code>$KAFKA_HOME/config/server.properties</code></strong> |</td>
+</tr>
+</tbody>
+</table></div><p>文件示例：<code>00000000000000000000.index</code>（索引）+ <code>00000000000000000000.log</code>（数据）</p>
+<h3 id="2-9-rizhiqinglicelve-p20">2.9 日志清理策略（P20）★★</h3>
+<p><strong>两种清理方式</strong>：<strong>delete</strong>（删除）与 <strong>compact</strong>（压缩）
+<strong>两种删除阈值</strong>：<strong>过期时间</strong> + <strong>分区内总日志大小</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>解释</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>log.cleanup.policy</code></td>
+<td><strong><code>delete</code></strong></td>
+<td>日志过期时的清除策略，可取 delete 或 compact</td>
+<td><code>delete</code> / <code>compact</code></td>
+</tr>
+<tr>
+<td><code>log.retention.hours</code></td>
+<td><strong><code>168</code></strong>（7 天）</td>
+<td>日志文件<strong>保留最长时间</strong>，单位<strong>小时</strong></td>
+<td>1 ~ 2147483647</td>
+</tr>
+<tr>
+<td><code>log.retention.bytes</code></td>
+<td><strong><code>-1</code></strong></td>
+<td>每个 Partition 日志<strong>最大字节数</strong>，默认<strong>无限制</strong></td>
+<td>-1 ~ 9223372036854775807</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-10-compact-yasuodexiaoguo-p21">2.10 Compact 压缩的效果（P21）★★</h3>
+<p><strong>压缩前（11 条）</strong>：K1 V1 / K2 V2 / K1 V3 / K1 V4 / K3 V5 / K2 V6 / K4 V7 / K5 V8 / K5 V9 / K2 V10 / K6 V11</p>
+<p><strong>压缩后（6 条）</strong>：<strong>K1 V4｜K3 V5｜K4 V7｜K5 V9｜K2 V10｜K6 V11</strong></p>
+<blockquote>
+<p><strong>重要</strong> 一句话
+<strong>Compact 只保留每个 Key 的最新 Value</strong>（K1→V4、K2→V10、K5→V9），旧版本被清除，且 <strong>offset 不连续</strong>（保留原 offset）。</p>
+</blockquote>
+<h3 id="2-11-sanzhongxiaoxichuanshuyuyi-p22">2.11 三种消息传输语义（P22）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>语义</th>
+<th>会丢吗</th>
+<th>会重复吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>At Most Once（最多一次）</strong></td>
+<td><strong>可能丢失</strong></td>
+<td><strong>不会重复</strong></td>
+</tr>
+<tr>
+<td><strong>At Least Once（最少一次）</strong></td>
+<td><strong>不会丢失</strong></td>
+<td><strong>可能重复</strong></td>
+</tr>
+<tr>
+<td><strong>Exactly Once（仅有一次）</strong></td>
+<td>不会丢失</td>
+<td><strong>仅处理一次</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 记忆
+<strong>最多一次＝宁可丢不重复；最少一次＝宁可重复不丢；仅一次＝都不。</strong></p>
+</blockquote>
+<h3 id="2-12-fasongmoshi-fubenfangshi-yuyijuzhen-p23">2.12 发送模式 × 副本方式 → 语义矩阵（P23）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>同步发送不带确认</th>
+<th>同步发送带确认</th>
+<th>异步发送不带确认</th>
+<th>异步发送带确认<strong>不重试</strong></th>
+<th>异步发送带确认<strong>有重试</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>无副本</strong></td>
+<td>最多一次</td>
+<td><strong>至少一次</strong></td>
+<td>最多一次</td>
+<td>至少一次</td>
+<td>至少一次</td>
+</tr>
+<tr>
+<td><strong>同步复制（leader/follower）</strong></td>
+<td>最多一次</td>
+<td><strong>至少一次</strong></td>
+<td>最多一次</td>
+<td>至少一次</td>
+<td>至少一次</td>
+</tr>
+<tr>
+<td><strong>异步复制（仅 leader）</strong></td>
+<td>最多一次</td>
+<td><strong>可能丢失或重复</strong></td>
+<td>最多一次</td>
+<td><strong>可能丢失或重复</strong></td>
+<td><strong>可能丢失或重复</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>三条结论</strong>：</p>
+<ol>
+<li><strong>「不带确认」一律是「最多一次」</strong>（不管有没有副本、同异步）</li>
+<li><strong>「带确认 + 无副本 / 同步复制」→ 至少一次</strong></li>
+<li><strong>「异步复制（只写 leader）+ 带确认」→ 可能丢失或重复</strong>（follower 还没同步就 ack 了）</li>
+</ol>
+<h3 id="2-13-topic-guanlimingling-p25-p26">2.13 Topic 管理命令（P25–P26）★★</h3>
+<blockquote>
+<p>在<strong>装有 Kafka 客户端的 Linux 机器</strong>上，用 <strong><code>kafka-topics.sh</code></strong> 完成 Topic 的<strong>创建、删除、配置修改、查看</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--create</code></td>
+<td>创建新 Topic</td>
+</tr>
+<tr>
+<td><code>--delete</code></td>
+<td>删除 Topic</td>
+</tr>
+<tr>
+<td><code>--describe</code></td>
+<td>列出指定 Topic 的详情</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td>列出所有 Topic</td>
+</tr>
+<tr>
+<td><code>--alter</code></td>
+<td>修改<strong>分区数、副本分配、配置</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>创建</strong></p>
+<pre class="code"><code class="language-bash">bin/kafka-topics.sh<span class="w"> </span>--create<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--zookeeper<span class="w"> </span>&lt;ZooKeeper集群IP:24002/kafka&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--partitions<span class="w"> </span>&lt;分区数&gt;<span class="w"> </span>--replication-factor<span class="w"> </span>&lt;副本数&gt;<span class="w"> </span>--topic<span class="w"> </span>&lt;Topic名&gt;
+
+<span class="c1"># 例</span>
+bin/kafka-topics.sh<span class="w"> </span>--create<span class="w"> </span>--zookeeper<span class="w"> </span>linux169:24002/kafka<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--partitions<span class="w"> </span><span class="m">2</span><span class="w"> </span>--replication-factor<span class="w"> </span><span class="m">2</span><span class="w"> </span>--topic<span class="w"> </span>test1
+</code></pre><p><strong>查看</strong></p>
+<pre class="code"><code class="language-bash">bin/kafka-topics.sh<span class="w"> </span>--list<span class="w"> </span>--zookeeper<span class="w"> </span>linux169:24002/kafka
+</code></pre><p><strong>删除</strong></p>
+<pre class="code"><code class="language-bash">bin/kafka-topics.sh<span class="w"> </span>--delete<span class="w"> </span>--zookeeper<span class="w"> </span>linux169:24002/kafka<span class="w"> </span>--topic<span class="w"> </span>test1
+<span class="c1"># 提示：Topic test1 is marked for deletion.</span>
+<span class="c1"># Note: This will have no impact if delete.topic.enable is not set to true.</span>
+</code></pre><blockquote>
+<p><strong>注意</strong> 两个易错点
+① <strong><code>--delete</code> 只是「标记删除」</strong>，必须 <strong><code>delete.topic.enable = true</code></strong> 才真正生效
+② 本课程环境里 <strong>ZK 端口是 24002</strong>（非 2181），且 ZK 路径带 <strong><code>/kafka</code></strong></p>
+</blockquote>
+<h3 id="2-14-shengchanyuxiaofeimingling-p27-p28">2.14 生产与消费命令（P27–P28）★★</h3>
+<p><strong>Producer（控制台生产）</strong></p>
+<pre class="code"><code class="language-bash">bin/kafka-console-producer.sh<span class="w"> </span>--broker-list<span class="w"> </span>&lt;BrokerIP:9092&gt;<span class="w"> </span>--topic<span class="w"> </span>&lt;Topic名&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--producer.config<span class="w"> </span>config/producer.properties
+</code></pre><blockquote>
+<p>从<strong>文件或标准输入</strong>读入，<strong>默认每行作为一条独立消息</strong>发送。</p>
+</blockquote>
+<p><strong>Consumer（控制台消费）</strong></p>
+<pre class="code"><code class="language-bash">bin/kafka-console-consumer.sh<span class="w"> </span>--topic<span class="w"> </span>&lt;Topic名&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bootstrap-server<span class="w"> </span>&lt;BrokerIP:9092&gt;<span class="w"> </span>--new-consumer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--consumer.config<span class="w"> </span>config/consumer.properties
+</code></pre><blockquote>
+<p>将消息<strong>转储到标准输出</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比</th>
+<th>Producer</th>
+<th>Consumer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连谁</td>
+<td><code>--broker-list</code></td>
+<td><code>--bootstrap-server</code></td>
+</tr>
+<tr>
+<td>端口</td>
+<td><strong>9092</strong></td>
+<td><strong>9092</strong></td>
+</tr>
+<tr>
+<td>方向</td>
+<td>写入</td>
+<td>读出</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 两个参数名别写反
+生产用 <strong><code>--broker-list</code></strong>；消费用 <strong><code>--bootstrap-server</code></strong>。</p>
+</blockquote>
+<h3 id="2-15-sanleiyonghuzu-p29">2.15 三类用户组（P29）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>用户组</th>
+<th>权限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>kafka</code></strong></td>
+<td><strong>普通用户组</strong>；需被 kafkaadmin 授予<strong>特定 Topic</strong> 的读写权限，才能访问对应 Topic</td>
+</tr>
+<tr>
+<td><strong><code>kafkasuperuser</code></strong></td>
+<td><strong>超级用户组</strong>；拥有<strong>所有 Topic 的读写权限</strong></td>
+</tr>
+<tr>
+<td><strong><code>kafkaadmin</code></strong></td>
+<td><strong>管理员组</strong>；拥有所有 Topic 的<strong>创建、删除、授权及读写</strong>权限</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 权限阶梯
+<strong>kafka（授权后读写）⊂ kafkasuperuser（全部读写）⊂ kafkaadmin（含创建/删除/授权）</strong></p>
+</blockquote>
+<hr />
+<h2 id="san-flume-liushirizhicaiji-p32-p55">三、Flume：流式日志采集（P32–P55）</h2>
+<h3 id="3-1-dingwei-p31">3.1 定位（P31）★★</h3>
+<blockquote>
+<p>Flume 是<strong>流式日志采集工具</strong>，提供对数据进行<strong>简单处理</strong>并**写到各种数据接受方（可定制）**的能力。</p>
+</blockquote>
+<p><strong>数据源 → Flume → 目的地</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>数据源（Source 视角）</th>
+<th>目的地（Sink 视角）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>实时日志</strong>（taildir、exec）</td>
+<td><strong>HDFS</strong></td>
+</tr>
+<tr>
+<td><strong>本地文件</strong>（spooling directory source）</td>
+<td><strong>HBase</strong></td>
+</tr>
+<tr>
+<td><strong>REST 消息</strong></td>
+<td><strong>Kafka</strong></td>
+</tr>
+<tr>
+<td><strong>Thrift、Avro</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Syslog</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Kafka</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-liangzhongbushujiagou-p32">3.2 两种部署架构（P32）★★</h3>
+<p><strong>① 单节点架构</strong>（主要用于<strong>集群内</strong>数据）</p>
+<pre class="code"><code>Log ──▶ ┌──── Agent ────┐
+        │ Source → Channel → Sink │ ──▶ HDFS
+        └────────────────┘
+</code></pre><p><strong>② 多 Agent 架构</strong>（主要用于<strong>集群外的数据导入到集群内</strong>）</p>
+<pre class="code"><code>Log ──▶ Agent1(Source→Channel→Sink) ──▶ Agent2(Source→Channel→Sink) ──▶ HDFS
+</code></pre><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>单 Agent 够用就别串联；跨网络/跨机房才用多 Agent 接力。</strong></p>
+</blockquote>
+<h3 id="3-3-sandahexingainian-p33-p38">3.3 三大核心概念（P33–P38）★★</h3>
+<p><strong>① Event（数据传输的基本单元）</strong></p>
+<pre class="code"><code>┌──────────── Header（Key,Value）────────────┬──── Body（Byte Array）────┐
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Header</strong></td>
+<td>存放该 event 的<strong>属性信息</strong>，通常是 <code>&lt;Key, Value&gt;</code> 结构</td>
+</tr>
+<tr>
+<td><strong>Body</strong></td>
+<td>存放<strong>数据</strong>，数据结构为<strong>字节数组（Byte Array）</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>② Source（收集端）</strong></p>
+<blockquote>
+<p>负责接收 events <strong>或通过特殊机制产生 events</strong>，并<strong>批量</strong>放到一个或多个 Channel。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>驱动型 Source</strong></td>
+<td><strong>外部主动发送</strong>数据给 Flume，驱动 Flume 接收</td>
+</tr>
+<tr>
+<td><strong>轮询型 Source</strong></td>
+<td>Flume <strong>周期性主动去获取</strong>数据</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>Source 必须至少和一个 Channel 关联。</strong></p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Source 类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exec source</code></td>
+<td>执行命令/脚本，把<strong>输出</strong>作为数据源</td>
+</tr>
+<tr>
+<td><code>avro source</code></td>
+<td>基于 avro 协议的 server，bind 端口等客户端发数据</td>
+</tr>
+<tr>
+<td><code>thrift source</code></td>
+<td>同 avro，协议为 thrift</td>
+</tr>
+<tr>
+<td><code>http source</code></td>
+<td>支持 <strong>HTTP POST</strong> 发送数据</td>
+</tr>
+<tr>
+<td><code>syslog source</code></td>
+<td>采集系统 <strong>syslog</strong></td>
+</tr>
+<tr>
+<td><code>spooling directory source</code></td>
+<td>采集<strong>本地静态文件</strong>（监控目录）</td>
+</tr>
+<tr>
+<td><code>jms source</code></td>
+<td>从<strong>消息队列</strong>获取</td>
+</tr>
+<tr>
+<td><code>Kafka source</code></td>
+<td>从 <strong>Kafka</strong> 获取</td>
+</tr>
+</tbody>
+</table></div><p><strong>③ Channel（缓冲队列）</strong></p>
+<blockquote>
+<p>位于 Source 与 Sink 之间，<strong>作用类似队列</strong>，临时缓存进来的 events；<strong>当 Sink 成功把 events 发送到下一跳或最终目的后，events 从 Channel 移除</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Channel 类型</th>
+<th>持久化方式</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory Channel</strong></td>
+<td><strong>不持久化</strong></td>
+<td><strong>高吞吐但不保证可靠性，可能丢数据</strong></td>
+</tr>
+<tr>
+<td><strong>File Channel</strong></td>
+<td>基于 <strong>WAL（预写日志）</strong></td>
+<td><strong>持久化</strong>；配置麻烦，需配<strong>数据目录 + checkpoint 目录</strong>（每个 file channel 各需一个 checkpoint 目录）</td>
+</tr>
+<tr>
+<td><strong>JDBC Channel</strong></td>
+<td>基于<strong>嵌入式 Database（Derby）</strong></td>
+<td><strong>持久化、高可靠</strong>；<strong>可取代</strong>同样持久的 File Channel</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>Channels <strong>支持事务</strong>，提供<strong>较弱的顺序保证</strong>，<strong>可连接任意数量的 Source 和 Sink</strong>。</p>
+</blockquote>
+<p><strong>④ Sink（输出端）</strong></p>
+<blockquote>
+<p>负责把 events 传输到<strong>下一跳或最终目的</strong>，<strong>成功完成后从 Channel 移除</strong>；<strong>必须作用于一个确切的 Channel</strong>。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>Sink 类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hdfs sink</code></td>
+<td>写到 <strong>HDFS</strong></td>
+</tr>
+<tr>
+<td><code>avro sink</code></td>
+<td>用 avro 协议发给<strong>下一跳 Flume</strong></td>
+</tr>
+<tr>
+<td><code>thrift sink</code></td>
+<td>同 avro，协议为 thrift</td>
+</tr>
+<tr>
+<td><code>file roll sink</code></td>
+<td>保存到<strong>本地文件系统</strong>（可滚动）</td>
+</tr>
+<tr>
+<td><code>hbase sink</code></td>
+<td>写到 <strong>HBase</strong></td>
+</tr>
+<tr>
+<td><code>Kafka sink</code></td>
+<td>写入 <strong>Kafka</strong></td>
+</tr>
+<tr>
+<td><code>MorphlineSolr sink</code></td>
+<td>写入 <strong>Solr</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 四件套的因果链
+<strong>Source 收 → Channel 缓 → Sink 送 → 成功才从 Channel 删</strong>
+这个「成功才删」正是 Flume 能做到<strong>不丢</strong>（配合 File/JDBC Channel）的关键。</p>
+</blockquote>
+<h3 id="3-4-shicaoshili-rizhi-hdfs-p40-p47">3.4 实操示例：日志 → HDFS（P40–P47）★★</h3>
+<p><strong>① 数据准备</strong>：在集群某节点创建监控目录</p>
+<pre class="code"><code class="language-bash">mkdir<span class="w"> </span>/tmp/log_test
+</code></pre><p><strong>② 下载客户端</strong>：MRS Manager → <strong>服务管理 &gt; Flume &gt; 下载客户端</strong></p>
+<p><strong>③ 安装客户端</strong></p>
+<pre class="code"><code class="language-bash">tar<span class="w"> </span>-xvf<span class="w"> </span>MRS_Flume_Client.tar
+tar<span class="w"> </span>-xvf<span class="w"> </span>MRS_Flume_ClientConfig.tar
+<span class="nb">cd</span><span class="w"> </span>/tmp/MRS-client/MRS_Flume_ClientConfig/Flume
+tar<span class="w"> </span>-xvf<span class="w"> </span>FusionInsight-Flume-1.6.0.tar.gz
+./install.sh<span class="w"> </span>-d<span class="w"> </span>/opt/FlumeClient<span class="w"> </span>-f<span class="w"> </span>hostIP<span class="w"> </span>-c<span class="w"> </span>flume/conf/client.properties.properties
+</code></pre><p><strong>④ 配置 Source（<code>spooldir</code>）</strong></p>
+<pre class="code"><code>server.sources = a1
+server.channels = ch1
+server.sinks = s1
+
+server.sources.a1.type = spooldir
+server.sources.a1.spoolDir = /tmp/log_test          # 监控目录
+server.sources.a1.fileSuffix = .COMPLETED           # 采集完成后改名后缀
+server.sources.a1.deletePolicy = never
+server.sources.a1.trackerDir = .flumespool
+server.sources.a1.batchSize = 1000
+server.sources.a1.inputCharset = UTF-8
+server.sources.a1.deserializer = LINE               # 按行反序列化
+server.sources.a1.selector.type = replicating
+server.sources.a1.channels = ch1
+</code></pre><p><strong>⑤ 配置 Channel（<code>memory</code>）</strong></p>
+<pre class="code"><code>server.channels.ch1.type = memory
+server.channels.ch1.capacity = 10000                # 容量
+server.channels.ch1.transactionCapacity = 1000      # 单事务条数
+server.channels.ch1.keep-alive = 3
+server.channels.ch1.byteCapacityBufferPercentage = 20
+</code></pre><p><strong>⑥ 配置 Sink（<code>hdfs</code>）</strong></p>
+<pre class="code"><code>server.sinks.s1.type = hdfs
+server.sinks.s1.hdfs.path = /tmp/flume_avro
+server.sinks.s1.hdfs.filePrefix = over_%{basename}
+server.sinks.s1.hdfs.inUseSuffix = .tmp
+server.sinks.s1.hdfs.rollInterval = 30              # 30 秒滚动
+server.sinks.s1.hdfs.rollSize = 1024                # 1024 字节滚动
+server.sinks.s1.hdfs.rollCount = 10                 # 10 个 event 滚动
+server.sinks.s1.hdfs.batchSize = 1000
+server.sinks.s1.hdfs.fileType = DataStream
+server.sinks.s1.hdfs.maxOpenFiles = 5000
+server.sinks.s1.hdfs.writeFormat = Writable
+server.sinks.s1.hdfs.callTimeout = 10000
+server.sinks.s1.hdfs.failcount = 10
+server.sinks.s1.channel = ch1
+</code></pre><p><strong>⑦ 上传配置</strong>：配置文件命名为 <strong><code>properties.properties</code></strong>，在 MRS Manager 上传</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>示例值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>flume.config.file</code></strong></td>
+<td><strong><code>properties.properties</code></strong></td>
+</tr>
+<tr>
+<td><code>FLUME_LOG_MAX_FILE_SIZE</code></td>
+<td><code>50MB</code></td>
+</tr>
+<tr>
+<td><code>FLUME_LOGFILE_MAXBACKUPINDEX</code></td>
+<td><code>20</code></td>
+</tr>
+<tr>
+<td><code>GC_OPTS</code></td>
+<td><code>-Xms2G -Xmx4G ...</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>⑧ 验证</strong></p>
+<pre class="code"><code class="language-bash">mv<span class="w"> </span>/var/log/log.11<span class="w"> </span>/tmp/log_test<span class="w">          </span><span class="c1"># 往监控目录丢文件</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/tmp/flume_avro<span class="w">              </span><span class="c1"># 看 HDFS 是否有输出</span>
+</code></pre><blockquote>
+<p>采集成功后，<code>log.11</code> 被重命名为 <strong><code>log.11.COMPLETED</code></strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>重要</strong> 三个必背配置项
+<strong><code>spoolDir</code>（监控目录）｜<code>fileSuffix = .COMPLETED</code>（完成标记）｜<code>hdfs.path</code>（落地位）</strong></p>
+</blockquote>
+<h3 id="3-5-gaojizujianzonglan-p49">3.5 高级组件总览（P49）★★</h3>
+<pre class="code"><code>events ──▶ Source ──▶ Channel Processor ──▶ Channel Selector ──┬──▶ Channel
+                            ▲  │                              └──▶ Channel
+                            │  ▼
+                        Interceptor（可多个，责任链）
+
+Sink Runner ──▶ Sink Processor ──▶ Sink ──▶ events
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>位置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interceptor</strong></td>
+<td>Source 之后、Channel 之前</td>
+<td><strong>修改/删除 event</strong>（加时间戳、主机、固定 KV；过滤）</td>
+</tr>
+<tr>
+<td><strong>Channel Selector</strong></td>
+<td>Channel Processor 之后</td>
+<td>决定<strong>一个 Source 发往多个 Channel 的策略</strong></td>
+</tr>
+<tr>
+<td><strong>Sink Processor</strong></td>
+<td>Sink 之前</td>
+<td>决定 <strong>Sink Group</strong> 的处理策略（默认/故障转移/负载均衡）</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-6-interceptor-lanjieqi-p50">3.6 Interceptor 拦截器（P50）★★</h3>
+<blockquote>
+<p>Flume 可在 <strong>source 阶段修改/删除 event</strong>，通过 <strong>Interceptor</strong> 实现；<strong>可设置多个</strong>，采用<strong>责任链模式</strong>，<strong>按指定顺序</strong>拦截。</p>
+</blockquote>
+<p><strong>典型用途</strong>：在 event 的 header 中加入<strong>处理时间戳、agent 主机/ IP、固定 key-value</strong> 等。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>常见拦截器</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Timestamp Interceptor</strong></td>
+<td>加时间戳</td>
+</tr>
+<tr>
+<td><strong>Host Interceptor</strong></td>
+<td>加主机名/IP</td>
+</tr>
+<tr>
+<td><strong>Static Interceptor</strong></td>
+<td>加固定 KV</td>
+</tr>
+<tr>
+<td><strong>UUID Interceptor</strong></td>
+<td>加唯一 ID</td>
+</tr>
+<tr>
+<td><strong>Search and Replace Interceptor</strong></td>
+<td>查找替换</td>
+</tr>
+<tr>
+<td><strong>Regex Filtering Interceptor</strong></td>
+<td>正则过滤（可剔除）</td>
+</tr>
+<tr>
+<td>自定义拦截器</td>
+<td>继承实现自己的逻辑</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-7-channel-selector-p51">3.7 Channel Selector（P51）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Replicating Channel Selector（默认）</strong></td>
+<td>把 source 过来的 events <strong>发往所有 channel</strong>（复制）</td>
+</tr>
+<tr>
+<td><strong>Multiplexing Channel Selector</strong></td>
+<td>根据 event 中<strong>某个 header 的 value</strong> 把 event 发往<strong>不同 channel</strong>（header 与 value 是 KV 结构）</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 这就是课后第 3 题的考法
+「Flume 数据流可根据 headers 信息发送到不同 Channel」→ <strong>正确</strong>，对应 <strong>Multiplexing</strong>。</p>
+</blockquote>
+<h3 id="3-8-sink-processor-p52">3.8 Sink Processor（P52）★★</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>是否需 Sink Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Default Sink Processor</strong></td>
+<td>默认类型，单 Sink</td>
+<td><strong>不需要</strong></td>
+</tr>
+<tr>
+<td><strong>Failover Sink Processor</strong></td>
+<td><strong>故障转移</strong>机制</td>
+<td><strong>需要</strong></td>
+</tr>
+<tr>
+<td><strong>Load balance Sink Processor</strong></td>
+<td><strong>负载均衡</strong>机制</td>
+<td><strong>需要</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>通过定义<strong>多个 Sink 组成 Sink Group</strong>，可实现<strong>组内负载均衡</strong>，并支持<strong>从一个 Sink 到另一个 Sink 的故障转移</strong>。</p>
+</blockquote>
+<h3 id="3-9-fuzaijunhengpeizhi-p53-p54">3.9 负载均衡配置（P53–P54）★</h3>
+<blockquote>
+<p>event 流经 Channel 进入 <strong>Sink Group</strong>，组内按**负载算法（round_robin、random）**选择 Sink，可指向不同机器上的 Agent。</p>
+</blockquote>
+<pre class="code"><code>Client ──▶ Source ──▶ Channel ──▶ ┌ Sink Group ┐──▶ Sink1 ──▶ Agent1
+                                  │  按算法分配 │──▶ Sink2 ──▶ Agent2
+                                  └─────────────┘
+</code></pre><pre class="code"><code>#define sinkgroups
+a1.sinkgroups = g1
+a1.sinkgroups.g1.sinks = k1 k2
+a1.sinkgroups.g1.processor.type = load_balance
+a1.sinkgroups.g1.processor.backoff = true
+a1.sinkgroups.g1.processor.selector = round_robin
+a1.sinkgroups.g1.processor.selector.maxTimeOut = 10000
+# 黑名单放置的超时时间；超时结束仍无法接收，则超时时间呈指数增长
+</code></pre><p><strong>轮询算法（Round Robin）</strong>：以轮询方式依次调度不同服务器，<strong><code>i = (i+1) mod n</code></strong>，选第 i 台。
+<strong>优点</strong>：<strong>算法简洁、无需记录连接状态，是无状态调度</strong>。</p>
+<h3 id="3-10-guzhangzhuanyi-failover-p55">3.10 故障转移（Failover）（P55）★★</h3>
+<blockquote>
+<p>一组 Sink 组成 <strong>Failover Sink Processor</strong>：<strong>Sink1 处理失败 → event 自动迁移到 Sink2</strong>；此时 <strong>Sink1 被放入一个队列等待故障恢复</strong>，恢复正常后再<strong>依据优先级重新获取处理权</strong>。</p>
+</blockquote>
+<pre class="code"><code>Client ──▶ Source ──▶ Channel ──▶ ┌ Sink Group ┐
+                                  │ 优先级高 → Sink1（正常） │
+                                  │ 优先级低 → Sink2（Sink1 失败后接管）│
+                                  └───────────┘
+</code></pre><pre class="code"><code>a1.sinkgroups = g1
+a1.sinkgroups.g1.sinks = k1 k2
+a1.sinkgroups.g1.processor.type = failover
+a1.sinkgroups.g1.processor.priority.k1 = 10
+a1.sinkgroups.g1.processor.priority.k2 = 5
+a1.sinkgroups.g1.processor.maxpenalty = 10000
+</code></pre><blockquote>
+<p><strong>重要</strong> 三个差异一次记清
+<strong>Default</strong>：一个 Sink，无需组｜<strong>Load balance</strong>：<strong>并列分担</strong>（round_robin/random）｜<strong>Failover</strong>：<strong>优先级 + 备份接管</strong></p>
+</blockquote>
+<hr />
+<h2 id="si-sanzujianhengxiangduibi-zhuanzhihunxiao">四、三组件横向对比（专治混淆）</h2>
+<h3 id="4-1-dingweiyunengliduizhao">4.1 定位与能力对照</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th><strong>Sqoop</strong></th>
+<th><strong>Kafka</strong></th>
+<th><strong>Flume</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>本质</strong></td>
+<td>批量数据搬运工具</td>
+<td>分布式消息队列/流平台</td>
+<td>流式日志采集工具</td>
+</tr>
+<tr>
+<td><strong>数据源</strong></td>
+<td><strong>关系数据库</strong>（MySQL/Oracle）</td>
+<td>任意生产者（应用、Flume、日志）</td>
+<td>日志文件、REST、Syslog、Kafka</td>
+</tr>
+<tr>
+<td><strong>目的地</strong></td>
+<td>HDFS / Hive / HBase</td>
+<td>Spark、Storm、Flink、HDFS、数仓</td>
+<td>HDFS / HBase / Kafka / Solr</td>
+</tr>
+<tr>
+<td><strong>数据形态</strong></td>
+<td><strong>批量、结构化</strong></td>
+<td><strong>消息流、可按 offset 重放</strong></td>
+<td><strong>Event 流（Header+Body）</strong></td>
+</tr>
+<tr>
+<td><strong>执行引擎</strong></td>
+<td><strong>MapReduce</strong></td>
+<td>自研（磁盘顺序写 + ZK 协调）</td>
+<td>自研 Agent</td>
+</tr>
+<tr>
+<td><strong>并行单位</strong></td>
+<td>Import：<strong>split-by 区间</strong>；Export：<strong>文件分片</strong></td>
+<td><strong>Partition</strong></td>
+<td><strong>Agent / Channel / Sink Group</strong></td>
+</tr>
+<tr>
+<td><strong>可靠性手段</strong></td>
+<td>失败重试、Map 容错</td>
+<td><strong>多副本 + ISR + ack 语义</strong></td>
+<td><strong>File/JDBC Channel（WAL）</strong></td>
+</tr>
+<tr>
+<td><strong>典型语义</strong></td>
+<td>一次导入（可重跑覆盖）</td>
+<td>最多一次 / 至少一次 / 仅一次</td>
+<td>至少一次（持久 Channel）</td>
+</tr>
+<tr>
+<td><strong>是否存储</strong></td>
+<td><strong>不存储</strong>（搬运即走）</td>
+<td><strong>存储</strong>（保留消息，按策略清理）</td>
+<td><strong>仅缓冲</strong>（Channel 临时）</td>
+</tr>
+</tbody>
+</table></div><h3 id="4-2-shuishiheganzhejianshi-sucha">4.2 「谁适合干这件事」速查</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>需求</th>
+<th>选谁</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把 MySQL 全量/增量表同步到 Hive</td>
+<td><strong>Sqoop</strong></td>
+<td>原生 JDBC + MapReduce 并行</td>
+</tr>
+<tr>
+<td>采集服务器日志文件到 HDFS</td>
+<td><strong>Flume</strong></td>
+<td>spooldir/exec Source + hdfs Sink</td>
+</tr>
+<tr>
+<td>采集日志同时分发到 HDFS 和 Kafka</td>
+<td><strong>Flume</strong></td>
+<td><strong>Replicating Channel Selector</strong></td>
+</tr>
+<tr>
+<td>按日志类型分别入不同通道</td>
+<td><strong>Flume</strong></td>
+<td><strong>Multiplexing Channel Selector</strong></td>
+</tr>
+<tr>
+<td>做实时计算的统一数据总线/削峰</td>
+<td><strong>Kafka</strong></td>
+<td>高吞吐、可缓冲、可重放</td>
+</tr>
+<tr>
+<td>需要多个下游同时消费同一份数据</td>
+<td><strong>Kafka</strong></td>
+<td>发布-订阅 + Consumer Group</td>
+</tr>
+<tr>
+<td>只关心每个 Key 的最新值</td>
+<td><strong>Kafka</strong></td>
+<td>设置 <strong><code>log.cleanup.policy=compact</code></strong></td>
+</tr>
+<tr>
+<td>日志采集后再入 Kafka 再进 Spark</td>
+<td><strong>Flume + Kafka + Spark</strong></td>
+<td>经典三段式管道</td>
+</tr>
+</tbody>
+</table></div><h3 id="4-3-yitiaoduandaoduanjierulianlu-zonghetimuban">4.3 一条端到端接入链路（综合题模板）</h3>
+<pre class="code"><code>业务库(MySQL/Oracle) ──Sqoop(Import, split-by+num-mappers)──▶ HDFS/Hive（存量）
+                                                                    │
+应用/网银日志 ──Flume(spooldir/exec + Interceptor + hdfs sink)──▶ HDFS
+      │
+      └─Flume(kafka sink)──▶ Kafka(Topic/Partition/副本) ──▶ Spark/Storm/Flink
+                                                                    │
+                                                              HBase / OBS / 报表
+</code></pre><blockquote>
+<p><strong>提示</strong> 考试写「数据接入方案」时按这条链答
+<strong>存量走 Sqoop、日志走 Flume、实时总线走 Kafka、计算交给 Spark/Flink、落地 HDFS/HBase。</strong></p>
+</blockquote>
+<hr />
+<h2 id="wu-minglingyucanshusuji-kaoqian-5-fenzhong">五、命令与参数速记（考前 5 分钟）</h2>
+<h3 id="5-1-sqoop">5.1 Sqoop</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqoop list-databases</code></td>
+<td>列出所有库</td>
+</tr>
+<tr>
+<td><code>sqoop list-tables</code></td>
+<td>列出某库的表</td>
+</tr>
+<tr>
+<td><code>sqoop import --hive-import</code></td>
+<td>关系库 → Hive</td>
+</tr>
+<tr>
+<td><code>sqoop export --export-dir</code></td>
+<td>Hive/HDFS → 关系库（textfile）</td>
+</tr>
+<tr>
+<td><code>sqoop export --hcatalog-database/--hcatalog-table</code></td>
+<td>Hive → 关系库（ORC 等）</td>
+</tr>
+<tr>
+<td><code>sqoop eval --query / --e</code></td>
+<td>直接执行 SQL</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-2-kafka">5.2 Kafka</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>命令/参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kafka-topics.sh --create/--delete/--list/--describe/--alter</code></td>
+<td>Topic 管理</td>
+</tr>
+<tr>
+<td><code>--zookeeper &lt;IP:24002/kafka&gt;</code></td>
+<td>本环境 ZK 地址与路径</td>
+</tr>
+<tr>
+<td><code>--partitions / --replication-factor</code></td>
+<td>分区数 / 副本数</td>
+</tr>
+<tr>
+<td><code>kafka-console-producer.sh --broker-list</code></td>
+<td>控制台生产</td>
+</tr>
+<tr>
+<td><code>kafka-console-consumer.sh --bootstrap-server</code></td>
+<td>控制台消费</td>
+</tr>
+<tr>
+<td><code>log.cleanup.policy</code>（默认 delete）</td>
+<td>清理策略</td>
+</tr>
+<tr>
+<td><code>log.retention.hours</code>（默认 168）</td>
+<td>保留时长（小时）</td>
+</tr>
+<tr>
+<td><code>log.retention.bytes</code>（默认 -1）</td>
+<td>分区日志上限（字节）</td>
+</tr>
+<tr>
+<td><code>delete.topic.enable</code></td>
+<td>是否允许真正删除 Topic</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-3-flume">5.3 Flume</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>配置项</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;agent&gt;.sources/channels/sinks</code></td>
+<td>声明三类组件</td>
+</tr>
+<tr>
+<td><code>sources.x.type = spooldir</code></td>
+<td>监控目录采集</td>
+</tr>
+<tr>
+<td><code>sources.x.spoolDir</code></td>
+<td>监控目录</td>
+</tr>
+<tr>
+<td><code>sources.x.fileSuffix = .COMPLETED</code></td>
+<td>采集完成改名</td>
+</tr>
+<tr>
+<td><code>sources.x.selector.type = replicating / multiplexing</code></td>
+<td>通道选择器</td>
+</tr>
+<tr>
+<td><code>channels.x.type = memory / file / jdbc</code></td>
+<td>通道类型</td>
+</tr>
+<tr>
+<td><code>channels.x.capacity / transactionCapacity</code></td>
+<td>容量 / 单事务条数</td>
+</tr>
+<tr>
+<td><code>sinks.x.type = hdfs</code></td>
+<td>落 HDFS</td>
+</tr>
+<tr>
+<td><code>sinks.x.hdfs.path / rollInterval / rollSize / rollCount</code></td>
+<td>落地点与滚动策略</td>
+</tr>
+<tr>
+<td><code>sinkgroups.g1.processor.type = load_balance / failover</code></td>
+<td>负载均衡 / 故障转移</td>
+</tr>
+<tr>
+<td><code>flume.config.file = properties.properties</code></td>
+<td>Manager 上传的配置文件名</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="liu-yihundianbianxi-benzhangzuirongyicuo">六、易混点辨析（本章最容易错）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>易混</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sqoop 底层引擎</strong></td>
+<td><strong>MapReduce</strong>，<strong>不是 Spark</strong>（课后原题）</td>
+</tr>
+<tr>
+<td><strong>Import vs Export 的切分依据</strong></td>
+<td>Import 按 <strong>split-by 字段区间</strong>；Export 按 <strong>HDFS 文件分片</strong></td>
+</tr>
+<tr>
+<td><strong>textfile vs ORC 导出</strong></td>
+<td>textfile 用 <code>--export-dir</code>；ORC 用 <code>--hcatalog-database/table</code></td>
+</tr>
+<tr>
+<td><strong>Push vs Pull</strong></td>
+<td><strong>Producer → Broker 是 Push；Consumer ← Broker 是 Pull</strong></td>
+</tr>
+<tr>
+<td><strong>Kafka 保证什么有序</strong></td>
+<td><strong>仅单 Partition 内有序</strong>，非 Topic 全局</td>
+</tr>
+<tr>
+<td><strong>Broker vs Partition 的物理形态</strong></td>
+<td>Broker 是<strong>服务实例</strong>；Partition 物理上是<strong>文件夹</strong>（消息 + 索引）</td>
+</tr>
+<tr>
+<td><strong>Leader vs Follower 的读写</strong></td>
+<td><strong>生产/消费都只找 Leader</strong>；Follower 只做<strong>拉取同步</strong></td>
+</tr>
+<tr>
+<td><strong>ISR 是什么</strong></td>
+<td><strong>处于同步状态的副本集合</strong>（不是「所有副本」）</td>
+</tr>
+<tr>
+<td><strong>Kafka 会删已消费消息吗</strong></td>
+<td><strong>不会</strong>。保留所有消息（无论是否消费），只按<strong>时间/大小</strong>修剪</td>
+</tr>
+<tr>
+<td><strong>delete vs compact</strong></td>
+<td>delete 按阈值删整段；<strong>compact 保留每 Key 最新值</strong></td>
+</tr>
+<tr>
+<td><strong><code>--delete</code> 生效条件</strong></td>
+<td>需 <strong><code>delete.topic.enable=true</code></strong>；否则只「标记删除」</td>
+</tr>
+<tr>
+<td><strong>三种语义的方向</strong></td>
+<td>最多一次=可能丢；至少一次=可能重；仅一次=都保证</td>
+</tr>
+<tr>
+<td><strong>异步复制+带确认</strong></td>
+<td><strong>可能丢失或重复</strong>（不是「至少一次」）</td>
+</tr>
+<tr>
+<td><strong>Flume Event 的两部分</strong></td>
+<td><strong>Header（KV）+ Body（Byte Array）</strong></td>
+</tr>
+<tr>
+<td><strong>Source 两类</strong></td>
+<td><strong>驱动型</strong>（外部推给 Flume）vs <strong>轮询型</strong>（Flume 主动取）</td>
+</tr>
+<tr>
+<td><strong>三种 Channel 的可靠性</strong></td>
+<td>Memory <strong>不持久</strong>（快但会丢）；File 基于 <strong>WAL</strong>；JDBC 基于<strong>嵌入式 DB</strong>（可靠）</td>
+</tr>
+<tr>
+<td><strong>Sink 的约束</strong></td>
+<td>必须作用于<strong>一个确切 Channel</strong></td>
+</tr>
+<tr>
+<td><strong>Channel 何时删 event</strong></td>
+<td><strong>Sink 成功发送之后</strong>才移除</td>
+</tr>
+<tr>
+<td><strong>Interceptor vs Channel Selector</strong></td>
+<td>Interceptor <strong>改/删 event</strong>；Selector <strong>决定发往哪个 Channel</strong></td>
+</tr>
+<tr>
+<td><strong>Replicating vs Multiplexing</strong></td>
+<td>前者<strong>发给所有</strong>；后者<strong>按 header value 分发</strong></td>
+</tr>
+<tr>
+<td><strong>Sink Processor 三种</strong></td>
+<td>Default（单 Sink，无需组）｜Load balance（分担）｜Failover（优先级接管）</td>
+</tr>
+<tr>
+<td><strong>round robin 特点</strong></td>
+<td><code>i=(i+1) mod n</code>，<strong>无状态调度</strong></td>
+</tr>
+<tr>
+<td><strong>Flume 采集完成后文件名</strong></td>
+<td>加 <strong><code>.COMPLETED</code></strong> 后缀</td>
+</tr>
+<tr>
+<td><strong>三个组件的「存储」属性</strong></td>
+<td>Sqoop <strong>不存</strong>；Flume <strong>只缓冲</strong>；Kafka <strong>真存储（可重放）</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="qi-ziceti-dianjizhankaidaan">七、自测题（点击展开答案）</h2>
+<h3 id="sqoop">Sqoop</h3>
+<p><strong>1. Sqoop 的定义与两个方向？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+在 <strong>Apache Hadoop</strong> 与<strong>结构化数据存储（关系数据库）</strong> 之间<strong>高效传输批量数据</strong>的工具
+<strong>Import</strong>：关系库 → Hadoop；<strong>Export</strong>：Hadoop → 关系库</p>
+</blockquote>
+<p><strong>2. Sqoop Import 的切分原理？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+必须指定 <strong><code>split-by</code></strong>，Sqoop 按该字段的值<strong>切分区域</strong>并分配到<strong>不同 Map</strong>，每个 Map 逐行处理写入 HDFS
+以 <strong>int 型</strong>为例：取 split-by 字段的<strong>最大/最小值</strong>，再按 <strong><code>num-mappers</code></strong> 决定划几个区域</p>
+</blockquote>
+<p><strong>3. Sqoop Export 的两个步骤？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① 获取导出表的 <strong>schema、meta 信息</strong>，与 Hadoop 中字段 <strong>match</strong>
+② <strong>并行导入</strong>：把 HDFS 文件<strong>划分成若干分片</strong>，<strong>每个分片一个 Map Task</strong></p>
+</blockquote>
+<p><strong>4. Sqoop 的共同特性（图中标注）？底层用什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>并行操作（Parallel operation）</strong> + <strong>容错（Fault tolerance）</strong>
+底层执行引擎是 <strong>MapReduce</strong>（不是 Spark）</p>
+</blockquote>
+<p><strong>5. 导出 ORC 格式的 Hive 表到 Oracle，关键参数是什么？为什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+用 <strong><code>--hcatalog-database</code> + <code>--hcatalog-table</code></strong>（走 HCatalog）
+因为 ORC 是 Hive 专有格式，用 <code>--export-dir</code> 读不出正确结构</p>
+</blockquote>
+<h3 id="kafka">Kafka</h3>
+<p><strong>6. Kafka 的定义与两大场景？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+LinkedIn 开发的<strong>分布式、分区、多副本、多订阅者</strong>、基于 <strong>ZooKeeper 协调</strong>的<strong>分布式日志系统</strong>
+场景：<strong>日志收集系统</strong>、<strong>消息系统</strong>；传递模式属<strong>发布-订阅</strong></p>
+</blockquote>
+<p><strong>7. Kafka 五大特点？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+① <strong>O(1) 持久化</strong>（TB 级仍常数时间访问）② <strong>高吞吐</strong>（单机 <strong>100K 条/秒</strong>）③ <strong>分区 + 分布式消费 + 分区内有序</strong> ④ <strong>离线与实时都支持</strong> ⑤ <strong>Scale out 在线水平扩展</strong></p>
+</blockquote>
+<p><strong>8. Kafka 六个基本概念？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Broker</strong>（服务实例）、<strong>Topic</strong>（消息类别）、<strong>Partition</strong>（物理文件夹，消息+索引）、<strong>Producer</strong>（发布）、<strong>Consumer</strong>（读取）、<strong>Consumer Group</strong>（消费组）</p>
+</blockquote>
+<p><strong>9. Producer 与 Consumer 的连接方向？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Producer 以 Push 写入 Broker；Consumer 以 Pull 从 Broker 拉取</strong>
+命令行参数：生产用 <code>--broker-list</code>，消费用 <code>--bootstrap-server</code>（端口 <strong>9092</strong>）</p>
+</blockquote>
+<p><strong>10. Partition 与 offset 的关系？消费者如何跟踪位置？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+Partition 是<strong>有序且不可变</strong>的消息队列，物理上是一个文件夹（含消息与索引）
+<strong>offset</strong> 是消息在文件中的位置，<strong>Long 型、唯一标记一条消息</strong>
+消费者用 <strong>（offset、partition、topic）</strong> 三元组跟踪</p>
+</blockquote>
+<p><strong>11. Leader / Follower / ISR 各是什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Leader</strong>＝主副本；<strong>Follower</strong>＝从副本，<strong>通过拉取同步数据</strong>；<strong>ISR</strong>＝处于<strong>同步状态</strong>的副本集合
+<strong>生产者和消费者都只与 Leader 交互</strong>，不与 Follower 交互</p>
+</blockquote>
+<p><strong>12. Kafka 如何处理旧数据？与传统 MQ 有何不同？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+把 Partition 的大文件<strong>分成多个小文件段</strong>，便于<strong>定期清除已消费文件</strong>、减少磁盘占用；配置在 <strong><code>$KAFKA_HOME/config/server.properties</code></strong>
+与传统 MQ 不同：<strong>Kafka 保留所有消息（无论是否消费）</strong>，只按<strong>时间/大小</strong>修剪</p>
+</blockquote>
+<p><strong>13. 日志清理的两种策略与三个关键参数默认值？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+策略：<strong>delete / compact</strong>；阈值：<strong>过期时间</strong> + <strong>分区总日志大小</strong>
+<code>log.cleanup.policy</code> 默认 <strong>delete</strong>；<code>log.retention.hours</code> 默认 <strong>168</strong>（7 天）；<code>log.retention.bytes</code> 默认 <strong>-1</strong>（无限制）</p>
+</blockquote>
+<p><strong>14. Compact 之后保留哪些数据？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>每个 Key 只保留其最新的 Value</strong>（如 K1→V4、K2→V10、K5→V9），旧版本删除；<strong>offset 保留原值</strong>，因此不连续</p>
+</blockquote>
+<p><strong>15. 三种消息传输语义的差别？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>最多一次</strong>：可能丢失，不重复；<strong>最少一次</strong>：不丢失，可能重复；<strong>仅有一次</strong>：不丢失且只处理一次</p>
+</blockquote>
+<p><strong>16. 为什么「异步复制 + 带确认」会出现「可能丢失或重复」？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+因为只写 Leader 就返回 ack，<strong>Follower 尚未同步完成</strong>；此时 Leader 故障会<strong>丢数据</strong>，重试又可能<strong>重复</strong>。所以既不能保证不丢，也不能保证不重。</p>
+</blockquote>
+<p><strong>17. <code>kafka-topics.sh</code> 五个选项的作用？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<code>--create</code> 创建、<code>--delete</code> 删除、<code>--describe</code> 查看详情、<code>--list</code> 列出全部、<code>--alter</code> 修改分区数/副本分配/配置</p>
+</blockquote>
+<p><strong>18. 删除 Topic 为什么可能「无效」？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<code>--delete</code> 只是<strong>标记删除</strong>，必须设置 <strong><code>delete.topic.enable = true</code></strong> 才真正生效</p>
+</blockquote>
+<p><strong>19. Kafka 三类用户组的权限差异？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>kafka</strong>：普通组，需 kafkaadmin 授权特定 Topic 才能读写
+<strong>kafkasuperuser</strong>：超级组，<strong>所有 Topic 读写</strong>
+<strong>kafkaadmin</strong>：管理组，<strong>所有 Topic 的创建、删除、授权及读写</strong></p>
+</blockquote>
+<h3 id="flume">Flume</h3>
+<p><strong>20. Flume 的定位与双向能力？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>流式日志采集工具</strong>，能对数据做<strong>简单处理</strong>并写到<strong>各种数据接收方（可定制）</strong></p>
+</blockquote>
+<p><strong>21. 单 Agent 与多 Agent 架构分别适用什么场景？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>单 Agent</strong>：集群内数据直接采集
+<strong>多 Agent</strong>：<strong>集群外的数据导入集群内</strong>（接力传输）</p>
+</blockquote>
+<p><strong>22. Event 由哪两部分组成？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Header</strong>（属性信息，<code>&lt;Key,Value&gt;</code> 结构）+ <strong>Body</strong>（数据，<strong>字节数组 Byte Array</strong>）</p>
+</blockquote>
+<p><strong>23. Source 的两种类型与「必须满足什么」？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>驱动型</strong>（外部主动发给 Flume）与<strong>轮询型</strong>（Flume 周期主动获取）
+<strong>Source 必须至少与一个 Channel 关联</strong></p>
+</blockquote>
+<p><strong>24. 三种 Channel 的持久化差异与选型？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Memory</strong>：不持久化，高吞吐、<strong>可能丢数据</strong>
+<strong>File</strong>：基于 <strong>WAL</strong> 持久化，配置麻烦（需数据目录 + checkpoint 目录）
+<strong>JDBC</strong>：基于<strong>嵌入式 Derby 数据库</strong>，持久可靠，<strong>可取代 File Channel</strong>
+要可靠选 File/JDBC，要快选 Memory</p>
+</blockquote>
+<p><strong>25. Channel 在什么时机移除 event？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Sink 成功把 event 发送到下一跳或最终目的之后</strong>才移除</p>
+</blockquote>
+<p><strong>26. Sink 的两个约束与常见类型？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+必须作用于<strong>一个确切的 Channel</strong>，且成功后才从 Channel 移除
+常见：<strong>hdfs / hbase / Kafka / avro / thrift / file roll / MorphlineSolr</strong></p>
+</blockquote>
+<p><strong>27. Flume 采集示例中三个关键配置？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<code>sources.a1.type = spooldir</code> + <code>spoolDir = /tmp/log_test</code>（监控目录）
+<code>fileSuffix = .COMPLETED</code>（完成后改名）
+<code>sinks.s1.hdfs.path</code>（落地点）；配置文件命名为 <strong><code>properties.properties</code></strong></p>
+</blockquote>
+<p><strong>28. Interceptor 的作用、模式与常见类型？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+在 <strong>source 阶段修改/删除 event</strong>；<strong>责任链模式</strong>，可多个按序执行
+用途：加<strong>时间戳、主机/IP、固定 KV</strong>、查找替换、正则过滤
+类型：Timestamp / Host / Static / UUID / Search and Replace / Regex Filtering + 自定义</p>
+</blockquote>
+<p><strong>29. 两种 Channel Selector 的差别？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Replicating（默认）</strong>：把 events <strong>发往所有 Channel</strong>
+<strong>Multiplexing</strong>：根据 event 中<strong>某个 header 的 value</strong> 把 event <strong>发往不同 Channel</strong></p>
+</blockquote>
+<p><strong>30. 三种 Sink Processor 的差别？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Default</strong>：默认，单 Sink，<strong>不需要 Sink Group</strong>
+<strong>Load balance</strong>：组内<strong>负载均衡</strong>（round_robin / random），需 Sink Group
+<strong>Failover</strong>：<strong>按优先级故障转移</strong>，需 Sink Group</p>
+</blockquote>
+<p><strong>31. 负载均衡的配置要点与轮询算法？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+定义 <code>a1.sinkgroups=g1</code>、<code>g1.sinks=k1 k2</code>、<code>processor.type=load_balance</code>、<code>selector=round_robin</code>
+轮询：<strong><code>i = (i+1) mod n</code></strong>，<strong>无需记录连接状态，是无状态调度</strong></p>
+</blockquote>
+<p><strong>32. Failover 的接管与恢复过程？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Sink1 失败 → event 自动迁移到 Sink2</strong>；Sink1 被<strong>放入队列等待恢复</strong>；恢复后<strong>按优先级重新获取处理权</strong>（配置 <code>priority.k1=10 / k2=5 / maxpenalty</code>）</p>
+</blockquote>
+<hr />
+<h2 id="ba-kehousikaoti-p57-p60">八、课后思考题（P57–P60）</h2>
+<p><strong>1. Sqoop 底层需基于 Spark 完成批量数据导入导出。（　　）</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>B. 错误</strong>
+Sqoop 基于 <strong>MapReduce</strong> 的 Map 任务做并行 Import/Export，与 Spark 无关。</p>
+</blockquote>
+<p><strong>2. Kafka Consumer 消费数据总体流程是，Consumer 连接指定 Topic Partition 所在的 Leader Broker，用主动获取方式从 Kafka 中获取消息。（　　）</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>A. 正确</strong>
+两个关键点都成立：<strong>只连 Leader（不与 Follower 交互）</strong> + <strong>Pull 主动拉取</strong>（命令行用 <code>--bootstrap-server</code>）。</p>
+</blockquote>
+<p><strong>3. Flume 的数据流可以根据 headers 的信息发送到不同的 Channel 中。（　　）</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>A. 正确</strong>
+对应 <strong>Multiplexing Channel Selector</strong>：按 event <strong>header 的 value</strong> 路由到不同 Channel。</p>
+</blockquote>
+<p><strong>4. Flume 数据采集过程中，能对数据进行过滤和修饰的是下列哪一个选项？（　　）</strong>
+A. Interceptor　B. Channel　C. Channel Selector　D. Sink</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>A. Interceptor</strong>
+Interceptor 在 <strong>source 阶段</strong>修改/删除 event（加时间戳、主机、固定 KV、正则过滤），采用<strong>责任链</strong>模式；Channel 只缓冲、Selector 只路由、Sink 只输出。</p>
+</blockquote>
+<hr />
+<h2 id="fu-suolveyusucha">附：缩略语速查</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sqoop</strong></td>
+<td>SQL to Hadoop</td>
+<td>关系库与 Hadoop 间批量传输工具</td>
+</tr>
+<tr>
+<td><strong>JDBC</strong></td>
+<td>Java Database Connectivity</td>
+<td>Java 数据库连接</td>
+</tr>
+<tr>
+<td><strong>HCatalog</strong></td>
+<td>Hive Metastore 表抽象层</td>
+<td>Hive 表访问层（支持 ORC 等格式）</td>
+</tr>
+<tr>
+<td><strong>Kafka</strong></td>
+<td>—</td>
+<td>分布式日志/消息系统</td>
+</tr>
+<tr>
+<td><strong>Broker</strong></td>
+<td>—</td>
+<td>Kafka 服务实例</td>
+</tr>
+<tr>
+<td><strong>ISR</strong></td>
+<td>In-Sync Replicas</td>
+<td>同步副本集合</td>
+</tr>
+<tr>
+<td><strong>ZK</strong></td>
+<td>ZooKeeper</td>
+<td>分布式协调服务</td>
+</tr>
+<tr>
+<td><strong>Flume</strong></td>
+<td>—</td>
+<td>流式日志采集工具</td>
+</tr>
+<tr>
+<td><strong>Event</strong></td>
+<td>—</td>
+<td>Flume 传输基本单元（Header + Body）</td>
+</tr>
+<tr>
+<td><strong>WAL</strong></td>
+<td>Write-Ahead Log</td>
+<td>预写式日志（File Channel 持久化基础）</td>
+</tr>
+<tr>
+<td><strong>P2P / Pub-Sub</strong></td>
+<td>Point-to-Point / Publish-Subscribe</td>
+<td>点对点 / 发布订阅</td>
+</tr>
+</tbody>
+</table></div><hr />
+<blockquote>
+<p><strong>注</strong> 笔记说明</p>
+<ul>
+<li>本笔记为<strong>复习导向的归纳整合</strong>，覆盖整份文件 <strong>62 页</strong>，非原文转录</li>
+<li>所有参数默认值、命令、配置项均取自 <a class="wikilink" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操 - 笔记</a> 的原文转录，未做改写</li>
+<li>源文件疑点已标注：P2「Sqoop，Kafka和这三大…」缺组件名（据目录应为 Sqoop/Kafka/Flume）、P25 截图中 <code>kafka-topic.sh</code> 与正文 <code>kafka-topics.sh</code> 不一致、P22「At Lease Once」（应为 At Least Once）、P37「thift sink」（应为 thrift）、P44「channlefullcount」</li>
+<li>与相邻章节的接口：
+<ul>
+<li>HDFS/HBase/Hive/Spark 的原理 → <a class="wikilink" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操 - 复习笔记</a></li>
+<li>MRS 集群与客户端部署 → <a class="wikilink" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通 - 复习笔记</a></li>
+<li>数据接入在 MRS 全栈图中的位置 → <a class="wikilink" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案 - 复习笔记</a></li>
+<li>下一节「3.4 高级组件」将展开 ClickHouse / Hudi / Flink 等</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="3-2-jichuzujianfunengshicao.html"><span>上一篇</span><strong>3.2 基础组件赋能实操</strong></a>
+        <a class="page-nav-link page-nav-next" href="3-4-gaojizujianfunengshicao.html"><span>下一篇</span><strong>3.4 高级组件赋能实操</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#ling-quanjingkuangjia">〇、全景框架</a></li><li class="toc-l2"><a href="#yi-sqoop-guanxikupiliangbanyun-p4-p10">一、Sqoop：关系库批量搬运（P4–P10）</a></li><li class="toc-l2"><a href="#er-kafka-fenbushixiaoxiduilie-p12-p30">二、Kafka：分布式消息队列（P12–P30）</a></li><li class="toc-l2"><a href="#san-flume-liushirizhicaiji-p32-p55">三、Flume：流式日志采集（P32–P55）</a></li><li class="toc-l2"><a href="#si-sanzujianhengxiangduibi-zhuanzhihunxiao">四、三组件横向对比（专治混淆）</a></li><li class="toc-l2"><a href="#wu-minglingyucanshusuji-kaoqian-5-fenzhong">五、命令与参数速记（考前 5 分钟）</a></li><li class="toc-l2"><a href="#liu-yihundianbianxi-benzhangzuirongyicuo">六、易混点辨析（本章最容易错）</a></li><li class="toc-l2"><a href="#qi-ziceti-dianjizhankaidaan">七、自测题（点击展开答案）</a></li><li class="toc-l2"><a href="#ba-kehousikaoti-p57-p60">八、课后思考题（P57–P60）</a></li><li class="toc-l2"><a href="#fu-suolveyusucha">附：缩略语速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

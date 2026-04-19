@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章 · 数据采集与数据预处理 · 商业数据分析</title>
+<meta name="description" content="在做市场研究时，会用到多种不同类型的数据。根据不同的划分标准，数据可以分为不同的类型。">
+<meta property="og:title" content="第 4 章 · 数据采集与数据预处理 · 商业数据分析">
+<meta property="og:description" content="在做市场研究时，会用到多种不同类型的数据。根据不同的划分标准，数据可以分为不同的类型。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-4-zhang-shujucaijiyushujuyuchuli.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link is-current" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link is-current" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 4 章 · 数据采集与数据预处理</h1>
+      <p class="note-meta">23 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>本章从数据采集方法讲起，系统介绍概率抽样与非概率抽样、市场调研及问卷设计、数据预处理8大步骤（错误数据识别、离群值处理、分类型变量概化、缺失值处理、分布形态转换、标准化/归一化、变量降维、<a class="wikilink" href="woe.html">WoE</a> 转换），为后续数据分析与建模打下数据质量基础。</p>
+</blockquote>
+<hr />
+<h2 id="4-1-shujucaijifangfa">4.1 数据采集方法</h2>
+<h3 id="4-1-1-shichangyanjiuzhongdeshuju">4.1.1 市场研究中的数据</h3>
+<p>在做市场研究时，会用到多种不同类型的数据。根据不同的划分标准，数据可以分为不同的类型。</p>
+<h4>按收集方式分类</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>定义</th>
+<th>特点</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>实验数据</strong></td>
+<td>在科学实验条件下取得，实验环境受严格控制</td>
+<td>数据产生是约束条件下的结果，需前测与后测</td>
+<td>新药疗效研究的分组实验</td>
+</tr>
+<tr>
+<td><strong>观测数据</strong></td>
+<td>对客观现象进行实地观测取得，无人为控制和条件约束</td>
+<td>社会经济研究最主要的方法</td>
+<td>问卷调查</td>
+</tr>
+</tbody>
+</table></div><p>观测数据又可分为两类：</p>
+<ul>
+<li><strong>追溯型数据</strong>：通过一次调研获取，产生<strong>截面数据</strong>。例如，研究教育程度对个人收入的影响，调研当前有工作者的收入、教育水平等信息。</li>
+<li><strong>跟踪型数据</strong>：对多个个体进行多期调研，产生<strong>面板数据</strong>。</li>
+</ul>
+<h4>按描述对象与时间的关系分类</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>定义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>时间序列数据</strong></td>
+<td>按时间顺序在不同时点收集同一对象的多期数据</td>
+<td>1997—2020年我国对外贸易总额</td>
+</tr>
+<tr>
+<td><strong>截面数据</strong></td>
+<td>在某个时点对不同对象的调查数据</td>
+<td>各个班级的语文平均分</td>
+</tr>
+<tr>
+<td><strong>面板数据</strong></td>
+<td>对同一观测群体进行多个时点观察，取多个截面</td>
+<td>多个地区多年的GDP数据</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>面板数据是进行因果分析的重要数据基础，偏向学术型数据分析，目前在商业分析中较少运用。</p>
+</blockquote>
+<h4>按数据来源分类</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>定义</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>原始数据（一手数据）</strong></td>
+<td>研究者通过观察、调查或实验直接收集</td>
+<td>更符合当前分析需求</td>
+<td>成本高、耗时多</td>
+</tr>
+<tr>
+<td><strong>二手数据</strong></td>
+<td>私人、机关、团体已收集的数据</td>
+<td>省时、省力、省钱</td>
+<td>与当前主题相关性较弱</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h3 id="4-1-2-gailvchouyangfangfa">4.1.2 概率抽样方法</h3>
+<p>概率抽样又被称为<strong>随机抽样</strong>，是指从总体中随机抽取一部分个体作为样本进行调查，并根据样本调查结果推断总体特征（均值、标准差、偏度等分布参数）的数据收集方法。其主要特点是<strong>经济性好、时效性强、适应面广、准确性高</strong>。</p>
+<p><a class="wikilink" href="chouyangfangfa.html">抽样方法</a> 中的概率抽样分为以下四种：</p>
+<h4>(1) 简单随机抽样</h4>
+<p>在总体中不进行任何分组、划类、排序等操作，完全随机地抽取调查个体。每个个体被抽中的概率相等，样本个体之间完全独立。</p>
+<ul>
+<li><strong>优点</strong>：是其他抽样形式的基础</li>
+<li><strong>缺点</strong>：对总体的代表性不易控制；总体数量很大时难以实现，抽样误差较大</li>
+<li><strong>适用</strong>：小型研究或总体数量较小的场景</li>
+</ul>
+<h4>(2) 分层抽样（类型抽样）</h4>
+<p>将总体分成不同的&quot;层&quot;，然后在每层内进行随机抽样。先将总体按变量的重要程度分为若干个二级总体，再从每个二级总体中随机抽样，最后将这些小样本组合成一个大样本。</p>
+<p>常见的分层变量：企业规模（大/中/小/微）、家庭收入（高/中/低）、年龄段等。</p>
+<p><strong>两种分配方法：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>说明</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>等数分配法</strong></td>
+<td>每层抽取相同样本量（如4个层级各抽1000个）</td>
+<td>实际研究中最常用</td>
+</tr>
+<tr>
+<td><strong>等比分配法</strong></td>
+<td>根据各层在总体中的占比抽样</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>分层抽样可以减小偏差，提高样本对总体的代表性。</p>
+</blockquote>
+<h4>(3) 系统抽样（等距抽样）</h4>
+<p>先按某个标志值对总体进行排队并顺序编号，确定抽样间距，随机确定第一个样本位置，再按顺序从总体中等间距地抽取其余样本。</p>
+<ul>
+<li><strong>关键</strong>：保证第一个样本位置选取的随机性</li>
+<li><strong>适用</strong>：总体样本中有天然序号的场景</li>
+</ul>
+<h4>(4) 多段抽样</h4>
+<p>将调查分成两个或两个以上的阶段进行抽样。先分成一级抽样单位，再分成二级，依次类推，逐步进行。例如：先抽市 → 再抽区 → 再抽街道 → 最终获取个体样本。</p>
+<ul>
+<li><strong>适用</strong>：大型抽样调查（如全国性家庭户经济调查）</li>
+<li><strong>核心问题</strong>：没有总体抽样框时，可以逐级获取抽样框</li>
+</ul>
+<h4>重复抽样与不重复抽样</h4>
+<p>按抽取方式的不同，抽样还可分为：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方式</th>
+<th>定义</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>重复抽样</strong></td>
+<td>抽取登记后放回总体，重新参加下一次抽选</td>
+<td>每次概率相同，相互独立，可被重复抽到</td>
+</tr>
+<tr>
+<td><strong>不重复抽样</strong></td>
+<td>抽取后不放回，一次性抽完</td>
+<td><strong>实际应用中的首选</strong>，无重复</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>经典统计学假设每个样本被等概率抽到（重复抽样），但实际工作中总体大、抽量少时首选不重复抽样。</p>
+</blockquote>
+<h4>抽样误差与非抽样误差</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>误差类型</th>
+<th>定义</th>
+<th>特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>抽样误差</strong></td>
+<td>用样本统计量推断总体参数时产生的代表性误差</td>
+<td>可计算，<strong>随样本量增大而减少</strong></td>
+</tr>
+<tr>
+<td><strong>非抽样误差</strong></td>
+<td>不是由抽样引起的（登记性误差、测量偏差、响应偏差等）</td>
+<td><strong>不随样本量增大而降低</strong></td>
+</tr>
+</tbody>
+</table></div><h4>最小抽样量公式</h4>
+<p>样本量越多，统计分析精度越高，但受经济、时间、样本可得性等因素约束。<strong>在满足精度要求的情况下，尽可能少地提取样本。</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>Z</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow><mn>2</mn></msubsup><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<p>其中：</p>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> = 样本量</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span> = 总体方差（数值分布越分散，方差越大，需要的采样量越多）</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> = 抽样误差（可根据均值百分比设定）—— 与最小抽样量呈倒数平方关系：若要将 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> 减小一半，抽样量需增加 <strong>4 倍</strong></li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msub></mrow></math></span> = 可靠性系数，置信度 95% 时为 <strong>1.96</strong>，90% 时为 <strong>1.645</strong></li>
+</ul>
+<blockquote>
+<p>置信度越高，需要的样本量越多。95% 置信度比 90% 置信度需要的采样量约多 40%。</p>
+</blockquote>
+<h4>HS银行案例：样本量计算</h4>
+<p>HS银行要研究用户购买理财产品的情况，现有 5369 条数据。&quot;是否感兴趣&quot;是二分选项，两点分布的方差为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。假设估计偏差不超过 ±0.05（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mn>0.05</mn></mrow></math></span>），95% 置信度（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mn>1.96</mn></mrow></math></span>），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 未知时取 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 最大的情况 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>1.96</mn><mn>2</mn></msup><mo>&#x000D7;</mo><mn>0.5</mn><mo>&#x000D7;</mo><mn>0.5</mn></mrow><mrow><msup><mn>0.05</mn><mn>2</mn></msup></mrow></mfrac><mo>&#x0003D;</mo><mn>384</mn></mrow></math></div>
+<p>因此需要抽取约 384 个样本。</p>
+<h4>Python 实现抽样</h4>
+<blockquote>
+<p>以下为书中提供的自定义抽样函数完整实现：</p>
+</blockquote>
+<pre class="code"><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">sampling_dataframe</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">sampling</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">stratified_col</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    对输入的 dataframe 进行抽样的函数</span>
+<span class="sd">    </span>
+<span class="sd">    参数:</span>
+<span class="sd">        - df: 输入的数据框 pandas.DataFrame 对象</span>
+<span class="sd">        - sampling: 抽样方法，str 类型</span>
+<span class="sd">            可选值有 [&quot;simple_random&quot;, &quot;stratified&quot;, &quot;systematic&quot;]</span>
+<span class="sd">            按顺序分别为简单随机抽样、分层抽样、系统抽样</span>
+<span class="sd">        - k: 抽样个数或抽样比例，int 或 float 类型</span>
+<span class="sd">            (若为 int 类型，则 k 必须大于 0；若为 float 类型，则 k 必须在 (0,1) 中)</span>
+<span class="sd">            如果 0 &lt; k &lt; 1，则 k 表示抽样占总体的比例</span>
+<span class="sd">            如果 k &gt;= 1，则 k 表示抽样的个数；当为分层抽样时，k 表示每层的样本量</span>
+<span class="sd">        - stratified_col: 需要分层的列名的列表，list 类型</span>
+<span class="sd">            只有在分层抽样时才生效</span>
+<span class="sd">    </span>
+<span class="sd">    返回值:</span>
+<span class="sd">        pandas.DataFrame 对象，抽样结果</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+    <span class="n">len_df</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">&quot;k 不能为负数&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">k</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span> <span class="s2">&quot;在选择抽样个数时，k 必须为正整数&quot;</span>
+        <span class="n">sample_by_n</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">sampling</span> <span class="ow">is</span> <span class="s2">&quot;stratified&quot;</span><span class="p">:</span>
+            <span class="n">alln</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="n">stratified_col</span><span class="p">)[</span><span class="n">stratified_col</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">alln</span> <span class="o">&gt;=</span> <span class="n">len_df</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">&quot;请确认 k 乘以层数不能超过总样本量&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sample_by_n</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">sampling</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;simple_random&quot;</span><span class="p">,</span> <span class="s2">&quot;systematic&quot;</span><span class="p">):</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">len_df</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">sampling</span> <span class="ow">is</span> <span class="s2">&quot;simple_random&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;使用简单随机抽样&quot;</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">len_df</span><span class="p">),</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">res_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">res_df</span>
+
+    <span class="k">elif</span> <span class="n">sampling</span> <span class="ow">is</span> <span class="s2">&quot;systematic&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;使用系统抽样&quot;</span><span class="p">)</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="n">len_df</span> <span class="o">//</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">len_df</span><span class="p">)[</span><span class="n">start</span><span class="p">::</span><span class="n">step</span><span class="p">]</span>
+        <span class="n">res_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">res_df</span>
+
+    <span class="k">elif</span> <span class="n">sampling</span> <span class="ow">is</span> <span class="s2">&quot;stratified&quot;</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">stratified_col</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;请传入包含需要分层的列名的列表&quot;</span>
+        <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">in1d</span><span class="p">(</span><span class="n">stratified_col</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)),</span> <span class="s2">&quot;请检查输入的列名&quot;</span>
+        <span class="n">grouped</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="n">stratified_col</span><span class="p">)[</span><span class="n">stratified_col</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">sample_by_n</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">group_k</span> <span class="o">=</span> <span class="n">grouped</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">k</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">group_k</span> <span class="o">=</span> <span class="n">grouped</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">k</span><span class="p">))</span>
+
+        <span class="n">res_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">df_idx</span> <span class="ow">in</span> <span class="n">group_k</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+            <span class="n">df1</span> <span class="o">=</span> <span class="n">df</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stratified_col</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">df1</span> <span class="o">=</span> <span class="n">df1</span><span class="p">[</span><span class="n">df1</span><span class="p">[</span><span class="n">stratified_col</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">==</span> <span class="n">df_idx</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df_idx</span><span class="p">)):</span>
+                    <span class="n">df1</span> <span class="o">=</span> <span class="n">df1</span><span class="p">[</span><span class="n">df1</span><span class="p">[</span><span class="n">stratified_col</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">==</span> <span class="n">df_idx</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df1</span><span class="p">)),</span> <span class="n">group_k</span><span class="p">[</span><span class="n">df_idx</span><span class="p">])</span>
+            <span class="n">group_df</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">res_df</span> <span class="o">=</span> <span class="n">res_df</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">group_df</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">res_df</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">&quot;sampling is illegal&quot;</span><span class="p">)</span>
+</code></pre><p><strong>代码解读：</strong></p>
+<ul>
+<li><code>k &gt;= 1</code> 时按<strong>绝对数量</strong>抽样（<code>sample_by_n = True</code>），<code>0 &lt; k &lt; 1</code> 时按<strong>比例</strong>抽样</li>
+<li>简单随机抽样用 <code>random.sample()</code> 获取随机索引</li>
+<li>^learnkit-288815010</li>
+<li>系统抽样以 <code>start::step</code> 切片方式等间距选取</li>
+<li>分层抽样按指定列分组，每层分别随机抽取，支持单维度和多维度分层</li>
+</ul>
+<hr />
+<h3 id="4-1-3-feigailvchouyangfangfa">4.1.3 非概率抽样方法</h3>
+<p>非概率抽样又被称为<strong>不等概率抽样、非随机抽样或主观抽样</strong>，是研究者用自己方便的形式或主观判断抽取样本的方法。<strong>无法评估抽样误差</strong>，也无法正确说明样本统计值在多大程度上适合总体，<strong>不能从数量上推断总体</strong>。</p>
+<h4>适用情况</h4>
+<ul>
+<li>探索性研究、试调查、不打算推论总体的研究</li>
+<li>无法界定总体边界（如农民工研究、流浪儿童研究）</li>
+<li>总体规模较小或同质性较强（如吸毒问题研究）</li>
+<li>时间、人力等条件有限</li>
+</ul>
+<h4>五种非概率抽样方法</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>定义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>偶遇抽样（方便抽样）</strong></td>
+<td>根据实际情况，以方便的形式抽取偶然遇到的人</td>
+<td>海飞丝在商场拦截用户填写问卷</td>
+</tr>
+<tr>
+<td><strong>判断抽样（立意抽样）</strong></td>
+<td>研究者根据主观分析选择最能代表总体的单位</td>
+<td>熟悉领域的总体内差异大时的研究</td>
+</tr>
+<tr>
+<td><strong>定额抽样（配额抽样）</strong></td>
+<td>先将总体分层（群），再按各层比例主观抽取样本</td>
+<td>按年级×性别分6组后非随机抽取</td>
+</tr>
+<tr>
+<td><strong>滚雪球抽样</strong></td>
+<td>先找少量调研对象，通过他们寻找更多对象</td>
+<td>特殊群体研究（吸毒者、流浪儿童）</td>
+</tr>
+<tr>
+<td><strong>空间抽样</strong></td>
+<td>对非静止、暂时性空间相邻群体抽样</td>
+<td>游行、集会参与者的调查</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>定额抽样与分层概率抽样的最大区别：<strong>分层概率抽样的各层样本是随机抽取的，而定额抽样的各层样本是非随机抽取的。</strong></p>
+</blockquote>
+<p><strong>优缺点总结：</strong></p>
+<ul>
+<li><strong>优点</strong>：简单易行、成本低、省时间，有助于形成想法、拓展思路</li>
+<li><strong>缺点</strong>：不能估计抽样误差，难以评价代表性，结果不能推断总体，通常存在较大偏移</li>
+</ul>
+<hr />
+<h3 id="4-1-4-gailvchouyanghefeigailvchouyangdebijiao">4.1.4 概率抽样和非概率抽样的比较</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比维度</th>
+<th>概率抽样</th>
+<th>非概率抽样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>理论基础</strong></td>
+<td>概率理论与随机原则</td>
+<td>主观判断与方便原则</td>
+</tr>
+<tr>
+<td><strong>抽样误差</strong></td>
+<td>可估算</td>
+<td>无法估算</td>
+</tr>
+<tr>
+<td><strong>总体推断</strong></td>
+<td>可推断总体特征</td>
+<td><strong>不能</strong>推断总体</td>
+</tr>
+<tr>
+<td><strong>样本分布</strong></td>
+<td>样本统计量理论分布存在</td>
+<td>分布不确定</td>
+</tr>
+<tr>
+<td><strong>费用与时间</strong></td>
+<td>一般较高、较长</td>
+<td>较低、较省时</td>
+</tr>
+<tr>
+<td><strong>执行严格性</strong></td>
+<td>须遵守严格的抽样计划</td>
+<td>灵活方便</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>概率抽样以概率理论和随机原则为依据，认为<strong>样本统计量的理论分布是存在的</strong>，可以根据调查结果推断总体。非概率抽样不依赖随机原则，样本统计量的分布是不确定的。</p>
+</blockquote>
+<hr />
+<h2 id="4-2-shichangdiaoyanheshujuluru">4.2 市场调研和数据录入</h2>
+<h3 id="4-2-1-shichangdiaoyanliucheng">4.2.1 市场调研流程</h3>
+<p>市场调研是系统化地收集目标用户对现有产品或设计中产品的反馈数据的过程。其目的是避免认知偏差、谬误和靠直觉做出的错误商业判断，用客观信息和数据分析形成深刻的商业洞察。</p>
+<p><img src="../../assets/img/cda/chapters/_4-1_.webp" alt="图4-1 市场调研的一般流程" /></p>
+<blockquote>
+<p>图4-1 市场调研的一般流程</p>
+</blockquote>
+<p>市场调研的完整流程分为五步：</p>
+<ol>
+<li><strong>目标设定</strong>：拆解目标，提取关键问题</li>
+<li><strong>调研前的准备</strong>：调研对象选取 + 问卷设计</li>
+<li><strong>实施调研</strong>：通过座谈会、访谈、填写问卷等形式进行</li>
+<li><strong>数据处理与分析</strong>：审核数据、录入数据库、统计分析和数据挖掘</li>
+<li><strong>拟写调查报告</strong>：总结调查结论，形成决策建议</li>
+</ol>
+<blockquote>
+<p>案例背景：HS银行要科学策划理财产品，与M咨询公司合作，对重点地区目标消费人群进行访谈调研，了解用户对理财产品的认知与选择、HS银行在市场中的排名，发现并捕捉新产品机会。</p>
+</blockquote>
+<h3 id="4-2-2-shichangdiaoyanmubiaosheding">4.2.2 市场调研目标设定</h3>
+<p>在调研前需要设定清晰的调研目标，具体包括：</p>
+<ul>
+<li><strong>用户需求分析</strong>：明确用户需要什么样的理财产品，用户对理财产品的偏好及认知</li>
+<li><strong>市场竞争分析</strong>：了解HS银行理财产品所处的竞争地位</li>
+<li><strong>创新型产品设计</strong>：了解用户认可的同类产品是什么、哪些产品与什么特质的用户比较匹配</li>
+</ul>
+<blockquote>
+<p>此阶段可以通过研究报告、行业研究等深入了解背景和现状，这个过程也被称为<strong>文案研究</strong>（案头研究）。</p>
+</blockquote>
+<h3 id="4-2-3-shichangdiaoyanqiandezhunbeigongzuo">4.2.3 市场调研前的准备工作</h3>
+<p>市场调研前需要完成两项核心工作：<strong>访谈客群定位与抽样</strong>，以及<strong>调查问卷设计</strong>。</p>
+<h4>调研三阶段</h4>
+<p>完整的市场调研分为三个阶段：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>名称</th>
+<th>方法</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一阶段</td>
+<td><strong>案头研究</strong></td>
+<td>二手资料收集</td>
+<td>了解行业背景，形成初步认识</td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td><strong>定性访谈</strong></td>
+<td>专家访谈 + 焦点小组</td>
+<td>开放式/半开放式问题，形成假设</td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td><strong>定量调研</strong></td>
+<td>结构化问卷（选择题为主）</td>
+<td>用数据验证假设</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>定性阶段（前两阶段）：通过与专家沟通快速抓住分析重点，便于设计量化问卷</li>
+<li>定量阶段（第三阶段）：验证之前形成的假设，可采用分层随机抽样</li>
+</ul>
+<h4>常见市场调研方法对比</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>抽样方式</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>深度访问</strong></td>
+<td>非概率抽样（判断/定额/滚雪球）</td>
+<td>一对一，深入真实反映诉求</td>
+<td>时间长、成本高</td>
+</tr>
+<tr>
+<td><strong>焦点小组座谈会</strong></td>
+<td>非概率抽样（偶遇/判断/定额）</td>
+<td>深层次理解群体喜好</td>
+<td>样本量太少，不能代表市场；成本高，不可量化</td>
+</tr>
+<tr>
+<td><strong>实验市场和产品试销</strong></td>
+<td>概率或非概率（偶遇）</td>
+<td>精选消费者样本，有针对性</td>
+<td>方式复杂、费用多</td>
+</tr>
+<tr>
+<td><strong>定点拦截访问</strong></td>
+<td>非概率抽样（偶遇）</td>
+<td>准备工作简单、成本低</td>
+<td>样本代表性差，受天气影响，真实性不确定</td>
+</tr>
+<tr>
+<td><strong>中心定点访问</strong></td>
+<td>概率或非概率（定额）</td>
+<td>均衡性好，答案相对真实</td>
+<td>过程麻烦、成本高、对组织者要求高</td>
+</tr>
+<tr>
+<td><strong>网上调查问卷</strong></td>
+<td>概率或非概率（偶遇）</td>
+<td>不受时空限制、成本低</td>
+<td>样本不均衡，真实性难保证，成功率仅1%-2%</td>
+</tr>
+<tr>
+<td><strong>电话调查访问</strong></td>
+<td>概率或非概率（偶遇）</td>
+<td>样本均衡性好，不受时空限制，成功率20%-30%</td>
+<td>成本高，需激励措施</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>本项目采用<strong>深度访问（专家访谈）+ 焦点小组座谈会 + 中心定点访问</strong> 相结合的方法。</p>
+</blockquote>
+<h4>问卷设计原则</h4>
+<p><strong>问卷表述六原则：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>原则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>具体性</strong></td>
+<td>不提抽象、笼统的问题</td>
+</tr>
+<tr>
+<td><strong>单一性</strong></td>
+<td>一次只问一个问题，避免混杂导致答非所问</td>
+</tr>
+<tr>
+<td><strong>通俗性</strong></td>
+<td>不用专业术语，面向普通用户</td>
+</tr>
+<tr>
+<td><strong>准确性</strong></td>
+<td>不用模棱两可、含糊不清、易产生歧义的语言</td>
+</tr>
+<tr>
+<td><strong>客观性</strong></td>
+<td>不诱导、不倾向，不设误导性/侮辱性/政治性问题</td>
+</tr>
+<tr>
+<td><strong>非否定性</strong></td>
+<td>避免使用否定句</td>
+</tr>
+</tbody>
+</table></div><p><strong>问题排列原则：</strong></p>
+<ul>
+<li>按问题的类别、性质排列</li>
+<li>按问题的复杂程度排列（先易后难）</li>
+<li>按问题的时间顺序排列</li>
+<li>降低阅读复杂度（设置验证式问题看用户是否认真作答）</li>
+</ul>
+<h4>问卷内容</h4>
+<p>调查问卷主要包括以下内容：</p>
+<ul>
+<li><strong>准入问题</strong>：调研对象的准入门槛（如年龄≥24岁的成年人）</li>
+<li><strong>质量控制问题</strong>：分层变量信息（年龄段、性别、学历等）→ 将来在用户画像或预测模型中充当<strong>解释变量</strong></li>
+<li><strong>产品/服务属性问题</strong>：产品的期限、利率、风险等 → 充当<strong>被解释变量</strong></li>
+<li><strong>调研对象自身问题</strong>：人口基本信息、经济状况 → 充当<strong>解释变量</strong>（避免过于隐私的问题）</li>
+<li><strong>购买偏好问题</strong>：信息获取渠道、购买渠道、购买时机 → 充当<strong>解释变量</strong></li>
+<li><strong>特殊目的问题</strong>：用户感知图相关的打分问题</li>
+</ul>
+<h4>问题类别与编码</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类别</th>
+<th>编码方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>是非题</strong></td>
+<td>二选一</td>
+</tr>
+<tr>
+<td><strong>选择题</strong></td>
+<td>单选或多选</td>
+</tr>
+<tr>
+<td><strong>顺位题</strong></td>
+<td>序列题，定义多个变量分别代表各个位次</td>
+</tr>
+<tr>
+<td><strong>赋值题</strong></td>
+<td>标尺法（多维尺度分析、对应分析）</td>
+</tr>
+<tr>
+<td><strong>核对题</strong></td>
+<td>矩阵法</td>
+</tr>
+<tr>
+<td><strong>自由回答题</strong></td>
+<td>开放题</td>
+</tr>
+</tbody>
+</table></div><h5>1. 单选题</h5>
+<p>答案只能有一个选项。</p>
+<p>例：请问您的投资出现何种程度的波动时，您会呈现明显的焦虑？（单选）</p>
+<ul>
+<li>低于收益预期 → 1</li>
+<li>低于同期银行存款利率 → 2</li>
+<li>出现轻微本金损失 → 3</li>
+<li>出现本金10%以内的损失 → 4</li>
+<li>出现本金10%以上的损失 → 5</li>
+</ul>
+<p><strong>编码</strong>：只定义一个变量，值为 1、2、3 等选项编号。选择&quot;出现轻微本金损失&quot;→ 录入&quot;3&quot;。</p>
+<h5>2. 多选题</h5>
+<p><strong>不限项数多选题</strong>：</p>
+<p>例：请问您投资过以下哪类产品？（多选）</p>
+<ul>
+<li>信托(1)　债券(2)　储蓄(3)　基金(4)　股票(5)　保险(6)　P2P(7)　外汇(8)</li>
+</ul>
+<p><strong>编码</strong>：<strong>二分法编码</strong>，每个选项定义为一个变量，未选 = 0，选中 = 1。</p>
+<p><strong>限制项数多选题</strong>：</p>
+<p>例：请问您选择理财产品最关注的因素是什么？（选两项）</p>
+<ul>
+<li>预期收益率(1)　投资期限(2)　投资标的(3)　手续费(4)　是否保本(5)　购买渠道(6)　其他(7)</li>
+</ul>
+<p><strong>编码</strong>：仍用二分法，或定义两个变量值分别为选中的两个选项。如选择&quot;投资期限&quot;和&quot;手续费&quot;，则第一个变量 = &quot;2&quot;、第二个变量 = &quot;4&quot;。</p>
+<h5>3. 排序题</h5>
+<p>对选项重要性进行排序。</p>
+<p><strong>编码</strong>：定义 N 个变量分别代表第 1 位到第 N 位，录入的数字代表对应的选项。</p>
+<h5>4. 开放题</h5>
+<p>调研对象可自由填写数字或文字。编码时一个变量不定义具体值，录入实际填入的数值或文字。在强调定量分析的问卷中一般不多设开放题，而是把可能的结论归纳为若干个选项。</p>
+<h3 id="4-2-4-shishidiaoyan">4.2.4 实施调研</h3>
+<p>实施调研分为三步：</p>
+<h4>步骤一：专家访谈（深度访问）</h4>
+<p>邀请行业专家、理财产品设计专业人士，搜集开拓理财产品设计的大体思路。访谈提纲一般是非结构化或半结构化的，问题按从宏观到微观、从标杆行到案例行的顺序列出。</p>
+<h4>步骤二：焦点小组座谈会</h4>
+<p>邀请用户（如从数据库中选取 8 名用户）共同参与。由经验丰富且经过严格项目培训的访谈员主持，访谈员年龄 20-35 岁，性格开朗、善于沟通。访谈控制在约 2 小时。采用半结构化访谈，了解用户的产品选择动机。</p>
+<h4>步骤三：中心定点访问</h4>
+<p>使用结构化问卷（主要是单选题、多选题），按编码规定录入问卷数据。</p>
+<hr />
+<h2 id="4-3-shujuyuchulijichu">4.3 数据预处理基础</h2>
+<h3 id="4-3-1-shujuyuchulijibenbuzhou">4.3.1 数据预处理基本步骤</h3>
+<p>数据预处理前，需要先了解数据可能存在的三大类问题：</p>
+<h4>三大类数据问题</h4>
+<p><strong>1. 单变量数据问题</strong>（与后续算法无关）</p>
+<ul>
+<li>连续型变量异常值（离群值或错误值）</li>
+<li>分类型变量含有稀有水平或错误值</li>
+<li>缺失值、单一值</li>
+<li>时间序列的噪音值</li>
+</ul>
+<p><strong>2. 单变量数据分布问题</strong>（与后续选取的统计分析模型有关）</p>
+<ul>
+<li>修改连续型被解释变量的数据分布</li>
+<li>修改输入的连续型变量的数据分布 <a class="wikilink" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li>
+</ul>
+<p><strong>3. 两个变量间的关系问题</strong></p>
+<ul>
+<li>两个连续型解释变量之间的高度线性关系（共线性）</li>
+<li>连续型解释变量和连续型被解释变量非线性关系线性化</li>
+<li>连续型解释变量和二分类被解释变量 Logit 之间非线性关系线性化</li>
+</ul>
+<h4>数据预处理 8 大步骤</h4>
+<pre class="code"><code>(1) 错误数据识别与处理
+        ↓
+(2) 连续型变量离群值识别与处理
+        ↓
+(3) 分类型变量概化处理
+        ↓
+(4) 缺失值处理
+        ↓
+(5) 连续型变量分布形态转换
+        ↓
+(6) 连续型变量中心标准化或归一化
+        ↓
+(7) 变量降维
+        ↓
+(8) WoE 转换
+</code></pre><hr />
+<h3 id="4-3-2-cuowushujushibieyuchuli">4.3.2 错误数据识别与处理</h3>
+<p>数据分析一般属于数据价值流的后端，此阶段识别数据错误的成本较高，通常采用<strong>识别异常值</strong>的方式发现错误值。异常值是指有悖常理的取值，可能是错误值，也可能是离群值。</p>
+<p>通过观察<strong>直方图</strong>可以快速发现异常值数据，发现后可回溯数据来源找出问题所在。</p>
+<h4>修正方法</h4>
+<ol>
+<li>如果有足够多的信息 → <strong>直接补充正确信息</strong></li>
+<li>信息不足 → <strong>对照其他信息源进行修正</strong></li>
+<li>所有信息都不能支撑补充 → <strong>视为空值（NaN）</strong></li>
+</ol>
+<h4>删除操作</h4>
+<ul>
+<li>删除记录</li>
+<li>删除字段</li>
+</ul>
+<h4>错误数据识别与处理案例（电信精准营销）</h4>
+<p>以下为书中提供的 Python 代码，展示从数据导入到异常值发现与处理的完整过程：</p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># 导入数据</span>
+<span class="n">camp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;teleco_camp_orig.csv&#39;</span><span class="p">)</span>
+
+<span class="c1"># 查看人均收入分布情况 —— 通过直方图发现异常值</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgIncome&#39;</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">normed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 查看描述统计</span>
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgIncome&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_4-1_.webp" alt="图4-1 人均收入分布图" /></p>
+<blockquote>
+<p>图4-1 人均收入分布图 —— 从直方图中可以观察到数据分布的大致形态，识别是否存在极端异常值。</p>
+</blockquote>
+<pre class="code"><code class="language-python"><span class="c1"># 查看 AvgHomeValue 变量分布</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgHomeValue&#39;</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">normed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgHomeValue&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_4-2_AvgHomeValue_.webp" alt="图4-2 AvgHomeValue变量分布图" /></p>
+<blockquote>
+<p>图4-2 AvgHomeValue变量分布图 —— 观察该变量的整体分布特征。</p>
+</blockquote>
+<pre class="code"><code class="language-python"><span class="c1"># 将 AvgIncome 中的 0 值替换为缺失值 NaN</span>
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgIncome&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgIncome&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">})</span>
+
+<span class="c1"># 重新绘制直方图（需要指定绘图值域，因存在缺失值）</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgIncome&#39;</span><span class="p">],</span>
+         <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+         <span class="n">normed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+         <span class="nb">range</span><span class="o">=</span><span class="p">(</span><span class="n">camp</span><span class="o">.</span><span class="n">AvgIncome</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">camp</span><span class="o">.</span><span class="n">AvgIncome</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgIncome&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_4-3_AvgHomeValue_.webp" alt="图4-3 处理零值后的AvgHomeValue变量分布图" /></p>
+<blockquote>
+<p>图4-3 处理零值后的 AvgHomeValue 变量分布图 —— 将不合理零值替换为缺失值后，数据分布更符合实际情况。（注：书中此处标题虽为 AvgHomeValue，流程同样适用于 AvgIncome。）</p>
+</blockquote>
+<pre class="code"><code class="language-python"><span class="c1"># 将 AvgHomeValue 中的 0 值替换为缺失值</span>
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgHomeValue&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgHomeValue&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">})</span>
+
+<span class="c1"># 由于数据中存在缺失值，需要指定绘图的值域</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgHomeValue&#39;</span><span class="p">],</span>
+         <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+         <span class="n">normed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+         <span class="nb">range</span><span class="o">=</span><span class="p">(</span><span class="n">camp</span><span class="o">.</span><span class="n">AvgHomeValue</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">camp</span><span class="o">.</span><span class="n">AvgHomeValue</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;AvgHomeValue&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_4-4_AvgHomeValue_.webp" alt="图4-4 含有缺失值的AvgHomeValue变量分布图" /></p>
+<blockquote>
+<p>图4-4 含有缺失值的 AvgHomeValue 变量分布图 —— 零值替换为缺失值后，缺失部分在直方图中不再占据零值位置。</p>
+</blockquote>
+<p><strong>代码解读：</strong></p>
+<ul>
+<li>先用直方图 + <code>describe()</code> 初步了解数据分布，发现异常取值（如收入为 0）</li>
+<li>将有悖常理的值（0 值收入/房产价值）替换为 <code>NaN</code></li>
+<li>替换后重新绘图时需指定 <code>range</code> 参数，因为 <code>NaN</code> 会导致自动计算值域出错</li>
+<li>对于被标记为 <code>NaN</code> 的数据，后续可在缺失值处理步骤中进一步处理</li>
+</ul>
+<hr />
+<h3 id="4-3-3-lianxuxingbianliangliqunzhishibieyuchuli">4.3.3 连续型变量离群值识别与处理</h3>
+<p>利用 <a class="wikilink" href="xiangxiantu.html">箱线图</a>（盒须图）、散点图等进行协同分析，可以方便地发现连续型变量是否存在疑似离群值。</p>
+<h4>识别方法</h4>
+<p><strong>方法一：平均值法（标准差法）</strong></p>
+<p>计算每个值与均值的标准差倍数 SR（Standardized Residual）：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>SR</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>X</mi><mo>&#x02212;</mo><mover><mrow><mi>X</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow><mrow><mi>&#x003C3;</mi></mrow></mfrac></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阈值建议</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>|SR| &gt; <strong>2</strong></td>
+<td>观察值较少的数据集</td>
+</tr>
+<tr>
+<td>|SR| &gt; <strong>3</strong></td>
+<td>观察值较多的数据集</td>
+</tr>
+</tbody>
+</table></div><p><strong>方法二：四分位数法（IQR法）</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>IQR</mtext><mo>&#x0003D;</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>Q</mi><mn>1</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>正</mi><mi>常</mi><mi>范</mi><mi>围</mi><mi>:</mi><mo stretchy="false">[</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>1.5</mn><mo>&#x000D7;</mo><mtext>IQR</mtext><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>Q</mi><mn>3</mn></msub><mo>&#x0002B;</mo><mn>1.5</mn><mo>&#x000D7;</mo><mtext>IQR</mtext><mo stretchy="false">]</mo></mrow></math></div>
+<h4>离群值与错误值的区分</h4>
+<p>离群值和错误值在概念上很容易区分，但在实际操作中针对每个样本的数据就很难区分，因为<strong>识别这两类问题使用的分析手段是相同的</strong>。</p>
+<ul>
+<li>如果排除数据是由错误造成的 → 认定为<strong>离群值</strong></li>
+<li>离群值示例：做小微企业贷款分析，有企业年收入超过 2 亿元（超出了合理范围）</li>
+</ul>
+<h4>处理方法</h4>
+<p>可以直接删除离群值样本，也可以使用：盖帽法、分箱法、WoE法等进行处理。</p>
+<p><strong>盖帽法</strong>：将某连续型变量均值上下三倍标准差范围外的记录替换为均值上下三倍标准差值。</p>
+<p><img src="../../assets/img/cda/chapters/_4-5_.webp" alt="图4-5 盖帽法处理案例" /></p>
+<blockquote>
+<p>图4-5 盖帽法处理案例 —— 超出上下限的值被&quot;盖帽&quot;到边界值。</p>
+</blockquote>
+<h4>Python 实现盖帽法</h4>
+<pre class="code"><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">blk</span><span class="p">(</span><span class="n">floor</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>  <span class="c1"># &#39;blk&#39; 返回一个盖帽函数</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    闭包函数，返回一个将数据限制在 [floor, root] 范围内的函数</span>
+<span class="sd">    floor: 下限值，小于此值的数据替换为 floor</span>
+<span class="sd">    root:  上限值，大于此值的数据替换为 root</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">floor</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">floor</span>
+        <span class="k">elif</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">root</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">root</span>
+        <span class="k">return</span> <span class="n">x</span>
+    <span class="k">return</span> <span class="n">f</span>
+
+<span class="c1"># 计算上下限（以 1% 和 99% 分位数为例）</span>
+<span class="n">q1</span> <span class="o">=</span> <span class="n">camp</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">q99</span> <span class="o">=</span> <span class="n">camp</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.99</span><span class="p">)</span>
+
+<span class="c1"># 创建盖帽函数并应用</span>
+<span class="n">blk_tot</span> <span class="o">=</span> <span class="n">blk</span><span class="p">(</span><span class="n">floor</span><span class="o">=</span><span class="n">q1</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="n">q99</span><span class="p">)</span>
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">camp</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">blk_tot</span><span class="p">)</span>
+
+<span class="c1"># 查看处理后的描述统计</span>
+<span class="n">camp</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</code></pre><p><strong>代码解读：</strong></p>
+<ul>
+<li><code>blk()</code> 是一个<strong>闭包函数</strong>（返回函数的函数），设计巧妙：可以预先设定 floor 和 root，返回一个可直接用于 <code>map()</code> 的处理函数</li>
+<li>本例使用 1% 和 99% 分位数作为盖帽边界（替代均值 ± 3 倍标准差）</li>
+<li><code>camp['Age'].map(blk_tot)</code> 对每个值调用盖帽函数，超出范围的值被压缩到边界</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_4-6_.webp" alt="图4-6 未处理噪声的变量直方图" /></p>
+<blockquote>
+<p>图4-6 未处理噪声的变量直方图 —— 处理前，分布的两端有明显的离群值尾部。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_4-7_.webp" alt="图4-7 处理完噪声的变量直方图" /></p>
+<blockquote>
+<p>图4-7 处理完噪声的变量直方图 —— 盖帽处理后，分布更集中，消除了极端值的干扰。</p>
+</blockquote>
+<hr />
+<h3 id="4-3-4-fenleixingbianlianggaihuachuli">4.3.4 分类型变量概化处理</h3>
+<p>利用条形图、饼图等图形可以发现分类型变量中是否含有<strong>稀有水平</strong>或<strong>错误值</strong>。识别出的占比极少的观察个体可能是稀有水平或错误值。</p>
+<p><a class="wikilink" href="gaihua.html">概化</a> 处理主要分为三种方法：</p>
+<h4>1. 简单合并</h4>
+<p>将占比少的水平直接合并为一个&quot;其他&quot;大类。</p>
+<blockquote>
+<p>原则上合并后的大类样本占比 &gt; 5%，样本量不低于 50 个。</p>
+</blockquote>
+<h4>2. 事实合并</h4>
+<p>根据每个水平内被解释变量的<strong>均值</strong>、<strong>P值</strong>、<strong>Logit值</strong>的大小进行合并。核心思路：看被解释变量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 在每个水平上的表现是否相似，相似的就合并。</p>
+<p>具体步骤：</p>
+<ol>
+<li>对每个水平，计算该组 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 的均值（如某城市的购买转化率）</li>
+<li>相邻水平做差异检验，计算 p 值判断有无统计差异
+<ul>
+<li><strong>p 大</strong>（无显著差异）→ 合并这两个水平</li>
+<li><strong>p 小</strong>（有显著差异）→ 保持分开</li>
+</ul>
+</li>
+<li><strong>Logit 值</strong>用于二分类 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 时替代均值，衡量每个水平的&quot;好/坏&quot;倾向</li>
+</ol>
+<p>参见 <a class="wikilink" href="pzhi-logitzhi.html">P值&amp;Logit值</a>。</p>
+<blockquote>
+<p>原则上合并后的大类样本占比 &gt; 5%，样本量不低于 50 个。</p>
+</blockquote>
+<h4>3. 基于算法的合并</h4>
+<p>与分箱方法结合使用。连续型变量分箱算法包括等距分箱、等频分箱；分类型变量则是对水平进行合并。</p>
+<p>例如，将省份分为：&quot;{北，上，广}，{苏，浙，皖}，{黑，吉，辽}，{闽，粤，湘}，其他&quot;。</p>
+<p><img src="../../assets/img/cda/chapters/_4-8_.webp" alt="图4-8 常用的分箱方法" /></p>
+<blockquote>
+<p>图4-8 常用的分箱方法 —— 概览了分箱方法的分类体系，包括等深分箱、等宽分箱及基于算法的合并策略。</p>
+</blockquote>
+<h4>为什么要概化合并？</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>原因</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>避免过拟合</strong></td>
+<td>水平太多 → 哑变量太多 → 模型学噪声</td>
+</tr>
+<tr>
+<td><strong>稳定估计</strong></td>
+<td>稀有水平样本量小，统计不可靠</td>
+</tr>
+<tr>
+<td><strong>提升解释性</strong></td>
+<td>合并后类别更少，结果更好讲解</td>
+</tr>
+<tr>
+<td><strong>满足建模要求</strong></td>
+<td>每组样本量 ≥ 50，占比 &gt; 5%</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h3 id="4-3-5-queshizhichuli">4.3.5 缺失值处理</h3>
+<h4>缺失数据的影响</h4>
+<ul>
+<li>增大估计误差</li>
+<li>导致有偏差的样本估计</li>
+</ul>
+<h4>缺失机制</h4>
+<p>了解数据缺失的机制十分必要。数据缺失分为解释变量 (<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span>) 缺失与被解释变量 (<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span>) 缺失。Little 和 Rubin 定义了三种不同的缺失机制：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>机制</th>
+<th>英文</th>
+<th>定义</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>完全随机缺失</strong></td>
+<td>MCAR</td>
+<td>数据的缺失与不完全变量及完全变量均无关</td>
+<td>最理想的缺失情况</td>
+</tr>
+<tr>
+<td><strong>随机缺失</strong></td>
+<td>MAR</td>
+<td>数据的缺失仅依赖完全变量（其他已观测变量）</td>
+<td>可用其他 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 变量预测</td>
+</tr>
+<tr>
+<td><strong>非随机、不可忽略缺失</strong></td>
+<td>NMAR</td>
+<td>不完全变量的缺失依赖不完全变量本身</td>
+<td>不可忽略，往往造成有偏差的样本估计</td>
+</tr>
+</tbody>
+</table></div><p>更多内容参见 <a class="wikilink" href="queshijizhi.html">缺失机制</a>。</p>
+<h4>缺失值处理方式</h4>
+<p><strong>删除法</strong>：主要应用于 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 变量数据缺失的情况，直接删除 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 缺失的样本。</p>
+<p><strong>插补法</strong>：如果 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 变量数据有缺失，则用插补法修复。分为三种：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>插补方法</th>
+<th>细分方法</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单一插补法</strong></td>
+<td>推理插补、集中性统计量插补、邻近插补、比率或回归插补</td>
+<td>完全随机缺失 (MCAR)</td>
+</tr>
+<tr>
+<td><strong>多重插补法</strong></td>
+<td>用其他 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 变量预测当前变量（<strong>不可用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 预测 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span></strong>）</td>
+<td>非完全随机缺失</td>
+</tr>
+<tr>
+<td><strong>截断数据处理</strong></td>
+<td>—</td>
+<td>非随机、不可忽略缺失 (NMAR)</td>
+</tr>
+</tbody>
+</table></div><h4>单一插补法细分</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>说明</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>推理插补法</strong></td>
+<td>通过业务知识推断缺失值</td>
+<td>缺失值可通过业务逻辑推断</td>
+</tr>
+<tr>
+<td><strong>集中性统计量插补法</strong></td>
+<td>均值（对称分布连续变量）、中位数（偏态分布）、众数（分类变量）</td>
+<td>随机缺失数据</td>
+</tr>
+<tr>
+<td><strong>邻近插补法</strong></td>
+<td>用前后邻值填补</td>
+<td>前后数据相关（如时间序列）</td>
+</tr>
+<tr>
+<td><strong>比率或回归插补法</strong></td>
+<td>通过规则或回归模型填补</td>
+<td>类似多重插补</td>
+</tr>
+</tbody>
+</table></div><h4>处理原则</h4>
+<p><strong>首选基于业务的填补方法 → 其次根据单变量分析进行填补 → 多重插补仅在粗略清洗数据时使用。</strong></p>
+<h4>缺失值处理流程</h4>
+<p><img src="../../assets/img/cda/chapters/_4-9_.webp" alt="图4-9 缺失数据分析流程" /></p>
+<blockquote>
+<p>图4-9 缺失数据分析流程</p>
+</blockquote>
+<p>具体步骤：</p>
+<ol>
+<li><strong>横向（按行）观察</strong>：样本缺失是否过多？缺失数据过多的样本 → <strong>直接删除</strong></li>
+<li><strong>纵向（按列）观察</strong>：每个变量的缺失情况</li>
+</ol>
+<h4>按缺失比例的分层处理策略</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缺失比例</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>&lt; 20%</strong></td>
+<td>连续变量 → 均值或中位数填补；分类变量 → 单独算一类或用众数填补</td>
+</tr>
+<tr>
+<td><strong>20% ~ 80%</strong></td>
+<td>填补方法同上，<strong>另需生成一个指示哑变量</strong>（标识该值是否为填补值）参与后续建模</td>
+</tr>
+<tr>
+<td><strong>&gt; 80%</strong></td>
+<td>仅生成指示哑变量参与建模，<strong>不使用原始变量</strong></td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_4-10_.webp" alt="图4-10 填补缺失数据" /></p>
+<blockquote>
+<p>图4-10 填补缺失数据 —— 以均值为例，不完整数据的均值为 30，用来填补缺失值，并在指示哑变量中标记 1 以示区分。</p>
+</blockquote>
+<p><strong>Python 示例：</strong></p>
+<pre class="code"><code class="language-python"><span class="c1"># 均值填补（对称分布连续变量）</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 中位数填补（偏态分布连续变量）</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 众数填补（分类变量）</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;cat_col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;cat_col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 生成指示哑变量（标记哪些值是被填补的）</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;col_missing&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+</code></pre><h4>时间序列异常值处理</h4>
+<p><img src="../../assets/img/cda/chapters/_4-11_.webp" alt="图4-11 某信用卡中心交易额数据" /></p>
+<blockquote>
+<p>图4-11 某信用卡中心交易额数据 —— 在时间序列中观察到异常峰值（2013年3月9日，挨着三八妇女节且为周六），应当剔除节日因素。</p>
+</blockquote>
+<p>处理方法：用其他周六交易额的均值替代。计算节假日实际交易额与以往平均交易额的差值，在预测来年节假日时加上该差值。</p>
+<h5>移动平均法</h5>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>公式</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>简单移动平均</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>A</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>n</mi></mrow></msub></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></span></td>
+<td>各元素权重相等</td>
+</tr>
+<tr>
+<td><strong>加权移动平均</strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>W</mi><mn>1</mn></msub><msub><mi>A</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>A</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>W</mi><mi>n</mi></msub><msub><mi>A</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>n</mi></mrow></msub></mrow></math></span></td>
+<td>近期权重更大</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h3 id="4-3-6-lianxuxingbianliangfenbuxingtaizhuanhuan">4.3.6 连续型变量分布形态转换</h3>
+<p>自然科学中的很多变量服从正态分布（身高、降雨量等），但社会科学中的变量常出现&quot;幂律&quot;现象（右偏分布）。当需要调整连续型变量分布形态时，有三种方法：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>操作</th>
+<th>值域</th>
+<th>应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a class="wikilink" href="baifenweizhi.html">百分位秩</a></strong></td>
+<td>变量排序 → 依次赋予序列号 → 除以总样本量</td>
+<td>[0, 100]</td>
+<td>聚类分析</td>
+</tr>
+<tr>
+<td><strong><a class="wikilink" href="tukeyzhengtaidafen.html">Tukey正态打分</a></strong></td>
+<td>先转为百分位秩 → 再转换为正态分布</td>
+<td>正态分布量纲</td>
+<td>聚类分析</td>
+</tr>
+<tr>
+<td><strong><a class="wikilink" href="quziranduishu.html">取自然对数</a></strong></td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>—</td>
+<td>回归分析</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>聚类分析</strong>中选用百分位秩和 Tukey 正态打分较多，因为商业聚类模型关心的是<strong>用户的排序情况</strong>。</p>
+<p><strong>回归分析</strong>中<a class="wikilink" href="quziranduishu.html">取自然对数</a>较多，因为回归模型关心<strong>经济学意义</strong>——自然对数表达的是<strong>百分比的变化</strong>。</p>
+</blockquote>
+<p>有时根据数据实际情况，可能需要取<strong>两次</strong>自然对数才能达到理想的分布形态。</p>
+<hr />
+<h3 id="4-3-7-lianxuxingbianliangzhongxinbiaozhunhuahuog">4.3.7 连续型变量中心标准化或归一化</h3>
+<h4>Z-score 标准化（中心标准化）</h4>
+<p>对连续型变量的中心标准化是主成分等分析方法的默认前置步骤：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>z</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>x</mi><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow><mrow><mi>&#x003C3;</mi></mrow></mfrac></mrow></math></div>
+<ul>
+<li>处理后均值为 0，标准差为 1</li>
+<li>不改变数据分布形态</li>
+</ul>
+<h4>Min-Max 归一化（极差标准化）</h4>
+<p>将数据映射到 [0, 1] 范围：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>x</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mi>x</mi><mo>&#x02212;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<ul>
+<li>值域为 [0, 1]</li>
+<li>没有现成命令，需要自己编程实现</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_4-12_.webp" alt="图4-12 原始变量及经过标准化后的数据分布图" /></p>
+<blockquote>
+<p>图4-12 原始变量及经过标准化后的数据分布图 —— 从左上到右下依次展示了原始数据、中心标准化后的数据和极差标准化后的数据的分布对比。</p>
+</blockquote>
+<p><strong>Python 实现：</strong></p>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span><span class="p">,</span> <span class="n">MinMaxScaler</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Z-score 标准化</span>
+<span class="n">scaler</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;zscore_col&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="p">[[</span><span class="s1">&#39;col&#39;</span><span class="p">]])</span>
+
+<span class="c1"># Min-Max 归一化</span>
+<span class="n">minmax</span> <span class="o">=</span> <span class="n">MinMaxScaler</span><span class="p">()</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;norm_col&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">minmax</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="p">[[</span><span class="s1">&#39;col&#39;</span><span class="p">]])</span>
+
+<span class="c1"># 或手动实现 Min-Max 归一化</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;manual_norm&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;col&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+</code></pre><hr />
+<h3 id="4-3-8-bianliangjiangwei">4.3.8 变量降维</h3>
+<p>变量降维分为两种类型：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>变量类型</th>
+<th>降维方法</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>连续型变量</strong></td>
+<td>主成分分析 (PCA)、因子分析、变量聚类</td>
+<td>变量间相关性较强，出现<strong>共线性</strong>问题，需减少变量数量</td>
+</tr>
+<tr>
+<td><strong>分类型变量</strong></td>
+<td>概化处理</td>
+<td>水平过多，需合并</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_4-13_.webp" alt="图4-13 变量降维方式" /></p>
+<blockquote>
+<p>图4-13 变量降维方式 —— 概览了连续型变量降维（主成分分析、因子分析、变量聚类）和分类型变量降维（概化处理）的整体方法体系。</p>
+</blockquote>
+<p><a class="wikilink" href="xiangguanfenxi.html">相关分析</a> 可用于初步判断哪些连续变量之间存在较强的相关性，从而决定是否需要降维。</p>
+<hr />
+<h3 id="4-3-9-woe-zhuanhuan">4.3.9 WoE 转换</h3>
+<h4>连续型变量分箱</h4>
+<p>分箱方法通过考察数据的&quot;近邻&quot;来光滑、有序数据的值，使有序值分布到一些桶或箱中。</p>
+<p><strong>等深分箱</strong>：每个分箱中的样本量一致
+<strong>等宽分箱</strong>：每个分箱中的取值范围一致</p>
+<p>示例（排序后的数据：4, 8, 15, 21, 21, 24, 25, 28, 34）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>箱1</th>
+<th>箱2</th>
+<th>箱3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>等深分箱</strong></td>
+<td>4, 8, 15</td>
+<td>21, 21, 24</td>
+<td>25, 28, 34</td>
+</tr>
+<tr>
+<td><strong>等宽分箱</strong></td>
+<td>4, 8</td>
+<td>15, 21, 21, 24</td>
+<td>25, 28, 34</td>
+</tr>
+</tbody>
+</table></div><h4>WoE 转换（Weight of Evidence）</h4>
+<p><a class="wikilink" href="woe.html">WoE</a> 转换方法常用于&quot;根据事实合并&quot;和&quot;基于算法合并&quot;的后续操作，尤其在<strong>信用评分卡技术</strong>中被广泛应用。WoE 编码是一种用数值代替非数值的操作，目的是让模型能够对其进行数学运算。</p>
+<p>在评分卡模型开发中，完成变量分箱后所有变量都变成了组别，此时需要用 WoE 进行分箱后编码。</p>
+<p><img src="../../assets/img/cda/chapters/_4-1_WoE_.webp" alt="表4-1 WoE值的计算过程" /></p>
+<blockquote>
+<p>表4-1 WoE 值的计算过程</p>
+</blockquote>
+<p><strong>WoE 计算公式（版本一）：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mtext>WoE</mtext><mi>i</mi></msub><mo>&#x0003D;</mo><mi>ln</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mtext>该箱好样本占比</mtext></mrow><mrow><mtext>该箱坏样本占比</mtext></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mi>ln</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>G</mi></mrow><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>B</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<p>其中：</p>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>G</mi><mi>i</mi></msub></mrow></math></span> = 第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 个分箱中的好样本数</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>i</mi></msub></mrow></math></span> = 第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 个分箱中的坏样本数</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> = 总好样本数，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span> = 总坏样本数</li>
+</ul>
+<p><strong>WoE 计算公式（版本二）：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mtext>WoE</mtext><mi>i</mi></msub><mo>&#x0003D;</mo><mi>ln</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>B</mi></mrow><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>G</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<blockquote>
+<p>两个公式的差异仅影响回归系数的正负号。在一个项目中，公式不可以调换！</p>
+</blockquote>
+<p><strong>WoE 值的含义：</strong></p>
+<ul>
+<li>WoE &gt; 0 → 该箱好客户多于坏客户（好客户集中）</li>
+<li>WoE &lt; 0 → 该箱坏客户多于好客户（坏客户集中）</li>
+<li>WoE = 0 → 该箱好坏比例与整体相同（无区分能力）</li>
+</ul>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<h3 id="hexinzhishidianqingdan">核心知识点清单</h3>
+<h4>数据分类</h4>
+<ul>
+<li>☐ 实验数据 vs 观测数据（追溯型/跟踪型）</li>
+<li>☐ 时间序列数据 vs 截面数据 vs 面板数据</li>
+<li>☐ 原始数据（一手）vs 二手数据</li>
+</ul>
+<h4>抽样方法</h4>
+<ul>
+<li>☐ 四种概率抽样：简单随机、分层（等数分配/等比分配）、系统（等距）、多段</li>
+<li>☐ 重复抽样 vs 不重复抽样</li>
+<li>☐ 抽样误差（可计算，随样本量增大而减小）vs 非抽样误差（不随样本量变化）</li>
+<li>☐ 最小抽样量公式：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><msup><mi>Z</mi><mn>2</mn></msup><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></math></span></li>
+<li>☐ 五种非概率抽样：偶遇、判断、定额、滚雪球、空间</li>
+<li>☐ 概率抽样可推断总体，非概率抽样不能推断总体</li>
+</ul>
+<h4>市场调研</h4>
+<ul>
+<li>☐ 调研五流程：目标设定 → 准备 → 实施 → 数据分析 → 调查报告</li>
+<li>☐ 调研三阶段：案头研究 → 定性访谈 → 定量调研</li>
+<li>☐ 问卷设计六原则：具体、单一、通俗、准确、客观、非否定</li>
+<li>☐ 单选题（单变量编码）、多选题（二分法编码）、排序题（多位次编码）</li>
+</ul>
+<h4>数据预处理 8 步骤</h4>
+<ul>
+<li>☐ <strong>错误数据识别</strong>：直方图 + <code>describe()</code> 发现异常 → 修正或删除</li>
+<li>☐ <strong>离群值识别</strong>：平均值法（|SR|&gt;2/3）、四分位数法（1.5×IQR）→ 盖帽法处理</li>
+<li>☐ <strong>分类型概化</strong>：简单合并、事实合并（均值/p值/Logit值）、算法合并 → 合并后占比 &gt; 5%</li>
+<li>☐ <strong>缺失值处理</strong>：MCAR/MAR/NMAR 三种机制；按缺失比例（&lt;20%/20-80%/&gt;80%）分层处理；生成指示哑变量</li>
+<li>☐ <strong>分布转换</strong>：百分位秩（聚类）、Tukey正态打分（聚类）、取自然对数（回归）</li>
+<li>☐ <strong>标准化</strong>：Z-score（中心标准化）和 Min-Max（极差标准化，值域[0,1]）</li>
+<li>☐ <strong>变量降维</strong>：连续型用 PCA/因子分析/变量聚类；分类型用概化处理</li>
+<li>☐ <strong>WoE 转换</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mtext>好占比</mtext><mo>&#x0002F;</mo><mtext>坏占比</mtext><mo stretchy="false">&#x00029;</mo></mrow></math></span>，信用评分卡核心编码方法</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-3-zhang-zhibiaotixiyushujukeshihua.html"><span>上一篇</span><strong>第 3 章 · 指标体系与数据可视化</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-5-zhang-gaoweishujufenxiyujiangwei.html"><span>下一篇</span><strong>第 5 章 · 高维数据分析与降维</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#4-1-shujucaijifangfa">4.1 数据采集方法</a></li><li class="toc-l2"><a href="#4-2-shichangdiaoyanheshujuluru">4.2 市场调研和数据录入</a></li><li class="toc-l2"><a href="#4-3-shujuyuchulijichu">4.3 数据预处理基础</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

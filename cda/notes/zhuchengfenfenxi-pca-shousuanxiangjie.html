@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主成分分析(PCA)手算详解 · 商业数据分析</title>
+<meta name="description" content="两科成绩明显 高度正相关 （r \approx 0.986）。直觉上，这两个变量背后可能只有一个共同维度——&quot;理科学力&quot;。">
+<meta property="og:title" content="主成分分析(PCA)手算详解 · 商业数据分析">
+<meta property="og:description" content="两科成绩明显 高度正相关 （r \approx 0.986）。直觉上，这两个变量背后可能只有一个共同维度——&quot;理科学力&quot;。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/zhuchengfenfenxi-pca-shousuanxiangjie.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link is-current" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link is-current" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>主成分分析(PCA)手算详解</h1>
+      <p class="note-meta">3 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>用一个只有 2 个变量的实例，分步骤演示 PCA 的完整计算过程，并解释协方差矩阵与相关系数矩阵的区别。</p>
+</blockquote>
+<hr />
+<h2 id="shili-5-gexueshengdeshuxuehewulichengji">实例：5 个学生的数学和物理成绩</h2>
+<h3 id="yuanshishuju">原始数据</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">学生</th>
+<th style="text-align:left">数学 (X₁)</th>
+<th style="text-align:left">物理 (X₂)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">A</td>
+<td style="text-align:left">60</td>
+<td style="text-align:left">62</td>
+</tr>
+<tr>
+<td style="text-align:left">B</td>
+<td style="text-align:left">70</td>
+<td style="text-align:left">68</td>
+</tr>
+<tr>
+<td style="text-align:left">C</td>
+<td style="text-align:left">80</td>
+<td style="text-align:left">78</td>
+</tr>
+<tr>
+<td style="text-align:left">D</td>
+<td style="text-align:left">90</td>
+<td style="text-align:left">88</td>
+</tr>
+<tr>
+<td style="text-align:left">E</td>
+<td style="text-align:left">100</td>
+<td style="text-align:left">104</td>
+</tr>
+</tbody>
+</table></div><p>两科成绩明显<strong>高度正相关</strong>（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x02248;</mo><mn>0.986</mn></mrow></math></span>）。直觉上，这两个变量背后可能只有一个共同维度——&quot;理科学力&quot;。</p>
+<hr />
+<h2 id="step-1-biaozhunhua-zhongxinhua">Step 1：标准化（中心化）</h2>
+<p>各变量减去均值，消除量纲影响。</p>
+<ul>
+<li>数学均值 = (60+70+80+90+100)/5 = <strong>80</strong></li>
+<li>物理均值 = (62+68+78+88+104)/5 = <strong>80</strong></li>
+</ul>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">学生</th>
+<th style="text-align:left">数学中心化</th>
+<th style="text-align:left">物理中心化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">A</td>
+<td style="text-align:left">-20</td>
+<td style="text-align:left">-18</td>
+</tr>
+<tr>
+<td style="text-align:left">B</td>
+<td style="text-align:left">-10</td>
+<td style="text-align:left">-12</td>
+</tr>
+<tr>
+<td style="text-align:left">C</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">-2</td>
+</tr>
+<tr>
+<td style="text-align:left">D</td>
+<td style="text-align:left">10</td>
+<td style="text-align:left">8</td>
+</tr>
+<tr>
+<td style="text-align:left">E</td>
+<td style="text-align:left">20</td>
+<td style="text-align:left">24</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="step-2-jisuanxiefangchajuzhen">Step 2：计算协方差矩阵</h2>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow></math></div>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>Var</mtext><mo stretchy="false">&#x00028;</mo><mi>数</mi><mi>学</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>20</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>10</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>10</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>20</mn><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>1000</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>250</mn></mrow></math></span></li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>Var</mtext><mo stretchy="false">&#x00028;</mo><mi>物</mi><mi>理</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>18</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>12</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>8</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>24</mn><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>1048</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>262</mn></mrow></math></span></li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>Cov</mtext><mo stretchy="false">&#x00028;</mo><mi>数</mi><mi>学</mi><mo>&#x0002C;</mo><mi>物</mi><mi>理</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>20</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>18</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>10</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>12</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>0</mn><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>10</mn><mo>&#x000D7;</mo><mn>8</mn><mo>&#x0002B;</mo><mn>20</mn><mo>&#x000D7;</mo><mn>24</mn><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>1040</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>260</mn></mrow></math></span></li>
+</ul>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003A3;</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>250</mn></mtd><mtd><mn>260</mn></mtd></mtr><mtr><mtd><mn>260</mn></mtd><mtd><mn>262</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div>
+<hr />
+<h2 id="step-3-qiutezhengzhihetezhengxiangliang">Step 3：求特征值和特征向量</h2>
+<p>解方程 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo movablelimits="true">det</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mo>&#x02212;</mo><mi>&#x003BB;</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mn>250</mn><mo>&#x02212;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>262</mn><mo>&#x02212;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msup><mn>260</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+<p>展开：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003BB;</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>512</mn><mi>&#x003BB;</mi><mo>&#x0002B;</mo><mn>250</mn><mo>&#x000D7;</mo><mn>262</mn><mo>&#x02212;</mo><mn>67600</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>250</mn><mo>&#x000D7;</mo><mn>262</mn><mo>&#x0003D;</mo><mn>65500</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>65500</mn><mo>&#x02212;</mo><mn>67600</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2100</mn></mrow></math></span></p>
+<p>所以：<strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003BB;</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>512</mn><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>2100</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></strong></p>
+<p>求根公式：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>512</mn><mi>&#x000B1;</mi><msqrt><mrow><msup><mn>512</mn><mn>2</mn></msup><mo>&#x0002B;</mo><mn>4</mn><mo>&#x000D7;</mo><mn>2100</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>512</mn><mi>&#x000B1;</mi><msqrt><mrow><mn>270544</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>270544</mn></mrow></msqrt><mo>&#x02248;</mo><mn>520.14</mn></mrow></math></span></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">特征值</th>
+<th style="text-align:left">值</th>
+<th style="text-align:left">方差占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow></math></span> (大)</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>512</mn><mo>&#x0002B;</mo><mn>520.14</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02248;</mo><mn>516.07</mn></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>516.07</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>516.07</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>4.07</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>99.2</mn><mi>&#x00025;</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub></mrow></math></span> (小)</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>512</mn><mo>&#x02212;</mo><mn>520.14</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02248;</mo><mo>&#x02212;</mo><mn>4.07</mn></mrow></math></span></td>
+<td style="text-align:left">约 0.8%</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>理论上特征值应为非负，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub></mrow></math></span> 接近 0（四舍五入有小误差），说明第二个方向几乎没有方差——数据几乎分布在一条直线上。</p>
+</blockquote>
+<h3 id="tezhengxiangliang">特征向量</h3>
+<p>对 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x02248;</mo><mn>516</mn></mrow></math></span> 求解 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mi>I</mi><mo stretchy="false">&#x00029;</mo><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0</mn></mrow></mrow></math></span>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>250</mn><mo>&#x02212;</mo><mn>516</mn></mtd><mtd><mn>260</mn></mtd></mtr><mtr><mtd><mn>260</mn></mtd><mtd><mn>262</mn><mo>&#x02212;</mo><mn>516</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><msub><mi>v</mi><mrow><mn>11</mn></mrow></msub></mtd></mtr><mtr><mtd><msub><mi>v</mi><mrow><mn>12</mn></mrow></msub></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>266</mn></mtd><mtd><mn>260</mn></mtd></mtr><mtr><mtd><mn>260</mn></mtd><mtd><mo>&#x02212;</mo><mn>254</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><msub><mi>v</mi><mrow><mn>11</mn></mrow></msub></mtd></mtr><mtr><mtd><msub><mi>v</mi><mrow><mn>12</mn></mrow></msub></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div>
+<p>第一行：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>266</mn><msub><mi>v</mi><mrow><mn>11</mn></mrow></msub><mo>&#x0002B;</mo><mn>260</mn><msub><mi>v</mi><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><mn>0</mn><mspace width="0.278em" /><mo>&#x021D2;</mo><mspace width="0.278em" /><msub><mi>v</mi><mrow><mn>12</mn></mrow></msub><mo>&#x02248;</mo><mn>1.023</mn><msub><mi>v</mi><mrow><mn>11</mn></mrow></msub></mrow></math></span></p>
+<p>归一化后：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x1D42F;</mi><mn>1</mn></msub><mo>&#x02248;</mo><mo stretchy="false">&#x00028;</mo><mn>0.698</mn><mo>&#x0002C;</mo><mn>0.716</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> ——两科权重几乎相等，这就是&quot;综合学力&quot;方向。</p>
+<p>对 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x02248;</mo><mo>&#x02212;</mo><mn>4</mn></mrow></math></span>：</p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x1D42F;</mi><mn>2</mn></msub><mo>&#x02248;</mo><mo stretchy="false">&#x00028;</mo><mn>0.716</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>0.698</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> ——数学正向、物理反向，接近垂直于第一方向。</p>
+<hr />
+<h2 id="step-4-jisuanzhuchengfendefen">Step 4：计算主成分得分</h2>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mtext>PC</mtext><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0.698</mn><mo>&#x000D7;</mo><mi>数</mi><mi>学</mi><mo>&#x0002B;</mo><mn>0.716</mn><mo>&#x000D7;</mo><mi>物</mi><mi>理</mi></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mtext>PC</mtext><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.716</mn><mo>&#x000D7;</mo><mi>数</mi><mi>学</mi><mo>&#x02212;</mo><mn>0.698</mn><mo>&#x000D7;</mo><mi>物</mi><mi>理</mi></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">学生</th>
+<th style="text-align:left">PC₁ 得分</th>
+<th style="text-align:left">PC₂ 得分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">A</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.698</mn><mo>&#x000D7;</mo><mn>60</mn><mo>&#x0002B;</mo><mn>0.716</mn><mo>&#x000D7;</mo><mn>62</mn><mo>&#x02248;</mo><mn>86.3</mn></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.716</mn><mo>&#x000D7;</mo><mn>60</mn><mo>&#x02212;</mo><mn>0.698</mn><mo>&#x000D7;</mo><mn>62</mn><mo>&#x02248;</mo><mo>&#x02212;</mo><mn>0.3</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">B</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.698</mn><mo>&#x000D7;</mo><mn>70</mn><mo>&#x0002B;</mo><mn>0.716</mn><mo>&#x000D7;</mo><mn>68</mn><mo>&#x02248;</mo><mn>97.5</mn></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.716</mn><mo>&#x000D7;</mo><mn>70</mn><mo>&#x02212;</mo><mn>0.698</mn><mo>&#x000D7;</mo><mn>68</mn><mo>&#x02248;</mo><mn>2.6</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">C</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.698</mn><mo>&#x000D7;</mo><mn>80</mn><mo>&#x0002B;</mo><mn>0.716</mn><mo>&#x000D7;</mo><mn>78</mn><mo>&#x02248;</mo><mn>111.7</mn></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.716</mn><mo>&#x000D7;</mo><mn>80</mn><mo>&#x02212;</mo><mn>0.698</mn><mo>&#x000D7;</mo><mn>78</mn><mo>&#x02248;</mo><mn>2.8</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">D</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.698</mn><mo>&#x000D7;</mo><mn>90</mn><mo>&#x0002B;</mo><mn>0.716</mn><mo>&#x000D7;</mo><mn>88</mn><mo>&#x02248;</mo><mn>125.8</mn></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.716</mn><mo>&#x000D7;</mo><mn>90</mn><mo>&#x02212;</mo><mn>0.698</mn><mo>&#x000D7;</mo><mn>88</mn><mo>&#x02248;</mo><mn>3.0</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">E</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.698</mn><mo>&#x000D7;</mo><mn>100</mn><mo>&#x0002B;</mo><mn>0.716</mn><mo>&#x000D7;</mo><mn>104</mn><mo>&#x02248;</mo><mn>144.3</mn></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.716</mn><mo>&#x000D7;</mo><mn>100</mn><mo>&#x02212;</mo><mn>0.698</mn><mo>&#x000D7;</mo><mn>104</mn><mo>&#x02248;</mo><mo>&#x02212;</mo><mn>1.0</mn></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="jielun">结论</h2>
+<p>PC₁ 解释了近乎 <strong>99%</strong> 的总方差，PC₂ 几乎不携带信息 → 可以把两个变量压缩成<strong>一个综合指标</strong>。</p>
+<p><strong>直观理解</strong>：数据点在直角坐标系中几乎落在一条直线上，PCA 做的就是<strong>把坐标轴旋转到那条直线的方向上去</strong>，这样用一个维度就够描述 5 个学生的差异了。</p>
+<hr />
+<h2 id="xiefangchajuzhen-vs-xiangguanxishujuzhen">协方差矩阵 vs 相关系数矩阵</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">协方差矩阵</th>
+<th style="text-align:left">相关系数矩阵</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>预处理</strong></td>
+<td style="text-align:left">仅中心化（减均值）</td>
+<td style="text-align:left">标准化（减均值后除以标准差）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>得到的矩阵</strong></td>
+<td style="text-align:left">协方差矩阵 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span></td>
+<td style="text-align:left">相关系数矩阵 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span>（等价于标准化后数据的协方差矩阵）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>特征值之和</strong></td>
+<td style="text-align:left">= 各变量原始方差之和</td>
+<td style="text-align:left">= 变量个数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>受量纲影响</strong></td>
+<td style="text-align:left">是 — 收入用&quot;元&quot;和&quot;万元&quot;算出的特征值差几千倍</td>
+<td style="text-align:left">否 — 每个变量方差都是 1</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>实践选择</strong></td>
+<td style="text-align:left">几乎不用</td>
+<td style="text-align:left"><strong>默认选择</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="yongtongyilizi-xiangguanxishujuzhen">用同一例子（相关系数矩阵）</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0.986</mn></mtd></mtr><mtr><mtd><mn>0.986</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div>
+<p>特征值：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x02248;</mo><mn>1.986</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x02248;</mo><mn>0.014</mn></mrow></math></span>，之和 = 2 = 变量个数 ✓</p>
+<p>特征向量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x1D42F;</mi><mn>1</mn></msub><mo>&#x02248;</mo><mo stretchy="false">&#x00028;</mo><mn>0.707</mn><mo>&#x0002C;</mo><mn>0.707</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> ——两科权重完全相等。</p>
+<blockquote>
+<p>标准化后每个变量方差相等，PCA 不会因量纲差异而误判变量重要性。</p>
+</blockquote>
+<hr />
+<h2 id="shuyusucha">术语速查</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">术语</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>特征</strong></td>
+<td style="text-align:left">原始变量（数据表中的列），PCA 的输入</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>特征值</strong> (Eigenvalue / 特征根)</td>
+<td style="text-align:left">每个主成分的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span>，表示该成分能解释的方差大小；<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 越大，成分越重要</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>特征向量</strong> (Eigenvector)</td>
+<td style="text-align:left">每个主成分在各原始变量上的<strong>权重</strong>，决定主成分的方向</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>主成分得分</strong></td>
+<td style="text-align:left">原始数据在特征向量上的投影，即降维后的新坐标</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>方差解释率</strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mo>&#x02211;</mo><mi>&#x003BB;</mi></mrow></math></span>，该主成分解释了多少总方差</td>
+</tr>
+</tbody>
+</table></div><p><strong>三者关系</strong>：每个主成分 = 一个特征向量（方向）+ 一个特征值（该方向上的方差大小）。特征值之和 = 原始变量的总方差之和。</p>
+<hr />
+<h2 id="baoliujigezhuchengfendepanduanzhunze">保留几个主成分的判断准则</h2>
+<ul>
+<li><strong>Kaiser 准则（最常用）</strong>：保留特征值 &gt; 1 的主成分（用相关系数矩阵时）。因为特征值 &lt; 1 说明该成分解释的方差还不如一个原始变量。</li>
+<li><strong>累计方差解释率</strong>：保留累计方差 ≥ 70%~80% 的前 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个主成分。</li>
+<li><strong>碎石图</strong>：画特征值折线图，取&quot;拐点&quot;之前的主成分数。</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="buyidingxuyao-qujueyufenximudi.html"><span>上一篇</span><strong>不一定需要，取决于分析目的</strong></a>
+        <a class="page-nav-link page-nav-next" href="piandu.html"><span>下一篇</span><strong>偏度</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#shili-5-gexueshengdeshuxuehewulichengji">实例：5 个学生的数学和物理成绩</a></li><li class="toc-l2"><a href="#step-1-biaozhunhua-zhongxinhua">Step 1：标准化（中心化）</a></li><li class="toc-l2"><a href="#step-2-jisuanxiefangchajuzhen">Step 2：计算协方差矩阵</a></li><li class="toc-l2"><a href="#step-3-qiutezhengzhihetezhengxiangliang">Step 3：求特征值和特征向量</a></li><li class="toc-l2"><a href="#step-4-jisuanzhuchengfendefen">Step 4：计算主成分得分</a></li><li class="toc-l2"><a href="#jielun">结论</a></li><li class="toc-l2"><a href="#xiefangchajuzhen-vs-xiangguanxishujuzhen">协方差矩阵 vs 相关系数矩阵</a></li><li class="toc-l2"><a href="#shuyusucha">术语速查</a></li><li class="toc-l2"><a href="#baoliujigezhuchengfendepanduanzhunze">保留几个主成分的判断准则</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

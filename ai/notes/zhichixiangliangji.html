@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支持向量机 · 机器学习与大模型</title>
+<meta name="description" content="核心思想 ：找那条&quot;最胖&quot;的分界线——不仅要把两类分开，还要让两边最近的点离分界线尽可能远。">
+<meta property="og:title" content="支持向量机 · 机器学习与大模型">
+<meta property="og:description" content="核心思想 ：找那条&quot;最胖&quot;的分界线——不仅要把两类分开，还要让两边最近的点离分界线尽可能远。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/zhichixiangliangji.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link is-current" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link is-current" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>知识点梳理</p>
+      <h1>支持向量机</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <p><strong>核心思想</strong>：找那条&quot;最胖&quot;的分界线——不仅要把两类分开，还要让两边最近的点离分界线尽可能远。</p>
+<hr />
+<h2 id="zuidajiange-maximum-margin">最大间隔（Maximum Margin）</h2>
+<h3 id="putongfenjiexian-vs-svm-fenjiexian">普通分界线 vs SVM 分界线</h3>
+<pre class="code"><code>  一般分界线：           SVM的分界线：
+    ●                    ●
+  ● ●│●              ●  │  ●
+ ●  ●│  ●           ●   │   ●
+    ●│●              ●  │  ●
+──●──┼──●──      ──●────┼────●──
+  ●  │  ●            ●  │  ●
+    ●│                 ●│
+     ●                  ●
+     
+ 两边贴得很近           两边都有&quot;缓冲带&quot;
+ 新来一个点容易错       新来一个点不容易错
+</code></pre><hr />
+<h2 id="jiange-margin-hezhichixiangliang">间隔（Margin）和支持向量</h2>
+<pre class="code"><code>        间隔 (Margin)
+     ←─────────────→
+     
+     ●            ●
+     ●│           ●│
+     ●│           ●│  ← 虚线 = 边界
+  ───●┼───────────●│──  ← 实线 = 决策边界（超平面）
+     ●│           ●│
+     ●│           ●│
+     ●            ●
+     ↑            ↑
+   支持向量      支持向量
+</code></pre><p>那些<strong>正好压在虚线上（边界上）的点</strong>叫&quot;支持向量&quot;——它们&quot;支持&quot;着整个分类边界。其他离得远的点对边界位置没有影响。</p>
+<hr />
+<h2 id="weishenmejiao-zhichixiangliang">为什么叫&quot;支持向量&quot;</h2>
+<pre class="code"><code>删掉一个非支持向量    删掉一个支持向量
+  ●   ●                  ●   ●
+  ●   ●                  ●   ●
+──●───●──            ──●───●──
+  ●│  ●                ●  ●
+  ●│                      ●
+   ●                       
+
+边界不变！              边界跟着移动！
+</code></pre><p>非支持向量的点随便删，边界纹丝不动。但只要动了一个支持向量，整个超平面就要重新算。</p>
+<hr />
+<h2 id="hehanshu-kernel">核函数（Kernel）</h2>
+<h3 id="wenti-xianxingbukefen">问题：线性不可分</h3>
+<pre class="code"><code>        ● ●
+      ●     ●
+    ●         ●      红点在中间
+        ○ ○ ○        蓝点围一圈
+      ○       ○
+    ○           ○
+</code></pre><p>一条直线绝对分不开。SVM 的做法是：<strong>把数据映射到更高维度，在高维空间里就能用直线分开了。</strong></p>
+<pre class="code"><code>原始二维空间：            映射到三维后：
+    
+    ○   ●   ○               z ↑
+    ○   ●   ○                 │
+    ○   ●   ○                 │    ● ● ●     ← 红点被&quot;抬高&quot;了
+                              │
+                              │  ○   ○   ○   ← 蓝点在地上
+                              └──────────→ x,y
+
+高维空间中一个平面就能轻松切分
+</code></pre><p>这个映射不用手动算——<strong>核函数</strong>在背后偷偷完成了高维空间的内积运算（核技巧）。</p>
+<h3 id="sanzhongchangyonghe">三种常用核</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>核</th>
+<th>本质</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>线性核</strong></td>
+<td>不做映射，原始空间直线</td>
+<td>特征维度高、数据基本线性可分（如文本分类）</td>
+</tr>
+<tr>
+<td><strong>RBF/高斯核</strong></td>
+<td>每个点变成一个&quot;钟形曲面&quot;叠加</td>
+<td>最通用默认选择</td>
+</tr>
+<tr>
+<td><strong>多项式核</strong></td>
+<td>用多项式曲线拟合</td>
+<td>数据有明显多项式结构时</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="guanjiancanshu">关键参数</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+<th>调大效果</th>
+<th>调小效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong></td>
+<td>惩罚系数：允许犯多少错</td>
+<td>严格分对每个点 → 可能过拟合</td>
+<td>允许少量错误 → 更泛化</td>
+</tr>
+<tr>
+<td><strong>gamma</strong>（RBF）</td>
+<td>每个支持向量的&quot;影响力范围&quot;</td>
+<td>每个点只影响一小片 → 可能过拟合</td>
+<td>每个点影响一大片 → 过平滑</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="zongjie">总结</h2>
+<pre class="code"><code>SVM 三步走：
+1. 找到离边界最近的那些点 → 支持向量
+2. 让这些点到边界的距离最大化 → 最大间隔
+3. 如果当前空间分不开 → 核函数映射到高维 → 核技巧
+</code></pre><p>SVM 在文本分类（SVM + TF-IDF）中曾是标准方案，现已逐步被 BERT 等预训练模型取代。但作为经典算法，面试中考原理和核函数区别是高频题。</p>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="sunshihanshu.html"><span>上一篇</span><strong>损失函数</strong></a>
+        <a class="page-nav-link page-nav-next" href="pusubeiyesi.html"><span>下一篇</span><strong>朴素贝叶斯</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#zuidajiange-maximum-margin">最大间隔（Maximum Margin）</a></li><li class="toc-l2"><a href="#jiange-margin-hezhichixiangliang">间隔（Margin）和支持向量</a></li><li class="toc-l2"><a href="#weishenmejiao-zhichixiangliang">为什么叫&quot;支持向量&quot;</a></li><li class="toc-l2"><a href="#hehanshu-kernel">核函数（Kernel）</a></li><li class="toc-l2"><a href="#guanjiancanshu">关键参数</a></li><li class="toc-l2"><a href="#zongjie">总结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

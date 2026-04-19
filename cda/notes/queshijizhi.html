@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>缺失机制 · 商业数据分析</title>
+<meta name="description" content="数据缺失不是&quot;缺了就补&quot;那么简单，先判断缺失原因（机制），再选处理策略。三种机制的核心区别是： 缺失跟谁有关 。">
+<meta property="og:title" content="缺失机制 · 商业数据分析">
+<meta property="og:description" content="数据缺失不是&quot;缺了就补&quot;那么简单，先判断缺失原因（机制），再选处理策略。三种机制的核心区别是： 缺失跟谁有关 。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/queshijizhi.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link is-current" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link is-current" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>缺失机制</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <p>数据缺失不是&quot;缺了就补&quot;那么简单，先判断缺失原因（机制），再选处理策略。三种机制的核心区别是：<strong>缺失跟谁有关</strong>。</p>
+<hr />
+<h2 id="sanzhongqueshijizhi">三种缺失机制</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">缩写</th>
+<th style="text-align:left">全称</th>
+<th style="text-align:left">缺失依赖谁</th>
+<th style="text-align:left">处理策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">完全随机缺失</td>
+<td style="text-align:left">MCAR</td>
+<td style="text-align:left">Missing Completely At Random</td>
+<td style="text-align:left">跟<strong>任何变量都无关</strong>，纯意外</td>
+<td style="text-align:left">直接删除或用均值/中位数补</td>
+</tr>
+<tr>
+<td style="text-align:left">随机缺失</td>
+<td style="text-align:left">MAR</td>
+<td style="text-align:left">Missing At Random</td>
+<td style="text-align:left">依赖<strong>其他已观测变量</strong>，不依赖自身</td>
+<td style="text-align:left">可用其他变量建模填补（如回归插补）</td>
+</tr>
+<tr>
+<td style="text-align:left">非随机缺失</td>
+<td style="text-align:left">NMAR</td>
+<td style="text-align:left">Not Missing At Random</td>
+<td style="text-align:left">依赖<strong>自身值</strong>（不可忽略）</td>
+<td style="text-align:left">最麻烦，需业务手段或高级建模</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="anli-hs-yinhanglicaiwenjuan">案例：HS 银行理财问卷</h2>
+<p>问卷收集了性别、年收入、理财偏好等字段。现在**&quot;年收入&quot;字段有缺失**。</p>
+<h3 id="mcar-luruyuanshouyidou">MCAR：录入员手一抖</h3>
+<p>录入员在某条记录上漏填了年收入，纯属操作失误。</p>
+<ul>
+<li>高收入者和低收入者被漏掉的概率<strong>一样</strong></li>
+<li>男性和女性被漏掉的概率<strong>也一样</strong></li>
+<li>→ 缺失跟任何变量都无关</li>
+</ul>
+<blockquote>
+<p>删掉这几条记录不会引入偏差，因为漏掉的样本和其他样本本质上没有区别。</p>
+</blockquote>
+<h3 id="mar-nanxinggengbuyuantianshouru">MAR：男性更不愿填收入</h3>
+<p>统计发现：男性收入缺失率 20%，女性缺失率 5%。但<strong>同性别内部</strong>，高收入者和低收入者缺失率差不多。</p>
+<ul>
+<li>缺失依赖<strong>性别</strong>（已观测到的变量）</li>
+<li>缺失不依赖<strong>收入本身</strong></li>
+<li>→ 可以用性别+其他已观测变量来预测填补收入</li>
+</ul>
+<blockquote>
+<p>典型处理：用性别、年龄、职业等已知变量建立回归模型来估算缺失的年收入。</p>
+</blockquote>
+<h3 id="nmar-gaoshouruzheguyibutian">NMAR：高收入者故意不填</h3>
+<p>100万年薪以上的人怕露富，所以专挑这一栏空着。年收入越高，缺失概率越高。</p>
+<ul>
+<li>缺失依赖<strong>年收入自身</strong>——这个值你恰好不知道</li>
+<li>低收入的都老老实实填了，高收入的都藏了</li>
+<li>→ 无论用其他什么变量补，都会系统性地低估平均收入</li>
+</ul>
+<blockquote>
+<p>只能靠业务手段（匿名问卷、区间选项）或敏感度建模来缓解，均值填补或直接删除都会让分析结果严重偏。</p>
+</blockquote>
+<hr />
+<h2 id="zenmepanduanshinazhong">怎么判断是哪种？</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">方法</th>
+<th style="text-align:left">思路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">分组比较</td>
+<td style="text-align:left">把缺失/非缺失两组在其他变量上做对比（如比较两组性别分布），有显著差异 → 不是 MCAR</td>
+</tr>
+<tr>
+<td style="text-align:left">领域知识</td>
+<td style="text-align:left">结合业务逻辑判断：这个字段是不是因为&quot;太敏感&quot;才缺失？→ 很可能 NMAR</td>
+</tr>
+<tr>
+<td style="text-align:left">底线判断</td>
+<td style="text-align:left">实践中 MCAR 几乎不存在，大部分情况在 MAR 和 NMAR 之间</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>实在判断不了时，默认按 MAR 处理，比直接删或填均值安全。</p>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="xiangxiantu.html"><span>上一篇</span><strong>箱线图</strong></a>
+        <a class="page-nav-link page-nav-next" href="zhubuhuigui.html"><span>下一篇</span><strong>逐步回归</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#sanzhongqueshijizhi">三种缺失机制</a></li><li class="toc-l2"><a href="#anli-hs-yinhanglicaiwenjuan">案例：HS 银行理财问卷</a></li><li class="toc-l2"><a href="#zenmepanduanshinazhong">怎么判断是哪种？</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

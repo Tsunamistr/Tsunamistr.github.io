@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 13 章 · 数据模型管理 · 商业数据分析</title>
+<meta name="description" content="数据模型管理是数据分析师的必备技能之一。本章从数据的定义出发，介绍数据分类、数据建模的三层体系（概念→逻辑→物理）、数据仓库体系架构，以及ETL过程。">
+<meta property="og:title" content="第 13 章 · 数据模型管理 · 商业数据分析">
+<meta property="og:description" content="数据模型管理是数据分析师的必备技能之一。本章从数据的定义出发，介绍数据分类、数据建模的三层体系（概念→逻辑→物理）、数据仓库体系架构，以及ETL过程。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-13-zhang-shujumoxingguanli.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link is-current" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link is-current" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 13 章 · 数据模型管理</h1>
+      <p class="note-meta">15 分钟阅读</p>
+      <div class="prose">
+        <p>数据模型管理是数据分析师的必备技能之一。本章从数据的定义出发，介绍数据分类、数据建模的三层体系（概念→逻辑→物理）、数据仓库体系架构，以及ETL过程。</p>
+<hr />
+<h2 id="13-1-shujufenlei">13.1 数据分类</h2>
+<h3 id="13-1-1-shuju-xinxiyuzhishi">13.1.1 数据、信息与知识</h3>
+<p>根据《DAMA数据管理知识体系指南》，<strong>数据</strong>是以文本、数字、图形、图像、声音和视频等格式对事实进行表现的。只要被记载下来的内容都可以理解为数据——<strong>数据是对客观事物的记录</strong>。</p>
+<blockquote>
+<p><strong>易混淆点</strong>：数据分析师常误以为只有结构化数据才是数据，实际上非结构化数据（图像、音视频等）同样是数据。</p>
+</blockquote>
+<p><strong>信息</strong>是指有上下文的数据。上下文包括：</p>
+<ul>
+<li>与数据相关的业务术语的定义</li>
+<li>数据表达的格式</li>
+<li>数据所处的时间范围</li>
+<li>数据与特定用法的相关性</li>
+</ul>
+<p><strong>知识</strong>是基于信息整合形成的观点，是对模式、趋势的识别、解释、假设和推理。</p>
+<p>三层关系可以通过以下图示理解。</p>
+<p><img src="../../assets/img/cda/chapters/_13-1_.webp" alt="图13-1 数据、信息与知识的关系" /></p>
+<blockquote>
+<p>图中展示了&quot;数据→信息→知识&quot;的垂直递进关系。最底层为原始数据（如&quot;45&quot;&quot;前5%&quot;），通过加入&quot;定义、格式、时间范围、相关性&quot;等上下文转化为信息（&quot;年龄：45岁&quot;&quot;收入排名：前5%&quot;），再通过&quot;模式和趋势、关系、假设&quot;等分析加工形成知识（&quot;年龄45岁的人，收入排名在前5%的概率有90%&quot;）。</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层次</th>
+<th>定义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据</td>
+<td>对客观事物的原始记录</td>
+<td>&quot;45&quot;&quot;前5%&quot;</td>
+</tr>
+<tr>
+<td>信息</td>
+<td>有上下文的数据</td>
+<td>&quot;年龄：45岁&quot;&quot;收入排名：前5%&quot;</td>
+</tr>
+<tr>
+<td>知识</td>
+<td>基于信息整合的观点与推理</td>
+<td>&quot;45岁人群收入排前5%的概率为90%&quot;</td>
+</tr>
+</tbody>
+</table></div><h3 id="13-1-2-congyewushijiaofenlei">13.1.2 从业务视角分类</h3>
+<p>从经济学角度，<strong>企业是各种契约的合集</strong>。从业务视角对数据分类时，将企业看作关系集合，包含以下实体类型（参考Teradata的FS-LDM数据模型架构）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类别</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当事人</td>
+<td>个人或一组人</td>
+</tr>
+<tr>
+<td>资产</td>
+<td>当事人所有的具有价值且能获得收益的事物</td>
+</tr>
+<tr>
+<td>财务</td>
+<td>企业内部的会计系统</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>地理区域，物理的或电子的地址</td>
+</tr>
+<tr>
+<td>事件</td>
+<td>由用户主动发起的各类行为</td>
+</tr>
+<tr>
+<td>协议</td>
+<td>在用户和机构之间达成的关于特定产品的协议</td>
+</tr>
+<tr>
+<td>行销活动</td>
+<td>为获取、挽留用户或提高使用率而采取的战略、计划或促销活动</td>
+</tr>
+<tr>
+<td>内部组织</td>
+<td>机构或公司内部的业务单元</td>
+</tr>
+<tr>
+<td>产品</td>
+<td>可在市场上交易的产品或服务，包括条款或条件</td>
+</tr>
+<tr>
+<td>渠道</td>
+<td>用户和机构或公司进行接触的途径</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong>：不同公司的业务视角划分不完全相同，很难提供完整、统一的标准。</p>
+</blockquote>
+<h3 id="13-1-3-congshujuguanlishijiaofenlei">13.1.3 从数据管理视角分类</h3>
+<p>从数据管理视角，数据可分为五种类型，标准相对统一：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>定义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主数据</strong></td>
+<td>关于业务实体的数据，描述组织内的&quot;物&quot;，需跨系统共享</td>
+<td>用户表（用户编号、姓名、身份证号、地址、手机号）</td>
+</tr>
+<tr>
+<td><strong>交易数据</strong>（事务数据/业务数据）</td>
+<td>描述业务运营过程中内部或外部的&quot;事件&quot;，是主数据对象产生的行为数据</td>
+<td>销售订单、通话记录、缴费记录</td>
+</tr>
+<tr>
+<td><strong>统计分析数据</strong>（指标）</td>
+<td>对企业业务活动进行统计分析的数值型数据</td>
+<td>用户数、销售额、月实收电费余额</td>
+</tr>
+<tr>
+<td><strong>参考数据</strong></td>
+<td>将其他数据分类或目录整编的数据，即&quot;码值&quot;</td>
+<td>用户等级（A/B/C）、用电类别（01居民用电/02工业用电）</td>
+</tr>
+<tr>
+<td><strong>元数据</strong></td>
+<td>描述数据的数据，帮助理解、获取、使用数据</td>
+<td>字段名、字段类型、字段长度、表名</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>易混淆点</strong>：统计分析数据是对交易数据的汇总和加工；参考数据是编码与含义的对照表；元数据是&quot;关于数据的数据&quot;，用于解释数据结构。</p>
+</blockquote>
+<p>下面通过一个居民用电缴费案例，展示这五种数据之间的关系：</p>
+<p><img src="../../assets/img/cda/chapters/_13-2_.webp" alt="图13-2 某居民用电缴费数据案例" /></p>
+<blockquote>
+<p>图中展示了数据管理的五层结构：</p>
+<ul>
+<li><strong>主数据</strong>（客户表）：用户编号8234-00对应张三，记录身份证号、地址、手机号等核心属性。</li>
+<li><strong>交易数据</strong>（用户缴费记录）：包含客户编号、缴费地点、缴费时间、用电类别、缴费类型、缴费金额、表号等字段，记录一次缴费事件。</li>
+<li><strong>元数据</strong>（用户缴费表结构）：定义字段名（User_id、Fee_type、Fee_num等）、类型（Varchar、Char、Number等）、名称（客户编号、缴费类型、缴费金额等）。</li>
+<li><strong>参考数据</strong>（用电类别表）：编码01→居民用电、02→工业用电、03→农业用电等，提供编码含义对照。</li>
+<li><strong>分析数据</strong>（实收电费余额）：从交易数据汇总得到，如按组织编号（西城区）统计KPI值（200155）。</li>
+</ul>
+</blockquote>
+<p><strong>核心关系总结</strong>：</p>
+<ul>
+<li>交易数据引用主数据的实体标识（如用户编号），实现关联。</li>
+<li>交易数据使用参考数据中的码值（如用电类别01），保证规范性。</li>
+<li>元数据为交易数据表提供字段级的&quot;字典&quot;解释。</li>
+<li><strong>统计分析数据是对交易数据的进一步汇总和加工</strong>。</li>
+</ul>
+<blockquote>
+<p>数据分析师需要学会利用<strong>双重视角</strong>：从业务视角看数据的类型归属，从数据管理视角对&quot;事&quot;&quot;物&quot;&quot;事物本身&quot;进行记录统计。</p>
+</blockquote>
+<hr />
+<h2 id="13-2-shujujianmo">13.2 数据建模</h2>
+<h3 id="13-2-1-shujujiagoudejibengainian">13.2.1 数据架构的基本概念</h3>
+<p><strong>数据架构</strong>是企业架构的组成部分之一。企业架构就像企业的&quot;城市总体规划蓝图&quot;，指导各个IT系统的有序建设。</p>
+<p><img src="../../assets/img/cda/chapters/_13-3_.webp" alt="图13-3 企业架构" /></p>
+<blockquote>
+<p>图片通过城市规划与企业IT建设的类比，展示了分层规划的架构思想：</p>
+<ul>
+<li><strong>城市规划</strong>：总体规划（城市地图）→ 功能区设计（教育设施、居民住宅、工业园区）→ 工程局部设计（外观设计、管道布线、系统方案）</li>
+<li><strong>企业IT建设</strong>：企业架构 → 系统模块（财务系统、供应链系统、产品数据管理系统）→ 系统方案设计</li>
+<li>两者均遵循&quot;总体规划 → 功能区/模块划分 → 局部设计&quot;的三层递进逻辑。</li>
+</ul>
+</blockquote>
+<p>借鉴Togaf企业架构模型，企业架构分为四种类型：</p>
+<p><img src="../../assets/img/cda/chapters/_13-1_4_.webp" alt="表13-1 企业架构中的4种架构类型" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>架构类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务架构</td>
+<td>业务战略、治理、组织和关键业务流程</td>
+</tr>
+<tr>
+<td>数据架构</td>
+<td>组织的各类逻辑、物理数据资产，以及数据管理资源的结构，具体包括数据模型、数据关系矩阵和大数据平台架构</td>
+</tr>
+<tr>
+<td>应用架构</td>
+<td>描述被部署的单个应用系统、系统之间的交互及它们与组织核心业务流程之间关系的蓝图</td>
+</tr>
+<tr>
+<td>技术架构</td>
+<td>支持业务、数据和应用服务的部署所需的逻辑软硬件能力，包括IT基础设施、中间件、网络、通信、部署处理和相关标准</td>
+</tr>
+</tbody>
+</table></div><p><strong>数据架构在数据治理中处于核心地位，数据模型在数据架构中也处于核心地位。</strong></p>
+<h3 id="13-2-2-shujumoxingjieshao">13.2.2 数据模型介绍</h3>
+<p><strong>数据模型</strong>是对现实世界规则的抽象与概括。企业拥有自身的价值链（原材料进货→生产→库存→销售），各环节产生的数据之间进行有机整合，即构成数据模型。</p>
+<p>基本概念梳理：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建模技术</td>
+<td>借助模型来分析、设计应用系统的技术</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>现实世界中某些事物的一种抽象表示</td>
+</tr>
+<tr>
+<td>抽象</td>
+<td>抽取事物的本质特性，忽略其他次要因素</td>
+</tr>
+<tr>
+<td>建模</td>
+<td>理解、分析、开发或改造事物原型的一种常用手段</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>精良的数据模型是用户与IT技术专家之间的桥梁。</strong> 通过概念模型、逻辑模型对数据模型进行合理描述，方便业务人员进行数据分析和模型审计。</p>
+</blockquote>
+<h3 id="13-2-3-shujujianmojichu">13.2.3 数据建模基础</h3>
+<h4>历史演变</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>年代</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20世纪60年代</td>
+<td>提出遵循**三范式（3NF）**的关系模型，广泛应用于OLTP</td>
+</tr>
+<tr>
+<td>20世纪80年代</td>
+<td>关系模型适应数据仓库需求，但用于数据仓库计算复杂、建模困难</td>
+</tr>
+<tr>
+<td>20世纪八九十年代</td>
+<td>出现<strong>维度模型</strong>，面向数据分析应用，更便捷</td>
+</tr>
+<tr>
+<td>20世纪90年代</td>
+<td>DATA VAULT研究，1999年左右完成</td>
+</tr>
+<tr>
+<td>2004年</td>
+<td>Anchor模型问世，适用于结构和内容随时间变化的信息</td>
+</tr>
+</tbody>
+</table></div><h4>三层次模型</h4>
+<p>从数据模型的层次看，分为三个层次：</p>
+<ol>
+<li><strong>概念模型（CDM）</strong>：描述预设范围内的业务需求</li>
+<li><strong>逻辑模型（LDM）</strong>：详细的业务解决方案</li>
+<li><strong>物理模型（PDM）</strong>：详细的技术解决方案</li>
+</ol>
+<p>在数据建模之前，必须先对数据按业务属性进行分类——即<strong>主题域分类</strong>。</p>
+<h3 id="13-2-4-zhutiyufenlei">13.2.4 主题域分类</h3>
+<p><strong>主题域模型</strong>处于企业数据模型的顶层，是针对企业关键业务领域业务概念的分类方法和框架。主要参与者是管理者或高级数据管理者。</p>
+<blockquote>
+<p>主题域分类是从业务角度对数据进行划分的，不同行业、不同企业的主题域都不一样。主题域分析偏战略层面，并非数据分析师或数据架构师所关心的核心工作。</p>
+</blockquote>
+<p>传统行业（银行、制造业、电信、零售等）有较成熟的主题域划分，如BDWM、FS-LDM、MLDM等。</p>
+<p><img src="../../assets/img/cda/chapters/_13-4_.webp" alt="图13-4 主题域模型案例" /></p>
+<blockquote>
+<p>图中展示了两个金融数据模型的主题域分类：</p>
+<ul>
+<li><strong>左侧 IBM FSDM</strong>：以并列圆形展示主题域——Involved Party（相关方）、Arrangement（安排）、Condition（条件）、Product（产品）、Location（位置）、Classification（分类）、Business Direction Item（业务方向项）、Event（事件）、Resource Item（资源项）。</li>
+<li><strong>右侧 TD FS-LDM</strong>：以树状层级展示，核心主题域为&quot;当事人&quot;，衍生出资产、营销、协议、事件、财务、地域等子域，并与内部组织、产品、渠道等实体相互关联。</li>
+</ul>
+</blockquote>
+<h3 id="13-2-5-gainianmoxing">13.2.5 概念模型</h3>
+<p><strong>概念模型</strong>以实体-关系（E-R）理论为基础，通过主题域形式描述概念化的结构。它是一种高阶数据模型，是对某个主题域内容的细化。</p>
+<p>概念模型描述企业内主要业务的<strong>实体</strong>及实体间的<strong>业务关系</strong>，主要面向业务管理人员，通常借助ER图实现。</p>
+<blockquote>
+<p>概念模型最关心实体之间的关系，尽可能地凝聚实体和关系。在概念模型阶段并不需要对实体中的属性进行具体化。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_13-5_.webp" alt="图13-5 概念模型案例" /></p>
+<blockquote>
+<p>图中是一个零售/电商系统的概念模型ER图，包含7个实体：Customers（顾客）、Customer Addresses（顾客地址）、Customer Orders（订单）、Customer Orders Statuses（订单状态）、Customer Order Items（订单项）、Products（产品）、Suppliers（供应商）。实体间关系：</p>
+<ul>
+<li>Customers ↔ Customer Addresses：1对多（一个顾客可有多个地址）</li>
+<li>Customers ↔ Customer Orders：1对多（一个顾客可下多个订单）</li>
+<li>Customer Orders ↔ Customer Orders Statuses：1对1（一个订单一个状态）</li>
+<li>Customer Orders ↔ Customer Order Items：1对多（一个订单含多个商品项）</li>
+<li>Products ↔ Customer Order Items：1对多</li>
+<li>Suppliers ↔ Products：1对多</li>
+</ul>
+</blockquote>
+<p><strong>实体（Entity）</strong> 通常是名词，是对人、事的抽象化对象，如员工、公司等。识别实体可以借助5W1H方法：</p>
+<p><img src="../../assets/img/cda/chapters/_13-6_-_.webp" alt="图13-6 实体-属性关系" /></p>
+<blockquote>
+<p>图中通过六个问题（WHO?、WHAT?、WHERE?、WHEN?、WHY?、HOW?）帮助在概念建模阶段全面识别实体和属性，这是从业务需求到数据模型的经典结构化分析方法。</p>
+</blockquote>
+<h3 id="13-2-6-luojimoxing">13.2.6 逻辑模型</h3>
+<p><strong>逻辑模型</strong>是对概念模型的进一步细化，通过关键数据属性描述更多的业务细节。逻辑模型：</p>
+<ul>
+<li>描述实体、属性及实体关系</li>
+<li>只包含<strong>关键数据属性</strong>（非全部实体和全部属性）</li>
+<li>独立于具体技术，是IT人员和业务人员沟通的工具</li>
+<li>主要给架构师使用</li>
+</ul>
+<p>在设计逻辑模型时需遵循<strong>范式</strong>设计概念，以求减少数据冗余、维护数据完整性和可扩展性。一般需符合<strong>三范式（3NF）</strong> 要求：</p>
+<ol>
+<li><strong>第一范式（1NF）</strong>：每个属性的值唯一，不具有多义性</li>
+<li><strong>第二范式（2NF）</strong>：每个非主属性必须完全依赖整个主键，而非主键的一部分</li>
+<li><strong>第三范式（3NF）</strong>：关系模式中不存在传递依赖</li>
+</ol>
+<h3 id="13-2-7-wulimoxing">13.2.7 物理模型</h3>
+<p>物理模型由数据库管理员（DBA）、数据库工程师实施，将逻辑模型转换成数据库的设计表达，涉及数据库中的<strong>表、数据类型、字段长度</strong>等信息。</p>
+<p>物理模型包含两个层次：</p>
+<p><img src="../../assets/img/cda/chapters/_13-7_DBMS_.webp" alt="图13-7 转换模型和DBMS模型" /></p>
+<blockquote>
+<p>图中展示了物理模型的两个层次及其关系：</p>
+<ul>
+<li><strong>上层（转换模型）</strong>：定义和记录数据字典 → 数据库数据元素 → 物理数据库结构。关注创建物理数据库信息，生成数据库的数据元素和记录。</li>
+<li><strong>下层（DBMS模型）</strong>：DBMS模型 → 索引（含关系基数） + DBMS记录。记录位于DBMS模式或系统表中的物理数据库对象的定义。</li>
+<li>通过DBMS模型自动生成对象：主键成为唯一索引，候选键和查询项也成为索引。物理模型中的关系基数通过数据库的参照完整性功能、应用程序逻辑等方式实现。</li>
+</ul>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层次</th>
+<th>内容</th>
+<th>关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>转换模型</td>
+<td>创建物理数据库信息，定义和记录数据字典，生成数据库元素和记录</td>
+<td>提供物理数据库结构</td>
+</tr>
+<tr>
+<td>DBMS模型</td>
+<td>记录位于DBMS模式或系统表中的物理数据库对象的定义</td>
+<td>自动生成索引、主键等对象</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="13-3-shujujianmoanli">13.3 数据建模案例</h2>
+<p>数据模型是数据视角下对现实世界规则的抽象与概括，需要<strong>业务人员密切配合</strong>。但单独找业务人员做详细流程图较困难。一个有效的做法是：<strong>和业务人员共同完成业务用例，然后通过业务用例开展数据建模工作。</strong></p>
+<p><strong>业务用例</strong>定义为业务角色为实现特定业务目标所做的工作，表示为&quot;动词+名词&quot;的组合。</p>
+<h3 id="jianmoliucheng">建模流程</h3>
+<p><img src="../../assets/img/cda/chapters/_13-8_.webp" alt="图13-8 数据建模的过程" /></p>
+<blockquote>
+<p>图中展示了数据建模的三阶段流程：<strong>概念模型 → 逻辑模型 → 物理模型</strong>，由抽象到具体、由设计到实施逐步演进。</p>
+</blockquote>
+<h3 id="anlibeijing">案例背景</h3>
+<p>某主营ToB业务的餐饮企业，主要向企业提供营养午餐和晚餐服务。</p>
+<p><img src="../../assets/img/cda/chapters/_13-9_.webp" alt="图13-9 餐饮企业业务的大致流程" /></p>
+<blockquote>
+<p>图中以商业用例图展示了餐饮公司的业务流程，涉及四类角色：</p>
+<ul>
+<li><strong>销售人员</strong>：发送提案（Send proposal）、为客户开户（Open account）</li>
+<li><strong>客户</strong>：下单（Place order）、修改订单（Change order）、开户</li>
+<li><strong>服务人员</strong>：加速订单（Expedite order）、开户、下单、修改订单</li>
+<li><strong>后厨人员</strong>：修改食材（Modify ingredients）、更改菜单（Change menu）</li>
+</ul>
+<p>整体流程：客户触达开户 → 下单 → 服务人员处理订单与修改请求（必要时加速）→ 后厨支撑食材与菜单管理。</p>
+</blockquote>
+<h3 id="shititilian">实体提炼</h3>
+<p>从业务案例中提炼实体：</p>
+<ul>
+<li><strong>人员类</strong>：服务人员、销售人员、后厨、客户 → 可归为外部实体（<strong>用户/Customer</strong>）和内部实体（<strong>雇员/Employee</strong>）</li>
+<li><strong>对象类</strong>：订单（Order）、账户（Account）、推荐方案（Proposal）、菜单（Menu）→ 都是概念模型中实体的候选对象</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_13-10_.webp" alt="图13-10 概念数据模型" /></p>
+<blockquote>
+<p>图中是初步概念数据模型，包含7个实体：Employee（雇员）、Proposal（提案）、Customer（客户）、Account（账户）、Order（订单）、Menu（菜单）、Ingredient（食材）。此阶段只列出实体，部分实体尚未建立关系，需要在与业务人员的沟通中逐步完善。</p>
+</blockquote>
+<h3 id="guanxiwanshanyujishuqueren">关系完善与基数确认</h3>
+<p>随着认识深入，需要向业务人员确认每个关系的<strong>基数（Cardinality）</strong>：</p>
+<blockquote>
+<p><strong>用户（Customer）与账户（Account）</strong>：一个用户只能开通一个账户 → <strong>一对一（1:1）</strong></p>
+<p><strong>账户（Account）与订单（Order）</strong>：一个账户可能下了多个订单，也可能一个没下 → <strong>1对0或1对多</strong></p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_13-11_.webp" alt="图13-11 概念数据模型" /></p>
+<blockquote>
+<p>图中是经过关系完善后的概念数据模型，明确了实体间的关系基数：</p>
+<ul>
+<li>Customer ↔ Account：1对1（+ — +）</li>
+<li>Account ↔ Order：Account端必须存在（1），Order端可选（o），即1对0或1的关系</li>
+<li>其余实体（Employee、Proposal、Menu、Ingredient）在此阶段尚未建立与其他实体的直接连接。</li>
+</ul>
+</blockquote>
+<h3 id="zuizhongluodi-conggainiandaowuli">最终落地：从概念到物理</h3>
+<p>概念模型 → 逻辑模型 → 物理模型不断演变，最终可生成SQL脚本在数据库上建立对应的库表。</p>
+<p><img src="../../assets/img/cda/chapters/_13-12_.webp" alt="图13-12 生成对应的库表的效果" /></p>
+<blockquote>
+<p>图中是PowerDesigner数据建模工具从物理模型生成SQL DDL脚本的界面。核心SQL代码如下：</p>
+</blockquote>
+<pre class="code"><code class="language-sql"><span class="c1">-- Table: Employee</span>
+<span class="c1">-- Definition:</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">Employee_id</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="s1">&#39;员工编码&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">Essex</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="s1">&#39;员工性别&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">Edepar</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="s1">&#39;员工部门&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">Employee_id</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">InnoDB</span>
+<span class="w">  </span><span class="k">DEFAULT</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utf8</span>
+<span class="w">  </span><span class="k">COLLATE</span><span class="o">=</span><span class="n">utf8_bin</span>
+<span class="w">  </span><span class="k">COMMENT</span><span class="o">=</span><span class="s1">&#39;员工表&#39;</span><span class="p">;</span>
+
+<span class="c1">-- Table: Menu</span>
+<span class="c1">-- Definition:</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">Menu</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">Dish_id</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="s1">&#39;菜品ID&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">Dish_price</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="s1">&#39;菜品价格&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">Dish_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">COMMENT</span><span class="w"> </span><span class="s1">&#39;菜名&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">Dish_id</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">InnoDB</span>
+<span class="w">  </span><span class="k">DEFAULT</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utf8</span>
+<span class="w">  </span><span class="k">COLLATE</span><span class="o">=</span><span class="n">utf8_bin</span>
+<span class="w">  </span><span class="k">COMMENT</span><span class="o">=</span><span class="s1">&#39;菜单表&#39;</span><span class="p">;</span>
+</code></pre><blockquote>
+<p>通过PowerDesigner可自动从物理模型导出标准SQL创建脚本，包含字段定义、主键约束、存储引擎（InnoDB）、字符集（utf8）和注释说明，实现模型到数据库的自动化落地。</p>
+</blockquote>
+<hr />
+<h2 id="13-4-shujucangkutixiheetl">13.4 数据仓库体系和ETL</h2>
+<h3 id="13-4-1-oltpyuolap">13.4.1 OLTP与OLAP</h3>
+<p>在理解数据仓库之前，先区分两种系统类型：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>OLTP（联机事务处理）</th>
+<th>OLAP（联机分析处理）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>驱动方式</td>
+<td>事件驱动、面向需求</td>
+<td>数据驱动、面向分析</td>
+</tr>
+<tr>
+<td>典型系统</td>
+<td>银行储蓄系统、业务生产系统</td>
+<td>数据仓库用户接口</td>
+</tr>
+<tr>
+<td>响应时间</td>
+<td>要求非常高</td>
+<td>合理即可</td>
+</tr>
+<tr>
+<td>用户群体</td>
+<td>操作人员，数量庞大</td>
+<td>业务决策人员与管理人员，数量相对较少</td>
+</tr>
+<tr>
+<td>数据操作</td>
+<td>基于索引进行</td>
+<td>跨部门、面向主题</td>
+</tr>
+<tr>
+<td>数据来源</td>
+<td>自身产生数据</td>
+<td>来源于OLTP系统</td>
+</tr>
+</tbody>
+</table></div><h3 id="13-4-2-shujucangku">13.4.2 数据仓库</h3>
+<p><strong>数据仓库</strong>把数据整合后进行加工，提供给<strong>数据集市</strong>进行数据分析应用。</p>
+<p>数据流：<strong>源系统（业务系统）→ 数据仓库（模型层整合）→ 数据集市（分析应用）</strong></p>
+<h4>四大特征</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>特征</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>面向主题</strong></td>
+<td>按决策者关心的重点方面（用户、产品、账务等）组织，而非按业务功能组织</td>
+</tr>
+<tr>
+<td><strong>数据集成</strong></td>
+<td>经过加工、整理和汇总，消除源数据不一致性，形成企业一致的全局信息</td>
+</tr>
+<tr>
+<td><strong>数据相对稳定</strong></td>
+<td>数据进入后一般很少修改，主要进行查询操作，定期加载和刷新</td>
+</tr>
+<tr>
+<td><strong>数据随时间变化</strong></td>
+<td>使用拉链表，每条数据保留时间戳，保存多个历史副本（留痕）</td>
+</tr>
+</tbody>
+</table></div><h4>多系统数据集成案例</h4>
+<p>不同业务系统的编码规则可能不一致，需要映射统一。</p>
+<p><img src="../../assets/img/cda/chapters/_13-13_.webp" alt="图13-13 原系统与数据仓库映射规则图" /></p>
+<blockquote>
+<p>图中展示了CRM系统和BOSS系统中性别编码向数据仓库的统一映射：</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>CRM系统</th>
+<th></th>
+<th>BOSS系统</th>
+<th></th>
+<th>数据仓库（统一标准）</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码</td>
+<td>取值</td>
+<td>编码</td>
+<td>取值</td>
+<td>编码</td>
+<td>取值</td>
+</tr>
+<tr>
+<td>0</td>
+<td>男</td>
+<td>M</td>
+<td>男</td>
+<td>1</td>
+<td>男</td>
+</tr>
+<tr>
+<td>1</td>
+<td>女</td>
+<td>F</td>
+<td>女</td>
+<td>2</td>
+<td>女</td>
+</tr>
+<tr>
+<td>2</td>
+<td>其他</td>
+<td>O</td>
+<td>其他</td>
+<td>3</td>
+<td>其他</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>映射规则1</strong>：CRM的0→1, 1→2, 2→3
+<strong>映射规则2</strong>：BOSS的M→1, F→2, O→3</p>
+</blockquote>
+<p>这体现了<strong>数据集成</strong>——将不同源系统中的不一致编码，按照统一标准进行转换。</p>
+<h3 id="13-4-3-shujujishiyuduoweifenxi">13.4.3 数据集市与多维分析</h3>
+<p><strong>数据集市</strong>按不同业务需求对数据仓库中的数据进一步提取和整合，例如财务报表数据集市、中介绩效分析数据集市等。</p>
+<p>数据分析通常利用数据集市完成（数据仓库受权限制约，分析师不便于直接访问）。</p>
+<p><strong>数据立方体</strong>是从数据仓库中提取详细数据子集，经聚集后存储到多维存储器中。每个小方格里的数据就是所需的度量指标。</p>
+<blockquote>
+<p>利用数据立方体可以进行<strong>向上钻取</strong>（汇总到上级）和<strong>向下钻取</strong>（展开到细节）。</p>
+</blockquote>
+<p><strong>维度模型</strong>的建立过程：从数据仓库ER模型中提取数据 → 建立大宽表 → 确认指标要素和维度。</p>
+<h3 id="13-4-4-etl">13.4.4 ETL</h3>
+<p><strong>ETL</strong>是数据提取（Extract）、清洗（Cleansing）、转换（Transform）、加载（Load）的过程。</p>
+<blockquote>
+<p><strong>ETL在一个数据仓库系统中要花一半以上的时间。</strong></p>
+</blockquote>
+<p>ETL主要解决以下问题：</p>
+<ol>
+<li>在多数据源多字符集环境下整合数据</li>
+<li>统一多种统计口径</li>
+<li>将严格范式结构转换为星型或雪花型模型</li>
+<li>做到增量提取</li>
+<li>妥善管理开发过程中的元数据</li>
+<li>处理脏数据</li>
+<li>管理复杂的数据交换</li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/_13-14_ETL_.webp" alt="图13-14 ETL整体流程框架" /></p>
+<blockquote>
+<p>图中展示了完整的ETL架构及下游应用：</p>
+<p><strong>数据源层</strong>：</p>
+<ul>
+<li>结构化数据源：CRM、ERP</li>
+<li>非结构化数据源：网站流量、社交媒体、传感器日志</li>
+</ul>
+<p><strong>ETL流程</strong>（两条链路）：</p>
+<ul>
+<li>上方ETL：CRM/ERP/网站流量 → 提取(Extract) → 转换(Transform) → 加载(Load) → 数据仓库</li>
+<li>下方ETL卸载：社交媒体/传感器日志 → FLUME采集 → Pig/MR HDFS处理 → Sqoop传输至数据仓库，同时直接输出到数据科学领域</li>
+</ul>
+<p><strong>下游应用</strong>：数据仓库支撑OLAP分析、数据挖掘、报告；大数据处理链路支撑数据科学（机器学习、深度学习等高级分析）。</p>
+</blockquote>
+<p>ETL的四个阶段详解：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>提取（Extract）</strong></td>
+<td>从源系统提取与业务相关的重要数据；系统运维信息等非业务数据不进入</td>
+</tr>
+<tr>
+<td><strong>清洗（Cleansing）</strong></td>
+<td>处理脏数据、重复数据、缺失值等</td>
+</tr>
+<tr>
+<td><strong>转换（Transform）</strong></td>
+<td>统一标准转换，例如不同系统的编码规则统一映射</td>
+</tr>
+<tr>
+<td><strong>加载（Load）</strong></td>
+<td>按数据仓库的特定数据模型需求加载，而非随意存储</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<ol>
+<li><strong>数据定义</strong>：数据是以多种格式对事实进行表现的记录；信息是有上下文的数据；知识是基于信息的观点与推理。</li>
+<li><strong>业务视角分类</strong>（FS-LDM）：当事人、资产、财务、区域、事件、协议、行销活动、内部组织、产品、渠道。</li>
+<li><strong>数据管理视角分类</strong>：主数据（实体数据）、交易数据（事件数据）、统计分析数据（指标）、参考数据（码值）、<strong>元数据（描述数据的数据）</strong>。</li>
+<li><strong>企业架构四类型</strong>（Togaf）：业务架构、数据架构、应用架构、技术架构。</li>
+<li><strong>数据模型三层次</strong>：概念模型（CDM，业务需求）→ 逻辑模型（LDM，业务方案）→ 物理模型（PDM，技术方案）。</li>
+<li><strong>主题域模型</strong>：企业数据模型顶层，从业务角度对数据进行划分（如FS-LDM、BDWM）。</li>
+<li><strong>概念模型</strong>：以E-R理论为基础，关注实体及实体间关系，面向业务管理人员。</li>
+<li><strong>逻辑模型</strong>：细化概念模型，包含关键数据属性，需遵循三范式（1NF/2NF/3NF），独立于技术。</li>
+<li><strong>物理模型</strong>：包含转换模型和DBMS模型两层次，涉及表、字段类型、长度等。</li>
+<li><strong>数据建模案例流程</strong>：业务用例 → 实体提炼 → 关系建立与基数确认 → 概念→逻辑→物理模型演变 → SQL脚本生成。</li>
+<li><strong>OLTP vs OLAP</strong>：OLTP面向事务处理、响应快、用户多；OLAP面向分析、数据来自OLTP。</li>
+<li><strong>数据仓库四大特征</strong>：面向主题、数据集成、数据相对稳定、数据随时间变化。</li>
+<li><strong>数据集市</strong>：对数据仓库数据的进一步提取和整合，按业务需求划分。</li>
+<li><strong>数据立方体</strong>：支持向上钻取（汇总）和向下钻取（展开细节）。</li>
+<li><strong>ETL</strong>：提取→清洗→转换→加载，是数据仓库中耗时最多的环节。常用工具有DataStage、Informatica等。</li>
+<li><strong>元数据</strong>：分为技术元数据和业务元数据，包括名称、长度、类型等字段属性信息。</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-12-zhang-shujuzhili.html"><span>上一篇</span><strong>第 12 章 · 数据治理</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-14-zhang-zhinengduihuafenxiyuyuce.html"><span>下一篇</span><strong>第 14 章 · 智能对话分析与预测</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#13-1-shujufenlei">13.1 数据分类</a></li><li class="toc-l2"><a href="#13-2-shujujianmo">13.2 数据建模</a></li><li class="toc-l2"><a href="#13-3-shujujianmoanli">13.3 数据建模案例</a></li><li class="toc-l2"><a href="#13-4-shujucangkutixiheetl">13.4 数据仓库体系和ETL</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

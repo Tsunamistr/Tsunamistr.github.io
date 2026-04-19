@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逐步回归 · 商业数据分析</title>
+<meta name="description" content="自动筛选变量的回归方法，每次基于统计显著性（p 值）决定变量的加入或剔除。">
+<meta property="og:title" content="逐步回归 · 商业数据分析">
+<meta property="og:description" content="自动筛选变量的回归方法，每次基于统计显著性（p 值）决定变量的加入或剔除。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/zhubuhuigui.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link is-current" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link is-current" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>逐步回归</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <p>自动筛选变量的回归方法，每次基于统计显著性（p 值）决定变量的加入或剔除。</p>
+<h2 id="sanzhongcelve">三种策略</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">策略</th>
+<th style="text-align:left">过程</th>
+<th style="text-align:center">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>向前法</strong></td>
+<td style="text-align:left">从空模型开始，每次加入最显著的变量</td>
+<td style="text-align:center">只进不出</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>向后法</strong></td>
+<td style="text-align:left">从全模型开始，每次剔除最不显著的变量</td>
+<td style="text-align:center">只出不进</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>逐步法</strong></td>
+<td style="text-align:left">向前 + 向后结合，每加入一个新变量后检查已有变量是否变不显著</td>
+<td style="text-align:center"><strong>双向筛选</strong></td>
+</tr>
+</tbody>
+</table></div><h2 id="shili-yucefangjia">实例：预测房价</h2>
+<p>候选变量：面积、房龄、卧室数、楼层、距地铁距离、装修等级</p>
+<p><strong>逐步法过程：</strong></p>
+<pre class="code"><code>第1步：加入&quot;面积&quot;（最显著，p &lt; 0.001）
+第2步：加入&quot;距地铁距离&quot;（显著，p = 0.002）
+       检查已有变量 → &quot;面积&quot;仍显著，保留
+第3步：加入&quot;房龄&quot;（显著，p = 0.01）
+       检查已有变量 → &quot;距地铁距离&quot;变得不显著（p = 0.12）→ 剔除
+第4步：加入&quot;卧室数&quot;（显著，p = 0.03）
+       ...
+终止：所有候选变量要么已加入要么不显著
+最终模型：面积 + 房龄 + 卧室数
+</code></pre><h2 id="weihexinbianliangjiaruhouyiyoubianlianghuibianbu">为何新变量加入后已有变量会变不显著？</h2>
+<p>因为变量之间<strong>共享解释力</strong>。假设房龄和距地铁距离相关（老房子通常在市中心，离地铁近）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">变量</th>
+<th style="text-align:center">与房价的相关性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">面积</td>
+<td style="text-align:center">0.60</td>
+</tr>
+<tr>
+<td style="text-align:center">距地铁距离</td>
+<td style="text-align:center">−0.25</td>
+</tr>
+<tr>
+<td style="text-align:center">房龄</td>
+<td style="text-align:center">−0.22</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>仅有&quot;距地铁距离&quot;时，它独自捕获了&quot;市中心位置&quot;的全部信息 → 显著</li>
+<li>加入&quot;房龄&quot;后，&quot;房龄&quot;也捕获了&quot;市中心位置&quot;的信息</li>
+<li>重叠信息只能算一次，&quot;距地铁距离&quot;的独有贡献几乎为零 → p 值飙升 → 被剔除</li>
+</ul>
+<p>所以逐步法比纯向前法更稳健——它能<strong>剔除被新变量取代的旧变量</strong>。</p>
+<h2 id="yujueceshudeduibi">与决策树的对比</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">决策树</th>
+<th style="text-align:center">逐步回归</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">目标变量</td>
+<td style="text-align:center">分类/连续</td>
+<td style="text-align:center"><strong>连续（线性回归）</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">关系假设</td>
+<td style="text-align:center">无</td>
+<td style="text-align:center"><strong>线性</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">输出</td>
+<td style="text-align:center">特征重要性排序</td>
+<td style="text-align:center">最终变量组合 + 系数</td>
+</tr>
+<tr>
+<td style="text-align:left">共线性处理</td>
+<td style="text-align:center">自动偏好一个</td>
+<td style="text-align:center">共线性强时不稳定</td>
+</tr>
+</tbody>
+</table></div><h2 id="zhubuhuiguidejuxian">逐步回归的局限</h2>
+<ul>
+<li>对变量选择顺序敏感，不同进入顺序可能得到不同结果</li>
+<li>本质是贪婪搜索，不保证全局最优</li>
+<li>多重共线性强时结果不稳定</li>
+<li>p 值阈值（如 0.05）是人为设定的，有争议</li>
+</ul>
+<p><a class="wikilink" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第5章 高维数据分析与降维 - 笔记</a> 中将逐步回归列为变量筛选方法之一，适合<strong>连续型目标变量 + 线性模型</strong>的场景，通常配合 <a class="wikilink" href="jueceshu.html">决策树</a> 或 <a class="wikilink" href="xiangguanfenxi.html">相关分析</a> 使用。</p>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="queshijizhi.html"><span>上一篇</span><strong>缺失机制</strong></a>
+        <a class="page-nav-link page-nav-next" href="mianjibiaoshipinshuo.html"><span>下一篇</span><strong>面积表示频数</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#sanzhongcelve">三种策略</a></li><li class="toc-l2"><a href="#shili-yucefangjia">实例：预测房价</a></li><li class="toc-l2"><a href="#weihexinbianliangjiaruhouyiyoubianlianghuibianbu">为何新变量加入后已有变量会变不显著？</a></li><li class="toc-l2"><a href="#yujueceshudeduibi">与决策树的对比</a></li><li class="toc-l2"><a href="#zhubuhuiguidejuxian">逐步回归的局限</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

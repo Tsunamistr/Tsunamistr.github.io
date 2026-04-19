@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 章 · 运筹优化模型 · 商业数据分析</title>
+<meta name="description" content="运筹学是一种科学的决策方法，主要包含 线性规划 、 整数规划 和 二次规划 这3类问题。它通常是在需要分配稀缺资源的条件下，寻求系统的最佳设计。科学的决策方法需要使用一个或多个">
+<meta property="og:title" content="第 11 章 · 运筹优化模型 · 商业数据分析">
+<meta property="og:description" content="运筹学是一种科学的决策方法，主要包含 线性规划 、 整数规划 和 二次规划 这3类问题。它通常是在需要分配稀缺资源的条件下，寻求系统的最佳设计。科学的决策方法需要使用一个或多个">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-11-zhang-yunchouyouhuamoxing.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link is-current" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link is-current" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 11 章 · 运筹优化模型</h1>
+      <p class="note-meta">13 分钟阅读</p>
+      <div class="prose">
+        <p>运筹学是一种科学的决策方法，主要包含<strong>线性规划</strong>、<strong>整数规划</strong>和<strong>二次规划</strong>这3类问题。它通常是在需要分配稀缺资源的条件下，寻求系统的最佳设计。科学的决策方法需要使用一个或多个数学模型（优化模型）来做出最优决策。</p>
+<h2 id="youhuamoxingdesanyaosu">优化模型的三要素</h2>
+<p>优化模型就是在给定约束的情况下，遍历决策变量的所有取值，找到优化（最大化或最小化）目标函数的决策变量的值。优化模型主要由以下3个部分组成：</p>
+<ol>
+<li><strong>目标函数</strong>：要优化的函数（最大化或最小化）。</li>
+<li><strong>决策变量</strong>：影响系统性能的可控变量。</li>
+<li><strong>约束</strong>：决策变量的一组约束（线性不等式或等式），非负性约束限制了决策变量取正值。</li>
+</ol>
+<h2 id="yunchouxuejianmobuzhou">运筹学建模步骤</h2>
+<p>对运筹学问题进行准确建模是最重要的任务，也是最困难的任务。错误的模型会导致错误的解决方案，从而不能解决原来的问题。因此，应按照以下步骤进行建模：</p>
+<ol>
+<li><strong>问题定义</strong>：定义项目的范围，并确定3个要素，分别是决策变量、目标函数和限制条件（约束）。</li>
+<li><strong>模型构建</strong>：将问题定义转换为数学关系。</li>
+<li><strong>模型求解</strong>：使用标准优化算法。在获得解后，需要进行灵敏度分析，以找出由于某些参数的变化而出现的解的原因。</li>
+<li><strong>模型有效性</strong>：检查模型是否按预期工作。</li>
+<li><strong>实现</strong>：将模型和结果转换为解决方案。</li>
+</ol>
+<hr />
+<h2 id="11-1-xianxingguihua">11.1 线性规划</h2>
+<h3 id="11-1-1-xianxingguihuadegainian">11.1.1 线性规划的概念</h3>
+<p><strong>线性规划</strong>（Linear Programming, LP）是一种运筹学技术，是运筹学中研究较早、应用广泛、方法较成熟的一个重要分支。它是辅助人们进行科学管理的一种数学方法，是研究线性约束条件下线性目标函数的极值问题的数学理论和方法。</p>
+<p><strong>使用条件</strong>：当所有的目标和约束都是线性的（在变量中），并且当所有的决策变量都连续时使用。线性规划是最简单的运筹学方法。</p>
+<blockquote>
+<p><strong>易混淆点</strong>：线性规划要求<strong>目标函数和约束条件都是线性的</strong>，两者缺一不可。若目标函数或约束条件中出现变量的平方项或乘积项，则属于非线性规划（如二次规划）。</p>
+</blockquote>
+<h3 id="11-1-2-scipy-de-linprog-hanshu">11.1.2 SciPy 的 linprog 函数</h3>
+<p>Python的SciPy库包含用于解决线性规划问题的 <code>linprog</code> 函数。在使用 <code>linprog</code> 函数时，编写代码要考虑两个事项：</p>
+<ol>
+<li>这个问题必须表述为一个<strong>最小化问题</strong>。</li>
+<li>不等式必须表示为 <strong>≤</strong> 的形式。</li>
+</ol>
+<h4>最小化问题</h4>
+<p>考虑下面要解决的最小化问题：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>min</mo><mi>z</mi><mo>&#x0003D;</mo><mn>10</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>15</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>25</mn><msub><mi>x</mi><mn>3</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>s</mi><mo>&#x0002E;</mo><mi>t</mi><mo>&#x0002E;</mo><mspace width="1em" /><mi>&</mi><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02265;</mo><mn>1000</mn><mspace linebreak="newline" /><mi>&</mi><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02265;</mo><mn>0</mn><mspace linebreak="newline" /><mi>&</mi><mn>0</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02265;</mo><mn>340</mn><mspace linebreak="newline" /><mi>&</mi><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></mrow></math></div>
+<p>由于约束部分是大于或等于号，因此需要两边乘以 -1，转换为 ≤ 的形式：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02212;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02264;</mo><mo>&#x02212;</mo><mn>1000</mn></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02212;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02264;</mo><mn>0</mn></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02264;</mo><mo>&#x02212;</mo><mn>340</mn></mrow></math></div>
+<p>Python 代码如下：</p>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">linprog</span>
+
+<span class="c1"># 目标函数系数（最小化）</span>
+<span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+
+<span class="c1"># 不等式约束系数矩阵 (A_ub @ x &lt;= b_ub)</span>
+<span class="n">A_ub</span> <span class="o">=</span> <span class="p">[[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>    <span class="c1"># -x1 - x2 - x3 &lt;= -1000</span>
+        <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>    <span class="c1"># -x1 + 2x2 &lt;= 0</span>
+        <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]</span>    <span class="c1"># -x3 &lt;= -340</span>
+
+<span class="n">b_ub</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">340</span><span class="p">]</span>
+
+<span class="c1"># 变量边界 x1,x2,x3 &gt;= 0</span>
+<span class="n">bounds</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">linprog</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">A_ub</span><span class="o">=</span><span class="n">A_ub</span><span class="p">,</span> <span class="n">b_ub</span><span class="o">=</span><span class="n">b_ub</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Optimal value:&#39;</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">fun</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;x values:&#39;</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+</code></pre><blockquote>
+<p><strong>解读</strong>：<code>linprog</code> 的默认模式是最小化。对于 ≥ 约束，需要乘以 -1 转化为 ≤ 约束。<code>bounds=(0, None)</code> 表示变量非负。</p>
+</blockquote>
+<p>运行结果如下：</p>
+<pre class="code"><code>Optimal value: 15100.0
+x values: [6.59999996e+02 1.00009441e-07 3.40000000e+02]
+Number of iterations performed: 7
+Status: 0
+</code></pre><p><img src="../../assets/img/cda/chapters/_11-1_.webp" alt="图11-1 最小化线性规划问题" /></p>
+<blockquote>
+<p><strong>图片内容</strong>：最小化问题的求解输出，最优值为 15100.0，决策变量取值约为 x₁=660, x₂≈0, x₃=340，说明为达到最小成本 15100，应使 x₁=660, x₃=340，x₂ 取 0 即可。status=0 表示求解成功。</p>
+</blockquote>
+<h4>最大化问题</h4>
+<p>由于 Python 的 SciPy 库中的 <code>linprog</code> 函数是用来解决最小化问题的，因此对于最大化问题，有必要对原始目标函数进行转换。通过<strong>将目标函数的系数乘以 -1</strong>（改变其符号），可以将最大化问题转化为一个最小化问题。</p>
+<p>考虑下面需要解决的最大化问题：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>max</mo><mi>z</mi><mo>&#x0003D;</mo><mn>5</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>7</mn><msub><mi>x</mi><mn>2</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi>s</mi><mo>&#x0002E;</mo><mi>t</mi><mo>&#x0002E;</mo><mspace width="1em" /><mi>&</mi><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02264;</mo><mn>16</mn><mspace linebreak="newline" /><mi>&</mi><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>3</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02264;</mo><mn>19</mn><mspace linebreak="newline" /><mi>&</mi><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02264;</mo><mn>8</mn><mspace linebreak="newline" /><mi>&</mi><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></mrow></math></div>
+<p>转换为最小化：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>min</mo><msup><mi>z</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>5</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>7</mn><msub><mi>x</mi><mn>2</mn></msub></mrow></math></div>
+<p>Python 代码如下：</p>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">linprog</span>
+
+<span class="c1"># 最大化 → 系数取负</span>
+<span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">]</span>
+
+<span class="n">A_ub</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>    <span class="c1"># x1 &lt;= 16</span>
+        <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>    <span class="c1"># 2x1 + 3x2 &lt;= 19</span>
+        <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]</span>    <span class="c1"># x1 + x2 &lt;= 8</span>
+
+<span class="n">b_ub</span> <span class="o">=</span> <span class="p">[</span><span class="mi">16</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+
+<span class="n">bounds</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+
+<span class="n">res</span> <span class="o">=</span> <span class="n">linprog</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">A_ub</span><span class="o">=</span><span class="n">A_ub</span><span class="p">,</span> <span class="n">b_ub</span><span class="o">=</span><span class="n">b_ub</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Optimal value:&#39;</span><span class="p">,</span> <span class="o">-</span><span class="n">res</span><span class="o">.</span><span class="n">fun</span><span class="p">)</span>  <span class="c1"># 取负还原为原问题最大值</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;x values:&#39;</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+</code></pre><blockquote>
+<p><strong>解读</strong>：将最大化目标函数的系数取负后调用 <code>linprog</code>，得到的结果 <code>res.fun</code> 是负的原目标值，因此输出 <code>-res.fun</code> 得到原始最大化问题的目标值。</p>
+</blockquote>
+<p>运行结果如下：</p>
+<pre class="code"><code>Optimal value: 46.0
+x values: [5. 3.]
+Number of iterations performed: 5
+Status: 0
+</code></pre><p><img src="../../assets/img/cda/chapters/_11-2_.webp" alt="图11-2 最大化线性规划问题" /></p>
+<blockquote>
+<p><strong>图片内容</strong>：最大化问题的求解输出，最优值为 46.0，x₁=5, x₂=3。迭代 5 次收敛，status=0 表示求解成功。</p>
+</blockquote>
+<h3 id="11-1-3-gongchangshengchananli">11.1.3 工厂生产案例</h3>
+<p>某工厂在计划期内要安排Ⅰ、Ⅱ两种产品的生产，已知生产单位产品所需的设备台时及A、B两种原材料的消耗、资源的限制，如下表所示。</p>
+<p><img src="../../assets/img/cda/chapters/_11-1_.webp" alt="表11-1 线性规划问题" /></p>
+<p><strong>表11-1 线性规划问题</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">Ⅰ产品</th>
+<th style="text-align:center">Ⅱ产品</th>
+<th style="text-align:left">资源限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">设备</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">300 台时</td>
+</tr>
+<tr>
+<td style="text-align:left">原料A</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">400 千克</td>
+</tr>
+<tr>
+<td style="text-align:left">原料B</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">250 千克</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>单位产品获利</strong></td>
+<td style="text-align:center"><strong>50元</strong></td>
+<td style="text-align:center"><strong>100元</strong></td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table></div><p>那么，工厂应分别生产多少单位的Ⅰ、Ⅱ产品才能使工厂获利最多呢？</p>
+<p><strong>建立模型</strong>：</p>
+<p>设 x₁ 和 x₂ 分别表示生产Ⅰ产品和Ⅱ产品的单位数，获利设为 z。</p>
+<p><strong>目标函数</strong>：$<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mi>z</mi><mo>&#x0003D;</mo><mn>50</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>100</mn><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span>$</p>
+<p><strong>约束条件</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>300</mn><mspace width="1em" /><mtext>(设备台时)</mtext><mspace linebreak="newline" /><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>400</mn><mspace width="1em" /><mtext>(原料A)</mtext><mspace linebreak="newline" /><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>250</mn><mspace width="1em" /><mtext>(原料B)</mtext><mspace linebreak="newline" /><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02265;</mo><mn>0</mn></mrow></mrow></math></div>
+<h3 id="11-1-4-cplex-jichengbao">11.1.4 CPLEX 集成包</h3>
+<p>使用 SciPy 库解决线性规划问题后，读者可能感觉这个库并不好用。接下来应用运筹学的 <strong>CPLEX 集成包</strong>——IBM 公司研发的优化程序，用数学方法对业务问题进行建模，并使用 CPLEX 优化程序中强大的算法解决问题。</p>
+<p>CPLEX 优化程序为线性编程、混合整数编程、二次编程和二次约束编程问题提供了灵活的高性能数学编程求解器。</p>
+<h4>LP 文件格式</h4>
+<p>调用 CPLEX 集成包需要使用 LP 格式的文件，书写格式如下：</p>
+<pre class="code"><code>Maximize
+obj: c1 x1 + c2 x2 + c3 x3 + c4 x4 + ...
+
+Subject To
+r1: a11 x1 + a12 x2 + a13 x3 + a14 x4 + ... &lt;= b1
+r2: a21 x1 + a22 x2 + a23 x3 + a24 x4 + ... &lt;= b2
+
+Bounds
+0 &lt;= x1 &lt;= C1
+0 &lt;= xn &lt;= Cn
+
+End
+</code></pre><ul>
+<li><code>obj</code> 表示目标函数，<code>Subject To</code> 表示约束条件。</li>
+<li>要求列出每个条件和其权重，<strong>即使权重为 0 也要列出</strong>。</li>
+<li>(a_{ij}) 为权重，中间是空格，后面为对应的自变量，最终是小于或等于某个参数，这是固定的书写格式。</li>
+<li><code>Bounds</code> 表示边界，特指每个自变量的取值范围。</li>
+</ul>
+<h4>使用 CPLEX 求解</h4>
+<p><strong>案例</strong>：求解 (x_1 + 2x_2 + 3x_3 + x_4) 的最大值。</p>
+<p>LP 文件内容（91lp.lp）：</p>
+<pre class="code"><code>Maximize
+obj: x1 + 2 x2 + 3 x3 + x4
+Subject To
+r1: -x1 + x2 + x3 + 10 x4 &lt;= 20
+r2: x1 - 3 x2 + x3 &lt;= 30
+r3: x2 - 3.5 x4 = 0
+Bounds
+0 &lt;= x1 &lt;= 40
+2 &lt;= x4 &lt;= 3
+End
+</code></pre><p>Python 调用代码：</p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">cplex</span>
+<span class="n">op</span> <span class="o">=</span> <span class="n">cplex</span><span class="o">.</span><span class="n">Cplex</span><span class="p">()</span>
+<span class="n">op</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;91lp.lp&#39;</span><span class="p">)</span>
+<span class="n">op</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Max value:&#39;</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">get_objective_value</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;x values:&#39;</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">get_values</span><span class="p">())</span>
+</code></pre><blockquote>
+<p><strong>解读</strong>：CPLEX 的使用方式非常简洁：导入库 → 初始化模型 → 读取 LP 文件 → <code>solve()</code> 求解 → 获取目标值和变量值。</p>
+</blockquote>
+<p>求解结果：</p>
+<p><img src="../../assets/img/cda/chapters/_11-3_.webp" alt="图11-3 线性规划问题求解结果" /></p>
+<blockquote>
+<p><strong>图片内容</strong>：CPLEX 求解输出。最大值为 125.20833333333331，x₁=40.0, x₂=10.208333333333334, x₃=20.625, x₄=2.916666666666666。可以看到 CPLEX 输出的迭代日志和 presolve 信息。</p>
+</blockquote>
+<h4>工厂案例的 LP 文件</h4>
+<pre class="code"><code>Maximize
+obj: 50 x1 + 100 x2
+Subject To
+r1: 1 x1 + 1 x2 &lt;= 300
+r2: 2 x1 + 1 x2 &lt;= 400
+r3: 0 x1 + 1 x2 &lt;= 250
+Bounds
+0 &lt;= x1
+0 &lt;= x2
+End
+</code></pre><p>通过 CPLEX 求解，可以得到<strong>最大利润值为 27500 元</strong>，在获得最大值的情况下自变量 <strong>x₁=50, x₂=250</strong>，即分别生产 50 单位Ⅰ产品和 250 单位Ⅱ产品才能获得最大利润 27500 元。</p>
+<h3 id="11-1-5-xianxingguihuabiaozhunxingshiyujianmobuzh">11.1.5 线性规划标准形式与建模步骤总结</h3>
+<p><strong>线性规划标准形式</strong>：</p>
+<p>目标函数：$<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>Max</mtext><mo stretchy="false">&#x00028;</mo><mtext>Min</mtext><mo stretchy="false">&#x00029;</mo><mtext>&#x000A0;</mtext><mi>z</mi><mo>&#x0003D;</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><msub><mi>c</mi><mi>n</mi></msub><msub><mi>x</mi><mi>n</mi></msub></mrow></math></span>$</p>
+<p>约束条件：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>a</mi><mrow><mn>11</mn></mrow></msub><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mn>12</mn></mrow></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mn>1</mn><mi>n</mi></mrow></msub><msub><mi>x</mi><mi>n</mi></msub><mi>&</mi><mo>&#x02264;</mo><msub><mi>b</mi><mn>1</mn></msub><mspace linebreak="newline" /><msub><mi>a</mi><mrow><mn>21</mn></mrow></msub><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mn>22</mn></mrow></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><msub><mi>x</mi><mi>n</mi></msub><mi>&</mi><mo>&#x02264;</mo><msub><mi>b</mi><mn>2</mn></msub><mspace linebreak="newline" /><msub><mi>a</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mi>m</mi><mn>2</mn></mrow></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mi>m</mi><mi>n</mi></mrow></msub><msub><mi>x</mi><mi>n</mi></msub><mi>&</mi><mo>&#x02264;</mo><msub><mi>b</mi><mi>m</mi></msub><mspace linebreak="newline" /><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>x</mi><mi>n</mi></msub><mi>&</mi><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>b</mi><mi>i</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></mrow></math></div>
+<p><strong>线性规划模型建模步骤总结</strong>：</p>
+<ol>
+<li>理解要解决的问题，了解解题的目标和条件。</li>
+<li>定义决策变量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，每一组值表示一个方案。</li>
+<li>用决策变量的线性函数形式写出目标函数，确定最大化目标或最小化目标。</li>
+<li>用一组决策变量的等式或不等式表示解决问题过程中必须遵循的约束条件。</li>
+</ol>
+<hr />
+<h2 id="11-2-zhengshuguihua">11.2 整数规划</h2>
+<h3 id="11-2-1-zhengshuguihuadegainian">11.2.1 整数规划的概念</h3>
+<p><strong>整数规划</strong>是指要求问题中的全部或一部分变量转换为整数的数学规划问题。整数规划与线性规划十分相似，<strong>最大的区别就是整数规划的自变量取值要求必须为整数</strong>，在实际生活中具有十分广泛的应用。</p>
+<p><strong>重要提醒</strong>：一般求整数解的线性规划问题，<strong>不可用四舍五入法或去尾法</strong>对线性规划的非整数解加以处理！</p>
+<p>整数规划的分类：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>纯整数规划</strong></td>
+<td style="text-align:left">所有的变量都为非负整数</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>混合整数规划</strong></td>
+<td style="text-align:left">有一部分变量为实数（另一部分为整数）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>0-1 规划</strong></td>
+<td style="text-align:left">变量的取值只限于 0 和 1</td>
+</tr>
+</tbody>
+</table></div><h3 id="11-2-2-jizhuangxiangtuoyunanli-chunzhengshuguihu">11.2.2 集装箱托运案例（纯整数规划）</h3>
+<p>某公司拟用集装箱托运甲、乙两种货物，这两种货物每件的体积、重量、可获利润及托运所受限制如下表所示。</p>
+<p><img src="../../assets/img/cda/chapters/_11-2_.webp" alt="表11-2 整数规划问题" /></p>
+<p><strong>表11-2 整数规划问题</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">货物</th>
+<th style="text-align:center">每件体积（立方米）</th>
+<th style="text-align:center">每件重量（百千克）</th>
+<th style="text-align:center">每件利润（百元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">甲</td>
+<td style="text-align:center">195</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">乙</td>
+<td style="text-align:center">273</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">3</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>托运限制</strong></td>
+<td style="text-align:center"><strong>1365</strong></td>
+<td style="text-align:center"><strong>140</strong></td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table></div><p>已知甲种货物至多托运 4 件，问两种货物各托运多少件可使获得利润最大？</p>
+<p><strong>解</strong>：设 (x_1)、(x_2) 分别为甲、乙两种货物托运的件数。</p>
+<p><strong>目标函数</strong>：$<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mi>z</mi><mo>&#x0003D;</mo><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>3</mn><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span>$</p>
+<p><strong>约束条件</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mn>195</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>273</mn><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>1365</mn><mspace linebreak="newline" /><mn>4</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>40</mn><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>140</mn><mspace linebreak="newline" /><msub><mi>x</mi><mn>1</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>4</mn><mspace linebreak="newline" /><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><mtext>且均为整数</mtext></mrow></mrow></math></div>
+<p>利用图解法，如果去掉最后一个整数约束，就是一个线性规划问题。解得线性规划的最优解为 (x_1=2.44, x_2=3.26)，目标函数值为 14.66。但是该问题为<strong>整数规划</strong>问题，解得最优解为 <strong>(x_1=4, x_2=2)，目标函数值为 14</strong>。</p>
+<blockquote>
+<p><strong>易混淆点</strong>：线性规划的最优解 (2.44, 3.26) 目标值 14.66 大于整数规划的最优值 14，这说明整数规划的可行域是线性规划可行域的子集，因此<strong>整数规划的最优值一般 ≤ 线性规划的最优值</strong>（最大化问题）。</p>
+</blockquote>
+<h4>LP 文件（整数规划）</h4>
+<p>注意，整数规划需要加入 <strong>Generals</strong> 限制：</p>
+<pre class="code"><code>Maximize
+obj: 2 x1 + 3 x2
+Subject To
+r1: 195 x1 + 273 x2 &lt;= 1365
+r2: 4 x1 + 40 x2 &lt;= 140
+Bounds
+0 &lt;= x1 &lt;= 4
+0 &lt;= x2
+Generals
+x1 x2
+End
+</code></pre><blockquote>
+<p><strong>关键点</strong>：<code>Generals</code> 关键字表明变量 x₁ 和 x₂ 都是整数。这是整数规划 LP 文件与线性规划 LP 文件的唯一区别。最终求解得到最大利润为 14（百元），此时两种货物各托运 4 件和 2 件。</p>
+</blockquote>
+<h3 id="11-2-3-0-1-zhengshuguihuaanli">11.2.3 0-1 整数规划案例</h3>
+<p>回归到一开始提到的运筹优化问题。下表展示了一个营销优化的场景：</p>
+<p><img src="../../assets/img/cda/chapters/_11-3_.webp" alt="表11-3 运筹优化问题表" /></p>
+<p><strong>表11-3 运筹优化问题表</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">Customer</th>
+<th style="text-align:center">Camp.A</th>
+<th style="text-align:center">Camp.B</th>
+<th style="text-align:center">Camp.C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">100</td>
+<td style="text-align:center">120</td>
+<td style="text-align:center">90</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">70</td>
+<td style="text-align:center">75</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">60</td>
+<td style="text-align:center">75</td>
+<td style="text-align:center">65</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">55</td>
+<td style="text-align:center">80</td>
+<td style="text-align:center">75</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">75</td>
+<td style="text-align:center">60</td>
+<td style="text-align:center">50</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">75</td>
+<td style="text-align:center">65</td>
+<td style="text-align:center">60</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:center">80</td>
+<td style="text-align:center">70</td>
+<td style="text-align:center">75</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:center">65</td>
+<td style="text-align:center">60</td>
+<td style="text-align:center">60</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:center">80</td>
+<td style="text-align:center">110</td>
+<td style="text-align:center">75</td>
+</tr>
+</tbody>
+</table></div><p>表中的数字表示每个用户针对 3 个产品都有一定的潜在价值（如果购买该产品，企业可以挣到多少钱）。约束条件为：</p>
+<ul>
+<li>每个产品只能向每个用户营销一次</li>
+<li>每个产品只能营销 3 个用户</li>
+</ul>
+<p>该企业做营销的目的是<strong>获得最多收入</strong>，而是否选择推广该产品可以看成一个 <strong>0-1 变量问题</strong>：</p>
+<ul>
+<li>0 表示不选择推广该产品</li>
+<li>1 表示选择推广该产品</li>
+</ul>
+<p><strong>建立模型</strong>：</p>
+<p>将自变量 x 表示为矩阵形式：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>x</mi><mn>1</mn></msub></mtd><mtd><msub><mi>x</mi><mn>4</mn></msub></mtd><mtd><msub><mi>x</mi><mn>7</mn></msub></mtd></mtr><mtr><mtd><msub><mi>x</mi><mn>2</mn></msub></mtd><mtd><msub><mi>x</mi><mn>5</mn></msub></mtd><mtd><msub><mi>x</mi><mn>8</mn></msub></mtd></mtr><mtr><mtd><msub><mi>x</mi><mn>3</mn></msub></mtd><mtd><msub><mi>x</mi><mn>6</mn></msub></mtd><mtd><msub><mi>x</mi><mn>9</mn></msub></mtd></mtr><mtr><mtd><mo>&#x02026;</mo></mtd><mtd><mo>&#x02026;</mo></mtd><mtd><mo>&#x02026;</mo></mtd></mtr><mtr><mtd><msub><mi>x</mi><mrow><mn>19</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>22</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>25</mn></mrow></msub></mtd></mtr><mtr><mtd><msub><mi>x</mi><mrow><mn>20</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>23</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>26</mn></mrow></msub></mtd></mtr><mtr><mtd><msub><mi>x</mi><mrow><mn>21</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>24</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>27</mn></mrow></msub></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+<p>权重 w 矩阵（对应表 11-3 中的值）：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>100</mn></mtd><mtd><mn>120</mn></mtd><mtd><mn>90</mn></mtd></mtr><mtr><mtd><mn>50</mn></mtd><mtd><mn>70</mn></mtd><mtd><mn>75</mn></mtd></mtr><mtr><mtd><mn>60</mn></mtd><mtd><mn>75</mn></mtd><mtd><mn>65</mn></mtd></mtr><mtr><mtd><mn>55</mn></mtd><mtd><mn>80</mn></mtd><mtd><mn>75</mn></mtd></mtr><mtr><mtd><mn>75</mn></mtd><mtd><mn>60</mn></mtd><mtd><mn>50</mn></mtd></mtr><mtr><mtd><mn>75</mn></mtd><mtd><mn>65</mn></mtd><mtd><mn>60</mn></mtd></mtr><mtr><mtd><mn>80</mn></mtd><mtd><mn>70</mn></mtd><mtd><mn>75</mn></mtd></mtr><mtr><mtd><mn>65</mn></mtd><mtd><mn>60</mn></mtd><mtd><mn>60</mn></mtd></mtr><mtr><mtd><mn>80</mn></mtd><mtd><mn>110</mn></mtd><mtd><mn>75</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+<p>因此，要求解最大值 z = x × w（对应元素乘积求和）。</p>
+<p><strong>约束条件</strong>：</p>
+<ul>
+<li>每个用户只能选择一个部门的产品 → x 矩阵中<strong>同行元素求和最多为 1</strong></li>
+<li>每个部门最多针对 3 个用户进行营销 → x 矩阵中<strong>同列元素求和最多为 3</strong></li>
+<li>所有 x 的取值都是 0 或 1，且要求取整</li>
+</ul>
+<p>LP 文件关键部分（27 个变量）：</p>
+<pre class="code"><code>Maximize
+obj: 100 x1 + 50 x2 + 60 x3 + 55 x4 + 75 x5 + 75 x6 + 80 x7 + 65 x8 + 80 x9
+    + 120 x10 + 70 x11 + 75 x12 + 80 x13 + 60 x14 + 65 x15 + 70 x16 + 60 x17
+    + 110 x18 + 90 x19 + 75 x20 + 65 x21 + 75 x22 + 50 x23 + 60 x24 + 75 x25
+    + 60 x26 + 75 x27
+Subject To
+r1: x1 + x10 + x19 &lt;= 1
+r2: x2 + x11 + x20 &lt;= 1
+...
+r9: x9 + x18 + x27 &lt;= 1
+r10: x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 &lt;= 3
+r11: x10 + x11 + x12 + x13 + x14 + x15 + x16 + x17 + x18 &lt;= 3
+r12: x19 + x20 + x21 + x22 + x23 + x24 + x25 + x26 + x27 &lt;= 3
+Bounds
+0 &lt;= x1 &lt;= 1  ... (共27个)
+Generals
+x1 x2 ... x27
+End
+</code></pre><p>引入 CPLEX 集成包进行求解，可以求得<strong>最大值为 745 元</strong>，明显优于按照个人优先计算和部门优先计算所得到的结果。</p>
+<p><img src="../../assets/img/cda/chapters/_11-4_.webp" alt="图11-4 运筹优化模型求解结果" /></p>
+<blockquote>
+<p><strong>图片内容</strong>：最优解在表中用圆圈标记出来。被选中的方案为：Customer 1 → Camp.B(120), Customer 2 → Camp.C(75), Customer 3 → Camp.B(75), Customer 4 → Camp.C(75), Customer 5 → Camp.A(75), Customer 6 → Camp.A(75)+Camp.C(60), Customer 7 → Camp.A(80), Customer 9 → Camp.B(110)。总计 120+75+75+75+75+75+60+80+110=745。注意 Customer 6 被分配了两个方案（Camp.A 和 Camp.C 各一次），其余 Customer 各分配一个，Camp.A 分配到 Customers 5/6/7（3人），Camp.B 分配到 Customers 1/3/9（3人），Camp.C 分配到 Customers 2/4/6（3人），满足约束条件。</p>
+</blockquote>
+<hr />
+<h2 id="11-3-erciguihua">11.3 二次规划</h2>
+<h3 id="11-3-1-ercixingyuzhengdingjuzhen">11.3.1 二次型与正定矩阵</h3>
+<p><strong>二次型（Quadratic Form）</strong>：n 个变量的二次多项式被称为二次型，即在一个多项式中，未知数的个数为任意多个，<strong>但每一项的次数都为 2</strong> 的多项式。其基本形式如下：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>i</mi></msub><msub><mi>x</mi><mi>j</mi></msub></mrow></math></div>
+<p>亦可写作 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi></mrow></math></span>，称作二次型的矩阵表示，其中 <strong>A 是对称矩阵</strong>。</p>
+<p><strong>正定矩阵</strong>：设 A 是 n 阶实对称矩阵，如果对于任意一个非零实向量 x，都使二次型 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>成立，则称 f(x) 为<strong>正定二次型</strong>，矩阵 A 被称为<strong>正定矩阵</strong>（Positive Definite）。</p>
+<p>相应地，如果对于任意一个非零实向量 x，都使二次型 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>成立，则称 f(x) 为<strong>半正定二次型</strong>，A 为<strong>半正定矩阵</strong>。</p>
+<blockquote>
+<p><strong>作用</strong>：正定性是判断二次规划问题是否有<strong>全局最优解</strong>的关键条件。若目标函数的二次项矩阵是正定的，则问题为凸二次规划，有唯一的全局最优解。</p>
+</blockquote>
+<h3 id="11-3-2-erciguihuawenti">11.3.2 二次规划问题</h3>
+<p><strong>二次规划问题</strong>是指带有二次型目标函数和约束条件的最优化问题。二次规划问题的标准形式如下：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo>min</mo><mspace width="1em" /><mi>&</mi><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mi>T</mi></msup><mi>P</mi><mi>x</mi><mo>&#x0002B;</mo><msup><mi>q</mi><mi>T</mi></msup><mi>x</mi><mspace linebreak="newline" /><mi>s</mi><mo>&#x0002E;</mo><mi>t</mi><mo>&#x0002E;</mo><mspace width="1em" /><mi>&</mi><mi>G</mi><mi>x</mi><mo>&#x02264;</mo><mi>h</mi><mspace linebreak="newline" /><mi>&</mi><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></mrow></math></div>
+<p>其中，x 为所要求解的列向量，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>T</mi></msup></mrow></math></span> 表示 x 的转置。</p>
+<p><strong>标准形式中各矩阵的含义</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">矩阵</th>
+<th style="text-align:left">含义</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">P</td>
+<td style="text-align:left">二次项系数矩阵</td>
+<td style="text-align:left">与 x 的平方项相关</td>
+</tr>
+<tr>
+<td style="text-align:left">q</td>
+<td style="text-align:left">一次项系数向量</td>
+<td style="text-align:left">与 x 的一次项相关</td>
+</tr>
+<tr>
+<td style="text-align:left">G</td>
+<td style="text-align:left">不等式约束系数矩阵</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mi>x</mi><mo>&#x02264;</mo><mi>h</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">h</td>
+<td style="text-align:left">不等式约束右端向量</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">A</td>
+<td style="text-align:left">等式约束系数矩阵</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">b</td>
+<td style="text-align:left">等式约束右端向量</td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table></div><p><strong>转换要点</strong>：</p>
+<ol>
+<li>任何二次规划问题都可以转换为以上结构。用 Python 的凸优化工具包 <strong>cvxopt</strong> 的第一步就是将实际的二次规划问题转换为以上结构，写出对应的 P、q、G、h、A、b。</li>
+<li>目标函数若求 max，则可以通过 <strong>乘以 -1</strong> 将最大化问题转换为最小化问题。</li>
+<li>(Gx \leq h) 表示所有的不等式约束，若存在诸如 (x \geq 0) 的限制条件，则可以通过<strong>乘以 -1</strong> 的方式转换为 ≤ 的形式。</li>
+<li>(Ax = b) 表示所有的等式约束。</li>
+</ol>
+<h3 id="11-3-3-erciguihuaanli">11.3.3 二次规划案例</h3>
+<h4>案例一：标准求解</h4>
+<p>求解下面的二次规划问题（求 x、y 的最小值）：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>min</mo><mtext>&#x000A0;</mtext><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>x</mi><mi>y</mi><mo>&#x0002B;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo>&#x0002E;</mo><mi>t</mi><mo>&#x0002E;</mo><mspace width="1em" /><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width="1em" /><mi>x</mi><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="1em" /><mi>y</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math></div>
+<p>将目标函数和约束条件均转换成二次规划的标准形式。</p>
+<p>写成向量形式，设决策向量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><msup><mo stretchy="false">]</mo><mi>T</mi></msup></mrow></math></span>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>q</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>h</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>b</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math></div>
+<blockquote>
+<p><strong>解读</strong>：将原问题转换为标准形式是最难的一步。P 矩阵来源于二次项（对角线为 2 倍系数，交叉项平分），q 向量来源于一次项，G/h 代表 x≥0, y≥0 转换为 -x≤0, -y≤0。</p>
+</blockquote>
+<p>Python 代码：</p>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">cvxopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">matrix</span><span class="p">,</span> <span class="n">solvers</span>
+
+<span class="n">P</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="n">G</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]],</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">([</span><span class="mf">1.0</span><span class="p">])</span>
+
+<span class="n">sol</span> <span class="o">=</span> <span class="n">solvers</span><span class="o">.</span><span class="n">qp</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sol</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">])</span>
+</code></pre><blockquote>
+<p><strong>解读</strong>：<code>cvxopt.solvers.qp()</code> 直接接受标准形式的矩阵参数进行求解，实际工作中难点在于将实际问题转化为标准形式矩阵。</p>
+</blockquote>
+<p>运行结果：</p>
+<p><img src="../../assets/img/cda/chapters/_11-5_.webp" alt="图11-5 二次规划模型输出结果" /></p>
+<blockquote>
+<p><strong>图片内容</strong>：cvxopt 的求解迭代输出，经过 8 次迭代找到最优解，x ≈ [0, 5.0]（精确值为 [7.13e-07, 5.00e+00]）。Optimal solution found 表示成功收敛。</p>
+</blockquote>
+<h4>案例二：工厂生产利润最大化</h4>
+<p>某工厂生产两种产品 A 和 B，产量分别记为 (x_1, x_2)，由于原材料、生产工时等原因，两种产品的总量不超过 100 件，并且产品 A 的产量不超过产品 B 的产量的 2 倍，由以往的销售经验可得，<strong>利润函数</strong>为：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>3</mn><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02212;</mo><mn>4</mn><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mn>8</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>16</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02212;</mo><mn>10</mn><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow></math></div>
+<p>问 A、B 产品的产量各为多少时利润最大？</p>
+<p><strong>建立模型</strong>：</p>
+<p>这一规划模型的目标函数是决策向量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>x</mi><mi>n</mi></msub><msup><mo stretchy="false">]</mo><mi>T</mi></msup></mrow></math></span>的二次函数，约束条件都是线性的，那么这个模型被称为<strong>二次优化（QP）模型</strong>。</p>
+<p><strong>约束条件</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>100</mn><mspace linebreak="newline" /><msub><mi>x</mi><mn>1</mn></msub><mi>&</mi><mo>&#x02264;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mspace linebreak="newline" /><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mi>&</mi><mo>&#x02265;</mo><mn>0</mn></mrow></mrow></math></div>
+<p><strong>LP 文件</strong>（注意平方项和乘积项需要用 <strong>[ ]</strong> 包裹）：</p>
+<pre class="code"><code>Maximize
+obj: 8 x1 + 16 x2 + [-6 x1 ^ 2 - 8 x2 ^ 2] / 2 - 10 x1 * x2
+Subject To
+r1: x1 + x2 &lt;= 100
+r2: x1 - 2 x2 &lt;= 0
+Bounds
+0 &lt;= x1
+0 &lt;= x2
+End
+</code></pre><blockquote>
+<p><strong>关键点</strong>：如果在公式中出现平方项或乘积项，就必须用中括号 <code>[]</code> 将这些内容放在中括号内。目标函数中除以 2 是因为 CPLEX 内部以 (\frac{1}{2}x^TPx) 形式处理二次项。</p>
+</blockquote>
+<p>通过 CPLEX 求解可得：</p>
+<ul>
+<li><strong>x₁ = 2.2222</strong></li>
+<li><strong>x₂ = 97.7777</strong></li>
+<li><strong>最大利润 = 17706.6666 元</strong></li>
+</ul>
+<blockquote>
+<p><strong>解读</strong>：在总产量约束（x₁+x₂≤100）和比例约束（x₁≤2x₂）下，利润函数带有二次项和交叉项，最优解为多生产 B 产品（约 98 件），少量生产 A 产品（约 2 件）。</p>
+</blockquote>
+<hr />
+<h2 id="11-4-benzhanglianxiti-shuzhongyuanti">11.4 本章练习题（书中原题）</h2>
+<p><strong>1.（单选题）关于线性规划问题，下列说法正确的是（　）。</strong></p>
+<ul>
+<li>A、线性规划问题是二次规划问题的特殊情况</li>
+<li>B、线性规划问题是指目标函数必须为线性关系</li>
+<li>C、线性规划问题是指约束条件必须为线性关系</li>
+<li>D、线性规划问题是指目标函数和约束条件均为线性关系</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+线性规划问题是指<strong>目标函数和约束条件均为线性关系</strong>，因此本题选 D。</p>
+</blockquote>
+<p><strong>2.（单选题）在解线性规划问题时，可能出现的情况不包括（　）。</strong></p>
+<ul>
+<li>A、可行域为空集，原问题有可行解</li>
+<li>B、可行域非空但无界，无最优解</li>
+<li>C、可行域非空但无界，有最优解</li>
+<li>D、最优解有无穷多个</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：A
+求解线性规划问题中<strong>不存在&quot;可行域为空集，原问题有可行解&quot;</strong> 的情况——可行域为空集时原问题无可行解，因此本题选 A。</p>
+</blockquote>
+<p><strong>3.（单选题）依照决策变量取整要求的不同，整数规划的划分类型不包括（　）。</strong></p>
+<ul>
+<li>A、纯整数规划</li>
+<li>B、混合整数规划</li>
+<li>C、0-1整数规划</li>
+<li>D、非纯整数规划</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+整数规划按决策变量取整要求分为<strong>纯整数规划、混合整数规划、0-1整数规划</strong>三类，不存在&quot;非纯整数规划&quot;，因此本题选 D。</p>
+</blockquote>
+<p><strong>4.（单选题）整数规划与线性规划的差异说法正确的是（　）。</strong></p>
+<ul>
+<li>A、整数规划的最优值是小于或等于线性规划最优值的</li>
+<li>B、如果线性规划没有可行解，那么整数规划也没有可行解</li>
+<li>C、整数规划是线性规划的特殊情况</li>
+<li>D、以上都正确</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+A 正确：最好情况下整数规划最优值等于线性规划最优值，一般情况下小于；B 正确：线性规划无可行解则整数规划也无可行解；C 正确：在线性模型中将变量限制为整数即整数线性规划，可理解为线性规划的特殊情况。因此选 D。</p>
+</blockquote>
+<p><strong>5.（单选题）某公司拟用集装箱托运A、B两种货物，每箱的体积、重量、可获得利润及托运所受限制如表11-4所示。两种货物各运多少箱可获得最大利润？</strong></p>
+<p><img src="../../assets/img/cda/chapters/_11-4_.webp" alt="表11-4 货物情况及托运所受限制" /></p>
+<p>在建立线性规划模型时，下列说法中错误的是（　）。</p>
+<ul>
+<li>A、第一步是确定决策变量：设 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> 分别为两种货物的托运箱数</li>
+<li>B、这里是求解目标函数的最大值</li>
+<li>C、关于 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span> 和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> 的约束条件是：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，且 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> 为整数</li>
+<li>D、关于 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span> 和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> 的约束条件是：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，且 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> 为正数</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+托运箱数的约束应为 <strong>非负且取整数</strong>（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></span>，且 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> 为整数），&quot;为正数&quot;的表述错误——存在取 0（不托运）的可能，且正数不要求取整。因此本题选 D。</p>
+</blockquote>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<h3 id="hexinzhishidianqingdan">核心知识点清单</h3>
+<ol>
+<li><strong>优化模型三要素</strong>：目标函数、决策变量、约束条件。</li>
+<li><strong>运筹学建模五步骤</strong>：问题定义 → 模型构建 → 模型求解 → 模型有效性 → 实现。</li>
+<li><strong>线性规划（LP）</strong>：目标函数和约束条件均为线性关系，是最简单的运筹学方法。</li>
+<li><strong>SciPy linprog 两大注意事项</strong>：必须是最小化问题、不等式必须为 ≤ 形式。</li>
+<li><strong>最大化转最小化</strong>：将目标函数系数乘以 -1。</li>
+<li><strong>≥ 约束转 ≤</strong>：两边同时乘以 -1。</li>
+<li><strong>LP 文件格式</strong>：Maximize/Subject To/Bounds/End 四段式结构。</li>
+<li><strong>CPLEX 使用流程</strong>：<code>import cplex</code> → <code>Cplex()</code> → <code>read(lp)</code> → <code>solve()</code> → <code>get_objective_value()</code> / <code>get_values()</code>。</li>
+<li><strong>整数规划</strong>：变量必须为整数，不能用四舍五入处理线性规划的非整数解。</li>
+<li><strong>整数规划分类</strong>：纯整数规划、混合整数规划、0-1 规划。</li>
+<li><strong>整数规划 LP 文件</strong>：需加入 <code>Generals</code> 关键字声明整数变量。</li>
+<li><strong>0-1 规划</strong>：变量取值只限于 0 和 1，常用于选择/分配问题。</li>
+<li><strong>二次型</strong>：n 个变量的二次多项式，可表示为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi></mrow></math></span> 矩阵形式。</li>
+<li><strong>正定矩阵</strong>：对所有非零向量 x，满足 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 的对称矩阵。</li>
+<li><strong>二次规划标准形式</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mi>T</mi></msup><mi>P</mi><mi>x</mi><mo>&#x0002B;</mo><msup><mi>q</mi><mi>T</mi></msup><mi>x</mi></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002E;</mo><mi>t</mi><mo>&#x0002E;</mo><mi>G</mi><mi>x</mi><mo>&#x02264;</mo><mi>h</mi><mo>&#x0002C;</mo><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math></span>。</li>
+<li><strong>cvxopt</strong>：Python 凸优化工具包，使用 <code>solvers.qp(P, q, G, h, A, b)</code> 求解二次规划。</li>
+<li><strong>二次规划 LP 文件</strong>：平方项和乘积项必须放在中括号 <code>[]</code> 内。</li>
+<li><strong>整数规划 vs 线性规划最优值</strong>：整数规划最优值 ≤ 线性规划最优值（最大化问题）。</li>
+<li><strong>线性规划求解可能结果</strong>：可行域为空集（无可行解）、可行域无界（可能无最优解或有最优解）、唯一最优解、无穷多最优解。</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html"><span>上一篇</span><strong>第 10 章 · 业务流程分析与流程优化</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-12-zhang-shujuzhili.html"><span>下一篇</span><strong>第 12 章 · 数据治理</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#youhuamoxingdesanyaosu">优化模型的三要素</a></li><li class="toc-l2"><a href="#yunchouxuejianmobuzhou">运筹学建模步骤</a></li><li class="toc-l2"><a href="#11-1-xianxingguihua">11.1 线性规划</a></li><li class="toc-l2"><a href="#11-2-zhengshuguihua">11.2 整数规划</a></li><li class="toc-l2"><a href="#11-3-erciguihua">11.3 二次规划</a></li><li class="toc-l2"><a href="#11-4-benzhanglianxiti-shuzhongyuanti">11.4 本章练习题（书中原题）</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

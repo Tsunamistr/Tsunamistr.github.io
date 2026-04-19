@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章 · 用户标签体系与用户画像 · 商业数据分析</title>
+<meta name="description" content="用户标签能够以多种形式存在：">
+<meta property="og:title" content="第 6 章 · 用户标签体系与用户画像 · 商业数据分析">
+<meta property="og:description" content="用户标签能够以多种形式存在：">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link is-current" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link is-current" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 6 章 · 用户标签体系与用户画像</h1>
+      <p class="note-meta">20 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>本章内容属于用户微观视角下的数据分析，用户标签是进行用户画像的基础，用户画像可以辅助业务人员制定用户分群策略，用户分群在企业战略、用户运营、风险防控方面具有广泛的应用。用户分群的具体算法将在本书的第9章讲解，本章讲解用户分群的基础，即用户标签体系和用户画像。</p>
+</blockquote>
+<h2 id="6-1-biaoqiantixidezhengtikuangjia">6.1 标签体系的整体框架</h2>
+<p>用户标签能够以多种形式存在：</p>
+<ul>
+<li><strong>自然属性</strong>：如性别、年龄、出生地等</li>
+<li><strong>统计指标</strong>：对用户交易、资产数据的统计汇总</li>
+<li><strong>算法规则</strong>：基于某些算法归纳总结出来的规则</li>
+</ul>
+<p>以上任意一种形式都可以理解为<strong>通过用户行为数据分析得到的在某个维度上具有一定差异性的用户形容词</strong>。</p>
+<p><img src="../../assets/img/cda/chapters/_6-3_.webp" alt="图6-3 个人标签体系案例" /></p>
+<p>图6-3展示了一个个人标签体系案例，包含了用户身份属性、教育属性、社交属性、工作属性等各个方面的标签。</p>
+<hr />
+<h2 id="6-2-biaoqiandefenlei">6.2 标签的分类</h2>
+<p>标签可以从多个维度进行分类：</p>
+<ul>
+<li><strong>从研究客体的数据类型角度</strong>：属性标签、状态标签、协议标签、行为标签、需求标签</li>
+<li><strong>从用户标签的时态角度</strong>：静态标签、时点标签、时期标签</li>
+<li><strong>从标签的加工角度</strong>：基础标签、统计标签、模型标签</li>
+<li><strong>从业务的应用角度</strong>：用户运营类标签、信用风险类标签、合规风险类标签</li>
+</ul>
+<h3 id="6-2-1-congyanjiuketideshujuleixingjiaodufenlei">6.2.1 从研究客体的数据类型角度分类</h3>
+<p>从研究客体的数据类型角度，可以将标签分为5类：</p>
+<h4>1. 属性标签</h4>
+<p>也被称为人口统计信息，主要涉及性别、出生日期、出生地、血型等数据。</p>
+<p><strong>关键认知</strong>：</p>
+<ul>
+<li>这类数据对用户的行为预测<strong>并不具有因果关系</strong>，只是根据历史数据统计而得到的统计结果</li>
+<li>例如：年龄与房贷需求高相关，但<strong>婚龄才是其深层次原因</strong>，只不过婚龄和年龄在同时期人群中高度相关</li>
+<li>性别和某种业务表现的高相关性，很多来自<strong>外部世界对性别类型的一种行为期望</strong></li>
+<li>电商难以获取用户人口学上的&quot;真实&quot;年龄，但根据消费行为可以刻画出<strong>心理上的&quot;真实&quot;年龄</strong>，后者在预测用户需求和行为方面<strong>更有效</strong></li>
+</ul>
+<h4>2. 状态标签</h4>
+<p>指用户的社会经济状态和社会资本的标签，如资产情况、存款情况、消费能力、居住小区的档次等。</p>
+<p><strong>社会学嵌入理论</strong>：人之所以为特定的人，就在于其被固化在特定的关系之中。了解用户的社会关系，就了解了外界对该用户的期望，进而推断出其需求。</p>
+<p><strong>典型应用</strong>：</p>
+<ul>
+<li>电信企业通过通话和短信行为确定用户的交友圈</li>
+<li>通过信号地理信息定位用户的工作、生活和休闲区域</li>
+<li>通过用户住址大致确定用户居住小区的档次，了解其社会经济地位</li>
+</ul>
+<blockquote>
+<p><strong>这类信息是值得每个以用户为中心的企业花时间和精力去深挖的。</strong></p>
+</blockquote>
+<h4>3. 协议标签</h4>
+<p>用户在购买产品前需要与企业签订协议，协议与产品有对应关系，因此协议反映了用户对产品的购买情况。</p>
+<p><strong>应用</strong>：用户购买的产品有时可以反映其所处的人生阶段。例如，购买母婴类产品的用户，大概率家里有孩子，且其家庭大概率有车，因此可以推荐汽车养护类产品。</p>
+<blockquote>
+<p>关联规则就是主要使用产品协议数据进行产品推荐的一类算法。</p>
+</blockquote>
+<h4>4. 行为标签</h4>
+<p>交易数据是基于账户或不基于账户的用户活动产生的数据：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>动账数据</strong></td>
+<td>基于账户的行为数据，实际产生交易金额</td>
+</tr>
+<tr>
+<td><strong>非动账数据</strong></td>
+<td>不基于账户的行为数据，未产生实际交易金额，但产生用户行为</td>
+</tr>
+</tbody>
+</table></div><p><strong>核心观点</strong>：行为是用户<strong>内部需求</strong>在<strong>外部特定环境</strong>中的一种表现。获取的用户行为信息越多，对用户的了解越深入。</p>
+<h4>5. 需求标签</h4>
+<p>能够获取用户的内在需求是最理想的，但这类数据的获取方式很匮乏：</p>
+<ul>
+<li>传统方式：市场调研、用户呼入、用户投诉</li>
+<li>现代方式：利用用户的各种留言和对话获取评价信息</li>
+</ul>
+<p><strong>五类标签总结</strong>：由表象到内在，数据分析的难度逐渐加大，数据量也逐渐增加。目前1～2层面的标签数据居多，需要结合产品、交易数据及评价逐步完善标签体系。</p>
+<h3 id="6-2-2-congbiaoqiandeshitaijiaodufenlei">6.2.2 从标签的时态角度分类</h3>
+<p><img src="../../assets/img/cda/chapters/_6-4_.webp" alt="图6-4 用户标签的时态分类" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>别称</th>
+<th>特点</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>静态数据</strong></td>
+<td>属性数据</td>
+<td>数量较少，基本不变</td>
+<td>性别、出生年月、出生城市</td>
+</tr>
+<tr>
+<td><strong>基于时点的动态数据</strong></td>
+<td>状态数据</td>
+<td>流量数据累计的结果</td>
+<td>截止到月底的资产</td>
+</tr>
+<tr>
+<td><strong>基于期间的动态数据</strong></td>
+<td>流量数据/行为数据</td>
+<td>对时点数据汇总得到，一般只能获得公司内部数据</td>
+<td>当月现金交易笔数、半年内总入账</td>
+</tr>
+</tbody>
+</table></div><p><strong>取数时间窗口原则</strong>：</p>
+<ul>
+<li><strong>静态数据</strong>：没有时间点概念，取任何时间点的数据都没问题</li>
+<li><strong>动态时间点数据</strong>：应取目标事件时间点前最近的时间点（如信用卡申请时间点前）</li>
+<li><strong>动态期间数据</strong>：应取动态时间点数据之前一段时间的数据（如往前6个月）</li>
+</ul>
+<h3 id="6-2-3-congbiaoqiandejiagongjiaodufenlei">6.2.3 从标签的加工角度分类</h3>
+<p>根据公司内部数据工程师在计算标签时使用的算法深度来区分：</p>
+<h4>1. 基础标签</h4>
+<ul>
+<li>用户的所有原生属性或派生属性</li>
+<li>描述对象的人口属性、社会属性、设备信息、工作属性、协议信息等</li>
+<li>通过<strong>基本的SQL语句</strong>即可实现，不需要汇总操作</li>
+<li>可从外部采购已制作好的标签作为外部基础标签</li>
+</ul>
+<blockquote>
+<p>注意：即使是从外部采购的&quot;模型标签&quot;（如风险评估标签），在公司内部使用时不需要自行加工，也属于<strong>基础标签</strong>。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_6-5_.webp" alt="图6-5 基础标签案例" /></p>
+<h4>2. 统计标签</h4>
+<p>对交易数据进行<strong>汇总</strong>后产生的标签，通过SQL语句中的汇总函数实现。</p>
+<p><strong>RFM模型</strong>：虽名为&quot;模型&quot;，但更应理解为一种<strong>变量计算框架</strong>。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>英文</th>
+<th>含义</th>
+<th>业务意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R</strong></td>
+<td>Recency</td>
+<td>最近一次交易时间</td>
+<td>越近越可能对即时商品/服务有反应</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Frequency</td>
+<td>交易频率</td>
+<td>最常购买的消费者，忠诚度也最高</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>Monetary</td>
+<td>交易金额</td>
+<td>识别用户对企业营业额的贡献</td>
+</tr>
+</tbody>
+</table></div><p><strong>典型统计标签</strong>：</p>
+<ul>
+<li><strong>用户资产汇总</strong>：汇总收入、支出、平均账户余额，用于价值分群分析</li>
+<li><strong>用户行为偏好</strong>：以交易渠道、产品种类为维度，汇总交易频次、金额、关注频次</li>
+</ul>
+<h4>3. 模型标签</h4>
+<p>根据业务需求建立算法模型，以基础标签、统计标签为基础加工出来的标签。</p>
+<ul>
+<li><strong>简单模型标签</strong>：使用SQL语句中的分支语句即可实现</li>
+<li><strong>复杂模型标签</strong>：需要使用机器学习或深度学习算法</li>
+</ul>
+<p><strong>四种主要应用场景</strong>：</p>
+<ol>
+<li>发现用户潜在需求 → 精准营销</li>
+<li>用户消费偏好分析 → 购物、理财等偏好</li>
+<li>用户风险评分 → 各类信用评分模型</li>
+<li>业务营销拓展 → 支持某次营销活动的生命周期标签</li>
+</ol>
+<p><strong>三类模型标签</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>规则类模型标签</strong></td>
+<td>使用最广泛，基于规则判断</td>
+<td>基于RFM计算出的&quot;五星荣耀用户&quot;&quot;重要挽留用户&quot;</td>
+</tr>
+<tr>
+<td><strong>算法类模型标签</strong></td>
+<td>计算方法更复杂，使用机器学习</td>
+<td>用卡人实际性别判断模型</td>
+</tr>
+<tr>
+<td><strong>综合应用类模型标签</strong></td>
+<td>结合规则和算法，处理数据不完善情况</td>
+<td>用户收入等级标签</td>
+</tr>
+</tbody>
+</table></div><p><strong>算法类模型标签案例——用卡人实际性别判别</strong>：</p>
+<ol>
+<li>对支付频次、支付额度、消费类型、消费时间、消费地点做数据转换和归一化</li>
+<li>每个用户形成n维向量，如 (0.5236, 0.3067, …, 0.8300)</li>
+<li>训练数据生成特征文件（各类别类中心向量）</li>
+<li>新用户向量与类中心向量对比，赋予距离最近的类别标签</li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/_6-6_.webp" alt="图6-6 用卡人实际性别判别案例" /></p>
+<p><strong>3种用户兴趣偏好标签开发案例</strong>：</p>
+<ol>
+<li><strong>问卷调研方式</strong>：最简单，完全不需要建模</li>
+<li><strong>浏览器收藏夹分析</strong>：属于规则类模型标签</li>
+<li><strong>浏览内容文本提炼</strong>：涉及文本挖掘等算法</li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/_6-7_3_.webp" alt="图6-7 3种用户兴趣偏好标签开发的案例" /></p>
+<p><strong>综合应用类模型标签案例——用户收入等级标签</strong>：</p>
+<p>银行针对不同客群采用不同策略：</p>
+<ul>
+<li>代发薪客群 → 直接根据代发薪数据确认</li>
+<li>有贷款/信用卡客群 → 人行征信中的社保信息推断</li>
+<li>合作渠道客群 → 渠道合作方采集税收、社保等信息</li>
+<li>第三方支付客群 → 以收入为Y、消费数据为X，建模预测</li>
+<li>仅开通借记卡客群 → 只能根据地域、年龄等粗略判断</li>
+</ul>
+<blockquote>
+<p>将收入数据作为目标变量Y，交易数据作为属性变量X，运用<strong>线性回归或多分类器算法</strong>建立模型，预测新用户的收入等级。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_6-8_.webp" alt="图6-8 通过模型预测收入" /></p>
+<h3 id="6-2-4-yewuzhibiaoyuyonghubiaoqiandeguanxi">6.2.4 业务指标与用户标签的关系</h3>
+<h4>核心区别</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>业务指标</th>
+<th>用户标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分析层面</strong></td>
+<td>宏观层面</td>
+<td>微观个体层面</td>
+</tr>
+<tr>
+<td><strong>用途</strong></td>
+<td>制定关键业绩指标</td>
+<td>反映用户属性的关键词</td>
+</tr>
+<tr>
+<td><strong>示例</strong></td>
+<td>月活跃用户量、月销售额、毛利率</td>
+<td>男性、中年、汽车爱好者</td>
+</tr>
+</tbody>
+</table></div><h4>EDIT数字化模型</h4>
+<p><img src="../../assets/img/cda/chapters/_6-9_EDIT_.webp" alt="图6-9 EDIT数字化模型" /></p>
+<p>EDIT模型分为三个阶段：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>英文</th>
+<th>内容</th>
+<th>分析方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>探索</strong></td>
+<td>Exploration</td>
+<td>通过业务指标可视化分析业务是否存在问题</td>
+<td>宏观层面</td>
+</tr>
+<tr>
+<td><strong>诊断</strong></td>
+<td>Diagnosis</td>
+<td>使用用户标签等微观信息深入分析问题根因</td>
+<td>微观层面</td>
+</tr>
+<tr>
+<td><strong>指导</strong></td>
+<td>Instruction</td>
+<td>针对性地提出解决方案并实施整改</td>
+<td>行动层面</td>
+</tr>
+</tbody>
+</table></div><h4>数据分析流程</h4>
+<p><img src="../../assets/img/cda/chapters/_6-10_.webp" alt="图6-10 数据分析流程" /></p>
+<p>数据分析流程同样分为<strong>业务宏观层面分析</strong>和<strong>微观个体分析</strong>两部分：</p>
+<ul>
+<li><strong>输出层</strong>：&quot;仪表盘&quot;或&quot;业务描述报告&quot;呈现各业务数据表现 → 基于业务指标</li>
+<li><strong>微观分析</strong>：用户标签用于精准定位，如某产品的受众群体分析</li>
+</ul>
+<h4>制定业务指标——OSM模型</h4>
+<p><img src="../../assets/img/cda/chapters/_6-11_OSM_.webp" alt="图6-11 OSM模型" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要素</th>
+<th>英文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O</strong></td>
+<td>Objective</td>
+<td>业务目标：公司、业务、产品存在的目的是什么</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>Strategy</td>
+<td>策略：为达成目标而采取的策略</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>Measurement</td>
+<td>度量：衡量策略有效性的KPI指标</td>
+</tr>
+</tbody>
+</table></div><p>将KPI与目标值(Target)对比，衡量业务目标是否达成。</p>
+<h4>北极星指标 (North Star Metric)</h4>
+<p><img src="../../assets/img/cda/chapters/_6-12_.webp" alt="图6-12 北极星指标" /></p>
+<ul>
+<li>也被称为<strong>第一关键指标(One Metric That Matters)</strong></li>
+<li>是产品成功的关键指标，与战略相关的<strong>绝对核心指标</strong></li>
+<li><strong>价值</strong>：指引公司提升长期价值，凝聚团队力量</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_6-13_.webp" alt="图6-13 企业北极星指标案例" /></p>
+<blockquote>
+<p>&quot;力往一块使&quot;，不同企业通过制定北极星指标为公司发展指明方向。</p>
+</blockquote>
+<p><strong>各企业北极星指标案例</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>企业</th>
+<th>北极星指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facebook</td>
+<td>月活跃用户数 (MAU)</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>高质量注册人数 (Quality Sign-ups)</td>
+</tr>
+<tr>
+<td>Pinterest</td>
+<td>每周重复使用Pinterest的用户数据量</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td>发送超过2000条信息的团队数量</td>
+</tr>
+</tbody>
+</table></div><h4>拆解北极星指标</h4>
+<p>北极星指标需要各个部门配合完成，常用的拆解方式有两类：</p>
+<p><strong>1. 全链漏斗式拆解</strong></p>
+<p>适用于业务按若干个步骤进行的情况，按步骤将北极星指标拆解。</p>
+<p><img src="../../assets/img/cda/chapters/_6-14_.webp" alt="图6-14 全链漏斗式拆解信用卡网申量北极星指标" /></p>
+<p><strong>案例</strong>：&quot;信用卡网申量&quot;拆解</p>
+<p>用户网上申请信用卡步骤：
+登录银行信用卡官网 → 选择信用卡类型 → 填写资料并提交 → 等待审核 → 网点办理/上门办理</p>
+<p>拆解为：浏览人数 → 网申页打开率 → 网申提交表单率 → 成功申请率</p>
+<p><strong>2. 因子分解式拆解</strong></p>
+<p>适用于业务由不同模块通过加总关系构成的情况。</p>
+<p><img src="../../assets/img/cda/chapters/_6-15_.webp" alt="图6-15 因子分解式拆解企业会员营收北极星指标" /></p>
+<p><strong>案例</strong>：&quot;企业会员营收&quot;拆解</p>
+<ul>
+<li>&quot;企业会员营收&quot;拆解为&quot;新会员付费&quot; + &quot;老会员付费&quot;</li>
+<li>&quot;新会员付费&quot;拆解为：页面浏览人数、留资率、转化率、单价</li>
+<li>&quot;老会员付费&quot;拆解为：会员数、转化率、单价</li>
+</ul>
+<h4>业务指标的分层方式</h4>
+<p><img src="../../assets/img/cda/chapters/_6-16_.webp" alt="图6-16 业务指标的分层方式案例" /></p>
+<p>通常拆解至4个层级：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层级</th>
+<th>类型</th>
+<th>负责范围</th>
+<th>示例（北极星指标&quot;销售收入&quot;）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第1层</strong></td>
+<td>战略层面</td>
+<td>整个公司</td>
+<td>销售收入</td>
+</tr>
+<tr>
+<td><strong>第2层</strong></td>
+<td>管理层面</td>
+<td>按部门职能划分</td>
+<td>新增用户量（渠道部）、老用户量（用户部）、预期客单价（创新部）</td>
+</tr>
+<tr>
+<td><strong>第3层</strong></td>
+<td>运营层面</td>
+<td>部门内不同小组</td>
+<td>线上新增用户量（新渠道组）、线下新增用户量（传统渠道组）</td>
+</tr>
+<tr>
+<td><strong>第4层</strong></td>
+<td>操作层面</td>
+<td>每位员工</td>
+<td>根据活动拆解为每位员工负责的三级指标</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_6-17_.webp" alt="图6-17 企业决策层次和对数据的需求" /></p>
+<p><strong>各层级数据需求</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层级</th>
+<th>解决问题</th>
+<th>数据产品类型</th>
+<th>数据范围</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>战略层面</td>
+<td>&quot;做什么&quot;&quot;为什么做&quot;</td>
+<td>市场/行业指标型</td>
+<td>市场或行业外部数据</td>
+<td>国家统计局、行业报告、市场调研</td>
+</tr>
+<tr>
+<td>管理/运营层面</td>
+<td>&quot;做的如何&quot;</td>
+<td>智能报表型</td>
+<td>企业内部数据</td>
+<td>企业业务系统</td>
+</tr>
+<tr>
+<td>操作层面</td>
+<td>&quot;如何做&quot;</td>
+<td>智能分析决策型</td>
+<td>企业内部及外部数据</td>
+<td>业务系统 + 外部数据供应商</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>其中，战略层面、管理层面、运营层面主要使用<strong>业务指标</strong>，而操作层面使用<strong>用户标签</strong>。</p>
+</blockquote>
+<h4>指标和标签的不同点</h4>
+<p><strong>五大区别</strong>：</p>
+<ol>
+<li>
+<p><strong>概念方面</strong>：</p>
+<ul>
+<li>指标：用来定义、评价和描述特定事物的一种标准或方式</li>
+<li>标签：人为设定的、根据业务场景需求对目标对象运用算法得到的高度精炼的特征标识</li>
+</ul>
+</li>
+<li>
+<p><strong>属性与特征方面</strong>：</p>
+<ul>
+<li>指标：ICT/BI时代的通用语言，注重体系化描述，风格严肃刻板，侧重业务化、严格化、数量化</li>
+<li>标签：大数据/AI时代的通用语言，比指标更微观、更有深度，便于做用户洞察</li>
+</ul>
+</li>
+<li>
+<p><strong>应用场景方面</strong>：</p>
+<ul>
+<li>指标：更宏观 → 战略目标、市场定位、业务监测、业绩考核等</li>
+<li>标签：更微观 → 用户画像、新增获客、沉默用户激活、存量用户维系等</li>
+</ul>
+</li>
+<li>
+<p><strong>擅长领域</strong>：</p>
+<ul>
+<li>指标最擅长：<strong>监测、分析、评价和建模</strong></li>
+<li>标签最擅长：<strong>标注、刻画、分类和特征提取</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>结合使用</strong>（以淘宝服装店为例）：</p>
+<ul>
+<li>通过监控业务指标（日活跃用户量）发现指标下降</li>
+<li>通过根因分析找到原因（竞争对手促销）</li>
+<li>基于用户标签进行用户分群（高价值用户/低价值用户）</li>
+<li>针对不同客群制定差异化营销策略（电话营销/短信推送）</li>
+<li>通过日活跃用户量指标衡量营销策略有效性</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="6-3-yonghuhuaxiang">6.3 用户画像</h2>
+<h3 id="6-3-1-xifenshichangyustpmoxing">6.3.1 细分市场与STP模型</h3>
+<p><img src="../../assets/img/cda/chapters/_6-18_STP_.webp" alt="图6-18 STP模型" /></p>
+<p>用户画像为细分市场提供了分析依据，细分市场是产品研发的前置条件。产品销售阶段根据产品研发阶段的用户画像进行渠道匹配，称为<strong>STP模型</strong>。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要素</th>
+<th>英文</th>
+<th>含义</th>
+<th>关键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>Segmentation</td>
+<td>细分市场</td>
+<td>根据消费者差异确定细分要素，用5个指标衡量（可测量、可盈利、可进入、可区分、相对稳定）</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Targeting</td>
+<td>选择目标市场</td>
+<td>评估细分市场吸引力，选择匹配市场，确定营销策略</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Positioning</td>
+<td>市场定位</td>
+<td>决定产品在目标消费群体中占据什么位置</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-2-kuaisurushouyonghuhuaxiang">6.3.2 快速入手用户画像</h3>
+<p><strong>用户画像的目的</strong>：帮助营销人员或风控人员对用户进行洞察，需要描述清楚：</p>
+<ul>
+<li>用户是谁 (Who)</li>
+<li>特征是什么 (What)</li>
+<li>有什么习惯 (How)</li>
+<li>通过什么渠道触达 (Where)</li>
+</ul>
+<p><strong>5W1H分析法</strong>（6何分析法）对用户画像的拆解：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>英文</th>
+<th>含义</th>
+<th>画像应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Why</strong></td>
+<td>原因</td>
+<td>业务面临的问题是什么</td>
+<td>探查用户特征（转化率低的用户、流失用户、高风险人群）</td>
+</tr>
+<tr>
+<td><strong>What</strong></td>
+<td>对象</td>
+<td>产品及服务的适配用户</td>
+<td>基于产品定位定义用户特征（收入、职业、消费能力）</td>
+</tr>
+<tr>
+<td><strong>Where</strong></td>
+<td>地点</td>
+<td>渠道偏好</td>
+<td>挖掘不同渠道的用户特征，捕获适配用户群体</td>
+</tr>
+<tr>
+<td><strong>When</strong></td>
+<td>时间</td>
+<td>时间信息（自然时间、浏览时长、停留时长）</td>
+<td>结合职业等标签，对特定时间段的人员营销</td>
+</tr>
+<tr>
+<td><strong>Who</strong></td>
+<td>人员</td>
+<td>目标用户及主要应用</td>
+<td>通过标签化数据进行画像，选择强适配人群</td>
+</tr>
+<tr>
+<td><strong>How</strong></td>
+<td>方法</td>
+<td>触达方式</td>
+<td>根据用户偏好选择触达方式（短视频/线下门店/电话访问等）</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_6-19_.webp" alt="图6-19 用户画像" /></p>
+<p><strong>用户画像的核心逻辑</strong>：将产品已有用户的标签提炼出来进行描述与统计，用于定位目标群体。</p>
+<h3 id="6-3-3-yonghufenqundefazhanlicheng">6.3.3 用户分群的发展历程</h3>
+<p><img src="../../assets/img/cda/chapters/_6-20_.webp" alt="图6-20 用户分群的发展历程" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>时期</th>
+<th>发展特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>20世纪50年代以前</strong></td>
+<td>根据基本属性细分（社会地位、宗教、性别、教育水平）确定产品、价格和销售渠道</td>
+</tr>
+<tr>
+<td><strong>20世纪50年代</strong></td>
+<td>差异化市场出现，分群作为市场策略首次引入，分群等同于产品差异化</td>
+</tr>
+<tr>
+<td><strong>20世纪60年代</strong></td>
+<td>除社会人口特征外，开始关心个人观点和心理活动因素</td>
+</tr>
+<tr>
+<td><strong>20世纪80年代</strong></td>
+<td>统计学注入用户分群，基于分群的产品选择模型比基于所有用户的模型更准确</td>
+</tr>
+<tr>
+<td><strong>20世纪90年代</strong></td>
+<td>大数据及人口普查融入，行为维度拓展，开始重视用户行为和价值分析</td>
+</tr>
+<tr>
+<td><strong>21世纪</strong></td>
+<td>强调基于数据的用户行为分群，引导CRM在不同用户群体中的决策</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-4-yonghudejuecejincheng">6.3.4 用户的决策进程</h3>
+<p><img src="../../assets/img/cda/chapters/_6-21_.webp" alt="图6-21 用户的决策进程" /></p>
+<p>单个用户在做购买决定时分为<strong>5个阶段</strong>，以及对应的<strong>5种精准营销方法</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>说明</th>
+<th>营销方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 确认需求</strong></td>
+<td>根据个人特质确定是否需要购买</td>
+<td>识别出商品或服务的刚需群体</td>
+</tr>
+<tr>
+<td><strong>2. 信息收集</strong></td>
+<td>个人来源/商业来源/公共来源获取信息</td>
+<td>直接获取用户的需求信息（如搜索内容推荐）</td>
+</tr>
+<tr>
+<td><strong>3. 方案评估</strong></td>
+<td>综合商品属性、品牌信念、效用函数等评估</td>
+<td>在用户比价时进行营销（存在法律风险）</td>
+</tr>
+<tr>
+<td><strong>4. 购买决策</strong></td>
+<td>选择时机购买，受他人态度/意外情况影响</td>
+<td>捆绑销售（如购车时推销保险）</td>
+</tr>
+<tr>
+<td><strong>5. 购后行为</strong></td>
+<td>评价商品、维修等</td>
+<td>场景交叉销售（如推荐儿童座椅等关联商品）</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-5-masiluoxuqiulilun">6.3.5 马斯洛需求理论</h3>
+<p><img src="../../assets/img/cda/chapters/_6-22_.webp" alt="图6-22 马斯洛需求金字塔" /></p>
+<p>美国心理学家亚伯拉罕·马斯洛将人类需求从低到高划分为5个层级：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层级</th>
+<th>需求类型</th>
+<th>阶段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1层</td>
+<td><strong>生理需求</strong></td>
+<td>初级阶段</td>
+<td>空气、水、食物等基本生存条件</td>
+</tr>
+<tr>
+<td>第2层</td>
+<td><strong>安全需求</strong></td>
+<td>初级阶段</td>
+<td>人身安全、健康保障等</td>
+</tr>
+<tr>
+<td>第3层</td>
+<td><strong>归属需求</strong></td>
+<td>中级阶段</td>
+<td>友情、爱情等社会关系</td>
+</tr>
+<tr>
+<td>第4层</td>
+<td><strong>尊重需求</strong></td>
+<td>中级阶段</td>
+<td>他人的尊重和自我尊重</td>
+</tr>
+<tr>
+<td>第5层</td>
+<td><strong>自我实现需求</strong></td>
+<td>最高阶段</td>
+<td>道德、创造力、公正度等方面的实现</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-6-yonghuxiaofeidechengbenyushouyi">6.3.6 用户消费的成本与收益</h3>
+<p><img src="../../assets/img/cda/chapters/_6-23_.webp" alt="图6-23 用户画像与金融产品精准营销的关系" /></p>
+<p><strong>核心观点</strong>：用户画像本质上反映了不同用户对消费某产品的<strong>收益和成本</strong>的差异，因此用户画像一定要<strong>结合业务来展开</strong>，不同阶段的业务所需要的用户画像侧重点不同。</p>
+<p><strong>保险产品精准营销案例</strong>（成本相同情况下）：</p>
+<ul>
+<li><strong>性别属性</strong>：女性风险厌恶程度更高 → 保险收益高于男性 → 更偏向购买</li>
+<li><strong>学历属性</strong>：学历高的群体 → 不愿因意外失去已有成就 → 更偏向购买</li>
+</ul>
+<h3 id="6-3-7-yonghuxifendefangfa">6.3.7 用户细分的方法</h3>
+<h4>4种用户细分方法对比</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>维度</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>层级细分</strong></td>
+<td>按用户价值分4～6层</td>
+<td>数据需求低，只需金融资产信息；方便理解，容易按价值分配资源</td>
+<td>难以设计符合用户需求的特定产品和服务</td>
+</tr>
+<tr>
+<td><strong>用户群体细分</strong></td>
+<td>多维度（资产、人口特征、行为等）</td>
+<td>用户群体有共同需求和特征，可按生命周期管理</td>
+<td>分群较模糊，不能指导企业营销资源分配</td>
+</tr>
+<tr>
+<td><strong>双重细分</strong></td>
+<td>先按战略维度分层，再在每层内按策略因子细分</td>
+<td>围绕用户价值组织，结合用户偏好细分</td>
+<td>数据量大，业务人员难以操作</td>
+</tr>
+<tr>
+<td><strong>先进细分</strong></td>
+<td>所有结构化/非结构化数据（上千种标签）</td>
+<td>支持一对一定制化方案</td>
+<td>数据量大，优缺点与用户群体细分类似</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_6-24_.webp" alt="图6-24 一些金融机构用户层级细分的方法" /></p>
+<blockquote>
+<p>图6-24展示了不同银行针对各用户层级的服务名称和资产门槛的对比表格。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_6-25_.webp" alt="图6-25 用户群体细分案例" /></p>
+<p><strong>用户群体细分案例</strong>（老年人群体）：</p>
+<ul>
+<li>无压力普通老年人</li>
+<li>美满享乐的老年人</li>
+<li>压力较大的乡镇老年人</li>
+<li>回乡安享天年的老年人</li>
+</ul>
+<p><strong>先进细分案例</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>用户群体</th>
+<th>需求</th>
+<th>营销策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>商旅用户</strong></td>
+<td>高端理财服务、旅行支票/保险、白金信用卡/商旅信用卡</td>
+<td>对连续多月高额消费用户赠送高额积分奖励，提高服务等级</td>
+</tr>
+<tr>
+<td><strong>时尚达人</strong></td>
+<td>信用卡分期还款、个人消费贷款、出国金融服务</td>
+<td>推荐短期消费贷款及分期产品，鼓励网上消费，推荐多币种信用卡</td>
+</tr>
+<tr>
+<td><strong>退休老人</strong></td>
+<td>稳定增长、风险小的产品</td>
+<td>推荐以低风险基金为主的产品，鼓励购买理财产品</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-8-jiyuyonghufenqundejingzhunyingxiao">6.3.8 基于用户分群的精准营销</h3>
+<p><img src="../../assets/img/cda/chapters/_6-26_.webp" alt="图6-26 基于用户分群的精准营销示意图" /></p>
+<p><strong>精准营销逻辑</strong>：</p>
+<ul>
+<li>个人的用户特质、行为偏好通过<strong>标签</strong>反映</li>
+<li>产品的目标人群通过对其已有用户做细分（<strong>用户画像</strong>）来确定</li>
+<li>做营销活动时，将<strong>个人的标签</strong>与<strong>产品的画像</strong>进行匹配</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_6-27_.webp" alt="图6-27 匹配用户标签与产品属性" /></p>
+<p><strong>案例：汽车产品精准营销</strong>（匹配用户标签与产品属性）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>产品属性</th>
+<th>匹配的用户标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>价格分布 25万～40万元</td>
+<td>年收入50万元、资产200万元</td>
+</tr>
+<tr>
+<td>三厢车型</td>
+<td>婚姻状况：已婚、家庭规模：2人</td>
+</tr>
+<tr>
+<td>低油耗</td>
+<td>道路情况：城市</td>
+</tr>
+<tr>
+<td>用户画像为公司老板</td>
+<td>工作性质：法人</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-3-9-biaoqianyushujukexuedeguocheng">6.3.9 标签与数据科学的过程</h3>
+<p><img src="../../assets/img/cda/chapters/_6-28_.webp" alt="图6-28 数据科学过程" /></p>
+<p><strong>数据科学的过程</strong>：数据 → 特征 → 知识 → 决策和行动</p>
+<p>标签是一种对分析对象的洞察，属于<strong>知识</strong>的一部分。不同群体的定义是基于用户标签来制定的，通过用户标签可以区分不同的用户群体，从而帮助业务人员制定不同的营销策略。</p>
+<blockquote>
+<p><strong>标签是操作层面支持数据科学的基础。</strong></p>
+</blockquote>
+<hr />
+<h2 id="6-4-shizhananli-yongpythonshixianyonghuhuaxiang">6.4 实战案例：用Python实现用户画像</h2>
+<h3 id="6-4-1-shiyongpythonjinxingyonghuhuaxiangdejichuz">6.4.1 使用Python进行用户画像的基础知识</h3>
+<p>Python主要的绘图包：</p>
+<ul>
+<li><strong>matplotlib</strong>：最基础的绘图包</li>
+<li><strong>pandas.plot</strong>：Pandas对matplotlib.pyplot.plot的简单包装，代码更方便</li>
+<li><strong>seaborn</strong>：在matplotlib基础上丰富绘图样式，支持更多可视化选项</li>
+</ul>
+<h3 id="6-4-2-yonghuhuaxiangzaizhenduanjieduanzhongdeyin">6.4.2 用户画像在诊断阶段中的应用</h3>
+<p>在EDIT数字化模型中：</p>
+<ul>
+<li><strong>探索阶段</strong> → 指标体系的建设</li>
+<li><strong>诊断阶段</strong> → 定性分析法和定量分析法</li>
+<li><strong>指导阶段</strong> → 知识库、策略库和流程模板</li>
+<li><strong>工具</strong> → 数据模型、算法模型、优化模型</li>
+</ul>
+<p><strong>本节核心问题</strong>：&quot;不同类型信用卡持卡用户在持卡前有什么特征？&quot;</p>
+<p><img src="../../assets/img/cda/chapters/_6-29_.webp" alt="图6-29 用户标签取数的时间窗口" /></p>
+<p>取数时间窗口原则（以信用卡用户画像为例）：</p>
+<ul>
+<li><strong>静态数据</strong>：取和动态时间点相同时点的数据即可</li>
+<li><strong>动态时点数据</strong>：取离申请信用卡时间点最近的时间点</li>
+<li><strong>动态期间数据</strong>：取动态时间点前6个月的数据</li>
+<li><strong>目标变量（信用卡持卡类型）</strong>：在申请信用卡后才能获取</li>
+</ul>
+<h3 id="6-4-3-yangbenshujujijieshao">6.4.3 样本数据集介绍</h3>
+<p>本案例使用<strong>KDD99数据集</strong>，来自美国1999年数据挖掘竞赛的金融数据部分，截取自一家银行的真实用户与交易数据。</p>
+<p><strong>数据集包含8张数据表</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>表名</th>
+<th>描述</th>
+<th>记录数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账户表 (Accounts)</td>
+<td>每个账户的静态信息</td>
+<td>4,500条</td>
+</tr>
+<tr>
+<td>用户信息表 (Clients)</td>
+<td>每个用户的特征信息</td>
+<td>5,369条</td>
+</tr>
+<tr>
+<td>权限分配表 (Disposition)</td>
+<td>用户和账户关系及操作权限</td>
+<td>5,369条</td>
+</tr>
+<tr>
+<td>支付订单表 (Permanent Orders)</td>
+<td>支付命令</td>
+<td>6,471条</td>
+</tr>
+<tr>
+<td>交易表 (Transactions)</td>
+<td>账户上的交易记录</td>
+<td>1,056,320条</td>
+</tr>
+<tr>
+<td>贷款表 (Loans)</td>
+<td>账户上的贷款信息</td>
+<td>682条</td>
+</tr>
+<tr>
+<td>信用卡表 (Credit Cards)</td>
+<td>账户上的信用卡信息</td>
+<td>892条</td>
+</tr>
+<tr>
+<td>人口地区统计表 (District Demograph.)</td>
+<td>地区人口统计学信息</td>
+<td>77条</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_6-30_.webp" alt="图6-30 账户表" />
+<img src="../../assets/img/cda/chapters/_6-31_.webp" alt="图6-31 用户信息表" />
+<img src="../../assets/img/cda/chapters/_6-32_.webp" alt="图6-32 权限分配表" />
+<img src="../../assets/img/cda/chapters/_6-33_.webp" alt="图6-33 支付订单表" />
+<img src="../../assets/img/cda/chapters/_6-34_.webp" alt="图6-34 交易表" />
+<img src="../../assets/img/cda/chapters/_6-35_.webp" alt="图6-35 贷款表" />
+<img src="../../assets/img/cda/chapters/_6-36_.webp" alt="图6-36 信用卡表" />
+<img src="../../assets/img/cda/chapters/_6-37_.webp" alt="图6-37 人口地区统计表" /></p>
+<h3 id="6-4-4-shiyongsqlyujujinxingshujuchuli">6.4.4 使用SQL语句进行数据处理</h3>
+<h4>步骤1：获取静态数据（用户性别和发卡时年龄）</h4>
+<p>左连接权限分配表(disp)和用户信息表(clints)，通过出生日期和发卡日期计算用户发卡时年龄：</p>
+<pre class="code"><code class="language-sql"><span class="c1">-- 获取静态数据：用户性别和发卡年龄</span>
+<span class="k">SELECT</span><span class="w"> </span>
+<span class="w">    </span><span class="n">d</span><span class="p">.</span><span class="n">disp_id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">gender</span><span class="p">,</span>
+<span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">birth_date</span><span class="p">,</span>
+<span class="w">    </span><span class="n">d</span><span class="p">.</span><span class="o">`</span><span class="k">type</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">card_type</span><span class="p">,</span>
+<span class="w">    </span><span class="n">d</span><span class="p">.</span><span class="n">issued</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">card_issued_date</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="k">YEAR</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="n">issued</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">YEAR</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">birth_date</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">age</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">disp</span><span class="w"> </span><span class="n">d</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">clients</span><span class="w"> </span><span class="k">c</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">client_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">client_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">card_id</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_6-1_var1_.webp" alt="表6-1 var1查询结果" /></p>
+<h4>步骤2：获取截止到开卡时的最后一次交易间隔和账户余额</h4>
+<p>左连接信用卡表(Card)、权限分配表(disp)、交易表(Trans)：</p>
+<pre class="code"><code class="language-sql"><span class="c1">-- 获取动态时点数据：最后一次交易间隔和账户余额</span>
+<span class="k">SELECT</span><span class="w"> </span>
+<span class="w">    </span><span class="n">card</span><span class="p">.</span><span class="n">card_id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">,</span>
+<span class="w">    </span><span class="k">MAX</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">last_trans_date</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DATEDIFF</span><span class="p">(</span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">,</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">last_trans_interval</span><span class="p">,</span>
+<span class="w">    </span><span class="k">COALESCE</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">balance</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">balance</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">card</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">disp</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="n">disp_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">disp_id</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">trans</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">account_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">account_id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="n">issued</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="n">card_id</span><span class="p">,</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">;</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_6-2_var2_.webp" alt="表6-2 查询结果var2表" /></p>
+<h4>步骤3：获取动态期间数据</h4>
+<p>获取当月现金交易笔数、半年内总入账、半年内总出账、半年内出/入账比例：</p>
+<pre class="code"><code class="language-sql"><span class="c1">-- 获取动态期间数据</span>
+<span class="k">SELECT</span><span class="w"> </span>
+<span class="w">    </span><span class="n">card</span><span class="p">.</span><span class="n">card_id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">DATE_SUB</span><span class="p">(</span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">,</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span>
+<span class="w">             </span><span class="k">AND</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="k">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;现金&#39;</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">monthly_cash_count</span><span class="p">,</span>
+<span class="w">    </span><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">DATE_SUB</span><span class="p">(</span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">,</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span>
+<span class="w">             </span><span class="k">AND</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_in_6m</span><span class="p">,</span>
+<span class="w">    </span><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">DATE_SUB</span><span class="p">(</span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">,</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span>
+<span class="w">             </span><span class="k">AND</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">ABS</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_out_6m</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">DATE_SUB</span><span class="p">(</span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">,</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span>
+<span class="w">             </span><span class="k">AND</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">ABS</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="o">/</span>
+<span class="w">          </span><span class="k">NULLIF</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="nb">date</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">DATE_SUB</span><span class="p">(</span><span class="n">card</span><span class="p">.</span><span class="n">issued</span><span class="p">,</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span>
+<span class="w">             </span><span class="k">AND</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">END</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">in_out_ratio</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">card</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">disp</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="n">disp_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">disp_id</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">trans</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">account_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">account_id</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="n">card_id</span><span class="p">;</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_6-3_var3_.webp" alt="表6-3 查询结果var3表" />
+<img src="../../assets/img/cda/chapters/_6-3_.webp" alt="表6-3 续表" /></p>
+<h4>步骤4：关联三张表，生成Creditcard表</h4>
+<pre class="code"><code class="language-sql"><span class="c1">-- 关联var1、var2和var3，生成Creditcard表</span>
+<span class="k">SELECT</span><span class="w"> </span>
+<span class="w">    </span><span class="n">v1</span><span class="p">.</span><span class="n">disp_id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v1</span><span class="p">.</span><span class="n">gender</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v1</span><span class="p">.</span><span class="n">age</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v1</span><span class="p">.</span><span class="n">card_type</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v2</span><span class="p">.</span><span class="n">last_trans_interval</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v2</span><span class="p">.</span><span class="n">balance</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v3</span><span class="p">.</span><span class="n">monthly_cash_count</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v3</span><span class="p">.</span><span class="n">total_in_6m</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v3</span><span class="p">.</span><span class="n">total_out_6m</span><span class="p">,</span>
+<span class="w">    </span><span class="n">v3</span><span class="p">.</span><span class="n">in_out_ratio</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">var1</span><span class="w"> </span><span class="n">v1</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">var2</span><span class="w"> </span><span class="n">v2</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">v1</span><span class="p">.</span><span class="n">disp_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v2</span><span class="p">.</span><span class="n">disp_id</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">var3</span><span class="w"> </span><span class="n">v3</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">v1</span><span class="p">.</span><span class="n">disp_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v3</span><span class="p">.</span><span class="n">disp_id</span><span class="p">;</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_6-4_Creditcard_.webp" alt="表6-4 Creditcard表" /></p>
+<h3 id="6-4-5-shiyongpythonzuoyonghuhuaxiang">6.4.5 使用Python做用户画像</h3>
+<p>基于Creditcard表数据，绘制信用卡用户的基本信息、交易信息和财务信息画像。</p>
+<h4>1. 信用卡类型数量统计</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 计算每种信用卡类型的数量并绘制柱形图</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># 统计各信用卡类型数量</span>
+<span class="n">card_type_counts</span> <span class="o">=</span> <span class="n">creditcard</span><span class="p">[</span><span class="s1">&#39;card_type&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+
+<span class="c1"># 绘制柱形图</span>
+<span class="n">card_type_counts</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;信用卡类型数量统计&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;信用卡类型&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;数量&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><strong>运行结果</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_6-38_.webp" alt="图6-38 信用卡类型数量统计柱形图" /></p>
+<blockquote>
+<p>从柱形图中可以发现<strong>普通卡的发行量远多于青年卡和金卡的发行量</strong>。</p>
+</blockquote>
+<h4>2. 用户基本信息画像——年龄分布</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 使用seaborn绘制各信用卡类型持卡人年龄分布盒须图</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;card_type&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;age&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">creditcard</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;各信用卡类型持卡人年龄分布&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><strong>运行结果</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_6-39_.webp" alt="图6-39 各信用卡类型持卡人年龄分布盒须图" /></p>
+<blockquote>
+<p>金卡和普通卡的持卡人年龄分布相当，主要为<strong>30～55岁</strong>，而青年卡的持卡人年龄集中在<strong>20岁上下</strong>。</p>
+</blockquote>
+<h4>3. 用户基本信息画像——性别分布</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 使用crosstab和plot绘制性别与信用卡类型交叉表柱形图</span>
+<span class="n">gender_cross</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">creditcard</span><span class="p">[</span><span class="s1">&#39;gender&#39;</span><span class="p">],</span> <span class="n">creditcard</span><span class="p">[</span><span class="s1">&#39;card_type&#39;</span><span class="p">])</span>
+<span class="n">gender_cross</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;性别和各信用卡类型分布&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><strong>运行结果</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_6-40_.webp" alt="图6-40 性别和各信用卡类型的柱形图" /></p>
+<blockquote>
+<p>普通卡和金卡的持卡人<strong>男性比女性多</strong>，而青年卡的持卡人<strong>男女比例相当</strong>。</p>
+</blockquote>
+<h4>4. 用户交易信息画像——交易次数</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 使用seaborn绘制各信用卡类型持卡人交易次数盒须图</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;card_type&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;monthly_cash_count&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">creditcard</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;各信用卡类型持卡人交易次数分布&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><strong>运行结果</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_6-41_.webp" alt="图6-41 各信用卡类型持卡人交易次数盒须图" /></p>
+<blockquote>
+<p>金卡、普通卡和青年卡的交易次数<strong>相当</strong>。</p>
+</blockquote>
+<h4>5. 用户财务信息画像——账户余额</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 使用seaborn绘制各信用卡类型持卡人申请信用卡前账户余额盒须图</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;card_type&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;balance&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">creditcard</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;各信用卡类型持卡人申请信用卡前账户余额分布&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><strong>运行结果</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_6-42_.webp" alt="图6-42 各信用卡类型持卡人申请信用卡前账户余额盒须图" /></p>
+<blockquote>
+<p>金卡持卡人申请信用卡前账户余额 <strong>&gt;</strong> 普通卡持卡人 <strong>&gt;</strong> 青年卡持卡人。</p>
+</blockquote>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<h3 id="hexinzhishiyaodian">核心知识要点</h3>
+<ol>
+<li>
+<p><strong>用户标签体系</strong>：用户标签是以多种形式存在的用户特征描述，是进行用户画像的基础</p>
+</li>
+<li>
+<p><strong>标签的三大分类体系</strong>：</p>
+<ul>
+<li>从数据类型角度：属性标签、状态标签、协议标签、行为标签、需求标签（由表象到内在，由浅入深）</li>
+<li>从时态角度：静态数据、基于时点的动态数据、基于期间的动态数据</li>
+<li>从加工角度：基础标签（SQL直接获取）、统计标签（SQL汇总）、模型标签（规则/算法/综合应用）</li>
+</ul>
+</li>
+<li>
+<p><strong>业务指标与用户标签的区别</strong>：</p>
+<ul>
+<li>指标是宏观层面的关键业绩度量（如月活跃用户量、月销售额）</li>
+<li>标签是微观层面的用户属性描述（如男性、中年、汽车爱好者）</li>
+<li>EDIT数字化模型：探索（指标）→ 诊断（标签）→ 指导（策略）</li>
+</ul>
+</li>
+<li>
+<p><strong>OSM模型与北极星指标</strong>：</p>
+<ul>
+<li>OSM：Objective（目标）→ Strategy（策略）→ Measurement（度量）</li>
+<li>北极星指标是第一关键指标，指引公司长期发展方向</li>
+<li>拆解方式：全链漏斗式（按步骤拆解）、因子分解式（按加总关系拆解）</li>
+<li>业务指标分层：战略层 → 管理层 → 运营层 → 操作层</li>
+</ul>
+</li>
+<li>
+<p><strong>用户画像</strong>：</p>
+<ul>
+<li>STP模型：Segmentation（细分）→ Targeting（选择）→ Positioning（定位）</li>
+<li>5W1H分析法：Why/What/Where/When/Who/How</li>
+<li>用户决策进程的5个阶段：确认需求 → 信息收集 → 方案评估 → 购买决策 → 购后行为</li>
+<li>马斯洛需求理论的5个层级：生理 → 安全 → 归属 → 尊重 → 自我实现</li>
+</ul>
+</li>
+<li>
+<p><strong>用户细分四法</strong>：层级细分、用户群体细分、双重细分、先进细分</p>
+</li>
+<li>
+<p><strong>RFM模型</strong>：Recency（近度）、Frequency（频度）、Monetary（值度）——用户价值分析的变量计算框架</p>
+</li>
+<li>
+<p><strong>数据科学过程</strong>：数据 → 特征 → 知识 → 决策和行动（标签属于知识层面）</p>
+</li>
+<li>
+<p><strong>Python实战</strong>（KDD99数据集）：</p>
+<ul>
+<li>使用pandas、matplotlib、seaborn进行数据分析和可视化</li>
+<li>SQL数据预处理：静态数据 + 动态时点数据 + 动态期间数据</li>
+<li>画像分析维度：基本信息（年龄、性别）、交易信息（交易次数）、财务信息（账户余额）</li>
+</ul>
+</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-5-zhang-gaoweishujufenxiyujiangwei.html"><span>上一篇</span><strong>第 5 章 · 高维数据分析与降维</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html"><span>下一篇</span><strong>第 7 章 · 使用统计学方法进行变量有效性测试</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#6-1-biaoqiantixidezhengtikuangjia">6.1 标签体系的整体框架</a></li><li class="toc-l2"><a href="#6-2-biaoqiandefenlei">6.2 标签的分类</a></li><li class="toc-l2"><a href="#6-3-yonghuhuaxiang">6.3 用户画像</a></li><li class="toc-l2"><a href="#6-4-shizhananli-yongpythonshixianyonghuhuaxiang">6.4 实战案例：用Python实现用户画像</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

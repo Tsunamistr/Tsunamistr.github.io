@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章 · 使用时间序列分析方法做预报 · 商业数据分析</title>
+<meta name="description" content="本书其他章节讲解的均为 横截面数据 （截面数据）的分析方法，即假设样本之间不相关。而本章分析的时间序列数据样本之间具有相关性，处理方法明显不同。">
+<meta property="og:title" content="第 8 章 · 使用时间序列分析方法做预报 · 商业数据分析">
+<meta property="og:description" content="本书其他章节讲解的均为 横截面数据 （截面数据）的分析方法，即假设样本之间不相关。而本章分析的时间序列数据样本之间具有相关性，处理方法明显不同。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link is-current" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link is-current" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 8 章 · 使用时间序列分析方法做预报</h1>
+      <p class="note-meta">12 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>时间序列数据是对某个个体在多个时间点上收集的数据。本章主要内容有时间序列简介、趋势分解法时间序列分析、ARIMA时间序列分析等。本章为读者提供商业时间序列预测的两个分析框架。</p>
+</blockquote>
+<hr />
+<h2 id="8-1-renshishijianxulie">8.1 认识时间序列</h2>
+<p>本书其他章节讲解的均为<strong>横截面数据</strong>（截面数据）的分析方法，即假设样本之间不相关。而本章分析的时间序列数据样本之间具有相关性，处理方法明显不同。</p>
+<h3 id="shenmeshishijianxulieshuju">什么是时间序列数据</h3>
+<p>时间序列数据是<strong>按时间顺序排列、随时间变化且相互关联</strong>的数据序列。常见例子：</p>
+<ul>
+<li>某电商平台每个月的全国销售额</li>
+<li>某网站一个月内的日访问量</li>
+<li>股票数据（典型的时间序列数据）</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_8-1_.webp" alt="图8-1 时间序列数据案例" /></p>
+<h3 id="shijianxuliedefenlei">时间序列的分类</h3>
+<p>时间序列从不同维度可分为：</p>
+<p><img src="../../assets/img/cda/chapters/_8-1_.webp" alt="表8-1 时间序列分类" /></p>
+<blockquote>
+<p>表8-1内容：按研究对象分为一元/多元时间序列；按时间属性分为离散/连续时间序列；按序列特性分为平稳/非平稳时间序列。</p>
+</blockquote>
+<h3 id="shijianxuliefenxifangfa">时间序列分析方法</h3>
+<p>初级常用的时间序列分析方法有两类：</p>
+<ol>
+<li><strong>效应分解法</strong>：把时间序列分解为趋势效应和周期性效应，分别使用曲线拟合</li>
+<li><strong>ARIMA方法</strong>：针对数据产生的机理构建动态模型，根据数据扰动项之间的相关性结构构建预测模型</li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/_8-2_.webp" alt="表8-2 不同时间序列分析方法详情" /></p>
+<blockquote>
+<p>表8-2详情：对比了效应分解法和ARIMA方法的特点、适用场景和主要技术。</p>
+</blockquote>
+<hr />
+<h2 id="8-2-xiaoyingfenjiefa">8.2 效应分解法</h2>
+<p>气温、自然景点游客流量等时间序列数据可以分解为<strong>趋势性、周期性/季节性、随机性</strong>三个主要组成部分。前两个属于稳定部分，可用于预测未来。</p>
+<h3 id="8-2-1-shijianxuliedexiaoyingfenjie">8.2.1 时间序列的效应分解</h3>
+<p><strong>(1) 趋势性</strong>：序列朝着一定的方向持续上升或下降，或停留在某个水平上的倾向。反映了客观事物的主要变化趋势，比如企业拓展业务后销售额稳步上升。</p>
+<p><strong>(2) 周期性/季节性变动</strong>：</p>
+<ul>
+<li><strong>周期性</strong>：通常指经济周期，由非季节因素引起的波形相似的波动（如GDP增长率随经济周期的变化）。但周期变动稳定性不强，实际操作中很难考虑。</li>
+<li><strong>季节性变动</strong>：季度、月度、周度、日度的周期变化。如啤酒销量春夏高秋冬低、郊区加油站周末客流量大、交通高峰时段的流量变化。</li>
+</ul>
+<p><strong>(3) 随机性</strong>：由随机因素导致的时间序列小幅度波动。</p>
+<p><strong>(4) 节日效应</strong>：如春节引起的交通运量、&quot;双11&quot;促销引起的网上商品销量骤升等。</p>
+<p><img src="../../assets/img/cda/chapters/_8-2_.webp" alt="图8-2 时间序列效应分解" /></p>
+<blockquote>
+<p>图8-2展示了时间序列的原始数据、趋势成分、季节成分和随机成分的分解效果，从上到下依次为：原始序列、趋势拟合线、季节波动模式、随机残差。</p>
+</blockquote>
+<h3 id="8-2-2-shijianxulie3zhongxiaoyingdezuhefangshi">8.2.2 时间序列3种效应的组合方式</h3>
+<p><strong>(1) 加法模型</strong>——三种效应累加：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mi>t</mi></msub></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>t</mi></msub></mrow></math></span> 代表趋势效应，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>t</mi></msub></mrow></math></span> 代表季节效应，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>t</mi></msub></mrow></math></span> 代表随机效应。</p>
+<p><strong>(2) 乘积模型</strong>——三种效应相乘：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mi>t</mi></msub><mo>&#x000D7;</mo><msub><mi>S</mi><mi>t</mi></msub><mo>&#x000D7;</mo><msub><mi>I</mi><mi>t</mi></msub></mrow></math></div>
+<blockquote>
+<p>乘积模型预测出的数据会叠加趋势，使得周期振荡的幅度随趋势的变化而变化。</p>
+</blockquote>
+<hr />
+<h2 id="8-3-pingwenshijianxuliefenxiarmamoxing">8.3 平稳时间序列分析ARMA模型</h2>
+<h3 id="8-3-1-pingwenshijianxulie">8.3.1 平稳时间序列</h3>
+<p>在统计学中，平稳时间序列分为两种：</p>
+<ul>
+<li><strong>严平稳时间序列</strong>：各期数据的联合概率分布与时间 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 无关</li>
+<li><strong>宽平稳时间序列</strong>：任意时间下，序列的均值、方差存在且为常数，自协方差函数和自相关系数只与时间间隔 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 有关，而与时间 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 无关（实际中主要讨论的类型）</li>
+</ul>
+<blockquote>
+<p><strong>核心认知</strong>：只有平稳时间序列才可以进行统计分析，因为平稳性保证了序列数据都出自同一个分布，这样才能计算均值、方差、延迟 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 期的协方差和相关系数。</p>
+</blockquote>
+<p>一个独立同标准正态分布的随机序列就是平稳序列：</p>
+<p><img src="../../assets/img/cda/chapters/_8-3_.webp" alt="图8-3 独立同标准正态分布的随机序列" /></p>
+<p><strong>白噪声序列</strong>：若平稳时间序列的序列值之间没有相关性，意味着数据前后没有规律，无法挖掘有效信息，这种序列称为纯随机序列。其中各期方差一致的纯随机序列称为白噪声序列。</p>
+<blockquote>
+<p><strong>关键结论</strong>：平稳时间序列分析的本质在于充分挖掘时间序列之间的关系。当时间序列中的关系被提取出来后，剩下的序列就应该是一个白噪声序列。</p>
+</blockquote>
+<h3 id="pingwenshijianxuliedesanzhongzhuyaomoxing">平稳时间序列的三种主要模型</h3>
+<p><strong>(1) 自回归模型（AR模型，Auto Regression Model）</strong></p>
+<p><strong>(2) 移动平均模型（MA模型，Moving Average Model）</strong></p>
+<p><strong>(3) 自回归移动平均模型（ARMA模型，Auto Regression Moving Average Model）</strong></p>
+<h3 id="zixiangguanhanshuyupianzixiangguanhanshu">自相关函数与偏自相关函数</h3>
+<p><strong>(1) 自相关函数（ACF, Autocorrelation Function）</strong></p>
+<p>描述任意两个时间间隔为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 的时间序列的相关系数：</p>
+<p><img src="../../assets/img/cda/chapters/_-ACF_.webp" alt="公式-ACF自相关函数" /></p>
+<p><strong>(2) 偏自相关函数（PACF, Partial Autocorrelation Function）</strong></p>
+<p>描述时间序列任意两个时间间隔 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 的时刻，去除1至 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 这个时间段中的其他数据的相关系数（偏相关系数）：</p>
+<p><img src="../../assets/img/cda/chapters/_-PACF_.webp" alt="公式-PACF偏自相关函数" /></p>
+<h3 id="8-3-2-armamoxing">8.3.2 ARMA模型</h3>
+<h4>1. AR模型（自回归模型）</h4>
+<p>AR模型认为时间序列当期观测值与前 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 期有线性关系，而与前 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> 期无线性关系。</p>
+<p>假设时间序列 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub></mrow></math></span> 仅与 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msub></mrow></math></span>，…，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>p</mi></mrow></msub></mrow></math></span> 有线性关系：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mn>1</mn></msub><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msub><mo>&#x0002B;</mo><mi>&#x02026;</mi><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mi>p</mi></msub><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>p</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mi>t</mi></msub><mi>&#x0007E;</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>AR(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>)模型的核心思想：通过把 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub></mrow></math></span> 中的依赖 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>p</mi></mrow></msub></mrow></math></span> 的部分消除掉之后，剩下的部分 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></span> 就变成了独立的。</p>
+<p><strong>AR(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>)模型的重要性质：</strong></p>
+<ol>
+<li>某期观测值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub></mrow></math></span> 的期望与系数序列 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span> 有关，方差有界</li>
+<li>自相关系数（ACF）<strong><a class="wikilink" href="tuoweiyujiewei.html">拖尾</a></strong>，且值呈现指数衰减（时间越近的往期观测对当期影响越大）</li>
+<li>偏自相关系数（PACF）<strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 阶<a class="wikilink" href="tuoweiyujiewei.html">截尾</a></strong></li>
+</ol>
+<h4>2. MA模型（移动平均模型）</h4>
+<p>MA模型认为系统在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 时刻的响应 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub></mrow></math></span> 与其以前时刻的响应无关，而与其以前时刻进入系统的扰动项有关。</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003BC;</mi><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><msub><mi>&#x003B5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mi>&#x02026;</mi><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mi>q</mi></msub><msub><mi>&#x003B5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>q</mi></mrow></msub></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></span> 是白噪声过程。</p>
+<p><strong>MA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)模型的重要性质：</strong></p>
+<ol>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 期系统扰动项 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></span> 的期望为常数，方差为常数</li>
+<li>自相关系数（ACF）<strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 阶截尾</strong></li>
+<li>偏自相关系数（PACF）<strong>拖尾</strong></li>
+</ol>
+<h4>3. ARMA模型（自回归移动平均模型）</h4>
+<p>ARMA模型结合了AR与MA的特点，认为序列受前期观测数据与系统扰动的共同影响。</p>
+<p>ARMA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>, <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)模型：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mn>1</mn></msub><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msub><mo>&#x0002B;</mo><mi>&#x02026;</mi><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mi>p</mi></msub><msub><mi>X</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>p</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><msub><mi>&#x003B5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mi>&#x02026;</mi><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mi>q</mi></msub><msub><mi>&#x003B5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>q</mi></mrow></msub></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></span> 是白噪声过程。</p>
+<blockquote>
+<p>对于平稳时间序列，AR(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>)、MA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)、ARMA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>, <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>) 都属于ARMA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>, <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)模型的特例。</p>
+</blockquote>
+<p><strong>ARMA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>, <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)模型的性质：</strong></p>
+<ol>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>t</mi></msub></mrow></math></span> 的期望与系数序列 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span> 有关，方差有界</li>
+<li>自相关系数（ACF）<strong>拖尾</strong></li>
+<li>偏相关系数（PACF）<strong>拖尾</strong></li>
+</ol>
+<h4>4. ARMA模型的定阶与识别</h4>
+<p>ACF和PACF是判断平稳时间序列适合哪种模型和阶数的核心工具。</p>
+<p><strong>(1) AR(1)模型示例：</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>0.6</mn><msub><mi>Y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B5;</mi><mi>t</mi></msub><mi>&#x0007E;</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
+<p><img src="../../assets/img/cda/chapters/_8-4_AR_1_.webp" alt="图8-4 AR(1)模型时序图" /></p>
+<p>AR模型：ACF拖尾，PACF为1阶截尾。</p>
+<p><img src="../../assets/img/cda/chapters/_8-5_AR_1_.webp" alt="图8-5 AR(1)模型自相关图" />
+<img src="../../assets/img/cda/chapters/_8-6_AR_1_.webp" alt="图8-6 AR(1)模型偏自相关图" /></p>
+<p><strong>(2) MA(1)模型示例：</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B5;</mi><mi>t</mi></msub><mo>&#x0002B;</mo><mn>0.8</mn><msub><mi>&#x003B5;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span></p>
+<p><img src="../../assets/img/cda/chapters/_8-7_MA_1_.webp" alt="图8-7 MA(1)模型时序图" /></p>
+<p>MA模型：ACF为1阶截尾，PACF拖尾。</p>
+<p><img src="../../assets/img/cda/chapters/_8-8_MA_1_.webp" alt="图8-8 MA(1)模型自相关图" />
+<img src="../../assets/img/cda/chapters/_8-9_MA_1_.webp" alt="图8-9 MA(1)模型偏自相关图" /></p>
+<p><strong>(3) ARMA(1, 1)模型示例：</strong></p>
+<p><img src="../../assets/img/cda/chapters/_8-10_ARMA_1_1_.webp" alt="图8-10 ARMA(1,1)模型时序图" /></p>
+<p>ARMA模型：ACF与PACF均为拖尾。</p>
+<p><img src="../../assets/img/cda/chapters/_8-11_ARMA_1_1_.webp" alt="图8-11 ARMA(1,1)模型自相关图" />
+<img src="../../assets/img/cda/chapters/_8-12_ARMA_1_1_.webp" alt="图8-12 ARMA(1,1)模型偏自相关图" /></p>
+<h4>ACF和PACF定阶准则</h4>
+<p><img src="../../assets/img/cda/chapters/_8-3_ACF_PACF_.webp" alt="表8-3 ACF和PACF定阶的准则" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模型</th>
+<th>ACF</th>
+<th>PACF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AR(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>)</td>
+<td>拖尾</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 阶截尾</td>
+</tr>
+<tr>
+<td>MA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 阶截尾</td>
+<td>拖尾</td>
+</tr>
+<tr>
+<td>ARMA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>, <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)</td>
+<td>拖尾</td>
+<td>拖尾</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>一般要求样本长度大于50才会有一定的精确程度</li>
+<li>ACF和PACF只能精确到AR和MA的阶数，无法直接确定ARMA的阶数</li>
+<li>由于估计误差，实际中有时很难判断截尾期数</li>
+<li><strong>实际操作中通常使用AIC或BIC准则进行定阶</strong>，两个统计量都是越小越好</li>
+</ul>
+</blockquote>
+<h3 id="8-3-3-zaipythonzhongjinxingarjianmo">8.3.3 在Python中进行AR建模</h3>
+<p>使用模拟数据集&quot;time_series_1&quot;演示AR建模全过程。</p>
+<h4>1. 探索平稳性</h4>
+<p>载入数据后，将原始数据转换为时间序列数据。</p>
+<p><img src="../../assets/img/cda/chapters/_8-13_.webp" alt="图8-13 读取的数据" />
+<img src="../../assets/img/cda/chapters/_8-14_.webp" alt="图8-14 转换后的数据" />
+<img src="../../assets/img/cda/chapters/_8-15_.webp" alt="图8-15 时序图" /></p>
+<blockquote>
+<p>从时序图上看，数据是非平稳的，因此需要进行差分处理。</p>
+</blockquote>
+<p>一阶差分后的时序图：</p>
+<p><img src="../../assets/img/cda/chapters/_8-16_.webp" alt="图8-16 一阶差分后的时序图" /></p>
+<blockquote>
+<p>差分处理后，数据变得平稳。</p>
+</blockquote>
+<h4>2. 定阶</h4>
+<p>在Python中使用 <code>acf</code> 与 <code>pacf</code> 函数绘制自相关图与偏自相关图：</p>
+<p><img src="../../assets/img/cda/chapters/_8-17_.webp" alt="图8-17 自相关图" />
+<img src="../../assets/img/cda/chapters/_8-18_.webp" alt="图8-18 偏自相关图" /></p>
+<blockquote>
+<p><strong>判断结果</strong>：ACF显示拖尾，PACF显示1阶截尾 → 应使用 <strong>AR(1)</strong> 模型。</p>
+</blockquote>
+<h4>3. AR建模</h4>
+<p>使用Python中的 <code>ARIMA()</code> 函数建立AR(1)模型（设定AR阶数为1，差分与MA的阶数为0）：</p>
+<p><img src="../../assets/img/cda/chapters/_8-19_AR_1_.webp" alt="图8-19 AR(1)模型输出结果" /></p>
+<blockquote>
+<p>使用ARIMA()函数可以建立AR模型、MA模型、ARMA模型和带差分的ARIMA模型。</p>
+</blockquote>
+<h4>4. 残差白噪声检验</h4>
+<p>AR模型是否提取了原数据的足够信息，关键在于残差是否为白噪声序列。</p>
+<p><img src="../../assets/img/cda/chapters/_8-20_.webp" alt="图8-20 残差白噪声检验结果" />
+<img src="../../assets/img/cda/chapters/_8-21_.webp" alt="图8-21 残差自相关图" />
+<img src="../../assets/img/cda/chapters/_8-22_.webp" alt="图8-22 残差偏自相关图" /></p>
+<blockquote>
+<p><strong>检验结论</strong>：残差自相关图中各期均无显著的自相关性（第0期为1恒为1）；残差偏自相关图中各期也无显著偏自相关性。<strong>残差序列为白噪声序列，模型提取了足够的信息。</strong></p>
+</blockquote>
+<h4>5. AR模型预测</h4>
+<p>利用模型预测未来数据，并绘制预测曲线图（含真实值、预测值和置信区间）：</p>
+<p><img src="../../assets/img/cda/chapters/_8-23_.webp" alt="图8-23 预测曲线图" /></p>
+<hr />
+<h2 id="8-4-feipingwenshijianxuliefenxiarimamoxing">8.4 非平稳时间序列分析ARIMA模型</h2>
+<p>很多实际的时间序列数据都是非平稳的，直接使用平稳时间序列分析方法不合适。可以通过<strong>差分</strong>手段将非平稳序列转换为平稳序列，再使用ARIMA模型建模。</p>
+<h3 id="8-4-1-chafenyuarimamoxing">8.4.1 差分与ARIMA模型</h3>
+<h4>1. 差分运算</h4>
+<p>差分运算是一种非常简便、有效的确定性信息提取方法。Cramer分解定理在理论上保证了适当阶数的差分一定可以充分提取确定性信息。</p>
+<p>差分运算的实质是使用自回归的方式提取确定性信息：</p>
+<p><strong>1阶差分</strong>（当期减前一期）：</p>
+<p><img src="../../assets/img/cda/chapters/_-1_.webp" alt="公式-1阶差分" /></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02207;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></div>
+<p><strong>2阶差分</strong>（在1阶差分基础上再差分）：</p>
+<p><img src="../../assets/img/cda/chapters/_-2_.webp" alt="公式-2阶差分" /></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mo>&#x02207;</mo><mn>2</mn></msup><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo>&#x02207;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x02212;</mo><mo>&#x02207;</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x02212;</mo><mn>2</mn><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msub></mrow></math></div>
+<p><strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span>阶差分</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_-d_.webp" alt="公式-d阶差分" /></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mo>&#x02207;</mo><mi>d</mi></msup><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msup><mo>&#x02207;</mo><mrow><mi>d</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mi>x</mi><mi>t</mi></msub><mo>&#x02212;</mo><msup><mo>&#x02207;</mo><mrow><mi>d</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></div>
+<p><strong>差分效果演示</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_8-24_.webp" alt="图8-24 原始数据时序图" /></p>
+<blockquote>
+<p>原始数据时序图有明显的趋势性。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_8-25_1_.webp" alt="图8-25 1阶差分处理后的时序图" />
+<img src="../../assets/img/cda/chapters/_8-26_2_.webp" alt="图8-26 2阶差分处理后的时序图" /></p>
+<blockquote>
+<p><strong>规律</strong>：</p>
+<ul>
+<li>若序列蕴含显著的线性趋势，1阶差分就可实现趋势平稳</li>
+<li>若序列蕴含曲线趋势，通常2阶差分即可提取曲线趋势的影响</li>
+</ul>
+</blockquote>
+<p><strong>季节差分</strong>（用于有季节性的数据）：</p>
+<p><img src="../../assets/img/cda/chapters/_-_.webp" alt="公式-季节差分" /></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>&#x02207;</mo><mi>s</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>s</mi></mrow></msub><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>在季节差分基础上再进行一般差分可同时提取季节性与趋势性：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mo>&#x02207;</mo><mi>d</mi></msup><msub><mo>&#x02207;</mo><mi>s</mi></msub><msub><mi>x</mi><mi>t</mi></msub></mrow></math></div>
+<p><strong>季节差分效果演示（周期为12期）</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_8-27_.webp" alt="图8-27 原始数据时序图" />
+<img src="../../assets/img/cda/chapters/_8-28_.webp" alt="图8-28 一阶差分处理后的数据" />
+<img src="../../assets/img/cda/chapters/_8-29_12_.webp" alt="图8-29 一阶差分与12阶季节差分处理后的数据" /></p>
+<blockquote>
+<ul>
+<li>图8-27：原始数据有明显季节性与趋势性</li>
+<li>图8-28：仅做1阶差分，仍有明显季节效应</li>
+<li>图8-29：做12期季节差分+1阶差分后，数据更加平稳</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>注意</strong>：差分应适度，否则会造成信息浪费。实际中一般使用2阶差分足够提取序列的不稳定信息。</p>
+</blockquote>
+<h4>2. ARIMA模型的建模步骤</h4>
+<p>ARIMA模型适用于非平稳时间序列数据，其中的 <strong>I（Integrated）</strong> 表示差分的阶数。通过适当差分将原始序列转换为平稳序列后，再进行ARMA建模。</p>
+<p><strong>ARIMA建模五步法：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>步骤</th>
+<th>名称</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>平稳化</td>
+<td>通过差分对非平稳序列进行平稳化处理</td>
+</tr>
+<tr>
+<td>2</td>
+<td>定阶</td>
+<td>确定ARIMA模型的阶数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>估计</td>
+<td>估计未知参数</td>
+</tr>
+<tr>
+<td>4</td>
+<td>检验</td>
+<td>检验残差是否为白噪声序列</td>
+</tr>
+<tr>
+<td>5</td>
+<td>预测</td>
+<td>利用模型进行预测</td>
+</tr>
+</tbody>
+</table></div><h3 id="8-4-2-zaipythonzhongjinxingarimajianmo">8.4.2 在Python中进行ARIMA建模</h3>
+<p>以某公司电脑产品电商渠道销量为例，演示ARIMA建模全流程。</p>
+<h4>1. 平稳化</h4>
+<p>读取数据并划分训练集与测试集：</p>
+<p><img src="../../assets/img/cda/chapters/_8-30_.webp" alt="图8-30 原始数据读取结果" /></p>
+<p>绘制训练集时序图判断平稳性：</p>
+<p><img src="../../assets/img/cda/chapters/_8-31_.webp" alt="图8-31 训练数据的时序图" /></p>
+<blockquote>
+<p>不同时间段的均值差别较大，且存在周期性 → <strong>非平稳时间序列</strong>。</p>
+</blockquote>
+<p><strong>差分处理</strong>：先进行52步差分消除周期性，再进行1阶差分消除长期趋势。</p>
+<p><img src="../../assets/img/cda/chapters/_8-32_52_.webp" alt="图8-32 52步差分处理后的时序图" /></p>
+<blockquote>
+<p>52步差分后仍不平稳。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_8-33_1_.webp" alt="图8-33 继续做1阶差分后的时序图" /></p>
+<blockquote>
+<p>经过52步差分+1阶差分处理后，时序图呈现平稳特征。</p>
+</blockquote>
+<h4>2. 定阶</h4>
+<p>使用 <code>acf</code> 与 <code>pacf</code> 函数绘制自相关图和偏自相关图：</p>
+<p><img src="../../assets/img/cda/chapters/_8-34_.webp" alt="图8-34 自相关图" />
+<img src="../../assets/img/cda/chapters/_8-35_.webp" alt="图8-35 偏自相关图" /></p>
+<blockquote>
+<p>从自相关图和偏自相关图中不能明确确定模型阶数 → 使用 <strong>AIC准则</strong> 定阶。</p>
+</blockquote>
+<p>遍历 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 在0~2范围内的组合，选择AIC最小的模型：</p>
+<p><img src="../../assets/img/cda/chapters/_8-36_AIC_.webp" alt="图8-36 AIC准则定阶结果" /></p>
+<blockquote>
+<p><strong>结果</strong>：AIC准则判断应使用 <strong>ARIMA(1, 0, 1)</strong> 模型。</p>
+</blockquote>
+<h4>3. 估计</h4>
+<p>使用 <code>ARIMA()</code> 函数设定参数(1, 0, 1)，建立ARIMA(1, 0, 1)模型：</p>
+<p><img src="../../assets/img/cda/chapters/_8-37_ARIMA_1_0_1_.webp" alt="图8-37 ARIMA(1,0,1)模型输出结果" /></p>
+<h4>4. 检验</h4>
+<p>通过自相关图和偏自相关图直观展示残差序列：</p>
+<p><img src="../../assets/img/cda/chapters/_8-38_.webp" alt="图8-38 残差序列时序图" />
+<img src="../../assets/img/cda/chapters/_8-39_.webp" alt="图8-39 残差自相关图" />
+<img src="../../assets/img/cda/chapters/_8-40_.webp" alt="图8-40 残差偏自相关图" /></p>
+<blockquote>
+<ul>
+<li>残差自相关图：残差滞后各期均无显著自相关性</li>
+<li>残差偏自相关图：残差滞后各期也无显著偏自相关性</li>
+<li><strong>结论：残差已无信息可提取，模型提取充分。</strong></li>
+</ul>
+</blockquote>
+<h4>5. 预测</h4>
+<p>使用模型对测试集数据进行预测：</p>
+<p><img src="../../assets/img/cda/chapters/_8-41_ARIMA_.webp" alt="图8-41 ARIMA模型预测结果" /></p>
+<hr />
+<h2 id="8-5-arimajianmofangfazongjie">8.5 ARIMA建模方法总结</h2>
+<p>商业时间序列预测可遵循以下建模流程：</p>
+<p><img src="../../assets/img/cda/chapters/_8-42_.webp" alt="图8-42 商业时间序列预测流程" /></p>
+<blockquote>
+<p>图8-42展示了完整的商业时间序列预测流程，从数据可视化到模型选择的完整决策路径。</p>
+</blockquote>
+<h3 id="wubuliuchengxiangjie">五步流程详解</h3>
+<p><strong>步骤1：数据可视化——先看时序图</strong></p>
+<blockquote>
+<p>该步骤是<strong>必需的</strong>。如果不看时序图，就无法确定是否有季节效应。不能因为SARIMAX可以涵盖ARIMA的功能就统一使用SARIMAX遍历所有参数——SARIMAX参数过多，模型估计结果不稳定。<strong>如果数据没有季节效应，应尽量选择ARIMA。</strong></p>
+</blockquote>
+<p><strong>步骤2：参数搜索——p, q取值0/1/2</strong></p>
+<blockquote>
+<p>参数取值一般为0、1、2，很少有超过2的情况。即使超过2，第3阶的信息也很少，可以忽略。如果存在问题，可以通过步骤4查看残差来判断是否扩大搜索空间。</p>
+<p>选取最优模型可依据AIC或BIC统计量：</p>
+<ul>
+<li><strong>AIC</strong>：选取的模型较大（参数较多）</li>
+<li><strong>BIC</strong>：选取的模型较小（参数较少）</li>
+<li>绝大部分情况下两个统计量得到的模型一致</li>
+</ul>
+</blockquote>
+<p><strong>步骤3：模型估计——不检验平稳性</strong></p>
+<blockquote>
+<p>对最优模型进行重新估计，查看模型参数。本步骤刻意不做平稳性检验：</p>
+<ul>
+<li>平稳性检验方法众多且复杂，statsmodels中的adfuller函数用处不大</li>
+<li>目前统计学界的平稳性检验方法的<strong>势（power）都不高</strong>，检验结果参考价值有限</li>
+<li>相关系数0.9以上的AR(1)和ARIMA(0,1,0)无法通过平稳性检验区分</li>
+<li>因此<strong>仅依靠AIC或BIC统计量判断最优模型即可</strong></li>
+</ul>
+</blockquote>
+<p><strong>步骤4：残差诊断——确认模型正确性</strong></p>
+<blockquote>
+<p>如果残差序列的前几阶（如5阶）自相关性、偏自相关性不显著，则说明已是最优模型。</p>
+<p>统计学参考书中使用的DW统计量（杜宾-沃森检验）、Q-Q检验、Q检验，其实与查看自相关函数区别不大。</p>
+</blockquote>
+<p><strong>步骤5：模型预测——注意指数还原</strong></p>
+<blockquote>
+<p>如果之前的数据取了自然对数，则在使用模型预测后，要对数据取自然指数还原。</p>
+</blockquote>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<ol>
+<li><strong>时间序列定义</strong>：按时间顺序排列、随时间变化且相互关联的数据序列</li>
+<li><strong>时间序列分类</strong>：按研究对象（一元/多元）、按时间属性（离散/连续）、按序列特性（平稳/非平稳）</li>
+<li><strong>两大分析框架</strong>：效应分解法（趋势+季节+随机）和ARIMA方法（基于扰动项相关结构）</li>
+<li><strong>效应分解三要素</strong>：趋势性、周期性/季节性、随机性；组合方式有<strong>加法模型</strong>（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mi>t</mi></msub></mrow></math></span>）和<strong>乘积模型</strong>（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mi>t</mi></msub><mo>&#x000D7;</mo><msub><mi>S</mi><mi>t</mi></msub><mo>&#x000D7;</mo><msub><mi>I</mi><mi>t</mi></msub></mrow></math></span>）</li>
+<li><strong>平稳时间序列</strong>：均值、方差为常数，自协方差和自相关系数只与时间间隔有关</li>
+<li><strong>白噪声序列</strong>：纯随机且各期方差一致——模型提取信息后残差应为白噪声</li>
+<li><strong>AR(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>)模型</strong>：ACF拖尾，PACF为<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>阶截尾</li>
+<li><strong>MA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)模型</strong>：ACF为<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>阶截尾，PACF拖尾</li>
+<li><strong>ARMA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>, <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)模型</strong>：ACF拖尾，PACF拖尾</li>
+<li><strong>定阶方法</strong>：ACF/PACF初步判断，<strong>AIC/BIC准则</strong>精确确定（越小越好）</li>
+<li><strong>差分运算</strong>：将非平稳序列转换为平稳序列的核心手段，1阶差分消线性趋势，2阶差分消曲线趋势</li>
+<li><strong>季节差分</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02207;</mo><mi>s</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mi>s</mi></mrow></msub></mrow></math></span>，可提取季节性信息</li>
+<li><strong>ARIMA建模五步</strong>：平稳化 → 定阶 → 估计 → 检验 → 预测</li>
+<li><strong>不主张做平稳性检验</strong>：统计检验的&quot;势&quot;不高，直接依赖AIC/BIC即可</li>
+<li><strong>Python实现</strong>：使用 <code>ARIMA()</code> 函数即可建立AR、MA、ARMA、ARIMA模型</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html"><span>上一篇</span><strong>第 8 章 · ACF与PACF拖尾截尾对照图</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-9-zhang-yonghufenqunfangfa.html"><span>下一篇</span><strong>第 9 章 · 用户分群方法</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#8-1-renshishijianxulie">8.1 认识时间序列</a></li><li class="toc-l2"><a href="#8-2-xiaoyingfenjiefa">8.2 效应分解法</a></li><li class="toc-l2"><a href="#8-3-pingwenshijianxuliefenxiarmamoxing">8.3 平稳时间序列分析ARMA模型</a></li><li class="toc-l2"><a href="#8-4-feipingwenshijianxuliefenxiarimamoxing">8.4 非平稳时间序列分析ARIMA模型</a></li><li class="toc-l2"><a href="#8-5-arimajianmofangfazongjie">8.5 ARIMA建模方法总结</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

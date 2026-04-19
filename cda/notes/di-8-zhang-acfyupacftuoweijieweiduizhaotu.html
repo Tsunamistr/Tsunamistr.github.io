@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章 · ACF与PACF拖尾截尾对照图 · 商业数据分析</title>
+<meta name="description" content="蓝色 AR(1) ：\rho k = a^k，指数衰减，永远不会突然变成 0，只是越来越小 → 拖尾">
+<meta property="og:title" content="第 8 章 · ACF与PACF拖尾截尾对照图 · 商业数据分析">
+<meta property="og:description" content="蓝色 AR(1) ：\rho k = a^k，指数衰减，永远不会突然变成 0，只是越来越小 → 拖尾">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link is-current" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link is-current" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 8 章 · ACF与PACF拖尾截尾对照图</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>配合 <a class="wikilink" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第8章 使用时间序列分析方法做预报 - 笔记</a> 中 8.3.2 节「ACF和PACF定阶准则」的示意图。两张图都把 AR(1) 和 MA(1) 画在一起：<strong>蓝色 = AR(1)</strong>，<strong>红色 = MA(1)</strong>，横轴是滞后阶数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>。点击图可以打开编辑器，拖动滑块能看到衰减速度的变化。</p>
+</blockquote>
+<h2 id="yi-acf-ar-1-tuowei-ma-1-1-jiejiewei">一、ACF：AR(1) 拖尾，MA(1) 1 阶截尾</h2>
+<pre class="code"><code class="language-easy-tikz">{
+  &quot;v&quot;: 4,
+  &quot;title&quot;: &quot;ACF：AR(1) 拖尾 vs MA(1) 1 阶截尾（a = {a:2}，b = {b:2}）&quot;,
+  &quot;xmin&quot;: &quot;-0.4&quot;,
+  &quot;xmax&quot;: &quot;7.6&quot;,
+  &quot;ymin&quot;: &quot;-0.35&quot;,
+  &quot;ymax&quot;: &quot;1.3&quot;,
+  &quot;axis_style&quot;: &quot;middle&quot;,
+  &quot;axis_label_x&quot;: &quot;k&quot;,
+  &quot;axis_label_y&quot;: &quot;ACF&quot;,
+  &quot;size_x_cm&quot;: 13,
+  &quot;size_y_cm&quot;: 7,
+  &quot;parameters&quot;: [
+    {&quot;name&quot;: &quot;a&quot;, &quot;value&quot;: 0.6, &quot;min&quot;: 0.1, &quot;max&quot;: 0.95, &quot;step&quot;: 0.01},
+    {&quot;name&quot;: &quot;b&quot;, &quot;value&quot;: 0.8, &quot;min&quot;: 0.05, &quot;max&quot;: 0.95, &quot;step&quot;: 0.01}
+  ],
+  &quot;tools&quot;: [
+    {
+      &quot;type&quot;: &quot;segment&quot;,
+      &quot;name&quot;: &quot;S1&quot;,
+      &quot;path&quot;: &quot;P1&quot;,
+      &quot;color&quot;: &quot;blue&quot;,
+      &quot;dashed&quot;: true,
+      &quot;thickness&quot;: &quot;thin&quot;
+    },
+    {
+      &quot;type&quot;: &quot;segment&quot;,
+      &quot;name&quot;: &quot;S2&quot;,
+      &quot;path&quot;: &quot;P2&quot;,
+      &quot;color&quot;: &quot;red&quot;,
+      &quot;dashed&quot;: true,
+      &quot;thickness&quot;: &quot;thin&quot;
+    },
+    {
+      &quot;type&quot;: &quot;points&quot;,
+      &quot;name&quot;: &quot;P1&quot;,
+      &quot;points&quot;: &quot;(0, 1); (1, a); (2, a^2); (3, a^3); (4, a^4); (5, a^5); (6, a^6); (7, a^7)&quot;,
+      &quot;color&quot;: &quot;blue&quot;
+    },
+    {
+      &quot;type&quot;: &quot;points&quot;,
+      &quot;name&quot;: &quot;P2&quot;,
+      &quot;points&quot;: &quot;(0, 1); (1, b/(1 + b^2)); (2, 0); (3, 0); (4, 0); (5, 0); (6, 0); (7, 0)&quot;,
+      &quot;color&quot;: &quot;red&quot;
+    }
+  ],
+  &quot;annotations&quot;: [
+    {
+      &quot;x&quot;: &quot;2.7&quot;,
+      &quot;y&quot;: &quot;1.16&quot;,
+      &quot;text&quot;: &quot;AR(1)：ACF 指数衰减（拖尾）&quot;,
+      &quot;color&quot;: &quot;blue&quot;,
+      &quot;size&quot;: &quot;small&quot;,
+      &quot;anchor&quot;: &quot;center&quot;
+    },
+    {
+      &quot;x&quot;: &quot;4.4&quot;,
+      &quot;y&quot;: &quot;0.3&quot;,
+      &quot;text&quot;: &quot;MA(1)：k≥2 时恒为 0（截尾）&quot;,
+      &quot;color&quot;: &quot;red&quot;,
+      &quot;size&quot;: &quot;small&quot;,
+      &quot;anchor&quot;: &quot;center&quot;
+    }
+  ]
+}
+</code></pre><ul>
+<li><strong>蓝色 AR(1)</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C1;</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msup><mi>a</mi><mi>k</mi></msup></mrow></math></span>，指数衰减，永远不会突然变成 0，只是越来越小 → <strong>拖尾</strong></li>
+<li><strong>红色 MA(1)</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C1;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math></span> 起恒为 0 → <strong>1 阶截尾</strong></li>
+<li>滑块：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 是 AR(1) 的系数（默认 0.6），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 是 MA(1) 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math></span> 系数（默认 0.8）。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span> 越大衰减越慢，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 越大 MA(1) 的一阶自相关越明显</li>
+</ul>
+<h2 id="er-pacf-ar-1-1-jiejiewei-ma-1-tuowei">二、PACF：AR(1) 1 阶截尾，MA(1) 拖尾</h2>
+<pre class="code"><code class="language-easy-tikz">{
+  &quot;v&quot;: 4,
+  &quot;title&quot;: &quot;PACF：AR(1) 1 阶截尾 vs MA(1) 拖尾（a = {a:2}，b = {b:2}）&quot;,
+  &quot;xmin&quot;: &quot;-0.4&quot;,
+  &quot;xmax&quot;: &quot;7.6&quot;,
+  &quot;ymin&quot;: &quot;-0.7&quot;,
+  &quot;ymax&quot;: &quot;1.1&quot;,
+  &quot;axis_style&quot;: &quot;middle&quot;,
+  &quot;axis_label_x&quot;: &quot;k&quot;,
+  &quot;axis_label_y&quot;: &quot;PACF&quot;,
+  &quot;size_x_cm&quot;: 13,
+  &quot;size_y_cm&quot;: 7,
+  &quot;parameters&quot;: [
+    {&quot;name&quot;: &quot;a&quot;, &quot;value&quot;: 0.6, &quot;min&quot;: 0.1, &quot;max&quot;: 0.95, &quot;step&quot;: 0.01},
+    {&quot;name&quot;: &quot;b&quot;, &quot;value&quot;: 0.8, &quot;min&quot;: 0.05, &quot;max&quot;: 0.95, &quot;step&quot;: 0.01}
+  ],
+  &quot;tools&quot;: [
+    {
+      &quot;type&quot;: &quot;segment&quot;,
+      &quot;name&quot;: &quot;S1&quot;,
+      &quot;path&quot;: &quot;P3&quot;,
+      &quot;color&quot;: &quot;blue&quot;,
+      &quot;dashed&quot;: true,
+      &quot;thickness&quot;: &quot;thin&quot;
+    },
+    {
+      &quot;type&quot;: &quot;segment&quot;,
+      &quot;name&quot;: &quot;S2&quot;,
+      &quot;path&quot;: &quot;P4&quot;,
+      &quot;color&quot;: &quot;red&quot;,
+      &quot;dashed&quot;: true,
+      &quot;thickness&quot;: &quot;thin&quot;
+    },
+    {
+      &quot;type&quot;: &quot;points&quot;,
+      &quot;name&quot;: &quot;P3&quot;,
+      &quot;points&quot;: &quot;(1, a); (2, 0); (3, 0); (4, 0); (5, 0); (6, 0); (7, 0)&quot;,
+      &quot;color&quot;: &quot;blue&quot;
+    },
+    {
+      &quot;type&quot;: &quot;points&quot;,
+      &quot;name&quot;: &quot;P4&quot;,
+      &quot;points&quot;: &quot;(1, b(1 - b^2)/(1 - b^4)); (2, -b^2(1 - b^2)/(1 - b^6)); (3, b^3(1 - b^2)/(1 - b^8)); (4, -b^4(1 - b^2)/(1 - b^10)); (5, b^5(1 - b^2)/(1 - b^12)); (6, -b^6(1 - b^2)/(1 - b^14)); (7, b^7(1 - b^2)/(1 - b^16))&quot;,
+      &quot;color&quot;: &quot;red&quot;
+    }
+  ],
+  &quot;annotations&quot;: [
+    {
+      &quot;x&quot;: &quot;3.6&quot;,
+      &quot;y&quot;: &quot;0.78&quot;,
+      &quot;text&quot;: &quot;AR(1)：k≥2 时恒为 0（1 阶截尾）&quot;,
+      &quot;color&quot;: &quot;blue&quot;,
+      &quot;size&quot;: &quot;small&quot;,
+      &quot;anchor&quot;: &quot;center&quot;
+    },
+    {
+      &quot;x&quot;: &quot;4.6&quot;,
+      &quot;y&quot;: &quot;-0.55&quot;,
+      &quot;text&quot;: &quot;MA(1)：正负交替、逐渐衰减（拖尾）&quot;,
+      &quot;color&quot;: &quot;red&quot;,
+      &quot;size&quot;: &quot;small&quot;,
+      &quot;anchor&quot;: &quot;center&quot;
+    }
+  ]
+}
+</code></pre><ul>
+<li><strong>蓝色 AR(1)</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C6;</mi><mrow><mn>11</mn></mrow></msub><mo>&#x0003D;</mo><mi>a</mi></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math></span> 起恒为 0 → <strong>1 阶截尾</strong></li>
+<li><strong>红色 MA(1)</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C6;</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>b</mi><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>b</mi><mrow><mn>2</mn><mi>k</mi><mo>&#x0002B;</mo><mn>2</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，正负交替并逐渐衰减 → <strong>拖尾</strong></li>
+<li>把两张图合起来看，就是课本里那张定阶表的图形版</li>
+</ul>
+<h2 id="san-hekebendingjiebiaoduizhao">三、和课本定阶表对照</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模型</th>
+<th>ACF</th>
+<th>PACF</th>
+<th>在本页图上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AR(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>)</td>
+<td>拖尾</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 阶截尾</td>
+<td>图一蓝线 / 图二蓝点</td>
+</tr>
+<tr>
+<td>MA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 阶截尾</td>
+<td>拖尾</td>
+<td>图一红点 / 图二红线</td>
+</tr>
+<tr>
+<td>ARMA(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>, <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>)</td>
+<td>拖尾</td>
+<td>拖尾</td>
+<td>两者叠加</td>
+</tr>
+</tbody>
+</table></div><h2 id="si-dututixing">四、读图提醒</h2>
+<ul>
+<li>实际 ACF/PACF 只在<strong>整数</strong>滞后 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 处取值，图中的虚线只是把相邻的点连起来方便看走势，不是连续函数</li>
+<li>MA(1) 的 PACF 理论式与各个点的坐标是<strong>手写进图里的</strong>（插件不做推导），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 一变，所有点会跟着重新计算</li>
+<li>课本的两个补充：样本长度一般要大于 50 才比较精确；ACF/PACF 只能定出 AR 和 MA 的阶，ARMA 的阶实际操作中仍要看 <strong>AIC/BIC</strong></li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html"><span>上一篇</span><strong>第 7 章 · 使用统计学方法进行变量有效性测试</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html"><span>下一篇</span><strong>第 8 章 · 使用时间序列分析方法做预报</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-acf-ar-1-tuowei-ma-1-1-jiejiewei">一、ACF：AR(1) 拖尾，MA(1) 1 阶截尾</a></li><li class="toc-l2"><a href="#er-pacf-ar-1-1-jiejiewei-ma-1-tuowei">二、PACF：AR(1) 1 阶截尾，MA(1) 拖尾</a></li><li class="toc-l2"><a href="#san-hekebendingjiebiaoduizhao">三、和课本定阶表对照</a></li><li class="toc-l2"><a href="#si-dututixing">四、读图提醒</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

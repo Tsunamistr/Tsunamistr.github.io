@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 18 · AI模型优化与部署 · 机器学习与大模型</title>
+<meta name="description" content="核心思想： FP32→INT8，用更粗的刻度表示参数，精度换效率。">
+<meta property="og:title" content="Week 18 · AI模型优化与部署 · 机器学习与大模型">
+<meta property="og:description" content="核心思想： FP32→INT8，用更粗的刻度表示参数，精度换效率。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-18-aimoxingyouhuayubushu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link is-current" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link is-current" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 18 · AI模型优化与部署</h1>
+      <p class="note-meta">1 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-moxingyasuojishu">一、模型压缩技术</h2>
+<h3 id="1-1-lianghua-quantization">1.1 量化 (Quantization)</h3>
+<p><strong>核心思想：</strong> FP32→INT8，用更粗的刻度表示参数，精度换效率。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>格式</th>
+<th>位数</th>
+<th>体积</th>
+<th>推理速度</th>
+<th>精度损失</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32</td>
+<td>32位</td>
+<td>基准</td>
+<td>基准</td>
+<td>无</td>
+</tr>
+<tr>
+<td>FP16/BF16</td>
+<td>16位</td>
+<td>-50%</td>
+<td>2-3x (Tensor Core)</td>
+<td>&lt;0.1%</td>
+</tr>
+<tr>
+<td>INT8</td>
+<td>8位</td>
+<td><strong>-75%</strong></td>
+<td><strong>2-4x</strong></td>
+<td>&lt;1%</td>
+</tr>
+<tr>
+<td>INT4</td>
+<td>4位</td>
+<td>-87.5%</td>
+<td>更快</td>
+<td>需QLoRA补偿</td>
+</tr>
+</tbody>
+</table></div><p><strong>量化方法：</strong> 动态量化(实时计算缩放因子) vs 静态量化(校准数据集预先确定参数)。TensorRT/PyTorch提供自动化工具。</p>
+<h3 id="1-2-jianzhi-pruning">1.2 剪枝 (Pruning)</h3>
+<p>移除不重要的权重连接。类似修剪树木去除冗余枝叶。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>粒度</th>
+<th>加速效果</th>
+<th>硬件要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>非结构化</strong></td>
+<td>单个权重</td>
+<td>稀疏加速</td>
+<td>需专用硬件(稀疏GPU)</td>
+</tr>
+<tr>
+<td><strong>结构化</strong></td>
+<td>通道/滤波器</td>
+<td><strong>1.5-3x</strong></td>
+<td>通用GPU/CPU即可</td>
+</tr>
+</tbody>
+</table></div><p><strong>迭代流程：</strong> 训练完整模型 → 剪枝(阈值1e-3~1e-5) → 微调恢复精度(1-5 epochs)。</p>
+<h3 id="1-3-zhishizhengliu">1.3 知识蒸馏</h3>
+<p>Teacher(大模型)→Student(小模型)。BERT→DistilBERT：体积-40%，保持95%性能。</p>
+<hr />
+<h2 id="er-tuiliyouhuayubushu-zuoyezhongdian">二、推理优化与部署 <strong>（作业重点）</strong></h2>
+<h3 id="2-1-onnx-kuakuangjiahucaozuo">2.1 ONNX — 跨框架互操作</h3>
+<pre class="code"><code>PyTorch训练 → torch.onnx.export() → model.onnx → ONNX Runtime/TensorRT/OpenVINO推理
+</code></pre><p>支持15+框架、40+硬件平台。protobuf二进制格式存储架构和参数(~200种标准运算符)。</p>
+<h3 id="2-2-tuiliyinqingyouhua">2.2 推理引擎优化</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优化技术</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>算子融合</strong></td>
+<td>Conv+BN+ReLU→单算子，计算-20~30%</td>
+</tr>
+<tr>
+<td><strong>动态批处理</strong></td>
+<td>GPU利用率→90%+</td>
+</tr>
+<tr>
+<td><strong>内核自动调优</strong></td>
+<td>针对硬件选最优算法，3-5x加速</td>
+</tr>
+<tr>
+<td><strong>KV Cache</strong></td>
+<td>Transformer自回归延迟-30%</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-3-fuwuhuabushu">2.3 服务化部署</h3>
+<pre class="code"><code>模型优化 → FastAPI封装REST API → Docker容器化 → K8s编排 → Prometheus监控
+</code></pre><p><strong>关键指标：</strong> QPS(每秒请求)、延迟(&lt;200ms)、错误率、Token消耗。熔断机制+负载均衡保障高峰稳定性。</p>
+<h3 id="2-4-dockerrongqihua">2.4 Docker容器化</h3>
+<p><strong>核心价值：</strong> &quot;在我电脑上能跑，到服务器就不行&quot;→统一环境。一次构建，随处运行。秒级启动，环境隔离。</p>
+<pre class="code"><code class="language-dockerfile"><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.10</span>
+<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
+<span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;uvicorn&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;app:app&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;--host&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;0.0.0.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;--port&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;8000&quot;</span><span class="p">]</span>
+</code></pre><h3 id="2-5-aichanpinhualiucheng">2.5 AI产品化流程</h3>
+<pre class="code"><code>需求发现 → 技术验证 → 原型开发(MVP) → 产品迭代(3-5次) → 规模商用
+</code></pre><p><strong>核心障碍：</strong> 工业场景需99%+准确率、标注数据占60%开发成本、大模型需数千GPU时。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：量化为什么精度损失可控？→ 神经网络对权重的小幅扰动具有鲁棒性（训练时梯度噪声本就存在），INT8的精度已足够大多数推理场景。</li>
+<li><strong>对比概念</strong>：剪枝vs量化vs蒸馏→剪枝减少参数数量，量化减少每个参数的存储位宽，蒸馏训练更小的模型。三者可叠加使用。</li>
+<li><strong>业界实践</strong>：TensorRT是NVIDIA GPU推理最优方案，ONNX Runtime是跨平台兼容最优。移动端用TFLite/CoreML。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<ol>
+<li><strong>量化</strong>：FP32→INT8，体积-75%，推理+2-4x，精度损失&lt;1%</li>
+<li><strong>剪枝</strong>：结构化(通道级，通用加速) vs 非结构化(权重级，需专用硬件)</li>
+<li><strong>蒸馏</strong>：Teacher→Student，DistilBERT体积-40%性能保持95%</li>
+<li><strong>ONNX</strong>：跨框架中间格式，15+框架↔40+硬件平台</li>
+<li><strong>推理引擎</strong>：算子融合+动态批处理+内核调优+KV Cache</li>
+<li><strong>Docker</strong>：环境一致性+秒级启动+资源隔离</li>
+<li><strong>产品化</strong>：5阶段(发现→验证→原型→迭代→商用)+4大障碍</li>
+</ol>
+<h3 id="mianshiti">🔥 面试题</h3>
+<ul>
+<li>INT8量化为什么精度损失小？动态量化和静态量化的区别？</li>
+<li>结构化剪枝和非结构化剪枝的区别？</li>
+<li>ONNX的核心价值？支持哪些框架和硬件？</li>
+<li>Docker解决了什么问题？和虚拟机的区别？</li>
+<li>TensorRT的优化原理？</li>
+</ul>
+<h3 id="shijian">📝 实践</h3>
+<ul>
+<li><code>torch.onnx.export()</code>导出模型→ONNX Runtime推理对比性能</li>
+<li>Docker部署FastAPI模型服务</li>
+<li>TensorRT量化ResNet对比推理速度</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-17-duihuayutuijianxitong.html"><span>上一篇</span><strong>Week 17 · 对话与推荐系统</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-19-bendihuabushuzhinan.html"><span>下一篇</span><strong>Week 19 · 本地化部署指南</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-moxingyasuojishu">一、模型压缩技术</a></li><li class="toc-l2"><a href="#er-tuiliyouhuayubushu-zuoyezhongdian">二、推理优化与部署 （作业重点）</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

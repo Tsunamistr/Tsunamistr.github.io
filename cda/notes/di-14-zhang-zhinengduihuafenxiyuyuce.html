@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章 · 智能对话分析与预测 · 商业数据分析</title>
+<meta name="description" content="本章通过一款人工智能销售对话分析 SaaS 工具 TalkingView 引入智能对话分析的预测模型实战。TalkingView 可以直接生成业务分析报告，通过可视化呈现让冗长">
+<meta property="og:title" content="第 14 章 · 智能对话分析与预测 · 商业数据分析">
+<meta property="og:description" content="本章通过一款人工智能销售对话分析 SaaS 工具 TalkingView 引入智能对话分析的预测模型实战。TalkingView 可以直接生成业务分析报告，通过可视化呈现让冗长">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-14-zhang-zhinengduihuafenxiyuyuce.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link is-current" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link is-current" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 14 章 · 智能对话分析与预测</h1>
+      <p class="note-meta">10 分钟阅读</p>
+      <div class="prose">
+        <p>本章通过一款人工智能销售对话分析 SaaS 工具 <strong>TalkingView</strong> 引入智能对话分析的预测模型实战。TalkingView 可以直接生成业务分析报告，通过可视化呈现让冗长的对话录音数据变得直观和清晰。本章内容覆盖 TalkingView 工具介绍、可视化分析流程，以及基于<strong>逻辑回归模型</strong>的对话分析与预测完整 Python 实现。</p>
+<p>TalkingView 的核心目标：让每一次对话都成为一条有用的数据，为业绩提升注入全新动力。运用可视化技术从第一视角回顾并分析对话数据，运用数据挖掘技术深入了解用户。</p>
+<p><img src="../../assets/img/cda/chapters/_14-1_TalkingView_.webp" alt="图14-1 TalkingView理念" /></p>
+<blockquote>
+<p>TalkingView 的核心理念是一个数据驱动的闭环系统。以 &quot;TalkingView&quot; 为核心中枢，顺时针串联五个环节形成持续迭代：<strong>对话数据自动集成</strong>（数据输入端）→ <strong>智能分析</strong>（数据清洗、挖掘、建模）→ <strong>数据报告</strong>（结构化可视化报告）→ <strong>决策支撑</strong>（为管理层提供决策依据）→ <strong>效果复盘</strong>（评估执行效果后回流到数据集成），最终通过右侧箭头实现<strong>业务价值输出</strong>。整体体现了 &quot;数据输入→智能处理→决策赋能→效果评估→再优化&quot; 的全链路闭环逻辑。</p>
+</blockquote>
+<hr />
+<p>在可视化技术方面，使用 Python 的 Matplotlib、Seaborn 等库可以创建静态、动态和交互式图表：</p>
+<p><img src="../../assets/img/cda/chapters/_14-2_.webp" alt="图14-2 饼图案例" /></p>
+<blockquote>
+<p>饼图展示了通话录音的分类占比，如某房产中介销售团队通过外呼电话与用户沟通的各类型分布。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_14-3_.webp" alt="图14-3 折线图案例" /></p>
+<blockquote>
+<p>折线图展示了关键指标随时间变化的趋势，如通话时长和互动频次在不同周期的对比。</p>
+</blockquote>
+<hr />
+<p>以某房产中介机构为例，其销售团队通过外呼电话与用户沟通介绍产品，促进成单转化。基于TalkingView分析系统生成的录音指标，进行以下对比分析：</p>
+<ol>
+<li><strong>成交用户与未成交用户的对话时长对比</strong></li>
+<li><strong>当周每日与上周每日的平均每通通话时长对比</strong></li>
+<li><strong>成交用户与未成交用户的对话互动频次对比</strong></li>
+<li><strong>当周每日与上周每日的平均每通对话互动频次对比</strong></li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/_14-4_.webp" alt="图14-4 成交用户与未成交用户的对话时长对比图" /></p>
+<blockquote>
+<p>对比图显示：无论是对话时长合计值还是平均值，成交用户都比未成交用户高出一倍左右，说明用户对话时长与是否成交存在一定的相关性。成交用户更愿意花时间与销售人员沟通。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_14-5_.webp" alt="图14-5 当周每日与上周每日的平均每通电话通话时长对比图" /></p>
+<blockquote>
+<p>当周每日每通电话平均通话时长较上周有显著延长，说明经过周末的销售技巧培训后，销售人员在应用话术引导客户进行更长时间通话方面有了明显改善。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_14-6_.webp" alt="图14-6 成交用户与未成交用户的对话互动频次对比图" /></p>
+<blockquote>
+<p>平均每个成交用户的对话互动频次比未成交用户高出约16次；每通对话的互动频次，成交用户比未成交用户高出约1倍。成交用户的对话互动频次通常更高，互动频次与是否成交存在相关性。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_14-7_.webp" alt="图14-7 当周每日与上周每日的平均每通通话互动频次对比图" /></p>
+<blockquote>
+<p>当周每日平均每通通话互动频次较上周有显著提高，说明培训后销售人员在引导客户进行更高频次互动方面有了明显改善。</p>
+</blockquote>
+<p>在可视化分析基础上，本章进一步利用语音转换后数据构建<strong>逻辑回归模型</strong>来预测用户是否会成交。</p>
+<blockquote>
+<p><strong>逻辑回归模型</strong>：一种概率型、非线性的回归模型，用于二值型输出分类的多变量分析方法。它将二分类观察结果 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 与影响因素 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo stretchy="false">]</mo></mrow></math></span> 建立关系，对某些条件下某个结果发生的概率进行估计并分类。</p>
+</blockquote>
+<hr />
+<h2 id="14-1-daorushuju">14.1 导入数据</h2>
+<p>使用 <code>pandas</code> 读取 Excel 格式的用户数据：</p>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-导入数据" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 读取数据</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s1">&#39;用户列表.xls&#39;</span><span class="p">)</span>
+<span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-8_.webp" alt="图14-8 导入数据的结果" /></p>
+<blockquote>
+<p>数据包含 10 个字段。下表列出各列含义及前5行示例：</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">客户ID</th>
+<th style="text-align:center">对话数量</th>
+<th style="text-align:center">对话时长(总时长/对话数量)</th>
+<th style="text-align:center">互动次数(总次数/对话数量)</th>
+<th style="text-align:center">销售说话时长占比</th>
+<th style="text-align:center">销售最长讲述</th>
+<th style="text-align:center">客户最长讲述</th>
+<th style="text-align:center">对话得分</th>
+<th style="text-align:center">成交意向度</th>
+<th style="text-align:center">是否已成交(1已成交0未成交)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">31.820</td>
+<td style="text-align:center">4.0</td>
+<td style="text-align:center">69.0</td>
+<td style="text-align:center">16.08</td>
+<td style="text-align:center">5.09</td>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">0.000</td>
+<td style="text-align:center">0</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">44.450</td>
+<td style="text-align:center">5.0</td>
+<td style="text-align:center">67.0</td>
+<td style="text-align:center">15.37</td>
+<td style="text-align:center">14.25</td>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">14.890</td>
+<td style="text-align:center">0</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">62.290</td>
+<td style="text-align:center">6.0</td>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">28.44</td>
+<td style="text-align:center">6.89</td>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">15.360</td>
+<td style="text-align:center">0</td>
+</tr>
+<tr>
+<td style="text-align:center">28</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">59.930</td>
+<td style="text-align:center">6.0</td>
+<td style="text-align:center">76.0</td>
+<td style="text-align:center">29.17</td>
+<td style="text-align:center">6.80</td>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">10.090</td>
+<td style="text-align:center">0</td>
+</tr>
+<tr>
+<td style="text-align:center">75</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">72.257</td>
+<td style="text-align:center">7.2</td>
+<td style="text-align:center">23.3</td>
+<td style="text-align:center">44.70</td>
+<td style="text-align:center">5.79</td>
+<td style="text-align:center">1.9</td>
+<td style="text-align:center">20.617</td>
+<td style="text-align:center">1</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>变量说明</strong>：目标变量（label）为&quot;是否已成交&quot;，1 表示已成交、0 表示未成交。其余变量为特征变量，用于模型的输入。</p>
+</blockquote>
+<hr />
+<h2 id="14-2-shujutansuo">14.2 数据探索</h2>
+<p>在建模前对数据进行质量检查，包括缺失值、重复值、异常值和相关性分析。</p>
+<h3 id="14-2-1-queshizhi">14.2.1 缺失值</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-缺失值" /></p>
+<pre class="code"><code class="language-python"><span class="n">data</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-缺失值结果" /></p>
+<blockquote>
+<p>结果显示：本案例数据<strong>没有缺失值</strong>，各列缺失比例均为 0。</p>
+</blockquote>
+<h3 id="14-2-2-chongfuzhi">14.2.2 重复值</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-重复值" /></p>
+<pre class="code"><code class="language-python"><span class="n">data</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</code></pre><blockquote>
+<p>结果显示：本案例数据<strong>没有重复值</strong>。</p>
+</blockquote>
+<h3 id="14-2-3-yichangzhi">14.2.3 异常值</h3>
+<p>为了方便查看，先将数据进行重命名，然后通过绘制直方图显示数据的分布情况来检查异常值：</p>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-异常值" /></p>
+<pre class="code"><code class="language-python"><span class="n">data</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+    <span class="s1">&#39;用户 ID&#39;</span><span class="p">:</span> <span class="s1">&#39;id&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;对话数量&#39;</span><span class="p">:</span> <span class="s1">&#39;dhsl&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;对话时长（总时长 / 对话数量）&#39;</span><span class="p">:</span> <span class="s1">&#39;dhsc&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;互动次数（总次数 / 对话数量）&#39;</span><span class="p">:</span> <span class="s1">&#39;hdcs&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;销售说话时长占比&#39;</span><span class="p">:</span> <span class="s1">&#39;xsshsczb&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;销售最长讲述&#39;</span><span class="p">:</span> <span class="s1">&#39;xszcjs&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;用户最长讲述&#39;</span><span class="p">:</span> <span class="s1">&#39;khzcjs&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;对话得分&#39;</span><span class="p">:</span> <span class="s1">&#39;dhdf&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;成交意向度&#39;</span><span class="p">:</span> <span class="s1">&#39;cjyxd&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;是否已成交 (1 已成交 0 未成交)&#39;</span><span class="p">:</span> <span class="s1">&#39;label&#39;</span>
+<span class="p">},</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">241</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;dhsl&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;对话数量&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">242</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;dhsc&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;对话时长&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">243</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;hdcs&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;互动次数&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">244</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;xsshsczb&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;销售说话时长占比&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">245</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;xszcjs&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;销售最长讲述&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">246</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;khzcjs&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;用户最长讲述&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">247</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;dhdf&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;对话得分&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">248</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;cjyxd&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;成交意向度&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-9_.webp" alt="图14-9 各变量分布图" /></p>
+<blockquote>
+<p>各变量分布图包含 8 个子图，分别展示每个特征变量的直方图分布。结果显示，<strong>数据基本上都分布在合理范围内</strong>，没有明显的异常值需要处理。各变量的分布形态各有不同，为后续建模提供了良好的数据基础。</p>
+</blockquote>
+<h3 id="14-2-4-xiangguanfenxi">14.2.4 相关分析</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-相关分析" /></p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">corr</span><span class="p">(),</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-10_.webp" alt="图14-10 相关系数图" /></p>
+<blockquote>
+<p>相关系数热力图展示了各特征变量之间的线性相关程度，颜色越深（红/蓝）表示相关性越强，每个格子标注了具体相关系数值。重点关注各特征变量与 <code>label</code>（是否已成交）之间的相关系数，以及特征间是否存在多重共线性。</p>
+</blockquote>
+<hr />
+<h2 id="14-3-keshihuazhanshi">14.3 可视化展示</h2>
+<p>在建模前通过多变量图、回归拟合图和联合分布图进一步探索数据关系。</p>
+<h3 id="14-3-1-duobianliangtu">14.3.1 多变量图</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-多变量图" /></p>
+<pre class="code"><code class="language-python"><span class="n">sns</span><span class="o">.</span><span class="n">pairplot</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;reg&quot;</span><span class="p">,</span> <span class="n">diag_kind</span><span class="o">=</span><span class="s2">&quot;kde&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s1">&#39;label&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-11_.webp" alt="图14-11 多变量图" /></p>
+<blockquote>
+<p>多变量图（散点图矩阵）展示了两两变量之间的关系，同时按 <code>label</code>（是否成交）以不同颜色区分。对角线为各变量的核密度估计（KDE）曲线，非对角线为散点图加回归拟合线。从图中可以看出：在不同的类别下，&quot;对话时长&quot;和&quot;对话次数&quot;之间均存在很强的线性相关性。</p>
+</blockquote>
+<h3 id="14-3-2-huiguinihetu">14.3.2 回归拟合图</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-回归拟合图" /></p>
+<pre class="code"><code class="language-python"><span class="n">sns</span><span class="o">.</span><span class="n">lmplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;dhsc&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;hdcs&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s1">&#39;label&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-12_.webp" alt="图14-12 回归拟合图" /></p>
+<blockquote>
+<p>回归拟合图按成交/未成交分别绘制&quot;对话时长&quot;与&quot;互动次数&quot;的散点图及其线性回归拟合线（含置信区间）。可以直观看出两类用户在变量关系上的差异：成交用户（label=1）倾向于在更高的对话时长和互动次数区域集中。</p>
+</blockquote>
+<h3 id="14-3-3-lianhefenbutu">14.3.3 联合分布图</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-联合分布图" /></p>
+<pre class="code"><code class="language-python"><span class="n">sns</span><span class="o">.</span><span class="n">jointplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;dhsc&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;hdcs&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s1">&#39;label&#39;</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-13_.webp" alt="图14-13 联合分布图" /></p>
+<blockquote>
+<p>联合分布图在中心区域展示&quot;对话时长&quot;与&quot;互动次数&quot;的散点分布（按 label 着色），上下边缘分别展示两个变量的直方图。可以同时观察两个变量的联合分布和各自的边缘分布，有助于理解数据在两个维度上的集中趋势和离散程度。</p>
+</blockquote>
+<hr />
+<h2 id="14-4-luojihuiguimoxing">14.4 逻辑回归模型</h2>
+<p>在本案例中，运用语音转换后的数据来判断用户成交与否，采用逻辑回归模型实现分类预测。</p>
+<h3 id="14-4-1-huafenshujuji">14.4.1 划分数据集</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-划分数据集" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 导入相关库</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-划分数据集结果" /></p>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">metrics</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">auc</span><span class="p">,</span> <span class="n">roc_curve</span>
+
+<span class="c1"># 划分训练集与测试集</span>
+<span class="n">data</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">Xtrain</span><span class="p">,</span> <span class="n">Xtest</span><span class="p">,</span> <span class="n">Ytrain</span><span class="p">,</span> <span class="n">Ytest</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
+</code></pre><blockquote>
+<p><strong>代码解读</strong>：首先删除无意义的 ID 列；将除最后一列外的所有列作为特征 <code>X</code>，最后一列 <code>label</code> 作为目标变量 <code>Y</code>；按 7:3 比例划分训练集和测试集（随机种子 123 确保可复现）。</p>
+</blockquote>
+<h3 id="14-4-2-chubujianmo">14.4.2 初步建模</h3>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-初步建模" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 建立模型</span>
+<span class="n">model1</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xtrain</span><span class="p">,</span> <span class="n">Ytrain</span><span class="p">)</span>
+
+<span class="c1"># 查看模型结果</span>
+<span class="n">model1</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xtest</span><span class="p">,</span> <span class="n">Ytest</span><span class="p">)</span>
+<span class="c1"># 0.8336666666666667</span>
+
+<span class="c1"># 查看分类报告结果</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">model1</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)))</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">precision</th>
+<th style="text-align:center">recall</th>
+<th style="text-align:center">f1-score</th>
+<th style="text-align:center">support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">0（未成交）</td>
+<td style="text-align:center">0.84</td>
+<td style="text-align:center">0.99</td>
+<td style="text-align:center">0.91</td>
+<td style="text-align:center">2492</td>
+</tr>
+<tr>
+<td style="text-align:left">1（已成交）</td>
+<td style="text-align:center">0.57</td>
+<td style="text-align:center">0.08</td>
+<td style="text-align:center">0.14</td>
+<td style="text-align:center">508</td>
+</tr>
+<tr>
+<td style="text-align:left">accuracy</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">0.83</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">macro avg</td>
+<td style="text-align:center">0.70</td>
+<td style="text-align:center">0.53</td>
+<td style="text-align:center">0.52</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">weighted avg</td>
+<td style="text-align:center">0.79</td>
+<td style="text-align:center">0.83</td>
+<td style="text-align:center">0.78</td>
+<td style="text-align:center">3000</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>解读</strong>：初步模型的整体准确率为 83%，但存在严重的<strong>类别不均衡</strong>问题：</p>
+<ul>
+<li>对类别 0（未成交）的召回率高达 99%，但对类别 1（已成交）的召回率仅 8%</li>
+<li>模型几乎把所有样本都预测为&quot;未成交&quot;，对真正需要关注的&quot;已成交&quot;用户几乎无法识别</li>
+<li>这是因为样本中成交用户数量远少于未成交用户，默认的逻辑回归模型倾向于预测多数类</li>
+</ul>
+</blockquote>
+<p><strong>初步建模的模型召回率很低，需要进行进一步的调整。</strong></p>
+<h3 id="14-4-3-moxingyouhua">14.4.3 模型优化</h3>
+<p>在初步建模的基础上，考虑 3 种优化方式来应对样本不均衡问题：</p>
+<ol>
+<li><strong>过采样（SMOTE）</strong>：通过合成少数类样本平衡训练集</li>
+<li><strong>调节参数 balanced</strong>：自动平衡类别权重</li>
+<li><strong>自调节样本权重</strong>：手动指定类别权重比例</li>
+</ol>
+<h4>1. 过采样（SMOTE）</h4>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-过采样" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 模型优化</span>
+<span class="c1"># SMOTE 过采样：对训练集进行过采样</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">imblearn.over_sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">SMOTE</span>
+<span class="n">sm</span> <span class="o">=</span> <span class="n">SMOTE</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
+<span class="n">Xtrain_sm</span><span class="p">,</span> <span class="n">Ytrain_sm</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">fit_resample</span><span class="p">(</span><span class="n">Xtrain</span><span class="p">,</span> <span class="n">Ytrain</span><span class="p">)</span>
+<span class="n">model2</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xtrain_sm</span><span class="p">,</span> <span class="n">Ytrain_sm</span><span class="p">)</span>
+
+<span class="c1"># 查看分类报告</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">model2</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)))</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">precision</th>
+<th style="text-align:center">recall</th>
+<th style="text-align:center">f1-score</th>
+<th style="text-align:center">support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">0（未成交）</td>
+<td style="text-align:center">0.91</td>
+<td style="text-align:center">0.62</td>
+<td style="text-align:center">0.74</td>
+<td style="text-align:center">2492</td>
+</tr>
+<tr>
+<td style="text-align:left">1（已成交）</td>
+<td style="text-align:center">0.27</td>
+<td style="text-align:center">0.68</td>
+<td style="text-align:center">0.39</td>
+<td style="text-align:center">508</td>
+</tr>
+<tr>
+<td style="text-align:left">accuracy</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">0.63</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">macro avg</td>
+<td style="text-align:center">0.59</td>
+<td style="text-align:center">0.65</td>
+<td style="text-align:center">0.56</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">weighted avg</td>
+<td style="text-align:center">0.80</td>
+<td style="text-align:center">0.63</td>
+<td style="text-align:center">0.68</td>
+<td style="text-align:center">3000</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>解读</strong>：过采样后模型召回率从 0.08 提升到 <strong>0.68</strong>，大幅改善了少数类的识别能力。代价是整体准确率从 0.83 降至 0.63，且类别 0 的召回率从 0.99 降至 0.62——这是处理类别不平衡时典型的 precision-recall 权衡。过采样拟合的召回率相对于初始模型有所提高，但还没有达到理想效果。</p>
+</blockquote>
+<h4>2. 调节参数 balanced</h4>
+<p><img src="../../assets/img/cda/chapters/_14-_-balanced.webp" alt="图14-代码-balanced" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 调节样本权重</span>
+<span class="n">model3</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">class_weight</span><span class="o">=</span><span class="s1">&#39;balanced&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xtrain</span><span class="p">,</span> <span class="n">Ytrain</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-_-balanced_.webp" alt="图14-代码-balanced结果" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 查看分类报告</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">model3</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)))</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">precision</th>
+<th style="text-align:center">recall</th>
+<th style="text-align:center">f1-score</th>
+<th style="text-align:center">support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">0（未成交）</td>
+<td style="text-align:center">0.91</td>
+<td style="text-align:center">0.60</td>
+<td style="text-align:center">0.72</td>
+<td style="text-align:center">2492</td>
+</tr>
+<tr>
+<td style="text-align:left">1（已成交）</td>
+<td style="text-align:center">0.26</td>
+<td style="text-align:center">0.71</td>
+<td style="text-align:center">0.39</td>
+<td style="text-align:center">508</td>
+</tr>
+<tr>
+<td style="text-align:left">accuracy</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">0.62</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">macro avg</td>
+<td style="text-align:center">0.59</td>
+<td style="text-align:center">0.65</td>
+<td style="text-align:center">0.55</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">weighted avg</td>
+<td style="text-align:center">0.80</td>
+<td style="text-align:center">0.62</td>
+<td style="text-align:center">0.66</td>
+<td style="text-align:center">3000</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>解读</strong>：<code>class_weight='balanced'</code> 自动按类别样本数的反比设置权重。召回率达到 <strong>0.71</strong>，相对于初始模型与过采样模型有了进一步提高。这是一种简洁有效的方法，不需要额外生成合成样本。</p>
+</blockquote>
+<h4>3. 自调节样本权重</h4>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-自调节样本权重" /></p>
+<pre class="code"><code class="language-python"><span class="n">model4</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">class_weight</span><span class="o">=</span><span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="mi">18</span><span class="p">})</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xtrain</span><span class="p">,</span> <span class="n">Ytrain</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">model4</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)))</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">precision</th>
+<th style="text-align:center">recall</th>
+<th style="text-align:center">f1-score</th>
+<th style="text-align:center">support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">0（未成交）</td>
+<td style="text-align:center">0.92</td>
+<td style="text-align:center">0.47</td>
+<td style="text-align:center">0.63</td>
+<td style="text-align:center">2492</td>
+</tr>
+<tr>
+<td style="text-align:left">1（已成交）</td>
+<td style="text-align:center">0.24</td>
+<td style="text-align:center">0.81</td>
+<td style="text-align:center">0.37</td>
+<td style="text-align:center">508</td>
+</tr>
+<tr>
+<td style="text-align:left">accuracy</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+<td style="text-align:center">0.53</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">macro avg</td>
+<td style="text-align:center">0.58</td>
+<td style="text-align:center">0.64</td>
+<td style="text-align:center">0.50</td>
+<td style="text-align:center">3000</td>
+</tr>
+<tr>
+<td style="text-align:left">weighted avg</td>
+<td style="text-align:center">0.81</td>
+<td style="text-align:center">0.53</td>
+<td style="text-align:center">0.58</td>
+<td style="text-align:center">3000</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>解读</strong>：通过 <code>class_weight={1: 18}</code> 手动给类别 1（已成交）赋予 18 倍的样本权重，极大地提升了模型对少数类的关注度。召回率达到了 <strong>0.81</strong>，高于前面的其他模型，达到了较好的效果。但代价是类别 0 的召回率降至 0.47，整体准确率仅 0.53。</p>
+</blockquote>
+<h4>三种优化方式对比</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">优化方式</th>
+<th style="text-align:center">类别1召回率</th>
+<th style="text-align:center">类别0召回率</th>
+<th style="text-align:center">整体准确率</th>
+<th style="text-align:left">核心特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">初始模型</td>
+<td style="text-align:center">0.08</td>
+<td style="text-align:center">0.99</td>
+<td style="text-align:center">0.83</td>
+<td style="text-align:left">严重偏向多数类</td>
+</tr>
+<tr>
+<td style="text-align:left">SMOTE 过采样</td>
+<td style="text-align:center">0.68</td>
+<td style="text-align:center">0.62</td>
+<td style="text-align:center">0.63</td>
+<td style="text-align:left">合成样本，平衡训练数据</td>
+</tr>
+<tr>
+<td style="text-align:left">balanced 参数</td>
+<td style="text-align:center">0.71</td>
+<td style="text-align:center">0.60</td>
+<td style="text-align:center">0.62</td>
+<td style="text-align:left">自动按比例加权，简洁高效</td>
+</tr>
+<tr>
+<td style="text-align:left">自调节权重 (1:18)</td>
+<td style="text-align:center"><strong>0.81</strong></td>
+<td style="text-align:center">0.47</td>
+<td style="text-align:center">0.53</td>
+<td style="text-align:left">手动调参，召回率最高</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>选择策略</strong>：如果业务目标是&quot;尽可能找出所有可能成交的用户&quot;（高召回），则自调节权重最优；如果需要在精确率和召回率之间取得平衡，SMOTE 和 balanced 是更好的选择。</p>
+</blockquote>
+<h3 id="14-4-4-moxingyuceyupinggu">14.4.4 模型预测与评估</h3>
+<p>基于上面 4 个模型，分别运用测试集进行预测，并根据预测结果评估各模型的性能：</p>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-预测评估" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 4 个模型的预测概率如下：</span>
+<span class="n">predict_prob1</span> <span class="o">=</span> <span class="n">model1</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)</span>
+<span class="n">predict_prob2</span> <span class="o">=</span> <span class="n">model2</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)</span>
+<span class="n">predict_prob3</span> <span class="o">=</span> <span class="n">model3</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)</span>
+<span class="n">predict_prob4</span> <span class="o">=</span> <span class="n">model4</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">Xtest</span><span class="p">)</span>
+</code></pre><p>从 4 个模型中选择最优模型，评估标准使用 <strong>ROC 曲线</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_14-_-ROC.webp" alt="图14-代码-ROC" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 模型对比选择与评估</span>
+<span class="n">fpr_1</span><span class="p">,</span> <span class="n">tpr_1</span><span class="p">,</span> <span class="n">th_1</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">roc_curve</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">predict_prob1</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">fpr_2</span><span class="p">,</span> <span class="n">tpr_2</span><span class="p">,</span> <span class="n">th_2</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">roc_curve</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">predict_prob2</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">fpr_3</span><span class="p">,</span> <span class="n">tpr_3</span><span class="p">,</span> <span class="n">th_3</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">roc_curve</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">predict_prob3</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">fpr_4</span><span class="p">,</span> <span class="n">tpr_4</span><span class="p">,</span> <span class="n">th_4</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">roc_curve</span><span class="p">(</span><span class="n">Ytest</span><span class="p">,</span> <span class="n">predict_prob4</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fpr_1</span><span class="p">,</span> <span class="n">tpr_1</span><span class="p">,</span> <span class="s1">&#39;b--&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;AUC1 = </span><span class="si">%.4f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">metrics</span><span class="o">.</span><span class="n">auc</span><span class="p">(</span><span class="n">fpr_1</span><span class="p">,</span> <span class="n">tpr_1</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fpr_2</span><span class="p">,</span> <span class="n">tpr_2</span><span class="p">,</span> <span class="s1">&#39;r-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;AUC2 = </span><span class="si">%.4f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">metrics</span><span class="o">.</span><span class="n">auc</span><span class="p">(</span><span class="n">fpr_2</span><span class="p">,</span> <span class="n">tpr_2</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fpr_3</span><span class="p">,</span> <span class="n">tpr_3</span><span class="p">,</span> <span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;AUC3 = </span><span class="si">%.4f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">metrics</span><span class="o">.</span><span class="n">auc</span><span class="p">(</span><span class="n">fpr_3</span><span class="p">,</span> <span class="n">tpr_3</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fpr_4</span><span class="p">,</span> <span class="n">tpr_4</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;AUC4 = </span><span class="si">%.4f</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">metrics</span><span class="o">.</span><span class="n">auc</span><span class="p">(</span><span class="n">fpr_4</span><span class="p">,</span> <span class="n">tpr_4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;lower right&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;ROC curve&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_14-14_ROC_AUC_.webp" alt="图14-14 各模型对应的ROC曲线及AUC值" /></p>
+<blockquote>
+<p><a class="wikilink" href="zhaohuilv.html#ROC 曲线与 AUC">ROC曲线图</a>展示了 4 个模型在测试集上的表现。横轴为假正例率（FPR），纵轴为真正例率（TPR）。曲线越靠近左上角表示模型性能越好；AUC 值为曲线下面积，越大越好。通过比较 4 条曲线的位置和 AUC 值，可以直观地选出最优模型。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_14-_-_.webp" alt="图14-代码-最优阈值" /></p>
+<pre class="code"><code class="language-python"><span class="n">th_4</span><span class="p">[(</span><span class="n">tpr_4</span> <span class="o">-</span> <span class="n">fpr_4</span><span class="p">)</span><span class="o">.</span><span class="n">argmax</span><span class="p">()]</span>
+<span class="c1"># 0.6892356437629344</span>
+</code></pre><blockquote>
+<p><strong>最优阈值</strong>：使用约登指数（Youden's index）方法，取 <code>tpr - fpr</code> 最大值对应的阈值作为最优阈值。在最优模型（model4，自调节权重）下，判断得到的最优阈值约为 <strong>0.69</strong>。即当模型预测概率大于 0.69 时，判定用户为&quot;已成交&quot;。</p>
+</blockquote>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<p>本章通过一个完整的智能对话分析实战案例，涵盖以下核心知识点：</p>
+<ul>
+<li><strong>TalkingView 工具理念</strong>：对话数据自动集成 → 智能分析 → 数据报告 → 决策支撑 → 效果复盘 → 业务价值输出的闭环系统</li>
+<li><strong>数据预处理</strong>：<code>pandas</code> 读取 Excel、缺失值检查（<code>isnull().mean()</code>）、重复值检查（<code>duplicated().mean()</code>）、异常值检测（直方图分布）、相关性分析（Seaborn 热力图）</li>
+<li><strong>可视化探索</strong>：多变量图（<code>sns.pairplot</code>）、回归拟合图（<code>sns.lmplot</code>）、联合分布图（<code>sns.jointplot</code>）</li>
+<li><strong>逻辑回归模型</strong>：概率型非线性回归模型，用于二分类问题的多变量分析</li>
+<li><strong>数据划分</strong>：<code>train_test_split(X, Y, test_size=0.3, random_state=123)</code> 按 7:3 划分训练/测试集</li>
+<li><strong>类别不平衡问题</strong>：初步模型召回率仅 8%，因样本中成交用户远少于未成交用户</li>
+<li><strong>三种优化方式</strong>：
+<ul>
+<li>SMOTE 过采样（合成少数类样本，<a class="wikilink" href="zhaohuilv.html">召回率</a> 0.68）</li>
+<li><code>class_weight='balanced'</code>（自动权重平衡，召回率 0.71）</li>
+<li>自调节样本权重 <code>class_weight={1: 18}</code>（手动调参，召回率 0.81）</li>
+</ul>
+</li>
+<li><strong>模型评估</strong>：分类报告（precision/recall/f1-score）、ROC 曲线与 AUC 值</li>
+<li><strong>最优阈值选择</strong>：约登指数法 <code>tpr - fpr</code> 取最大值，最优阈值约 0.69</li>
+<li><strong>业务启示</strong>：对话时长、互动频次等指标与成交率存在显著相关性；通过模型可以预测用户成交概率，辅助销售决策</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-13-zhang-shujumoxingguanli.html"><span>上一篇</span><strong>第 13 章 · 数据模型管理</strong></a>
+        <a class="page-nav-link page-nav-next" href="pzhi-logitzhi.html"><span>下一篇</span><strong>P值&amp;Logit值</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#14-1-daorushuju">14.1 导入数据</a></li><li class="toc-l2"><a href="#14-2-shujutansuo">14.2 数据探索</a></li><li class="toc-l2"><a href="#14-3-keshihuazhanshi">14.3 可视化展示</a></li><li class="toc-l2"><a href="#14-4-luojihuiguimoxing">14.4 逻辑回归模型</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

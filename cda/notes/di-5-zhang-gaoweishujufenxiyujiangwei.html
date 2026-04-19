@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章 · 高维数据分析与降维 · 商业数据分析</title>
+<meta name="description" content="在实际业务中，收集到的数据往往维度众多，将其全部纳入模型进行分析不仅会造成维度灾难，而且成本较高。本章主要从宏观业务角度出发，讲解 大数据小分析 的基本思想与合理性，并介绍常用">
+<meta property="og:title" content="第 5 章 · 高维数据分析与降维 · 商业数据分析">
+<meta property="og:description" content="在实际业务中，收集到的数据往往维度众多，将其全部纳入模型进行分析不仅会造成维度灾难，而且成本较高。本章主要从宏观业务角度出发，讲解 大数据小分析 的基本思想与合理性，并介绍常用">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-5-zhang-gaoweishujufenxiyujiangwei.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link is-current" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link is-current" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 5 章 · 高维数据分析与降维</h1>
+      <p class="note-meta">23 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>本章核心：理解大数据小分析的核心思想，掌握波士顿矩阵（矩阵分析法），学会 PCA（主成分分析）、因子分析、MDS（多维尺度分析）三种降维方法的原理与 Python 实现。</p>
+</blockquote>
+<p>在实际业务中，收集到的数据往往维度众多，将其全部纳入模型进行分析不仅会造成维度灾难，而且成本较高。本章主要从宏观业务角度出发，讲解<strong>大数据小分析</strong>的基本思想与合理性，并介绍常用的数据降维方法。</p>
+<hr />
+<h2 id="5-1-juzhenfenxifa">5.1 矩阵分析法</h2>
+<h3 id="5-1-1-weidufenxisixiang">5.1.1 维度分析思想</h3>
+<p><strong>矩阵分析法</strong>的基本思想是<strong>大数据小分析</strong>——做决策时对数据进行降维，以便决策者更明确地了解事务的本质。</p>
+<p>在制定决策时，无论是一个国家还是一家企业，都不会询问每个人的意见。国家收集各行各业代表的意见，企业选择有代表性的人员进行调研。同理，当需要分析大量数据时，不必纳入所有的变量来构建模型。逻辑回归模型可纳入的变量个数本就较少，当成千上万个变量摆在面前时，必须引入<strong>维度分析</strong>的思想——选取在重要维度中有代表性的变量进行分析。</p>
+<blockquote>
+<p>例如：某电信公司想预测用户是否流失，影响流失的维度可能包括&quot;服务质量差&quot;&quot;费用高&quot;等。收集的数据中很多变量高度相关，它们很可能提供的是同一维度的信息，此时需要对数据进行压缩，从大量数据中归纳出少量最具代表性的变量。选取的变量应满足两个基本要求：<strong>与目标变量相关</strong>，且<strong>变量之间互不相关</strong>。</p>
+</blockquote>
+<p>从成千上万个变量中选择符合条件的变量，就是维度分析。这里的&quot;维度&quot;是指表述事物的不同方面。例如：从长、宽、高 3 个维度描述立体图形；从思维、认识、创造、适应环境和表达 5 个维度描述一个人的智力情况。</p>
+<h3 id="5-1-2-anli1-boshidunjuzhen-chanpinfazhanzhanlve">5.1.2 案例1：波士顿矩阵——产品发展战略</h3>
+<p><strong>问题</strong>：某企业有多个产品，如何根据不同产品的表现制定发展战略？</p>
+<p><strong>分析</strong>：企业中可以获取的产品信息有很多——利润率、费用比率、年销售增长率、市场饱和度、产品知名度、市场占有率等。波士顿咨询公司认为，只有<strong>相对市场占有率</strong>和<strong>市场成长率</strong>两个变量在回答这个问题上最有价值，并将其固化为&quot;波士顿矩阵&quot;。</p>
+<p><img src="../../assets/img/cda/chapters/_5-1_.webp" alt="图5-1 波士顿矩阵" /></p>
+<blockquote>
+<p>相对市场占有率反映了该产品的市场地位和产生现金流的能力（与利润率、产品知名度强相关）；市场成长率反映了产品的市场发展潜力（与市场饱和度强相关）。两个变量分别代表不同维度，是维度分析思想的经典体现。</p>
+</blockquote>
+<p>这两个代表性变量背后隐含的是<strong>产品生命周期理论</strong>——随着时间推移，产品总会经历初创期、成长期、成熟期和衰退期几个阶段。</p>
+<p><img src="../../assets/img/cda/chapters/_5-2_.webp" alt="图5-2 产品生命周期" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">阶段</th>
+<th style="text-align:left">特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">初创期</td>
+<td style="text-align:left">收益率波动大，成长率不太高</td>
+</tr>
+<tr>
+<td style="text-align:left">成长期</td>
+<td style="text-align:left">销售额及盈利均快速增长</td>
+</tr>
+<tr>
+<td style="text-align:left">成熟期</td>
+<td style="text-align:left">市场增长率开始下降，前期投资变现，收益率提高</td>
+</tr>
+<tr>
+<td style="text-align:left">衰退期</td>
+<td style="text-align:left">追加投资则 ROE 很低，市场竞争激烈，市场增长率偏低</td>
+</tr>
+</tbody>
+</table></div><p>市场成长率反映了产品生命周期的变化，市场占有率反映了企业具体产品的市场渗透情况——两个独立变量分别反映不同维度的信息，从而可以对产品进行正确的分类。</p>
+<p><img src="../../assets/img/cda/chapters/_5-3_.webp" alt="图5-3 波士顿矩阵象限特征" /></p>
+<blockquote>
+<p>以 2005 年 IBM 公司为例：</p>
+<ul>
+<li><strong>PC 业务</strong>：市场占有率不高 + 市场成长率低 → <strong>瘦狗产品</strong> → 直接出售</li>
+<li><strong>服务器业务</strong>：市场占有率高 + 成长率处成长期/成熟期之间 → <strong>金牛产品</strong> → 保留并投资</li>
+<li><strong>咨询业务</strong>：市场成长率高 + 市场占有率偏低 → <strong>问号产品</strong> → 扶持发展，成为明星产品后变为金牛</li>
+</ul>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_5-4_.webp" alt="图5-4 问号产品的发展轨迹" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">产品类型</th>
+<th style="text-align:left">应对策略</th>
+<th style="text-align:left">资源分配</th>
+<th style="text-align:left">绩效目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瘦狗产品</td>
+<td style="text-align:left">一般不追加投资</td>
+<td style="text-align:left">不分配发展性资源</td>
+<td style="text-align:left">苛刻</td>
+</tr>
+<tr>
+<td style="text-align:left">问号产品</td>
+<td style="text-align:left">观察后决定</td>
+<td style="text-align:left">发展良好则配置战略性资源</td>
+<td style="text-align:left">温和（如用户黏性、增长率）</td>
+</tr>
+<tr>
+<td style="text-align:left">明星产品</td>
+<td style="text-align:left">加大投资</td>
+<td style="text-align:left">重点投入</td>
+<td style="text-align:left">侧重增长</td>
+</tr>
+<tr>
+<td style="text-align:left">金牛产品</td>
+<td style="text-align:left">维持运营</td>
+<td style="text-align:left">稳定投入</td>
+<td style="text-align:left">关注收益类指标</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-1-3-anli2-zhongguoshichangkaituo">5.1.3 案例2：中国市场开拓</h3>
+<p><strong>问题</strong>：某外企计划开拓中国市场，应该先主攻哪个省？</p>
+<p><strong>分析</strong>：波士顿咨询公司给出的两个重要变量是<strong>市场规模</strong>和<strong>市场增长率</strong>，此外还引入了第 3 个变量——<strong>市场收入增长额</strong>。</p>
+<p><img src="../../assets/img/cda/chapters/_5-5_.webp" alt="图5-5 中国各省（市）的市场分析" /></p>
+<blockquote>
+<p>从分析结果来看，江苏省、浙江省市场规模较大且市场增长率较高，可作为开拓中国市场的起点。</p>
+</blockquote>
+<h3 id="5-1-4-anli3-xinyongkayonghufenlei">5.1.4 案例3：信用卡用户分类</h3>
+<p><strong>问题</strong>：一家信用卡公司希望将用户按照价值贡献—活跃度进行分类，如何分类和维护？</p>
+<p><strong>分析</strong>：通过<strong>聚类分析</strong>对个体用户打标签，并投影在由<strong>循环信用次数</strong>（反映价值）和<strong>交易次数</strong>（反映黏性）这两个指标组成的二维空间上。</p>
+<p><img src="../../assets/img/cda/chapters/_5-6_.webp" alt="图5-6 用户分类" /></p>
+<p>以上三个案例使用的都是维度分析的方法：帮助决策层根据矩阵分析结果获得决策依据。如果当前没有波士顿矩阵，数据分析师该如何从成千上万个指标中选出有代表性的指标？这就用到了<strong>主成分分析法</strong>和<strong>因子分析</strong>。PCA 能将多个指标压缩为少量综合指标，但这些综合指标没有实际业务含义，因子分析可以探查其业务含义。</p>
+<h3 id="5-1-5-jiangweidebenzhi">5.1.5 降维的本质</h3>
+<p>随着获取的数据日益丰富，建模使用的原始变量可能有成千上万个，这会带来两大问题：<strong>不相关变量</strong>和<strong>冗余变量</strong>。降维的本质就是<strong>去除冗余变量，保留主要变量</strong>。若直接建模，计算量随变量数量增加呈指数级增长，模型稳定性下降，维护成本增加。若数据维度能被降低到符合预期的程度且不至于损失太多对模型有用的信息，这种降维就是理想的。</p>
+<hr />
+<h2 id="5-2-lianxuxingbianliangjiangwei">5.2 连续型变量降维</h2>
+<h3 id="5-2-1-jianmodeliangdawenti">5.2.1 建模的两大问题</h3>
+<p>建模的两大问题是：</p>
+<ol>
+<li><strong>引入了不相关变量</strong>：不同算法剔除方式不同——分类模型中通过统计检验（<a class="wikilink" href="kafangjianyan.html">卡方检验</a>、<a class="wikilink" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a>、<a class="wikilink" href="xiangguanfenxi.html">相关分析</a>）、逐步法、<a class="wikilink" href="jueceshu.html">决策树</a>变量重要性等方法剔除；聚类模型完全依靠分析师的维度分析经验。</li>
+<li><strong>引入了冗余变量</strong>：统一使用主成分算法及其变体，将相关性较强的变量合成一个或选取一个代表。</li>
+</ol>
+<blockquote>
+<p>虽然特征选择与转换在理论上可针对所有类型变量，但实操中只有连续型变量才能较方便地降维。分类型变量往往先进行水平规约，然后通过 WoE 转换为连续型变量再进行降维。</p>
+</blockquote>
+<h3 id="5-2-2-bianliangshaixuan">5.2.2 变量筛选</h3>
+<p><strong>变量筛选</strong>的目的是保存对被解释变量有解释价值的变量，方法分两类：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">方法类型</th>
+<th style="text-align:left">具体方法</th>
+<th style="text-align:left">适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">两个变量独立性检验</td>
+<td style="text-align:left"><a class="wikilink" href="kafangjianyan.html">卡方检验</a>、<a class="wikilink" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a>、<a class="wikilink" href="xiangguanfenxi.html">相关分析</a></td>
+<td style="text-align:left">解释变量与单个解释变量之间的假设检验</td>
+</tr>
+<tr>
+<td style="text-align:left">模型筛选法</td>
+<td style="text-align:left"><a class="wikilink" href="jueceshu.html">决策树</a>（熵增益/基尼增益）、<a class="wikilink" href="zhubuhuigui.html">逐步回归</a>（向前/向后/逐步）</td>
+<td style="text-align:left">与建模算法高度融合，删除无法提升模型效果的变量</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-2-3-weiduguiyue">5.2.3 维度归约</h3>
+<p><strong>维度归约</strong>就是减少数据的特征数目，摒弃不重要的特征，尽量只使用少量关键特征描述数据。这种归约是有损的——一般预测类模型要求信息损失越少越好，聚类模型为追求可解释性可以多损失一些信息。</p>
+<p>四种主要方法：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>特点</th>
+<th>应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主成分分析 (PCA)</strong></td>
+<td>线性组合，不可解释</td>
+<td>神经网络、SVM 等不可解释类预测模型</td>
+</tr>
+<tr>
+<td><strong>变量聚类</strong></td>
+<td>同类中保留代表变量</td>
+<td>线性回归、逻辑回归、决策树等可解释模型 + 聚类模型</td>
+</tr>
+<tr>
+<td><strong>因子分析</strong></td>
+<td>提取深层次因子，可解释</td>
+<td>描述性统计、市场研究、研究报告（不用于预测建模）</td>
+</tr>
+<tr>
+<td><strong>奇异值分解 (SVD)</strong></td>
+<td>PCA 在非方阵的推广</td>
+<td>推荐算法、缺失值填补</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-2-4-gaoweijianmodeshijianguan">5.2.4 高维建模的实践观</h3>
+<blockquote>
+<p>在高数据维度上建模的实际价值在于获得该运用主题的最高模型效果。比如反欺诈模型，在对欺诈情况不了解时，可将数据离散化后在高维数据集上建大模型。但随着对欺诈情况了解的深入，数据挖掘最佳实践是分不同情况分别建模（一个主题建多个模型），而不是建立上万个变量的模型。<strong>在排序类分类模型中，数据分析人员放弃维度分析、放任算法自行在高维数据上建模，是建模的初级阶段。</strong></p>
+</blockquote>
+<p>真正影响个人行为的因素可归纳到少量维度。以个人信用违约为�：影响因素可归为基本属性、社会经济状况、经济稳定性、还款意愿、信用历史、还款能力、还款偏好、资金紧张程度等。最顶尖的分析师最多总结约二十个维度。每个维度内变量也很多（如资金紧张程度可包括查询次数几十个变量），但这些变量间相关性通常很强，最终一个维度中不相关的变量往往只有三四个——<strong>最终模型中有效变量数量极限也就是几十个</strong>。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>模型稳定性</strong></td>
+<td>因不同期输入数据漂移而造成模型预测均值发生改变（实操概念）</td>
+</tr>
+<tr>
+<td><strong>模型鲁棒性</strong></td>
+<td>算法对异常值的容忍程度（机器学习概念）</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="5-3-zhuchengfenfenxifa-pca">5.3 主成分分析法 (PCA)</h2>
+<h3 id="5-3-1-hexinsixiang">5.3.1 核心思想</h3>
+<p>两个连续型变量相关性强弱可通过散点图和相关系数判断。当变量多于两个时，若多个变量两两之间的相关性较强，表示它们之间共同信息较多。此时若能提取这些共同信息，同时最大程度保留原始数据信息，就能把复杂的多元分析问题简化。</p>
+<p><strong>主成分分析的目的</strong>：构造输入变量的少数线性组合（称为主成分），达到降维的目的，并尽量多地解释原始数据的变异性。这些主成分可用于后续预测或聚类模型。</p>
+<h3 id="5-3-2-jihejieshi">5.3.2 几何解释</h3>
+<p>假设有两个有较强线性关系的连续型变量 X 和 Y：</p>
+<p><img src="../../assets/img/cda/chapters/_5-7_.webp" alt="图5-7 两个连续型变量的散点图" /></p>
+<blockquote>
+<p>第一个主成分（长轴方向）能最多地解释数据的变异性——数据在该轴上投影的方差最大。第二个主成分（短轴方向）与第一个主成分正交，能最多地解释数据中剩余的变异性。每个主成分都与之前的主成分正交，并且能最多地解释数据中剩余的变异性。</p>
+</blockquote>
+<p>假设有三个线性关系较强的连续型变量 X、Y、Z：</p>
+<p><img src="../../assets/img/cda/chapters/_5-8_.webp" alt="图5-8 三个连续型变量的散点图" /></p>
+<blockquote>
+<p>三维空间中呈压扁的椭球状分布——<strong>只有这种分布才需要做 PCA</strong>。如果散点在空间中呈球形分布，则说明变量间没有线性相关关系，没必要做 PCA，也不能做变量压缩。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_5-9_.webp" alt="图5-9 找到第一个主成分直线" /></p>
+<blockquote>
+<p>在空间中找到椭球的最长轴（变异最大的轴）——这是第一个主成分。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_5-10_.webp" alt="图5-10 找到第二个和第三个主成分直线" /></p>
+<blockquote>
+<p>在与第一个主成分垂直的所有方向上找到第二根最长的轴，再在垂直于前两个主成分的所有方向上找到第三根最长的轴。三根轴累计提取了原数据的全部信息量。如果前两根轴上的信息占比超过 90%，第三根轴上的信息就可以丢弃，从而压缩变量。</p>
+</blockquote>
+<h3 id="5-3-3-shuxueyuanli">5.3.3 数学原理</h3>
+<p>设多个随机变量集合为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>3</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>X</mi><mi>P</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，协方差矩阵为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span>。</p>
+<p><strong>主成分得分公式</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B2;</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><msub><mi>X</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mrow><mi>i</mi><mi>p</mi></mrow></msub><msub><mi>X</mi><mi>p</mi></msub></mrow></math></div>
+<p><strong>目标函数</strong>：求特征向量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span> 使主成分的方差 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mi>A</mi><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003B2;</mi><mi>&#x003A3;</mi><msup><mi>&#x003B2;</mi><mi>T</mi></msup></mrow></math></span> 最大化——这是线性代数中计算方阵特征向量和特征根的算法。</p>
+<p>协方差矩阵 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span> 是 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x000D7;</mo><mi>P</mi></mrow></math></span> 的对称矩阵，设特征值为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0003E;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x0003E;</mo><mo>&#x02026;</mo><mo>&#x0003E;</mo><msub><mi>&#x003BB;</mi><mi>k</mi></msub></mrow></math></span>，对应特征向量两两正交，主成分之间无相关性。</p>
+<p><strong><a class="wikilink" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">PCA</a> 的核心性质</strong>：</p>
+<ol>
+<li>有多少个原始变量就有多少个正交的主成分</li>
+<li>所有主成分的方差之和 = 原始变量的所有方差之和</li>
+<li>前几个主成分的变异可解释原多元数据中绝大部分变异</li>
+<li>如果原始变量不相关（协方差为 0），则不需要做主成分分析</li>
+</ol>
+<p><strong>方差解释比例</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>方差解释比例</mtext><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003BB;</mi><mi>k</mi></msub></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></msubsup><msub><mi>&#x003BB;</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+<p><strong>主成分保留原则</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">原则</th>
+<th style="text-align:left">标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Kaiser 准则</td>
+<td style="text-align:left">单个主成分的<strong>特征值 &gt; 1</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">累计解释比例</td>
+<td style="text-align:left">前几个主成分累计解释变异达到 <strong>80% ~ 90%</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="5-3-4-biaozhunhuadezhongyaoxing">5.3.4 标准化的重要性</h3>
+<blockquote>
+<p><strong>关键提醒</strong>：主成分分析根据原始变量的方差进行计算，要求所有变量在取值范围上是可比的。如果&quot;企业销售额&quot;取值范围是 0~10000，而&quot;利润率&quot;是 0~1，协方差矩就会出问题。一般情况下必须<strong>先进行中心标准化，再使用相关系数矩阵代替协方差矩</strong>。大部分软件默认使用相关系数矩阵。</p>
+</blockquote>
+<h3 id="5-3-5-zhuchengfendejieshi">5.3.5 主成分的解释</h3>
+<p>主成分方程中各变量权重 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 越大，说明主成分越能用该变量的含义来解释。若所有系数差异不大，解释起来困难，应使用<strong>因子旋转的因子分析法</strong>对主成分进行解释。</p>
+<h3 id="5-3-6-pca-sidayingyong">5.3.6 PCA 四大应用</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>应用</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>综合打分</strong></td>
+<td>用第一主成分作为综合得分，更聚焦于单一维度</td>
+<td>员工绩效排名、城市发展综合指标</td>
+</tr>
+<tr>
+<td><strong>数据描述</strong></td>
+<td>将多个变量压缩到少数主成分描述</td>
+<td>子公司业务状况、区域投资潜力</td>
+</tr>
+<tr>
+<td><strong>变量压缩</strong></td>
+<td>消除共线性，减少输入维度</td>
+<td>为聚类/回归做准备</td>
+</tr>
+<tr>
+<td><strong>去除噪声</strong></td>
+<td>丢弃方差小的主成分</td>
+<td>图像识别、信号处理</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>当 PCA 不支持只取一个主成分时，不能用于综合打分（此时因子分析更好）。压缩到两个主成分最理想。</p>
+</blockquote>
+<h3 id="5-3-7-python-shizhan-dianxinyonghufenqun">5.3.7 Python 实战：电信用户分群</h3>
+<p>一家电信运营商希望根据用户主要业务使用情况对用户分群。数据表 <code>profile_telecom</code> 包含 4 个变量：</p>
+<p><img src="../../assets/img/cda/chapters/_5-1_.webp" alt="表5-1 数据字典" /></p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.decomposition</span><span class="w"> </span><span class="kn">import</span> <span class="n">PCA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">scale</span>
+
+<span class="c1"># 1. 读取数据</span>
+<span class="n">profile</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;profile_telecom.csv&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-11_.webp" alt="图5-11 代码的运行结果" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 2. 查看变量间相关关系</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">corr</span><span class="p">())</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-12_.webp" alt="图5-12 运行代码得到的相关系数矩阵" /></p>
+<blockquote>
+<p>发微信次数 (<code>cnt_wei</code>) 和浏览网站次数 (<code>cnt_web</code>) 的相关系数高达 0.95，说明这两个变量存在严重冗余，适合做 PCA。</p>
+</blockquote>
+<p>数据中变量的量纲一致但取值范围差别较大，需要先标准化：</p>
+<pre class="code"><code class="language-python"><span class="c1"># 3. 中心标准化</span>
+<span class="n">profile_scale</span> <span class="o">=</span> <span class="n">scale</span><span class="p">(</span><span class="n">profile</span><span class="p">)</span>
+
+<span class="c1"># 4. 执行 PCA</span>
+<span class="n">pca</span> <span class="o">=</span> <span class="n">PCA</span><span class="p">()</span>
+<span class="n">pca</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">profile_scale</span><span class="p">)</span>
+
+<span class="c1"># 5. 查看各主成分的方差解释比例</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">explained_variance_ratio_</span><span class="p">)</span>
+<span class="c1"># 输出示例：PC1: 0.62, PC2: 0.25, PC3: 0.09, PC4: 0.04</span>
+<span class="c1"># 前两个主成分累计解释 87% 的变异 → 保留 2 个主成分</span>
+</code></pre><pre class="code"><code class="language-python"><span class="c1"># 6. 查看主成分权重（成分矩阵）</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">components_</span><span class="p">)</span>
+<span class="c1"># 结果含义：行为主成分，列为原始变量</span>
+<span class="c1"># PC1: 在 cnt_msg、cnt_wei、cnt_web 上权重较高</span>
+<span class="c1"># PC2: 在 cnt_call 上权重较高</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>主成分</th>
+<th>高权重变量</th>
+<th>业务命名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC1</td>
+<td>cnt_msg, cnt_wei, cnt_web</td>
+<td>增值业务偏好得分</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>cnt_call</td>
+<td>基础电信业务偏好得分</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>短信、微信和浏览网站属于电信<strong>增值业务</strong>，电话属于<strong>传统基础业务</strong>。四个原始变量实际上可归为两个维度。</p>
+</blockquote>
+<pre class="code"><code class="language-python"><span class="c1"># 7. 获取样本主成分得分</span>
+<span class="n">profile_pca</span> <span class="o">=</span> <span class="n">pca</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">profile_scale</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">profile_pca</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
+</code></pre><blockquote>
+<p>得分含义：样本在主成分上偏离均值标准差的倍数。如第一个样本 PC1=2.3 表示该用户在增值业务消费中偏离均值 2.3 个标准差——若该主成分服从正态分布，该用户大致处于前 2% 的高消费位置。</p>
+</blockquote>
+<blockquote>
+<p><strong>实用建议</strong>：PCA 时从变量相关性和业务理解出发，对那些相关性较强且能从业务上归纳的变量进行 PCA，而不是一股脑将所有变量全部装入模型。例如 cnt_call 与其他变量相关性不大且业务含义明确，可直接保留不入 PCA。</p>
+</blockquote>
+<h3 id="5-3-8-jiyuzhuchengfenderongyubianliangshaixuan-b">5.3.8 基于主成分的冗余变量筛选（变量聚类）</h3>
+<p>存在两种变量筛选需求：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">筛选类型</th>
+<th style="text-align:left">方法</th>
+<th style="text-align:left">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">变量价值筛选</td>
+<td style="text-align:left">统计检验（有监督）</td>
+<td style="text-align:left">考量变量是否对目标变量有解释力</td>
+</tr>
+<tr>
+<td style="text-align:left">冗余变量筛选</td>
+<td style="text-align:left">变量聚类（无监督）</td>
+<td style="text-align:left">考量变量间是否有强线性相关性</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/_5-13_.webp" alt="图5-13 变量聚类案例" /></p>
+<blockquote>
+<p>原理：根据所有输入变量之间的相关性将它们分成不同的类，然后在每个类中找出一个最有代表性的变量。</p>
+</blockquote>
+<p><strong>选取代表性变量的公式——<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mtext>Ratio</mtext></mrow></math></span></strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_5-14_.webp" alt="图5-14 变量选取的思路" /></p>
+<ul>
+<li>分子：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math></span> - 该变量与其所在组主成分的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math></span>（越小越说明该变量在组内代表性强）</li>
+<li>分母：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math></span> - 该变量与其他所有组主成分之间最大的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math></span>（越大约说明该变量不跨组）</li>
+<li><strong>该值越小的变量越有代表性</strong></li>
+</ul>
+<blockquote>
+<p>变量聚类 = 主成分分析的变体：通过摒弃相关性较强的变量，达到减少冗余、避免共线性的目的。常用于构建可解释模型的<strong>特征预处理</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="5-4-yinzifenxi-fa-xiangjie">5.4 <a class="wikilink" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></h2>
+<h3 id="5-4-1-hexinsixiang">5.4.1 核心思想</h3>
+<p><strong>因子分析</strong>最早由英国心理学家 C.E.斯皮尔曼提出。他发现学生各科成绩之间存在相关性——某科成绩好的学生往往其他科成绩也好，于是推想存在某些潜在的共性因子（如一般智力条件）影响着学生的成绩。</p>
+<p>从电信案例可见，如果主成分在每个原始变量上的权重分布不均匀（有的很高、有的很低），主成分就具有业务可解释性。统计学家根据这个思路发明了<strong>因子旋转法</strong>——尽量加大主成分在原始变量上权重的差异性，使原本小的更小、原本大的更大，最终提高可解释性。</p>
+<p><strong>PCA 与因子分析的区别</strong>：PCA 的问题在于得到的主成分有时解释困难。如果希望主成分具有更好的可解释性，就需要用<strong>因子分析</strong>。基于主成分的因子分析法，是在 PCA 基础上进行因子旋转，使得主成分（此时称为因子）更容易解释。</p>
+<h3 id="5-4-2-yinzifenximoxing">5.4.2 因子分析模型</h3>
+<p>假设随机变量集合 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>X</mi><mi>p</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mn>11</mn></mrow></msub><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mn>12</mn></mrow></msub><msub><mi>F</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mn>1</mn><mi>m</mi></mrow></msub><msub><mi>F</mi><mi>m</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mn>1</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mn>21</mn></mrow></msub><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mn>22</mn></mrow></msub><msub><mi>F</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mn>2</mn><mi>m</mi></mrow></msub><msub><mi>F</mi><mi>m</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mn>2</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x022EE;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><msub><mi>F</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><msub><mi>F</mi><mi>m</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mi>i</mi></msub></mrow></math></div>
+<p><strong>矩阵形式</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mi>A</mi><mi>F</mi><mo>&#x0002B;</mo><mi>&#x003B5;</mi></mrow></math></span></p>
+<p>其中：</p>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>m</mi></msub></mrow></math></span>：<strong>公共因子</strong>，不可观测的内在属性或特征，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x02264;</mo><mi>p</mi></mrow></math></span>（否则不能以少数因子表达多数变量信息）</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B1;</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub></mrow></math></span>：<strong>因子载荷</strong>，第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 个变量与第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个公共因子的相关系数。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003B1;</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 越大，表示公共因子 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>m</mi></msub></mrow></math></span> 能提供表达变量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> 的信息越多</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B5;</mi><mi>i</mi></msub></mrow></math></span>：<strong>随机因子</strong>（特殊因子），公共因子外的部分</li>
+<li>公共因子之间、公共因子与随机因子之间两两正交（不相关）</li>
+</ul>
+<h3 id="5-4-3-sangezhongyaogainian">5.4.3 三个重要概念</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">概念</th>
+<th style="text-align:left">定义</th>
+<th style="text-align:left">公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>因子载荷</strong></td>
+<td style="text-align:left">变量与公共因子的相关系数</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B1;</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>变量共同度</strong></td>
+<td style="text-align:left">某变量在所有因子上的因子载荷平方和 = 所有因子对该变量的变异解释总量</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mrow><mi>m</mi></mrow></msub><msubsup><mi>&#x003B1;</mi><mrow><mi>i</mi><mi>m</mi></mrow><mn>2</mn></msubsup></mrow></math></span> → 越接近 1 效果越好</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>方差贡献</strong></td>
+<td style="text-align:left">某因子在所有变量上的因子载荷平方和 = 该因子对所有变量的变异解释总量</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></msub><msubsup><mi>&#x003B1;</mi><mrow><mi>i</mi><mi>m</mi></mrow><mn>2</mn></msubsup></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><h3 id="5-4-4-yinzizaihejuzhenguji-zhuchengfenfa">5.4.4 因子载荷矩阵估计（主成分法）</h3>
+<p>给定协方差矩阵 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math></span>，特征值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0003E;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x0003E;</mo><mo>&#x02026;</mo><mo>&#x0003E;</mo><msub><mi>&#x003BB;</mi><mi>p</mi></msub></mrow></math></span>，对应特征向量为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>e</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>e</mi><mi>p</mi></msub></mrow></math></span>。</p>
+<p>保留前 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个贡献大的公共因子（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003C;</mo><mi>p</mi></mrow></math></span>），因子载荷矩阵的估计值为：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msqrt><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow></msqrt><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msqrt><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub></mrow></msqrt><msub><mi>e</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msqrt><mrow><msub><mi>&#x003BB;</mi><mi>m</mi></msub></mrow></msqrt><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>对变量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> 的第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 个公共因子 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>m</mi></msub></mrow></math></span>，因子载荷估计为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>&#x003B1;</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>m</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mi>&#x003BB;</mi><mi>m</mi></msub></mrow></msqrt><msub><mi>e</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub></mrow></math></span>。</p>
+<h3 id="5-4-5-yinzixuanzhuan-zuidafangchafa-varimax">5.4.5 因子旋转——最大方差法 (Varimax)</h3>
+<p>因子载荷矩阵并不唯一，可通过旋转突出因子特征以便解释。</p>
+<p><img src="../../assets/img/cda/chapters/_5-15_.webp" alt="图5-15 因子旋转前" /></p>
+<blockquote>
+<p>旋转前：所有变量在第一个因子上的权重均高，不好解释其含义。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/_5-16_.webp" alt="图5-16 因子旋转后" /></p>
+<blockquote>
+<p>旋转后：有的权重在第一个因子上高，有的在第二个因子上高，含义清晰易懂。</p>
+</blockquote>
+<p><strong>最大方差法</strong>：使因子载荷平方和最大（使因子贡献的方差最大），让各因子的载荷尽量拉开距离——某些载荷偏大而另一些偏小，达到便于解释的目的。最大方差法属于<strong>正交旋转</strong>（因子之间仍然不相关）。</p>
+<h3 id="5-4-6-yinzidefen">5.4.6 因子得分</h3>
+<p>因子本身是未知变量，需要从观测数据中估计。一般以因子载荷矩阵为自变量、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></math></span> 为因变量，构造回归方程进行估计（加权最小二乘法）。</p>
+<h3 id="5-4-7-yinzifenxizongjie">5.4.7 因子分析总结</h3>
+<ol>
+<li>因子分析是 PCA 的拓展，可很好地辅助维度分析</li>
+<li>缺乏业务经验的分析人员通过观察每个原始变量在因子上的权重绝对值来给因子命名；业务知识丰富的分析人员已对变量分类有预判，可通过不同变量转换方式和旋转方式使预判为同一组的变量在共同因子上权重绝对值最大化 → <strong>因子分析的要点在于选择变量转换方式</strong></li>
+<li>因子分析是构造合理聚类模型的必然步骤，也是建立分类模型时重要的维度分析手段（主成分回归只是替代办法）</li>
+</ol>
+<h3 id="5-4-8-python-shizhan-chengshijingjifazhanshuipin">5.4.8 Python 实战：城市经济发展水平分析</h3>
+<p>使用城市经济发展水平数据 <code>cities_10.csv</code>，各变量含义：</p>
+<p><img src="../../assets/img/cda/chapters/_5-2_.webp" alt="表5-2 变量及其含义" /></p>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">scale</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.decomposition</span><span class="w"> </span><span class="kn">import</span> <span class="n">PCA</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># 1. 读取数据</span>
+<span class="n">cities</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;cities_10.csv&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cities</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-17_.webp" alt="图5-17 数据查看结果" /></p>
+<blockquote>
+<p>多数变量间存在明显线性相关关系 → 适合因子分析降维。</p>
+</blockquote>
+<pre class="code"><code class="language-python"><span class="c1"># 2. 标准化后 PCA 确定因子个数</span>
+<span class="n">cities_scale</span> <span class="o">=</span> <span class="n">scale</span><span class="p">(</span><span class="n">cities</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:])</span>
+<span class="n">pca</span> <span class="o">=</span> <span class="n">PCA</span><span class="p">()</span>
+<span class="n">pca</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cities_scale</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">explained_variance_ratio_</span><span class="p">)</span>
+</code></pre><pre class="code"><code class="language-python"><span class="c1"># 3. 根据 PCA 结果，前 2 个主成分累计解释 92% 的变异 → 保留 2 个因子</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-18_.webp" alt="图5-18 原始数据" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 4. 使用 fa_kit 进行因子分析</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fa_kit</span><span class="w"> </span><span class="kn">import</span> <span class="n">FactorAnalysis</span>
+
+<span class="n">fa</span> <span class="o">=</span> <span class="n">FactorAnalysis</span><span class="o">.</span><span class="n">load_data_samples</span><span class="p">(</span><span class="n">cities_scale</span><span class="p">)</span>
+<span class="n">fa</span><span class="o">.</span><span class="n">extract_components</span><span class="p">()</span>
+<span class="n">fa</span><span class="o">.</span><span class="n">find_comps_to_retain</span><span class="p">(</span><span class="n">num_keep</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>   <span class="c1"># 保留2个因子</span>
+<span class="n">fa</span><span class="o">.</span><span class="n">rotate_components</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;varimax&#39;</span><span class="p">)</span> <span class="c1"># 最大方差法旋转</span>
+</code></pre><pre class="code"><code class="language-python"><span class="c1"># 5. 查看旋转后的因子载荷</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fa</span><span class="o">.</span><span class="n">comps</span><span class="p">[</span><span class="s1">&#39;rot&#39;</span><span class="p">])</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-19_.webp" alt="图5-19 因子权重结果" /></p>
+<blockquote>
+<p>旋转后的因子载荷矩阵揭示：</p>
+<ul>
+<li><strong>因子 1</strong>：除人均 GDP 外的所有变量载荷均大 → 代表<strong>经济发展总量规模</strong>（命名为 &quot;Gross&quot;）</li>
+<li><strong>因子 2</strong>：只有人均 GDP 载荷大 → 代表<strong>经济发展人均水平</strong>（命名为 &quot;Avg&quot;）</li>
+</ul>
+</blockquote>
+<p>两个因子分别代表经济发展的不同方面，对城市信息进行了很好的归纳和提取：</p>
+<pre class="code"><code class="language-python"><span class="c1"># 6. 获取因子得分及命名</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">fa</span><span class="o">.</span><span class="n">comps</span><span class="p">[</span><span class="s1">&#39;rot&#39;</span><span class="p">],</span> 
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Gross&#39;</span><span class="p">,</span> <span class="s1">&#39;Avg&#39;</span><span class="p">])</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-20_.webp" alt="图5-20 因子分析散点图" /></p>
+<blockquote>
+<p>散点图直观展示：广东、江苏经济发展总量高；天津、广西经济总量较小；上海和广东属于经济发展人均水平较高的省市。与实际情况一致。</p>
+</blockquote>
+<blockquote>
+<p>因为对主成分进行了旋转，因子载荷在各变量间的差异更大，可以更好地对信息进行归纳和综合。针对同一份数据，分别进行 PCA 和因子分析，最终结果可能不同。</p>
+</blockquote>
+<hr />
+<h2 id="5-5-duoweichidufenxi-mds">5.5 多维尺度分析 (MDS)</h2>
+<h3 id="5-5-1-hexinsixiang">5.5.1 核心思想</h3>
+<p>在商业分析中，经常需要了解不同观测之间（产品间、服务间、品牌间等）的差异程度或相似程度，用以发现产品间关系、明确竞争产品、发现市场机会。差异性或相似性一般用&quot;距离&quot;来衡量。</p>
+<p>由于需要比较多个观测之间的距，且一般要求在二维或三维空间中展示（直观比较并发现特征），因此出现了<strong>多维尺度分析 (MDS)</strong>。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">变量类型</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>计量 MDS (MMDS)</strong></td>
+<td style="text-align:left">连续型变量</td>
+<td style="text-align:left">常用的 MDS</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>非计量 MDS (NMMDS)</strong></td>
+<td style="text-align:left">等级变量（如用户对不同品牌相似度的评分）</td>
+<td style="text-align:left">定序分类变量</td>
+</tr>
+</tbody>
+</table></div><p>MDS 在原始距离矩阵的基础上，寻找每个观测在较低维度上的位置，以使得基于这个位置计算的距离矩阵与原始距离矩阵的差异尽可能小。</p>
+<h3 id="5-5-2-mds-shiyitu">5.5.2 MDS 示意图</h3>
+<p><img src="../../assets/img/cda/chapters/_5-21_MDS_.webp" alt="图5-21 MDS应用示意图" /></p>
+<blockquote>
+<p>左图：城市间的距离原始是用球面上（三维）的相对位置计算的。右图：经过 MDS 处理后，将每个点的位置降到二维。MDS 实际上起到了<strong>降维的作用</strong>。</p>
+</blockquote>
+<h3 id="5-5-3-jisuanyuanli">5.5.3 计算原理</h3>
+<p>原始数据矩阵 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 个样本在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 维空间上的原始距离矩阵。定义任意两个样本间的距离（欧氏距离）：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+<p>待求取的低维位置矩阵 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 同样有 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 行。构造<strong>应力函数（压力函数）</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Stress</mtext><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>r</mi></mrow></msubsup><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>r</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><mi>a</mi><mo>&#x000B7;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>M</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>M</mi><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>b</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>r</mi></mrow></msubsup><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>r</mi></mrow></msubsup><msubsup><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></mfrac></mrow></msqrt></mrow></math></div>
+<p>MDS 的问题就是求 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 使得应力函数最小化。</p>
+<h3 id="5-5-4-python-shizhan-chengshijuli-mds">5.5.4 Python 实战：城市距离 MDS</h3>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.manifold</span><span class="w"> </span><span class="kn">import</span> <span class="n">MDS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">scale</span>
+
+<span class="c1"># 1. 读取城市间距离数据</span>
+<span class="n">mds_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;mds_city.csv&#39;</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mds_data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-23_.webp" alt="图5-23 数据运行结果" /></p>
+<pre class="code"><code class="language-python"><span class="c1"># 2. 数据预处理与 MDS 建模</span>
+<span class="n">mds_data_scale</span> <span class="o">=</span> <span class="n">scale</span><span class="p">(</span><span class="n">mds_data</span><span class="p">)</span>
+<span class="n">mds</span> <span class="o">=</span> <span class="n">MDS</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">mds_coords</span> <span class="o">=</span> <span class="n">mds</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">mds_data_scale</span><span class="p">)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-22_.webp" alt="图5-22 模型评估结果" /></p>
+<blockquote>
+<p>Stress 为模型压力函数收敛后最小值，RSQ=0.99996 说明总变异中能被相对距离解释的比例极高，模型解释力度很强。</p>
+</blockquote>
+<pre class="code"><code class="language-python"><span class="c1"># 3. MDS 转换后的坐标结果</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mds_coords</span><span class="p">)</span>
+</code></pre><pre class="code"><code class="language-python"><span class="c1"># 4. 绘制感知图</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">mds_coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">mds_coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">city</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mds_data</span><span class="o">.</span><span class="n">index</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">city</span><span class="p">,</span> <span class="p">(</span><span class="n">mds_coords</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">mds_coords</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_5-24_.webp" alt="图5-24 感知图" /></p>
+<blockquote>
+<p>感知图将多维距离矩阵降维到二维平面呈现，直观展示各城市之间的相对位置关系。</p>
+</blockquote>
+<hr />
+<h2 id="5-6-benzhanglianxiti-shuzhongyuanti">5.6 本章练习题（书中原题）</h2>
+<p><strong>1.（单选题）</strong> 在主成分分析中，从第一个主成分到最后一个主成分的方差具有的特征是（　）。</p>
+<ul>
+<li>A、依次递增</li>
+<li>B、依次递减</li>
+<li>C、大小相等</li>
+<li>D、先变大后变小</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：B
+在主成分分析中，方差是依次递减的，PC1 方差最大，PCk 方差最小。</p>
+</blockquote>
+<p><strong>2.（单选题）</strong> 在实际应用中，关于主成分数量 K 的选取，下列说法错误的是（　）。</p>
+<ul>
+<li>A、各主成分之间相互正交</li>
+<li>B、特征根从大到小排序，通常要求前 K 个特征根都大于 1</li>
+<li>C、通常要求 K 个主成分的累计方差比超过 80%</li>
+<li>D、各个主成分之间的方向夹角需要尽可能的小</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+主成分之间相互正交，即方向夹角为 90 度，不是&quot;尽可能小&quot;。</p>
+</blockquote>
+<p><strong>3.（单选题）</strong> 对于主成分分析叙述错误的是（　）。</p>
+<ul>
+<li>A、主成分分析是一种降维的方法</li>
+<li>B、主成分分析不适用于分类型变量的降维</li>
+<li>C、通过正交变换将一组可能存在相关性的变量转换为一组线性不相关的变量</li>
+<li>D、主成分分析设法将原来的变量重新组合成一组新的、彼此相关的几个综合变量</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+PCA 是将原有变量组合为一组<strong>相互无关</strong>（正交）的综合变量，不是&quot;彼此相关&quot;。</p>
+</blockquote>
+<p><strong>4.（单选题）</strong> 对于主成分分析来说，主要关注的是（　）。</p>
+<ul>
+<li>A、行观测和列变量两者的相关性</li>
+<li>B、变量之间的相关性</li>
+<li>C、行观测之间的相似性</li>
+<li>D、维度的含义</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：B
+PCA 主要关注<strong>变量之间的相关性</strong>。行观测之间的相似性主要在聚类中使用。</p>
+</blockquote>
+<p><strong>5.（单选题）</strong> 进行主成分分析的前提条件是，各变量之间应该（　）。</p>
+<ul>
+<li>A、相互独立</li>
+<li>B、低度相关</li>
+<li>C、高度相关</li>
+<li>D、完全不相关</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：C
+进行 PCA 的前提是各变量之间<strong>高度相关</strong>。球形分布（无相关性）则不需要做 PCA。</p>
+</blockquote>
+<p><strong>6.（单选题）</strong> 以下关于主成分分析的描述正确的是（　）。</p>
+<ul>
+<li>A、主成分分析的本质就是找到解释变量的公共因子和特殊因子</li>
+<li>B、在主成分分析中，对应最大特征值的特征向量，其方向正是协方差矩阵变异最小的方向</li>
+<li>C、我们一般只保留前 k 个主成分，其对应主成分特征根之和大于 1 就可以了</li>
+<li>D、我们一般使得保留的前 k 个主成分累计能够解释数据 80% 以上的变异</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+A 描述的是因子分析不是 PCA；B 中最大特征值对应的是变异<strong>最大</strong>的方向；C 中单个特征根需大于 1，不是和大于 1。</p>
+</blockquote>
+<p><strong>7.（单选题）</strong> 主成分分析中得到的第一个主成分和第二个主成分之间的协方差是（　）。</p>
+<ul>
+<li>A、为 0</li>
+<li>B、大于 0</li>
+<li>C、小于 0</li>
+<li>D、不为 0</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：A
+各主成分之间相互正交，完全不相关，协方差为 0。</p>
+</blockquote>
+<p><strong>8.（单选题）</strong> 关于主成分的方差表述错误的是（　）。</p>
+<ul>
+<li>A、任意两个主成分的协方差是 0</li>
+<li>B、主成分的总方差等于原变量的总方差</li>
+<li>C、主成分的方差等于第 k 个主成分与第 j 个变量样本间的相关系数</li>
+<li>D、第 k 个主成分的方差为对应的特征根</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：C
+主成分的方差等于第 k 个主成分的<strong>特征根</strong>，不是与某个变量的相关系数。</p>
+</blockquote>
+<p><strong>9.（单选题）</strong> 以下关于主成分分析说法错误的是（　）。</p>
+<ul>
+<li>A、PCA 可以用来进行降维处理</li>
+<li>B、PCA 可以通过奇异值分解来实现</li>
+<li>C、PCA 可以通过特征值分解来实现</li>
+<li>D、PCA 可以实现线性组合最小化样本方差</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+PCA 是实现线性组合<strong>最大化</strong>样本方差，不是最小化。</p>
+</blockquote>
+<p><strong>10.（单选题）</strong> 关于主成分分析和因子分析的区别描述错误的是（　）。</p>
+<ul>
+<li>A、主成分分析中的主成分是综合指标且互相无关</li>
+<li>B、因子分析得到的因子是相关的</li>
+<li>C、因子分析得到的因子具有较强的可解释性</li>
+<li>D、主成分分析是组合的过程，因子分析是分解的过程</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：B
+因子分析得到的因子一般情况下是<strong>不相关</strong>的（正交旋转下）。</p>
+</blockquote>
+<p><strong>11.（多选题）</strong> 下列关于主成分分析算法的说法正确的是（　）。</p>
+<ul>
+<li>A、需要研究数据的协方差矩阵</li>
+<li>B、主成分分析选取能够最大化解释数据变异的成分</li>
+<li>C、它是借助一个正交变换，将分量相关的原随机向量转换为其分量不相关的新随机向量</li>
+<li>D、可以用于分类数据</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：ABC
+主成分分析算法构造的是输入<strong>连续型</strong>变量的少数线性组合，无法用于分类数据。</p>
+</blockquote>
+<p><strong>12.（单选题）</strong> 关于因子分析，下列说法错误的是（　）。</p>
+<ul>
+<li>A、因子分析是一种数据简化的技术</li>
+<li>B、最大似然法是因子载荷矩阵的估计方法之一</li>
+<li>C、因子旋转时采用的最大方差旋转是一种正交旋转</li>
+<li>D、因子分析中把因子表示成各个变量的线性组合</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D
+因子分析中把<strong>变量</strong>表示成各因子的线性组合（主成分分析中是把主成分表示成变量的线性组合）。两者方向相反。</p>
+</blockquote>
+<p><strong>13.（单选题）</strong> 下面关于因子分析说法错误的是（　）。</p>
+<ul>
+<li>A、因子分析通过发掘隐藏在数据下的一组基本无法观测的变量来解释一组可观测变量的相关性</li>
+<li>B、因子分析和主成分分析一样，都是数据降维技术</li>
+<li>C、使用因子分析前不需要对数据进行标准化处理</li>
+<li>D、因子旋转分为正交旋转和斜交旋转</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：C
+使用因子分析前<strong>需要</strong>对数据进行标准化处理。</p>
+</blockquote>
+<p><strong>14.（单选题）</strong> 下列不属于因子分析计算过程步骤的是（　）。</p>
+<ul>
+<li>A、估计因子载荷矩阵</li>
+<li>B、进行因子旋转</li>
+<li>C、估计特殊因子得分</li>
+<li>D、估计公共因子（因子得分）</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：C
+因子分析计算过程步骤包括：估计因子载荷矩阵 → 进行因子旋转 → 估计公共因子（因子得分）。不包含估计特殊因子得分。</p>
+</blockquote>
+<p><strong>15.（单选题）</strong> 下列属于因子分析计算过程步骤的有（　）。</p>
+<ul>
+<li>A、估计因子载荷矩阵</li>
+<li>B、进行因子旋转</li>
+<li>C、估计公共因子（因子得分）</li>
+<li>D、以上都是</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：D</p>
+</blockquote>
+<p><strong>16.（单选题）</strong> 因子分析中提取的因子数一般要求（　）。</p>
+<ul>
+<li>A、小于变量个数</li>
+<li>B、等于变量个数</li>
+<li>C、大于变量个数</li>
+<li>D、不等于变量个数</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：A
+因子分析的目标就是以少数因子表达多数变量的信息，所以因子数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 应小于变量个数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>。</p>
+</blockquote>
+<p><strong>17.（多选题）</strong> 因子分析中因子旋转的方法有（　）。</p>
+<ul>
+<li>A、方差最小正交旋转</li>
+<li>B、方差最大正交旋转</li>
+<li>C、斜交旋转</li>
+<li>D、正交旋转</li>
+</ul>
+<blockquote>
+<p><strong>完成</strong> 答案：BCD
+因子旋转方法包括正交旋转和斜交旋转。正交旋转要求方差最大（方差最大正交旋转），没有&quot;方差最小正交旋转&quot;这种说法。</p>
+</blockquote>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<h3 id="hexinzhishidianqingdan">核心知识点清单</h3>
+<ol>
+<li><strong>维度分析思想</strong>：大数据小分析——从众多变量中选出最具代表性的少数变量</li>
+<li><strong>波士顿矩阵</strong>：相对市场占有率 × 市场成长率 → 明星/金牛/问号/瘦狗四象限</li>
+<li><strong>降维本质</strong>：去除冗余变量，保留主要变量，降低建模复杂度和维护成本</li>
+<li><strong>变量筛选 vs 维度归约</strong>：筛选用到 <a class="wikilink" href="kafangjianyan.html">卡方检验</a>/<a class="wikilink" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a>/<a class="wikilink" href="xiangguanfenxi.html">相关分析</a>/<a class="wikilink" href="jueceshu.html">决策树</a>/<a class="wikilink" href="zhubuhuigui.html">逐步回归</a>；归约用到 PCA/因子分析/变量聚类/SVD</li>
+<li><strong>PCA 原理</strong>：求协方差矩阵（或相关系数矩阵）的特征值和特征向量，构造线性组合使方差最大化</li>
+<li><strong>PCA 前提</strong>：变量间高度线性相关（呈椭球状分布），球形分布无需 PCA</li>
+<li><strong>PCA 必须先标准化</strong>：量纲不同时应使用相关系数矩阵而非协方差矩阵</li>
+<li><strong>主成分保留原则</strong>：特征值 &gt; 1 + 累计方差解释 ≥ 80%</li>
+<li><strong>PCA 四大应用</strong>：综合打分、数据描述、变量压缩、去噪</li>
+<li><strong>变量聚类</strong>：基于 PCA 的冗余变量筛选，用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mtext>Ratio</mtext></mrow></math></span> 选代表变量</li>
+<li><strong>因子分析</strong>：PCA + 因子旋转（最大方差法），提高可解释性</li>
+<li><strong>因子载荷</strong>：变量与公共因子的相关系数；<strong>变量共同度</strong>：所有因子对某变量的解释量；<strong>方差贡献</strong>：某因子对所有变量的解释量</li>
+<li><strong>因子旋转类型</strong>：正交旋转（Varimax）和斜交旋转</li>
+<li><strong>MDS</strong>：从距离矩阵出发，将高维观测投影到低维空间，应力函数最小化</li>
+<li><strong>PCA vs 因子分析</strong>：PCA = 不可解释的组合过程；因子分析 = 可解释的分解过程</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-4-zhang-shujucaijiyushujuyuchuli.html"><span>上一篇</span><strong>第 4 章 · 数据采集与数据预处理</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html"><span>下一篇</span><strong>第 6 章 · 用户标签体系与用户画像</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#5-1-juzhenfenxifa">5.1 矩阵分析法</a></li><li class="toc-l2"><a href="#5-2-lianxuxingbianliangjiangwei">5.2 连续型变量降维</a></li><li class="toc-l2"><a href="#5-3-zhuchengfenfenxifa-pca">5.3 主成分分析法 (PCA)</a></li><li class="toc-l2"><a href="#5-4-yinzifenxi-fa-xiangjie">5.4 因子分析(FA)详解</a></li><li class="toc-l2"><a href="#5-5-duoweichidufenxi-mds">5.5 多维尺度分析 (MDS)</a></li><li class="toc-l2"><a href="#5-6-benzhanglianxiti-shuzhongyuanti">5.6 本章练习题（书中原题）</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N-gram 模型 · 机器学习与大模型</title>
+<meta name="description" content="N-gram 模型 是自然语言处理中一种 基于统计的语言模型 。它的核心思想非常简单： 一个词出现的概率，只与它前面的 N-1 个词有关 。">
+<meta property="og:title" content="N-gram 模型 · 机器学习与大模型">
+<meta property="og:description" content="N-gram 模型 是自然语言处理中一种 基于统计的语言模型 。它的核心思想非常简单： 一个词出现的概率，只与它前面的 N-1 个词有关 。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/n-gram-moxing.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link is-current" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link is-current" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>知识点梳理</p>
+      <h1>N-gram 模型</h1>
+      <p class="note-meta">3 分钟阅读</p>
+      <div class="prose">
+        <p><strong>N-gram 模型</strong>是自然语言处理中一种<strong>基于统计的语言模型</strong>。它的核心思想非常简单：<strong>一个词出现的概率，只与它前面的 N-1 个词有关</strong>。</p>
+<p>这种“只往前看有限长度”的假设，叫做<strong>马尔可夫假设</strong>。</p>
+<hr />
+<h2 id="jibengainian">基本概念</h2>
+<p><strong>N-gram</strong> 就是指文本中<strong>连续的 N 个词</strong>（或字符）组成的序列。</p>
+<p>例如句子：“我 爱 自然 语言 处理”</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>N 值</th>
+<th>名称</th>
+<th>N-gram 序列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Unigram（一元）</td>
+<td>我、爱、自然、语言、处理</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bigram（二元）</td>
+<td>我爱、爱自然、自然语言、语言处理</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Trigram（三元）</td>
+<td>我爱自然、爱自然语言、自然语言处理</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="hexingongshi">核心公式</h2>
+<p><strong>目标</strong>：计算一个句子 S = w₁, w₂, ..., wₙ 出现的概率。</p>
+<p>根据链式法则：
+<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>3</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>n</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
+<p>N-gram 模型进行简化：</p>
+<h3 id="unigram-n-1">Unigram（N=1）</h3>
+<p>假设所有词<strong>相互独立</strong>，完全不考虑上下文：
+<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>n</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
+<h3 id="bigram-n-2">Bigram（N=2）</h3>
+<p>只依赖<strong>前一个词</strong>：
+<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>3</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>n</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
+<h3 id="trigram-n-3">Trigram（N=3）</h3>
+<p>只依赖<strong>前两个词</strong>：
+<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>3</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mn>4</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mrow><mn>3</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo></mrow></math></span></p>
+<hr />
+<h2 id="ruhejisuangailv">如何计算概率</h2>
+<p>用<strong>最大似然估计</strong>，从语料库中统计频率：</p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>n</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>C</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>t</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>C</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>t</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></span></p>
+<p>举例：语料库中“我爱”出现 10 次，“我”总共出现 100 次<br />
+P(爱 | 我) = 10/100 = 0.1</p>
+<hr />
+<h2 id="shijilizi">实际例子</h2>
+<p>假设语料库只有两句话：</p>
+<ol>
+<li>“我 喜欢 吃 苹果”</li>
+<li>“我 喜欢 吃 香蕉”</li>
+</ol>
+<p><strong>Bigram 概率计算</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>条件概率</th>
+<th>计数</th>
+<th>概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(我 | &lt;s&gt;)</td>
+<td>2/2</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>P(喜欢 | 我)</td>
+<td>2/2</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>P(吃 | 喜欢)</td>
+<td>2/2</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>P(苹果 | 吃)</td>
+<td>1/2</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>P(香蕉 | 吃)</td>
+<td>1/2</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>P(&lt;/s&gt; | 苹果)</td>
+<td>1/1</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div><p>现在计算 P(“我 喜欢 吃 苹果”) = 1.0 × 1.0 × 1.0 × 0.5 × 1.0 = <strong>0.5</strong></p>
+<hr />
+<h2 id="n-zhidexuanzeyuquanheng">N 值的选择与权衡</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>N</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1（Unigram）</td>
+<td>极简单，计算快</td>
+<td>完全忽略词序，“猫追狗”和“狗追猫”概率一样</td>
+</tr>
+<tr>
+<td>2（Bigram）</td>
+<td>能捕捉局部词序</td>
+<td>依赖距离短，长距离依赖失效</td>
+</tr>
+<tr>
+<td>3（Trigram）</td>
+<td>更丰富的上下文</td>
+<td>数据稀疏问题加剧</td>
+</tr>
+<tr>
+<td>N≥4</td>
+<td>理论上更精确</td>
+<td>数据稀疏严重，几乎不可用</td>
+</tr>
+</tbody>
+</table></div><p><strong>经验法则</strong>：大多数应用中 Bigram 和 Trigram 效果最好，N=3 是最常见的选择。</p>
+<hr />
+<h2 id="shujuxishuyupinghuajishu">数据稀疏与平滑技术</h2>
+<p>N-gram 最大的问题是<strong>数据稀疏</strong>——很多合理的 N-gram 在训练语料中从未出现，概率变成 0。</p>
+<h3 id="changjianpinghuafangfa">常见平滑方法：</h3>
+<ol>
+<li>
+<p><strong>拉普拉斯平滑（加一平滑）</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>n</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>C</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>t</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mi>C</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>t</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><mi>V</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>V</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span> 是词表大小</p>
+</li>
+<li>
+<p><strong>Good-Turing 估计</strong><br />
+利用出现一次的 N-gram 数量来估计未出现 N-gram 的概率</p>
+</li>
+<li>
+<p><strong>Kneser-Ney 平滑</strong><br />
+目前最有效的平滑方法，广泛用于现代 N-gram 模型</p>
+</li>
+<li>
+<p><strong>回退（Backoff）</strong><br />
+如果 Trigram 概率为零，回退到 Bigram，再回退到 Unigram</p>
+</li>
+</ol>
+<hr />
+<h2 id="yingyongchangjing">应用场景</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>应用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>输入法联想</strong></td>
+<td>根据前几个字预测下一个字</td>
+</tr>
+<tr>
+<td><strong>拼写纠错</strong></td>
+<td>判断“accommodate”比“accomodate”更可能</td>
+</tr>
+<tr>
+<td><strong>语音识别</strong></td>
+<td>结合声学模型，选择最可能的词序列</td>
+</tr>
+<tr>
+<td><strong>文本生成</strong></td>
+<td>基于历史词随机采样生成文本</td>
+</tr>
+<tr>
+<td><strong>机器翻译</strong></td>
+<td>评估译文流畅度（语言模型作为特征）</td>
+</tr>
+<tr>
+<td><strong>中文分词</strong></td>
+<td>用 Bigram 判断“南京市长”该切为“南京市/长”还是“南京/市长”</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="youquedianzongjie">优缺点总结</h2>
+<h3 id="youdian">优点</h3>
+<ul>
+<li><strong>简单直观</strong>，易于实现</li>
+<li><strong>计算效率高</strong>，适合大规模应用</li>
+<li><strong>可解释性强</strong>，概率来源清晰</li>
+</ul>
+<h3 id="quedian">缺点</h3>
+<ul>
+<li><strong>缺乏语义理解</strong>（“好吃”和“美味”被视为完全不同）</li>
+<li><strong>长距离依赖问题</strong>（N 不能太大）</li>
+<li><strong>数据稀疏</strong>（需要大量语料 + 平滑）</li>
+<li><strong>无法处理生词</strong>（OOV，out-of-vocabulary）</li>
+</ul>
+<hr />
+<h2 id="yuxiandaifangfadeduibi">与现代方法的对比</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N-gram</strong></td>
+<td>纯统计，局部依赖，离散表示</td>
+</tr>
+<tr>
+<td><strong>神经网络语言模型</strong></td>
+<td>连续表示，泛化能力强，能捕捉更长距离</td>
+</tr>
+<tr>
+<td><strong>BERT / GPT</strong></td>
+<td>深度上下文表示，全局依赖，但计算昂贵</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>有趣的是：即使到今天，<strong>手机输入法的核心依然大量使用 N-gram</strong>——因为它足够快、足够小、足够好用。</p>
+</blockquote>
+<hr />
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="leaky-relu.html"><span>上一篇</span><strong>Leaky ReLU</strong></a>
+        <a class="page-nav-link page-nav-next" href="prelu.html"><span>下一篇</span><strong>PReLU</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#jibengainian">基本概念</a></li><li class="toc-l2"><a href="#hexingongshi">核心公式</a></li><li class="toc-l2"><a href="#ruhejisuangailv">如何计算概率</a></li><li class="toc-l2"><a href="#shijilizi">实际例子</a></li><li class="toc-l2"><a href="#n-zhidexuanzeyuquanheng">N 值的选择与权衡</a></li><li class="toc-l2"><a href="#shujuxishuyupinghuajishu">数据稀疏与平滑技术</a></li><li class="toc-l2"><a href="#yingyongchangjing">应用场景</a></li><li class="toc-l2"><a href="#youquedianzongjie">优缺点总结</a></li><li class="toc-l2"><a href="#yuxiandaifangfadeduibi">与现代方法的对比</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

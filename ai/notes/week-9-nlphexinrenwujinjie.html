@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 · NLP核心任务进阶 · 机器学习与大模型</title>
+<meta name="description" content="NLP核心任务进阶聚焦两大核心能力： 序列标注 （给每个token打标签）和 文本匹配 （衡量句子间语义相似度）。从BiLSTM+CRF到BERT微调，从TF-IDF到Sent">
+<meta property="og:title" content="Week 9 · NLP核心任务进阶 · 机器学习与大模型">
+<meta property="og:description" content="NLP核心任务进阶聚焦两大核心能力： 序列标注 （给每个token打标签）和 文本匹配 （衡量句子间语义相似度）。从BiLSTM+CRF到BERT微调，从TF-IDF到Sent">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-9-nlphexinrenwujinjie.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link is-current" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link is-current" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 9 · NLP核心任务进阶</h1>
+      <p class="note-meta">7 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-kechenggailan">一、课程概览</h2>
+<p>NLP核心任务进阶聚焦两大核心能力：<strong>序列标注</strong>（给每个token打标签）和<strong>文本匹配</strong>（衡量句子间语义相似度）。从BiLSTM+CRF到BERT微调，从TF-IDF到Sentence-BERT，覆盖工业级NLP解决方案的全流程。</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>能力维度</th>
+<th>序列标注</th>
+<th>文本匹配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>任务</strong></td>
+<td>为每个token分配标签（NER/POS/CWS）</td>
+<td>衡量两段文本的语义相关性</td>
+</tr>
+<tr>
+<td><strong>核心模型</strong></td>
+<td>BiLSTM+CRF → BERT+Linear</td>
+<td>TF-IDF/BM25 → SBERT</td>
+</tr>
+<tr>
+<td><strong>典型应用</strong></td>
+<td>命名实体识别、词性标注、分词</td>
+<td>智能客服、语义搜索、问答匹配</td>
+</tr>
+<tr>
+<td><strong>评估指标</strong></td>
+<td>F1-score、准确率</td>
+<td>MRR、NDCG、余弦相似度</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：序列标注是信息抽取的基础（搜索中的实体识别→商品/人名/地名），文本匹配是搜索和推荐的核心（query-doc相关性）。</li>
+<li><strong>常见追问</strong>：NER和文本匹配如何协同工作？→ 智能问答=NER提取关键实体+文本匹配找相似问题+合并输出答案（本周作业即此模式）。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="er-xuliebiaozhurenwuxiangjie">二、序列标注任务详解</h2>
+<h3 id="2-1-dingyiyubiaoqiantixi">2.1 定义与标签体系</h3>
+<p>序列标注 = 为输入序列的<strong>每个元素</strong>分配一个标签。</p>
+<p><strong>NER标签体系（BIO/BIOES）：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>标签</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B-PER</strong></td>
+<td>人名开始 (Begin-Person)</td>
+</tr>
+<tr>
+<td><strong>I-PER</strong></td>
+<td>人名内部 (Inside-Person)</td>
+</tr>
+<tr>
+<td><strong>B-LOC</strong></td>
+<td>地名开始</td>
+</tr>
+<tr>
+<td><strong>I-LOC</strong></td>
+<td>地名内部</td>
+</tr>
+<tr>
+<td><strong>B-ORG</strong></td>
+<td>组织机构开始</td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>非实体 (Outside)</td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>输入:  &quot;李  明  在  北  京  工  作&quot;
+标签:  B-PER I-PER O B-LOC I-LOC O O
+</code></pre><h3 id="2-2-bilstm-crf-moxing-zuoyezhongdian">2.2 BiLSTM+CRF 模型 <strong>（作业重点）</strong></h3>
+<pre class="code"><code>输入序列 → Embedding → BiLSTM → 发射分数 → CRF层 → 全局最优标签序列
+                           前向LSTM: 捕获历史信息
+                           后向LSTM: 捕获未来信息
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+<th>为什么需要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BiLSTM</strong></td>
+<td>双向上下文特征提取</td>
+<td>单向LSTM无法利用未来信息</td>
+</tr>
+<tr>
+<td><strong>CRF层</strong></td>
+<td>学习标签间转移约束</td>
+<td>防止非法序列（如B-PER直接接I-ORG）</td>
+</tr>
+<tr>
+<td><strong>维特比解码</strong></td>
+<td>找全局最优标签路径</td>
+<td>贪心解码不考虑标签转移合法性</td>
+</tr>
+</tbody>
+</table></div><p><strong>CRF为什么必不可少？</strong> 单纯BiLSTM可能输出非法序列（B-PER → I-ORG）。CRF通过转移矩阵建模标签间约束，CoNLL-2003上F1可提升3-5%。</p>
+<p><strong>关键公式：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Score</mtext><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>E</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>t</mi></msub></mrow></msub><mo>&#x0002B;</mo><msub><mi>T</mi><mrow><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>t</mi></msub></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></span> 为BiLSTM输出的发射分数，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 为CRF的转移矩阵。</p>
+<h3 id="2-3-crf-tiaojiansuijichangxiangjie">2.3 CRF 条件随机场详解</h3>
+<p><strong>CRF（Conditional Random Field，条件随机场）</strong> 是一种<strong>判别式概率图模型</strong>，是序列标注的经典技术。它直接建模输出序列的条件概率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x0007C;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，而不是像 HMM 那样先建模 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x0007C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>（生成式）。最常见的是<strong>线性链条件随机场（Linear-chain CRF）</strong>。</p>
+<p><strong>核心思想：</strong> 不是对每个词独立打分，而是综合&quot;当前词特征 + 相邻标签转移&quot;，对<strong>整条序列</strong>做全局打分并归一化：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x0007C;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></msub><msub><mo>&#x02211;</mo><mrow><mi>k</mi></mrow></msub><msub><mi>&#x003BB;</mi><mi>k</mi></msub><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>k</mi></msub></mrow></math></span></td>
+<td>特征函数，如&quot;当前词是'北京'且标签为 B-LOC&quot;、&quot;标签从 B-LOC 转移到 I-LOC&quot;</td>
+</tr>
+<tr>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>k</mi></msub></mrow></math></span></td>
+<td>特征权重（<strong>需要训练学习</strong>）</td>
+</tr>
+<tr>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>配分函数，对所有可能标签序列求和做归一化（指数级数量，需动态规划计算）</td>
+</tr>
+</tbody>
+</table></div><p><strong>训练 vs 预测：</strong> CRF 权重参数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 必须<strong>通过标注数据训练学出</strong>，训练好之后预测阶段直接用<strong>维特比算法</strong>找全局最优序列。</p>
+<h4>CRF 如何训练</h4>
+<p><strong>目标：极大似然估计</strong>——找一组 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 使正确标注序列的概率最大：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x0007C;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>&#x003BB;</mi><mi>k</mi></msub><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.278em" /><mo>&#x02212;</mo><mspace width="0.278em" /><mi>log</mi><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>训练步骤</th>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 算归一化项</td>
+<td><strong>前向-后向算法（Forward-Backward）</strong></td>
+<td>标签序列共有 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0007C;</mo><mi>L</mi><msup><mo>&#x0007C;</mo><mi>n</mi></msup></mrow></math></span> 种，暴力求和不可能；动态规划在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x000B7;</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 内算出 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+</tr>
+<tr>
+<td>2. 算梯度</td>
+<td>经验特征期望 − 模型特征期望</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><msub><mi>&#x003BB;</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>E</mi><mrow><mi>e</mi><mi>m</mi><mi>p</mi><mi>i</mi><mi>r</mi><mi>i</mi><mi>c</mi><mi>a</mi><mi>l</mi></mrow></msub><mo stretchy="false">[</mo><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>E</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub><mo stretchy="false">[</mo><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">]</mo></mrow></math></span>，即&quot;训练数据中出现次数 − 模型预测的期望次数&quot;</td>
+</tr>
+<tr>
+<td>3. 更新参数</td>
+<td>SGD / L-BFGS 梯度上升</td>
+<td>模型期望过低就增大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>k</mi></msub></mrow></math></span>，通常加 L2 正则化防过拟合</td>
+</tr>
+<tr>
+<td>4. 收敛</td>
+<td>迭代 1-3 直到收敛</td>
+<td>得到最终权重，供维特比解码使用</td>
+</tr>
+</tbody>
+</table></div><p><strong>训练数据（NER 示例）：</strong></p>
+<pre class="code"><code>北京  B-LOC
+大学  I-LOC
+位于  O
+海淀  B-LOC
+区    I-LOC
+</code></pre><p><strong>特征模板</strong>（人工定义，喂给 CRF 学习权重）：</p>
+<ul>
+<li>当前词本身、是否大写、前后缀（&quot;市&quot;&quot;区&quot;&quot;大学&quot;）</li>
+<li>上一个词 / 下一个词</li>
+<li>当前词与上一个标签的组合（转移特征）</li>
+</ul>
+<h4>与其他方法对比</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>对比项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vs HMM</strong></td>
+<td>HMM 是生成式，假设观测独立；CRF 是判别式，可用任意重叠的丰富特征，精度更高（传统中文分词/NER 的 SOTA）</td>
+</tr>
+<tr>
+<td><strong>vs BiLSTM/BERT</strong></td>
+<td>CRF 是线性模型，只能用人工特征，表达力弱；但<strong>标签转移约束</strong>仍有价值</td>
+</tr>
+<tr>
+<td><strong>深度学习组合</strong></td>
+<td><strong>BiLSTM-CRF / BERT-CRF</strong>：神经网络提供发射分数，CRF 层学习转移矩阵，端到端训练（同一 loss 反传），无需手工特征模板</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：CRF 需要训练吗？→ 需要。权重 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 靠极大似然估计从标注数据学出，预测时维特比解码才&quot;免费&quot;。</li>
+<li><strong>常见追问</strong>：为什么 Z(X) 不能暴力算？→ 标签序列组合数是指数级的（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>L</mi><msup><mo stretchy="false">&#x0007C;</mo><mi>n</mi></msup></mrow></math></span>），必须用前向-后向算法动态规划在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x000B7;</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 内完成。</li>
+<li><strong>对比概念</strong>：生成式（HMM/朴素贝叶斯）建模联合分布 P(X,Y)，判别式（CRF/逻辑回归）直接建模 P(Y|X)；CRF 可看作&quot;序列版的逻辑回归&quot;。</li>
+</ul>
+</blockquote>
+<h3 id="2-4-bertweidiaozuoner-zuoyezhongdian">2.4 BERT微调做NER <strong>（作业重点）</strong></h3>
+<pre class="code"><code class="language-python"><span class="c1"># BERT+Linear NER (比BiLSTM+CRF F1高3-5%)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BertForTokenClassification</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">BertForTokenClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s1">&#39;bert-base-chinese&#39;</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="n">num_labels</span>
+<span class="p">)</span>
+<span class="c1"># BERT输出768维 → 全连接层映射到标签空间 → 每个token独立分类</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>优势</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双向上下文</td>
+<td>Transformer自注意力捕获任意距离依赖</td>
+</tr>
+<tr>
+<td>预训练知识</td>
+<td>自带丰富语义，减少了对标注数据的依赖</td>
+</tr>
+<tr>
+<td>效果</td>
+<td>CoNLL-2003 F1 92.4%，比CRF高6.8%</td>
+</tr>
+<tr>
+<td><strong>代价</strong></td>
+<td>推理速度是BiLSTM的8-10倍，需16-32GB显存</td>
+</tr>
+</tbody>
+</table></div><p><strong>轻量化替代：</strong></p>
+<ul>
+<li>DistilBERT：保持95%性能，体积减少40%</li>
+<li>ALBERT：参数共享，参数量降至BERT的1/10</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：NER是搜索引擎、知识图谱构建、内容审核的核心技术。</li>
+<li><strong>常见追问</strong>：BiLSTM+CRF vs BERT做NER，怎么选？→ 需要实时性/低资源→BiLSTM+CRF；精度优先/有GPU→BERT微调。</li>
+<li><strong>对比概念</strong>：序列标注 vs 文本分类——前者对每个token预测（输出长度=输入长度），后者对整个序列预测（输出一个标签）。</li>
+<li><strong>业界实践</strong>：工业界NER pipeline通常=领域字典匹配（快速）+BERT模型（高精度）+规则后处理（修复明显错误）。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-wenbenpipeiyujuxiangliang">三、文本匹配与句向量</h2>
+<h3 id="3-1-chuantongfangfadejuxian">3.1 传统方法的局限</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>词袋模型（BoW）</strong></td>
+<td>丢失语序，&quot;不错&quot;和&quot;错不&quot;相同</td>
+</tr>
+<tr>
+<td><strong>TF-IDF</strong></td>
+<td>无法捕捉语义，&quot;苹果&quot;不知是水果还是手机</td>
+</tr>
+<tr>
+<td><strong>词向量平均</strong></td>
+<td>&quot;银行&quot;在&quot;河岸&quot;和&quot;金融&quot;中向量相同</td>
+</tr>
+<tr>
+<td><strong>BERT原始方式</strong></td>
+<td>需要将两个句子同时输入计算（O(n²)），实时性不可行</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-sentence-bert-sbert-zuoyezhongdian">3.2 Sentence-BERT (SBERT) <strong>（作业重点）</strong></h3>
+<p><strong>BERT的困境→SBERT的解决方案：</strong></p>
+<pre class="code"><code>BERT:  输入&quot;[CLS] 句子A [SEP] 句子B&quot; → 一次只能比一对 → O(n²)
+SBERT:  预计算所有句子向量 → 余弦相似度 → O(n)检索!
+</code></pre><p><strong>训练方式：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>网络结构</th>
+<th>输入</th>
+<th>损失函数</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>孪生网络</strong></td>
+<td>句子对 + 相似度标签</td>
+<td>MSE/Contrastive Loss</td>
+<td>相似句向量更近</td>
+</tr>
+<tr>
+<td><strong>三元组网络</strong></td>
+<td>(锚点, 正例, 负例)</td>
+<td>Triplet Loss</td>
+<td>锚点→正例 &lt; 锚点→负例</td>
+</tr>
+</tbody>
+</table></div><p><strong>效果：</strong> STS-B任务Spearman相关系数82.1%，比原始BERT提速<strong>100倍</strong>。</p>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">&#39;all-MiniLM-L6-v2&#39;</span><span class="p">)</span>
+<span class="n">embeddings</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">([</span><span class="s2">&quot;句子1&quot;</span><span class="p">,</span> <span class="s2">&quot;句子2&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span>
+
+<span class="c1"># 余弦相似度检索</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics.pairwise</span><span class="w"> </span><span class="kn">import</span> <span class="n">cosine_similarity</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">cosine_similarity</span><span class="p">([</span><span class="n">embeddings</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">embeddings</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+</code></pre><h3 id="3-3-gongyejiemoxingxuanxingcelve">3.3 工业界模型选型策略</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>考量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>业务需求</strong></td>
+<td>精度优先 vs 延迟优先</td>
+</tr>
+<tr>
+<td><strong>数据特征</strong></td>
+<td>图像→CNN，时序→LSTM/Transformer，缺失值→XGBoost</td>
+</tr>
+<tr>
+<td><strong>计算资源</strong></td>
+<td>边缘设备→MobileNet/TinyBERT，云端→大模型</td>
+</tr>
+<tr>
+<td><strong>迭代成本</strong></td>
+<td>快速实验→PyTorch，长期维护→TensorFlow</td>
+</tr>
+<tr>
+<td><strong>合规安全</strong></td>
+<td>金融/医疗→可审计框架，模型加密(FIPS 140-2)</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：SBERT是智能客服FAQ匹配的标准方案，在百万级知识库中毫秒级检索。</li>
+<li><strong>常见追问</strong>：SBERT为什么比直接用BERT快100倍？→ BERT需o(n²)次推理（每个句子对一次），SBERT只需o(n)次编码+o(n²)次余弦相似度（轻量运算）。</li>
+<li><strong>对比概念</strong>：双塔模型 vs 交互模型——SBERT（双塔）先编码后计算，适合检索；ESIM（交互）同时考虑两句子内部交互，精度高但慢。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="si-nlpqianyanfangxiang">四、NLP前沿方向</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方向</th>
+<th>代表技术</th>
+<th>进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>大模型高效化</strong></td>
+<td>知识蒸馏、量化（GPTQ）</td>
+<td>DistilBERT体积减少40%，内存降低4倍</td>
+</tr>
+<tr>
+<td><strong>Prompt Learning</strong></td>
+<td>提示模板引导输出</td>
+<td>降低微调成本</td>
+</tr>
+<tr>
+<td><strong>Instruction Tuning</strong></td>
+<td>FLAN在1800+任务上微调</td>
+<td>零样本性能提升15-30%</td>
+</tr>
+<tr>
+<td><strong>多模态融合</strong></td>
+<td>CLIP（4亿图像-文本对训练）</td>
+<td>准确率提升40%</td>
+</tr>
+<tr>
+<td><strong>可信AI</strong></td>
+<td>偏见消除（AI Fairness 360）、对抗防御</td>
+<td>覆盖20+去偏算法</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：Prompt Learning和Fine-tuning的区别？→ Fine-tuning改模型参数（需要更多数据），Prompt Learning通过在输入中添加提示模板来引出能力（零/少样本）。</li>
+<li><strong>业界实践</strong>：2024年，&quot;BERT微调做NER + SBERT做检索 + LLM做答案生成&quot;是工业级智能问答系统的标准架构。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<ol>
+<li><strong>序列标注</strong>：为每个token分配标签，BIO标签体系</li>
+<li><strong>BiLSTM+CRF</strong>：BiLSTM提取特征+CRF约束标签转移，CoNLL F1 91%+</li>
+<li><strong>BERT NER</strong>：BERT+Linear层，F1 92.4%，比CRF高6.8%，但推理慢8-10倍</li>
+<li><strong>Sentence-BERT</strong>：孪生网络生成句向量，STS-B 82.1%，比BERT快100倍</li>
+<li><strong>文本匹配</strong>：从TF-IDF→BERT→SBERT，核心技术演进</li>
+<li><strong>工业选型</strong>：业务需求+数据特征+计算资源+迭代成本+合规安全五维考量</li>
+</ol>
+<h3 id="gaopinmianshiti">高频面试题</h3>
+<ul>
+<li>NER的BIO标签体系是什么？为什么需要B/I/O三种标签？</li>
+<li>BiLSTM+CRF为什么需要CRF层？</li>
+<li>CRF 如何训练？（极大似然 + 前向-后向算法 + 梯度上升）</li>
+<li>BERT做NER和BiLSTM+CRF的优劣对比？</li>
+<li>Sentence-BERT如何解决BERT做语义匹配的效率问题？</li>
+<li>孪生网络和三元组网络的区别？</li>
+</ul>
+<h3 id="shijianjianyi">实践建议</h3>
+<ul>
+<li>用BiLSTM+CRF和BERT分别做中文NER对比效果</li>
+<li>用Sentence-BERT构建一个FAQ检索系统</li>
+<li>将NER+文本匹配合并成完整的智能问答系统</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-8-bertyugptyingyongshijian.html"><span>上一篇</span><strong>Week 8 · BERT与GPT应用实践</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-10-llmxunlianyujiagoujiexi.html"><span>下一篇</span><strong>Week 10 · LLM训练与架构解析</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-kechenggailan">一、课程概览</a></li><li class="toc-l2"><a href="#er-xuliebiaozhurenwuxiangjie">二、序列标注任务详解</a></li><li class="toc-l2"><a href="#san-wenbenpipeiyujuxiangliang">三、文本匹配与句向量</a></li><li class="toc-l2"><a href="#si-nlpqianyanfangxiang">四、NLP前沿方向</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 · 注意力机制与Transformer · 机器学习与大模型</title>
+<meta name="description" content="静态上下文向量 C = h T 是整个输入序列的唯一表示——无论输入多长，解码器只能从这一个向量中读取所有信息，这就像 通过一个像素点来看一整幅画 。">
+<meta property="og:title" content="Week 7 · 注意力机制与Transformer · 机器学习与大模型">
+<meta property="og:description" content="静态上下文向量 C = h T 是整个输入序列的唯一表示——无论输入多长，解码器只能从这一个向量中读取所有信息，这就像 通过一个像素点来看一整幅画 。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-7-zhuyilijizhiyutransformer.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link is-current" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link is-current" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 7 · 注意力机制与Transformer</h1>
+      <p class="note-meta">9 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-fazhanlichengyugemingxingyiyi">一、发展历程与革命性意义</h2>
+<h3 id="1-1-nlp-jishuyanjin">1.1 NLP 技术演进</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>年份</th>
+<th>里程碑</th>
+<th>突破</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td>Word2Vec</td>
+<td>分布式表示，10x 训练加速</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Seq2Seq</td>
+<td>端到端翻译，编码器-解码器范式</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>Attention</td>
+<td>解决 Seq2Seq 信息瓶颈</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><strong>Transformer</strong></td>
+<td><strong>完全基于注意力，RNN 被淘汰</strong></td>
+</tr>
+<tr>
+<td>2018</td>
+<td>BERT</td>
+<td>刷新 11 项 NLP 记录，双向预训练</td>
+</tr>
+<tr>
+<td>2020+</td>
+<td>GPT 系列</td>
+<td>大模型时代</td>
+</tr>
+</tbody>
+</table></div><h3 id="1-2-transformer-degemingxingyiyi">1.2 Transformer 的革命性意义</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>传统 RNN/Seq2Seq</th>
+<th>Transformer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>计算方式</strong></td>
+<td>串行（逐时间步）</td>
+<td>并行（所有位置同时计算）</td>
+</tr>
+<tr>
+<td><strong>训练速度</strong></td>
+<td>慢（RNN 串行）</td>
+<td><strong>快 8-12 倍</strong></td>
+</tr>
+<tr>
+<td><strong>长距离依赖</strong></td>
+<td>梯度消失，&gt;50 步衰减</td>
+<td>全局关联，O(1) 距离</td>
+</tr>
+<tr>
+<td><strong>GPU 利用率</strong></td>
+<td>&lt; 30%</td>
+<td>85-92%</td>
+</tr>
+<tr>
+<td><strong>架构</strong></td>
+<td>RNN/LSTM + Attention</td>
+<td>纯自注意力 + 前馈网络</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：Transformer 是 2017 年后所有大模型的基础架构——BERT/GPT/T5/Llama/Claude 全部基于它。</li>
+<li><strong>常见追问</strong>：为什么 Transformer 能实现并行计算？→ RNN 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span> 依赖 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>（串行瓶颈），Transformer 的自注意力通过矩阵乘法一次性计算所有位置间的相似度，矩阵乘法天然可并行。</li>
+<li><strong>对比概念</strong>：Transformer vs RNN——复杂度上能并行 vs 必须串行，结构上 QKV 全局关联 vs 隐藏状态逐步传递。</li>
+<li><strong>业界实践</strong>：2017 年被 NIPS 收录的论文 &quot;Attention Is All You Need&quot; 有超过 10 万次引用，是整个深度学习史上最高引的论文之一。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="er-chuantong-seq2seq-moxingdejuxian">二、传统 Seq2Seq 模型的局限</h2>
+<h3 id="2-1-seq2seq-jiagouhuigu">2.1 Seq2Seq 架构回顾</h3>
+<pre class="code"><code>编码器（LSTM）→ 固定维度上下文向量 C = h_T → 解码器（LSTM）→ 输出
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>问题</th>
+<th>表现</th>
+<th>数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>信息压缩瓶颈</strong></td>
+<td>&gt;100 词序列信息保留率仅 23%</td>
+<td>早期输入在解码后期衰减 60%+</td>
+</tr>
+<tr>
+<td><strong>长距离依赖弱</strong></td>
+<td>&gt;50 词修饰关系识别率 31%</td>
+<td>梯度消失</td>
+</tr>
+<tr>
+<td><strong>重复生成</strong></td>
+<td>翻译中 47% 的重复错误</td>
+<td>解码器过度依赖已生成文本</td>
+</tr>
+<tr>
+<td><strong>无法并行</strong></td>
+<td>串行计算，训练速度慢 8-12x</td>
+<td>GPU 利用率 &lt; 30%</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-2-xinxipingjingwentidebenzhi">2.2 信息瓶颈问题的本质</h3>
+<p>静态上下文向量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><msub><mi>h</mi><mi>T</mi></msub></mrow></math></span> 是整个输入序列的唯一表示——无论输入多长，解码器只能从这一个向量中读取所有信息，这就像<strong>通过一个像素点来看一整幅画</strong>。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：Seq2Seq 已基本被 Transformer 取代，但编码器-解码器范式（结构概念）仍然存活。</li>
+<li><strong>常见追问</strong>：Seq2Seq + Attention 与纯 Transformer 的区别？→ Seq2Seq+Attention 仍以 RNN 为核心（串行），Attention 只是&quot;增强&quot;。Transformer 以 Attention 为唯一信息交换方式（并行）。</li>
+<li><strong>对比概念</strong>：Teacher Forcing vs Scheduled Sampling——前者训练时用真实目标词而非模型预测词，虽加速收敛但导致曝光偏差（exposure bias）。</li>
+<li><strong>业界实践</strong>：虽然 Seq2Seq 不再用于 NLP，但它在时间序列预测（如 DeepAR）、语音合成（Tacotron）等领域仍有应用。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-zhuyilijizhihexinyuanli-zuoyezhongdian">三、注意力机制核心原理 <strong>（作业重点）</strong></h2>
+<h3 id="3-1-hexinsixiang">3.1 核心思想</h3>
+<p>注意力机制模拟人类的<strong>选择性关注</strong>能力——面对大量信息，只聚焦于与当前任务最相关的部分。</p>
+<pre class="code"><code>传统 Seq2Seq：编码器 → C（固定向量）→ 解码器（所有位置平等访问 C）
+带 Attention：编码器 → h_1, h_2, ..., h_T → 解码器（动态加权访问各个 h_i）
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>优势</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>动态聚焦</strong></td>
+<td>每个解码步骤可以选择关注输入的不同位置</td>
+</tr>
+<tr>
+<td><strong>信息保留</strong></td>
+<td>200 词文本中句首保留率从 23% → 85%</td>
+</tr>
+<tr>
+<td><strong>可解释性</strong></td>
+<td>注意力权重可视化 → 理解模型&quot;看到&quot;了什么</td>
+</tr>
+<tr>
+<td><strong>并行处理</strong></td>
+<td>摒弃串行，所有位置同时计算注意力</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-2-qkv-zhuyilimoxing-zuoyezhongdian">3.2 QKV 注意力模型 <strong>（作业重点）</strong></h3>
+<p><strong>三元组定义：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>角色</th>
+<th>含义</th>
+<th>类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q（Query）</strong></td>
+<td>当前要查询的信息需求</td>
+<td>你在搜索引擎中输入的搜索词</td>
+</tr>
+<tr>
+<td><strong>K（Key）</strong></td>
+<td>所有位置的内容索引/标签</td>
+<td>数据库中所有文档的标题</td>
+</tr>
+<tr>
+<td><strong>V（Value）</strong></td>
+<td>实际用于聚合的内容</td>
+<td>数据库中每个文档的正文</td>
+</tr>
+</tbody>
+</table></div><p><strong>直观理解：</strong> 用 Query 去匹配所有的 Key（计算相似度），按相似度加权聚合对应的 Value。</p>
+<h3 id="3-3-suofangdianjizhuyili-zuoyezhongdian">3.3 缩放点积注意力 <strong>（作业重点）</strong></h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Attention</mtext><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>softmax</mtext><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><mrow><msqrt><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math></div>
+<p><strong>五步计算流程：</strong></p>
+<pre class="code"><code>① 线性投影: Q = W_Q·x, K = W_K·x, V = W_V·x    (d_model → d_k)
+② 相似度计算: scores = Q·K^T / √d_k             (点积 + 缩放)
+③ Mask: mask==0 的位置 scores = -1e9             (遮蔽不可见位置)
+④ 权重归一化: attention_weights = softmax(scores)  (行方向, 和为1)
+⑤ 加权聚合: output = attention_weights · V         (按权重混合)
+</code></pre><p><strong>为什么要除以 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></msqrt></mrow></math></span>？</strong></p>
+<p>当 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></math></span> 很大时，点积 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow></math></span> 的方差 ≈ <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></math></span>，值域过大 → Softmax 落入饱和区（梯度接近 0）→ 除以 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></msqrt></mrow></math></span> 将方差控制在 1.0 附近。</p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">scaled_dot_product_attention</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">d_k</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="c1"># Q, K, V: (batch, seq_len, d_k)</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">d_k</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">masked_fill</span><span class="p">(</span><span class="n">mask</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1e9</span><span class="p">)</span>  <span class="c1"># 遮蔽位置 → softmax≈0</span>
+    
+    <span class="n">attention_weights</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>      <span class="c1"># 行方向归一化</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">attention_weights</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span>          <span class="c1"># 加权聚合</span>
+    
+    <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">attention_weights</span>
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：QKV 注意力是 Transformer、BERT、GPT 等所有大模型的基石。</li>
+<li><strong>常见追问</strong>：为什么叫 QKV 而不是直接用输入 x？→ 通过 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>Q</mi></msub><mo>&#x0002C;</mo><msub><mi>W</mi><mi>K</mi></msub><mo>&#x0002C;</mo><msub><mi>W</mi><mi>V</mi></msub></mrow></math></span> 三个可学习投影，模型可以灵活学习&quot;什么该被关注&quot;（Q）、&quot;有什么特征可被关注&quot;（K）、&quot;关注到后该提取什么信息&quot;（V）。</li>
+<li><strong>对比概念</strong>：Softmax 温度系数——temperature T &lt; 1 使分布更尖锐（更确定），T &gt; 1 使分布更平坦（更随机），用于控制生成多样性。</li>
+<li><strong>业界实践</strong>：FlashAttention（2022）通过 IO-aware 算法将注意力计算的内存访问次数减少 10x，是当前最快的注意力实现，已被 PyTorch 2.0 集成。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="si-transformer-jiagouxiangjie-zuoyezhongdian">四、Transformer 架构详解 <strong>（作业重点）</strong></h2>
+<h3 id="4-1-zhengtijiagou">4.1 整体架构</h3>
+<pre class="code"><code>                    Transformer
+        ┌─────────────────────────────┐
+        │        编码器 (×6)          │
+        │  ┌───────────────────────┐  │
+        │  │ Multi-Head Self-Attn  │  │
+        │  │   + Add &amp; Norm        │  │
+        │  │ Feed Forward          │  │
+        │  │   + Add &amp; Norm        │  │
+        │  └───────────────────────┘  │
+        ├─────────────────────────────┤
+        │        解码器 (×6)          │
+        │  ┌───────────────────────┐  │
+        │  │ Masked Multi-Head Attn│  │
+        │  │   + Add &amp; Norm        │  │
+        │  │ Cross-Attention       │  │
+        │  │   + Add &amp; Norm        │  │
+        │  │ Feed Forward          │  │
+        │  │   + Add &amp; Norm        │  │
+        │  └───────────────────────┘  │
+        └─────────────────────────────┘
+</code></pre><h3 id="4-2-bianmaqi-encoder">4.2 编码器 (Encoder)</h3>
+<ul>
+<li>6 个相同层堆叠，每层 2 个子层</li>
+<li><strong>多头自注意力</strong>：所有位置间互相计算注意力</li>
+<li><strong>前馈网络</strong>：两层全连接（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub><mo>&#x02192;</mo><msub><mi>d</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub><mo>&#x02192;</mo><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></math></span>），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub><mo>&#x0003D;</mo><mn>4</mn><mo>&#x000D7;</mo><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></math></span></li>
+<li><strong>残差连接 + 层归一化</strong>：Add &amp; Norm，保证梯度流动</li>
+</ul>
+<h3 id="4-3-jiemaqi-decoder">4.3 解码器 (Decoder)</h3>
+<ul>
+<li>6 个相同层堆叠，每层 3 个子层</li>
+<li><strong>掩码自注意力</strong>：防止看到未来位置（因果掩码 triangle mask）</li>
+<li><strong>交叉注意力</strong>：Q 来自解码器，K/V 来自编码器输出</li>
+<li><strong>前馈网络</strong>：与编码器相同</li>
+</ul>
+<h3 id="4-4-shuruchuli">4.4 输入处理</h3>
+<pre class="code"><code>输入文本 → Token 嵌入 + 位置编码 → 编码器输入
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+<th>维度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Token 嵌入</strong></td>
+<td>词 ID → 稠密向量</td>
+<td>[seq_len, d_model]</td>
+</tr>
+<tr>
+<td><strong>位置编码</strong></td>
+<td>注入位置信息</td>
+<td>[seq_len, d_model]</td>
+</tr>
+<tr>
+<td><strong>最终输入</strong></td>
+<td>嵌入 + 位置编码</td>
+<td>[seq_len, d_model]</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="wu-guanjianjishushixian-zuoyezhongdian">五、关键技术实现 <strong>（作业重点）</strong></h2>
+<h3 id="5-1-duotouzhuyili-multi-head-attention">5.1 多头注意力（Multi-Head Attention）</h3>
+<p>将 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></math></span> 维度拆分为 h 个头（如 8 头），每个头在低维子空间独立计算注意力，然后拼接。</p>
+<pre class="code"><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">MultiHeadAttention</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">num_heads</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="n">d_model</span> <span class="o">%</span> <span class="n">num_heads</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span> <span class="o">=</span> <span class="n">d_model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_heads</span> <span class="o">=</span> <span class="n">num_heads</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_k</span> <span class="o">=</span> <span class="n">d_model</span> <span class="o">//</span> <span class="n">num_heads</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_q</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_k</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_v</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_o</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">split_heads</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># [batch, seq, d_model] → [batch, heads, seq, d_k]</span>
+        <span class="n">batch</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_heads</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_k</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">combine_heads</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># [batch, heads, seq, d_k] → [batch, seq, d_model]</span>
+        <span class="n">batch</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># 五步流程</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">W_q</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                       <span class="c1"># ① 线性变换</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">W_k</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">W_v</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        
+        <span class="n">Q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_heads</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>               <span class="c1"># ② 分头</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_heads</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_heads</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+        
+        <span class="n">attn_out</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scaled_dot_product_attention</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>  <span class="c1"># ③ 注意力</span>
+        
+        <span class="n">attn_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">combine_heads</span><span class="p">(</span><span class="n">attn_out</span><span class="p">)</span>  <span class="c1"># ④ 合并头</span>
+        
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">W_o</span><span class="p">(</span><span class="n">attn_out</span><span class="p">),</span> <span class="n">weights</span>       <span class="c1"># ⑤ 输出投影</span>
+</code></pre><p><strong>为什么需要多头？</strong></p>
+<p>不同头自动学习不同关注模式：</p>
+<ul>
+<li>头 1：位置关注（相邻词）</li>
+<li>头 2：词性关注（名词-动词）</li>
+<li>头 3：句法关注（主谓宾关系）</li>
+<li>头 4：语义关注（同义/反义）</li>
+</ul>
+<p><strong>头数选择：</strong> 8 头在大多数任务中最佳。头数超过 12 导致单头容量不足。</p>
+<h3 id="5-2-weizhibianma-zuoyezhongdian">5.2 位置编码 <strong>（作业重点）</strong></h3>
+<p>Transformer 没有 RNN 的时序记忆，需要显式注入位置信息。</p>
+<p><strong>正弦位置编码：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><msub><mi>E</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo>&#x0002C;</mo><mn>2</mn><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x0003D;</mo><mi>sin</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mo>&#x0002F;</mo><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><msub><mi>E</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo>&#x0002C;</mo><mn>2</mn><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x0003D;</mo><mi>cos</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mo>&#x0002F;</mo><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sinusoidal_positional_encoding</span><span class="p">(</span><span class="n">seq_len</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s1">&#39;cpu&#39;</span><span class="p">):</span>
+    <span class="n">pe</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">seq_len</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    
+    <span class="c1"># div_term = 1 / 10000^(2i/d_model)</span>
+    <span class="n">div_term</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span> 
+        <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">10000.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">d_model</span><span class="p">)</span>
+    <span class="p">)</span>
+    
+    <span class="n">pe</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">position</span> <span class="o">*</span> <span class="n">div_term</span><span class="p">)</span>   <span class="c1"># 偶数位：sin</span>
+    <span class="n">pe</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">position</span> <span class="o">*</span> <span class="n">div_term</span><span class="p">)</span>   <span class="c1"># 奇数位：cos</span>
+    
+    <span class="k">return</span> <span class="n">pe</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>对比维度</th>
+<th>正弦编码</th>
+<th>可学习编码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>参数</strong></td>
+<td>0（确定性函数）</td>
+<td>d_model × seq_len</td>
+</tr>
+<tr>
+<td><strong>外推能力</strong></td>
+<td>可处理训练未见的长度</td>
+<td>限定于训练最大长度</td>
+</tr>
+<tr>
+<td><strong>泛化能力</strong></td>
+<td>强（相对位置天然编码）</td>
+<td>弱</td>
+</tr>
+<tr>
+<td><strong>精度</strong></td>
+<td>略低</td>
+<td>略高（有数据时）</td>
+</tr>
+</tbody>
+</table></div><h3 id="5-3-canchalianjie-cengguiyihua">5.3 残差连接 + 层归一化</h3>
+<p>每个子层后：<code>output = LayerNorm(x + Sublayer(x))</code></p>
+<ul>
+<li><strong>残差连接</strong>：梯度&quot;高速公路&quot;，缓解深层网络的梯度消失</li>
+<li><strong>层归一化</strong>：沿特征维度标准化，稳定训练，加速收敛</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：多头注意力 + 位置编码 + 残差连接 = Transformer 的三大基石。</li>
+<li><strong>常见追问</strong>：为什么正弦编码可以外推？→ 正弦函数是连续周期的，任意位置 pos 都有定义，不像可学习编码的参数量局限于训练时的最大长度。</li>
+<li><strong>对比概念</strong>：LayerNorm vs BatchNorm——LN 沿特征维度归一化（适合 NLP 变长序列），BN 沿 batch 维度归一化（适合 CV 固定尺寸）。</li>
+<li><strong>业界实践</strong>：现代 Transformer 变体（如 Llama、GPT-4）使用 RoPE（旋转位置编码），相比正弦编码能更好地建模相对位置。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="liu-zhuyilijizhibiantiyu-transformer-yanjin">六、注意力机制变体与 Transformer 演进</h2>
+<h3 id="6-1-zhuyilibianti">6.1 注意力变体</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>变体</th>
+<th>核心方法</th>
+<th>复杂度</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>稀疏注意力</strong></td>
+<td>仅计算局部窗口</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><msqrt><mrow><mi>n</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>2048 词长文本，速度提升 4.2x</td>
+</tr>
+<tr>
+<td><strong>线性注意力</strong></td>
+<td>核函数近似 Softmax</td>
+<td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td>移动端部署，内存减少 60%</td>
+</tr>
+<tr>
+<td><strong>低秩近似</strong></td>
+<td>矩阵分解降秩</td>
+<td>—</td>
+<td>参数减少 35%，性能仅降 2%</td>
+</tr>
+<tr>
+<td><strong>相对位置</strong></td>
+<td>相对位置替代绝对位置</td>
+<td>—</td>
+<td>泛化 +15%，未见过长度更稳定</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-2-transformer-bianti">6.2 Transformer 变体</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>变体</th>
+<th>特点</th>
+<th>应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reformer</strong></td>
+<td>LSH 注意力，处理 64K 词</td>
+<td>长文档分析</td>
+</tr>
+<tr>
+<td><strong>ViT</strong></td>
+<td>图像切分为 patch → Transformer</td>
+<td>图像分类 87.1%（超 CNN 3.2%）</td>
+</tr>
+<tr>
+<td><strong>CLIP</strong></td>
+<td>图文联合训练</td>
+<td>零样本分类 76.2%</td>
+</tr>
+<tr>
+<td><strong>混合专家（MoE）</strong></td>
+<td>稀疏激活，万亿参数</td>
+<td>GPT-4、Mixtral</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：Transformer 的应用已远超 NLP——ViT（视觉）、Wav2Vec（语音）、AlphaFold（蛋白质）、Decision Transformer（强化学习）。</li>
+<li><strong>常见追问</strong>：为什么稀疏注意力不会丢失关键信息？→ 大多数注意力权重集中在稀疏的少数位置（长尾分布），丢弃尾部权重影响极小。GPU 上矩阵乘法受限于 IO 而非计算，减少读写量反而加速。</li>
+<li><strong>对比概念</strong>：Reformer vs Longformer——两者都使用稀疏注意力，但 Reformer 用 LSH（局部敏感哈希），Longformer 用滑动窗口+全局注意力（更灵活）。</li>
+<li><strong>业界实践</strong>：GPT-4 使用了 MoE（混合专家），Mixtral 8×7B 证明 8 个专家的 MoE 模型（推理时只激活 2 个）可以达到更大密集模型的效果。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<h3 id="hexinzhishidianqingdan">⭐ 核心知识点清单</h3>
+<ol>
+<li><strong>注意力核心公式</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>softmax</mtext><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><mrow><msqrt><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math></span></li>
+<li><strong>QKV 含义</strong>：Query（查询需求）、Key（索引标签）、Value（实际内容）</li>
+<li><strong>缩放因子 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></msqrt></mrow></math></span></strong>：防止点积方差过大 → Softmax 饱和 → 梯度消失</li>
+<li><strong>Mask 机制</strong>：mask==0 的位置设 -1e9 → Softmax ≈ 0 → 该位置不被关注</li>
+<li><strong>多头注意力</strong>：分头 → 独立计算 → 拼接 → 输出投影，不同头关注不同模式</li>
+<li><strong>正弦位置编码</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>sin</mi></mrow></math></span> 偶数位，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>cos</mi></mrow></math></span> 奇数位，无需学习，可外推</li>
+<li><strong>残差 + LayerNorm</strong>：每个子层后 Add &amp; Norm，梯度高速公路</li>
+<li><strong>编码器</strong>：6 层 × (多头自注意力 + FFN)，无 mask</li>
+<li><strong>解码器</strong>：6 层 × (掩码自注意力 + 交叉注意力 + FFN)，有因果 mask</li>
+<li><strong>前馈网络</strong>：两层 FC，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub><mo>&#x0003D;</mo><mn>4</mn><mo>&#x000D7;</mo><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></math></span></li>
+<li><strong>掩码自注意力</strong>：下三角 mask，防止解码器&quot;偷看&quot;未来位置</li>
+</ol>
+<h3 id="gaopinmianshiti">🔥 高频面试题</h3>
+<ul>
+<li>请推导缩放点积注意力的完整公式，并解释为什么除以 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></msqrt></mrow></math></span>？</li>
+<li>Q、K、V 分别是什么？为什么需要三个不同的投影？</li>
+<li>多头注意力的原理？不同头在关注什么？</li>
+<li>为什么需要位置编码？正弦编码和可学习编码的优劣？</li>
+<li>Transformer 的编码器和解码器有什么区别？</li>
+<li>LayerNorm 和 BatchNorm 的区别？为什么 Transformer 用 LayerNorm？</li>
+<li>Transformer 相比 RNN/LSTM 的核心优势是什么？</li>
+<li>Self-Attention 的时间复杂度是多少？如何优化？</li>
+</ul>
+<h3 id="shijianjianyi">📝 实践建议</h3>
+<ul>
+<li>用 PyTorch 从零实现缩放点积注意力 + 正弦位置编码 + 多头注意力</li>
+<li>画出 QK 注意力热力图，观察不同头的关注模式</li>
+<li>用 HuggingFace Transformers 加载 BERT/GPT 进行情感分析</li>
+<li>对比 RNN/LSTM/GRU/Transformer 在同一分类任务的训练速度和准确率</li>
+<li>实现因果掩码（下三角 mask），理解解码器自注意力</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-6-rnn-lstm-grujiangjie.html"><span>上一篇</span><strong>Week 6 · RNN、LSTM、GRU讲解</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-8-bertyugptyingyongshijian.html"><span>下一篇</span><strong>Week 8 · BERT与GPT应用实践</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-fazhanlichengyugemingxingyiyi">一、发展历程与革命性意义</a></li><li class="toc-l2"><a href="#er-chuantong-seq2seq-moxingdejuxian">二、传统 Seq2Seq 模型的局限</a></li><li class="toc-l2"><a href="#san-zhuyilijizhihexinyuanli-zuoyezhongdian">三、注意力机制核心原理 （作业重点）</a></li><li class="toc-l2"><a href="#si-transformer-jiagouxiangjie-zuoyezhongdian">四、Transformer 架构详解 （作业重点）</a></li><li class="toc-l2"><a href="#wu-guanjianjishushixian-zuoyezhongdian">五、关键技术实现 （作业重点）</a></li><li class="toc-l2"><a href="#liu-zhuyilijizhibiantiyu-transformer-yanjin">六、注意力机制变体与 Transformer 演进</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

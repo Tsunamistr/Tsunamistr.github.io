@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>召回率 · 商业数据分析</title>
+<meta name="description" content="分类模型评估的一组&quot;率&quot;，全部源自 混淆矩阵 。以 第14章 智能对话分析与预测 - 笔记 的成交预测为例：正类 = 成交（1），负类 = 未成交（0）。">
+<meta property="og:title" content="召回率 · 商业数据分析">
+<meta property="og:description" content="分类模型评估的一组&quot;率&quot;，全部源自 混淆矩阵 。以 第14章 智能对话分析与预测 - 笔记 的成交预测为例：正类 = 成交（1），负类 = 未成交（0）。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/zhaohuilv.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link is-current" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link is-current" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>召回率</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <p>分类模型评估的一组&quot;率&quot;，全部源自<strong>混淆矩阵</strong>。以 <a class="wikilink" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第14章 智能对话分析与预测 - 笔记</a> 的成交预测为例：正类 = 成交（1），负类 = 未成交（0）。</p>
+<hr />
+<h2 id="hunxiaojuzhen-yiqiezhibiaodidiji">混淆矩阵：一切指标的地基</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">预测=成交</th>
+<th style="text-align:center">预测=未成交</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>实际=成交</strong></td>
+<td style="text-align:center">TP（真正例）</td>
+<td style="text-align:center">FN（假负例，漏报）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>实际=未成交</strong></td>
+<td style="text-align:center">FP（假正例，误报）</td>
+<td style="text-align:center">TN（真负例）</td>
+</tr>
+</tbody>
+</table></div><p>记忆：第一个字母判<strong>对错</strong>（T/F），第二个字母是<strong>预测结果</strong>（P/N）。FN = 预测成&quot;未成交&quot;且预测错了 = 漏掉的真成交客户。</p>
+<hr />
+<h2 id="sidahexinzhibiao">四大核心指标</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">指标</th>
+<th style="text-align:left">别名</th>
+<th style="text-align:center">公式</th>
+<th style="text-align:left">回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>准确率 Accuracy</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:center"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow></mfrac></mrow></math></span></td>
+<td style="text-align:left">全部预测中对了多少？</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>精确率 Precision</strong></td>
+<td style="text-align:left">精准率、查准率</td>
+<td style="text-align:center"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></span></td>
+<td style="text-align:left">预测为成交的里面，多少是真成交？</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>召回率 Recall</strong></td>
+<td style="text-align:left">查全率、灵敏度、TPR</td>
+<td style="text-align:center"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></span></td>
+<td style="text-align:left">真成交的客户里，找回来了多少？</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>F1 分数</strong></td>
+<td style="text-align:left">—</td>
+<td style="text-align:center"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mfrac><mrow><mi>P</mi><mo>&#x000D7;</mo><mi>R</mi></mrow><mrow><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi></mrow></mfrac></mrow></math></span></td>
+<td style="text-align:left">精确率与召回率的调和平均</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>易混淆点</strong>：<strong>准确率（Accuracy）≠ 精确率（Precision）</strong>。准确率看全局对错；精确率只看&quot;预测为正&quot;这一列的纯度。中文里&quot;精准率&quot;=&quot;精确率&quot;=Precision，都不是 Accuracy。</p>
+</blockquote>
+<h3 id="zhunquelvdexianjing-leibiebupingheng">准确率的陷阱（类别不平衡）</h3>
+<p>若 1000 个客户只有 20 个成交，模型全预测&quot;不成交&quot;：准确率 = 98%，但召回率 = 0 —— 一个真客户都没找到。<strong>不平衡数据下准确率会骗人</strong>，这正是第14章用 SMOTE 过采样、并看 ROC/AUC 的原因。</p>
+<hr />
+<h2 id="jingquelv-vs-zhaohuilv-qiaoqiaobanguanxi">精确率 vs 召回率：跷跷板关系</h2>
+<p>分类阈值（默认 0.5）决定两者的取舍：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">调整</th>
+<th style="text-align:center">精确率</th>
+<th style="text-align:center">召回率</th>
+<th style="text-align:left">适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">提高阈值（谨慎判正）</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:left">误报代价高：垃圾邮件拦截、司法判定</td>
+</tr>
+<tr>
+<td style="text-align:left">降低阈值（宽松判正）</td>
+<td style="text-align:center">↓</td>
+<td style="text-align:center">↑</td>
+<td style="text-align:left">漏报代价高：癌症筛查、欺诈检测、<strong>销售线索挖掘</strong></td>
+</tr>
+</tbody>
+</table></div><p>销售场景宁可多打几个电话（容忍 FP），也不想漏掉真买家（避免 FN）→ <strong>偏重召回率</strong>。</p>
+<hr />
+<h2 id="fuleishijiaodeliangge-lv">负类视角的两个&quot;率&quot;</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">指标</th>
+<th style="text-align:center">公式</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>特异度 Specificity（TNR）</strong></td>
+<td style="text-align:center"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></span></td>
+<td style="text-align:left">真未成交的人里，正确排除了多少</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>假正率 FPR（误报率）</strong></td>
+<td style="text-align:center"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>F</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>特</mi><mi>异</mi><mi>度</mi></mrow></math></span></td>
+<td style="text-align:left">真未成交的人里，被错判成&quot;会成交&quot;的比例</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="roc-quxianyu-auc">ROC 曲线与 AUC</h2>
+<ul>
+<li><strong>ROC 曲线</strong>：横轴 FPR、纵轴 TPR（召回率），把阈值从 1 滑到 0 画出的轨迹。</li>
+<li><strong>AUC</strong>：ROC 曲线下面积。含义 = 随机抽一正一负样本，模型给正样本更高分的概率。</li>
+</ul>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">AUC</th>
+<th style="text-align:left">判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">0.5</td>
+<td style="text-align:left">等于瞎猜</td>
+</tr>
+<tr>
+<td style="text-align:center">0.7 ~ 0.85</td>
+<td style="text-align:left">效果一般到良好</td>
+</tr>
+<tr>
+<td style="text-align:center">0.85 ~ 0.95</td>
+<td style="text-align:left">效果很好</td>
+</tr>
+<tr>
+<td style="text-align:center">≈ 1.0</td>
+<td style="text-align:left">警惕数据泄漏</td>
+</tr>
+</tbody>
+</table></div><p><strong>优点</strong>：AUC 对阈值不敏感、对类别不平衡稳健，适合横向比较模型。</p>
+<hr />
+<h2 id="python-sucha">Python 速查</h2>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">accuracy_score</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span>
+    <span class="n">recall_score</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">confusion_matrix</span><span class="p">,</span>
+    <span class="n">classification_report</span><span class="p">,</span> <span class="n">roc_auc_score</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>   <span class="c1"># 一次输出 P/R/F1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_prob</span><span class="p">))</span>           <span class="c1"># 注意传概率而非标签</span>
+</code></pre><hr />
+<h2 id="xuanzhibiaodikoujue">选指标的口诀</h2>
+<ul>
+<li>数据均衡、各类同等重要 → <strong>准确率</strong></li>
+<li>怕误报（宁缺毋滥） → <strong>精确率</strong></li>
+<li>怕漏报（宁滥毋缺） → <strong>召回率</strong></li>
+<li>两头都要 → <strong>F1</strong></li>
+<li>比较模型整体判别能力、不平衡数据 → <strong>AUC</strong></li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="biangengxiaoying.html"><span>上一篇</span><strong>变更效应</strong></a>
+        <a class="page-nav-link page-nav-next" href="youpian.html"><span>下一篇</span><strong>右偏</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#hunxiaojuzhen-yiqiezhibiaodidiji">混淆矩阵：一切指标的地基</a></li><li class="toc-l2"><a href="#sidahexinzhibiao">四大核心指标</a></li><li class="toc-l2"><a href="#jingquelv-vs-zhaohuilv-qiaoqiaobanguanxi">精确率 vs 召回率：跷跷板关系</a></li><li class="toc-l2"><a href="#fuleishijiaodeliangge-lv">负类视角的两个&quot;率&quot;</a></li><li class="toc-l2"><a href="#roc-quxianyu-auc">ROC 曲线与 AUC</a></li><li class="toc-l2"><a href="#python-sucha">Python 速查</a></li><li class="toc-l2"><a href="#xuanzhibiaodikoujue">选指标的口诀</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

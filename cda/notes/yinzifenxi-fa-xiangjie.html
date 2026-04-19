@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>因子分析(FA)详解 · 商业数据分析</title>
+<meta name="description" content="PCA 的问题是：得到的综合指标（主成分）没有业务含义。比如 PC₁ = 0.4×年龄 + 0.3×收入 + 0.5×消费额 + 0.1×地域…，你很难跟老板说&quot;这是第 1 主">
+<meta property="og:title" content="因子分析(FA)详解 · 商业数据分析">
+<meta property="og:description" content="PCA 的问题是：得到的综合指标（主成分）没有业务含义。比如 PC₁ = 0.4×年龄 + 0.3×收入 + 0.5×消费额 + 0.1×地域…，你很难跟老板说&quot;这是第 1 主">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/yinzifenxi-fa-xiangjie.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link is-current" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link is-current" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>因子分析(FA)详解</h1>
+      <p class="note-meta">5 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>用一个客户满意度调查的实例，分步骤演示因子分析的完整流程，并厘清 PCA 与因子分析的本质区别。</p>
+</blockquote>
+<hr />
+<h2 id="zhiguanlijie">直观理解</h2>
+<p>PCA 的问题是：得到的综合指标（主成分）没有业务含义。比如 PC₁ = 0.4×年龄 + 0.3×收入 + 0.5×消费额 + 0.1×地域…，你很难跟老板说&quot;这是第 1 主成分很好用&quot;。</p>
+<p><strong>因子分析要解决的问题</strong>：找出隐藏在这些可观测变量背后的<strong>潜在因素（潜变量 / 因子）</strong>，并给它们赋予业务含义。</p>
+<hr />
+<h2 id="yinzimoxing">因子模型</h2>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mrow><mi>p</mi><mo>&#x000D7;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x0039B;</mi><mrow><mi>p</mi><mo>&#x000D7;</mo><mi>k</mi></mrow></msub><mo>&#x000B7;</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>&#x000D7;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mrow><mi>p</mi><mo>&#x000D7;</mo><mn>1</mn></mrow></msub></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">符号</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 个可观测变量（标准化后）</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0039B;</mi></mrow></math></span></td>
+<td style="text-align:left"><strong>因子载荷矩阵</strong> — 每个变量在各因子上的权重</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个公共因子（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0226A;</mo><mi>p</mi></mrow></math></span>），不可直接观测</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span></td>
+<td style="text-align:left"><strong>特殊因子</strong> — 每个变量独有的方差，不被公共因子解释的部分</td>
+</tr>
+</tbody>
+</table></div><p><strong>关键假设</strong>：</p>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 与 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 不相关</li>
+<li>各 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> 之间不相关</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>Var</mtext><mo stretchy="false">&#x00028;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>I</mi></mrow></math></span>（因子方差标准化为 1）</li>
+</ul>
+<hr />
+<h2 id="zhongyaogainian-gongtongduyuteshufangcha">重要概念：共同度与特殊方差</h2>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Var</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><munder><mrow><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>共同度</mtext></mrow></munder><mo>&#x0002B;</mo><munder><munder><mrow><msub><mi>&#x003C8;</mi><mi>i</mi></msub></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>特殊方差</mtext></mrow></munder><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">概念</th>
+<th style="text-align:left">符号</th>
+<th style="text-align:left">含义</th>
+<th style="text-align:left">计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>共同度</strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span></td>
+<td style="text-align:left">变量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> 的方差中被公共因子解释的比例</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>k</mi></msubsup><msubsup><mi>&#x003BB;</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></math></span>（该行载荷的平方和）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>特殊方差</strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C8;</mi><mi>i</mi></msub></mrow></math></span></td>
+<td style="text-align:left">变量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> 独有的方差（误差+特殊成分）</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>这就是因子分析与 PCA 的关键区别：PCA 假定所有方差都是公共方差，不存在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span>。因子分析则<strong>只分析公共方差部分</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="shili-dianshangpingtaikehumanyidudiaocha">实例：电商平台客户满意度调查</h2>
+<p>某电商平台对 200 名用户进行 6 项满意度评分（1-10 分）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">编号</th>
+<th style="text-align:left">变量</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">X₁</td>
+<td style="text-align:left">产品质量</td>
+<td style="text-align:left">对商品质量的满意度</td>
+</tr>
+<tr>
+<td style="text-align:left">X₂</td>
+<td style="text-align:left">价格合理</td>
+<td style="text-align:left">对价格水平的满意度</td>
+</tr>
+<tr>
+<td style="text-align:left">X₃</td>
+<td style="text-align:left">品牌信任</td>
+<td style="text-align:left">对平台的信任程度</td>
+</tr>
+<tr>
+<td style="text-align:left">X₄</td>
+<td style="text-align:left">客服响应</td>
+<td style="text-align:left">对客服响应速度的满意度</td>
+</tr>
+<tr>
+<td style="text-align:left">X₅</td>
+<td style="text-align:left">物流速度</td>
+<td style="text-align:left">对配送速度的满意度</td>
+</tr>
+<tr>
+<td style="text-align:left">X₆</td>
+<td style="text-align:left">售后体验</td>
+<td style="text-align:left">对退换货体验的满意度</td>
+</tr>
+</tbody>
+</table></div><p><strong>预期假设</strong>：背后有两个潜在因子——</p>
+<ul>
+<li><strong>F₁：产品因子</strong>（X₁, X₂, X₃ 主要由它驱动）</li>
+<li><strong>F₂：服务因子</strong>（X₄, X₅, X₆ 主要由它驱动）</li>
+</ul>
+<hr />
+<h2 id="step-1-jisuanxiangguanxishujuzhen">Step 1：计算相关系数矩阵</h2>
+<p>标准化后，计算各变量两两相关系数：</p>
+<p>$$R = \begin{array}{c|cccccc}
+&amp; X_1 &amp; X_2 &amp; X_3 &amp; X_4 &amp; X_5 &amp; X_6 \
+\hline
+X_1 &amp; 1.00 &amp; 0.78 &amp; 0.72 &amp; 0.15 &amp; 0.12 &amp; 0.10 \
+X_2 &amp; 0.78 &amp; 1.00 &amp; 0.68 &amp; 0.10 &amp; 0.18 &amp; 0.13 \
+X_3 &amp; 0.72 &amp; 0.68 &amp; 1.00 &amp; 0.20 &amp; 0.14 &amp; 0.08 \
+X_4 &amp; 0.15 &amp; 0.10 &amp; 0.20 &amp; 1.00 &amp; 0.76 &amp; 0.81 \
+X_5 &amp; 0.12 &amp; 0.18 &amp; 0.14 &amp; 0.76 &amp; 1.00 &amp; 0.73 \
+X_6 &amp; 0.10 &amp; 0.13 &amp; 0.08 &amp; 0.81 &amp; 0.73 &amp; 1.00
+\end{array}$$</p>
+<p><strong>观察</strong>：{X₁, X₂, X₃} 之间高度相关（0.68–0.78），{X₄, X₅, X₆} 之间也高度相关（0.73–0.81），但跨组相关很低（0.08–0.20）。这正是存在两个因子的典型信号。</p>
+<hr />
+<h2 id="step-2-yinzitiqu">Step 2：因子提取</h2>
+<p>因子分析对相关系数矩阵做特征分解——但与 PCA 有一个关键区别：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">PCA</th>
+<th style="text-align:left">因子分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">对角线</td>
+<td style="text-align:left">填入 <strong>1</strong>（全部方差）</td>
+<td style="text-align:left">填入<strong>共同度估计值</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span>（仅公共方差）</td>
+</tr>
+</tbody>
+</table></div><p>初始时我们用 PCA 结果估计共同度。对 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 求特征值：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">特征值</th>
+<th style="text-align:left">值</th>
+<th style="text-align:left">方差占比</th>
+<th style="text-align:left">累计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow></math></span></td>
+<td style="text-align:left">2.45</td>
+<td style="text-align:left">40.8%</td>
+<td style="text-align:left">40.8%</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub></mrow></math></span></td>
+<td style="text-align:left">2.38</td>
+<td style="text-align:left">39.7%</td>
+<td style="text-align:left">80.5%</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>3</mn></msub></mrow></math></span></td>
+<td style="text-align:left">0.42</td>
+<td style="text-align:left">7.0%</td>
+<td style="text-align:left">87.5%</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>4</mn></msub></mrow></math></span></td>
+<td style="text-align:left">0.35</td>
+<td style="text-align:left">5.8%</td>
+<td style="text-align:left">93.3%</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>5</mn></msub></mrow></math></span></td>
+<td style="text-align:left">0.22</td>
+<td style="text-align:left">3.7%</td>
+<td style="text-align:left">97.0%</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>6</mn></msub></mrow></math></span></td>
+<td style="text-align:left">0.18</td>
+<td style="text-align:left">3.0%</td>
+<td style="text-align:left">100%</td>
+</tr>
+</tbody>
+</table></div><p><strong>确定因子数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span></strong>：</p>
+<ul>
+<li>Kaiser 准则：只有 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x0003E;</mo><mn>1</mn></mrow></math></span> → 保留 <strong>2 个因子</strong></li>
+<li>累计方差：前 2 个因子解释了 80.5% → 足够</li>
+</ul>
+<blockquote>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow></math></span> 和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub></mrow></math></span> 的方差占比恰好非常接近（40.8% vs 39.7%），说明这两个因子对总方差的贡献相当——这比 PCA 中第一个主成分压倒性地主导方差更合理，因为因子分析剥离了独特方差。</p>
+</blockquote>
+<hr />
+<h2 id="step-3-yinzixuanzhuan-zheshizuiguanjiandeyibu">Step 3：因子旋转 — 这是最关键的一步</h2>
+<h3 id="weishenmexuyaoxuanzhuan">为什么需要旋转</h3>
+<p>提取出的初始因子载荷矩阵通常<strong>不好解读</strong>。初始解中，很多变量在两个因子上都有中等载荷，无法清晰归类。</p>
+<h3 id="chushizaihejuzhen-xuanzhuanqian">初始载荷矩阵（旋转前）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">变量</th>
+<th style="text-align:left">F₁ (初始)</th>
+<th style="text-align:left">F₂ (初始)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">X₁ 产品质量</td>
+<td style="text-align:left">0.78</td>
+<td style="text-align:left">-0.52</td>
+</tr>
+<tr>
+<td style="text-align:left">X₂ 价格合理</td>
+<td style="text-align:left">0.74</td>
+<td style="text-align:left">-0.48</td>
+</tr>
+<tr>
+<td style="text-align:left">X₃ 品牌信任</td>
+<td style="text-align:left">0.72</td>
+<td style="text-align:left">-0.45</td>
+</tr>
+<tr>
+<td style="text-align:left">X₄ 客服响应</td>
+<td style="text-align:left">0.68</td>
+<td style="text-align:left">0.55</td>
+</tr>
+<tr>
+<td style="text-align:left">X₅ 物流速度</td>
+<td style="text-align:left">0.65</td>
+<td style="text-align:left">0.50</td>
+</tr>
+<tr>
+<td style="text-align:left">X₆ 售后体验</td>
+<td style="text-align:left">0.70</td>
+<td style="text-align:left">0.58</td>
+</tr>
+</tbody>
+</table></div><p>你看：所有变量在 F₁ 上都有不低的载荷，很难区分谁属于哪个因子。这是因为初始解把方差最大化的方向作为第一因子，把剩下的全扔给第二因子。</p>
+<h3 id="varimax-zhengjiaoxuanzhuan">Varimax 正交旋转</h3>
+<p>旋转 = 在保持因子之间不相关的前提下，<strong>让载荷矩阵变得&quot;稀疏&quot;</strong>——每个变量只在一个因子上有高载荷。</p>
+<p>旋转后：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">变量</th>
+<th style="text-align:left">F₁ (产品体验)</th>
+<th style="text-align:left">F₂ (服务体验)</th>
+<th style="text-align:left">共同度 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">X₁ 产品质量</td>
+<td style="text-align:left"><strong>0.89</strong></td>
+<td style="text-align:left">0.08</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.89</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0.08</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.80</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">X₂ 价格合理</td>
+<td style="text-align:left"><strong>0.85</strong></td>
+<td style="text-align:left">0.12</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.85</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0.12</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.74</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">X₃ 品牌信任</td>
+<td style="text-align:left"><strong>0.82</strong></td>
+<td style="text-align:left">0.10</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.82</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0.10</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.68</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">X₄ 客服响应</td>
+<td style="text-align:left">0.11</td>
+<td style="text-align:left"><strong>0.91</strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.11</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0.91</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.84</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">X₅ 物流速度</td>
+<td style="text-align:left">0.14</td>
+<td style="text-align:left"><strong>0.86</strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.14</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0.86</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.76</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">X₆ 售后体验</td>
+<td style="text-align:left">0.09</td>
+<td style="text-align:left"><strong>0.88</strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.09</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>0.88</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.78</mn></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><p>现在一目了然：</p>
+<ul>
+<li><strong>F₁ = 产品体验因子</strong>：产品质量(0.89)、价格合理(0.85)、品牌信任(0.82)</li>
+<li><strong>F₂ = 服务体验因子</strong>：客服响应(0.91)、物流速度(0.86)、售后体验(0.88)</li>
+</ul>
+<p><strong>旋转的几何意义</strong>：相当于把因子空间绕原点旋转某个角度，让坐标轴穿过变量聚类的中心，使每个变量离某个轴最近、离其他轴最远。</p>
+<hr />
+<h2 id="step-4-jisuanyinzidefen">Step 4：计算因子得分</h2>
+<p>每个用户在这两个因子上的得分：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mtext>产品</mtext></mrow></msub><mo>&#x0003D;</mo><mn>0.41</mn><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0.38</mn><msub><mi>X</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>0.35</mn><msub><mi>X</mi><mn>3</mn></msub><mo>&#x0002B;</mo><mn>0.01</mn><msub><mi>X</mi><mn>4</mn></msub><mo>&#x02212;</mo><mn>0.02</mn><msub><mi>X</mi><mn>5</mn></msub><mo>&#x02212;</mo><mn>0.01</mn><msub><mi>X</mi><mn>6</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mtext>服务</mtext></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.03</mn><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0.02</mn><msub><mi>X</mi><mn>2</mn></msub><mo>&#x02212;</mo><mn>0.01</mn><msub><mi>X</mi><mn>3</mn></msub><mo>&#x0002B;</mo><mn>0.40</mn><msub><mi>X</mi><mn>4</mn></msub><mo>&#x0002B;</mo><mn>0.36</mn><msub><mi>X</mi><mn>5</mn></msub><mo>&#x0002B;</mo><mn>0.38</mn><msub><mi>X</mi><mn>6</mn></msub></mrow></math></div>
+<p>系数来自回归法（Thomson 法）估计。注意：每个变量的系数主要出现在它所属的因子等式中，交叉系数接近 0。</p>
+<hr />
+<h2 id="step-5-yewujiedu">Step 5：业务解读</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">用户</th>
+<th style="text-align:left">F₁ (产品)</th>
+<th style="text-align:left">F₂ (服务)</th>
+<th style="text-align:left">解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">张三</td>
+<td style="text-align:left">2.1</td>
+<td style="text-align:left">-0.3</td>
+<td style="text-align:left">产品满意、服务一般</td>
+</tr>
+<tr>
+<td style="text-align:left">李四</td>
+<td style="text-align:left">-1.8</td>
+<td style="text-align:left">1.9</td>
+<td style="text-align:left">产品不满、服务满意</td>
+</tr>
+<tr>
+<td style="text-align:left">王五</td>
+<td style="text-align:left">2.3</td>
+<td style="text-align:left">2.2</td>
+<td style="text-align:left">全面满意，忠实用户</td>
+</tr>
+<tr>
+<td style="text-align:left">赵六</td>
+<td style="text-align:left">-1.5</td>
+<td style="text-align:left">-1.7</td>
+<td style="text-align:left">全面不满，流失风险</td>
+</tr>
+</tbody>
+</table></div><p>借此可以对用户分群、制定差异化运营策略。</p>
+<hr />
+<h2 id="yinzifenxi-vs-pca-yizhangbiaojiangqing">因子分析 vs PCA：一张表讲清</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">维度</th>
+<th style="text-align:left">PCA</th>
+<th style="text-align:left">因子分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>目的</strong></td>
+<td style="text-align:left">降维，用少量成分代替原始变量</td>
+<td style="text-align:left">发现潜在因子，解释变量间的相关关系</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>模型</strong></td>
+<td style="text-align:left">PC = 原始变量的线性组合（无误差项）</td>
+<td style="text-align:left">X = ΛF + ε（有特殊因子 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>方差分解</strong></td>
+<td style="text-align:left">全部方差 = 主成分方差</td>
+<td style="text-align:left">方差 = 公共方差(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow></math></span>) + 特殊方差(<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C8;</mi></mrow></math></span>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>对角线上</strong></td>
+<td style="text-align:left">1（全部方差）</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span>（仅公共方差）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>旋转</strong></td>
+<td style="text-align:left">通常不旋转</td>
+<td style="text-align:left"><strong>必须旋转</strong>（Varimax / Promax）才能解读</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>结果解释</strong></td>
+<td style="text-align:left">权重混合，业务含义模糊</td>
+<td style="text-align:left">载荷清晰，可直接命名因子</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>因子间关系</strong></td>
+<td style="text-align:left">主成分之间正交（不相关）</td>
+<td style="text-align:left">可以正交或斜交（Promax 允许因子相关）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>何时用</strong></td>
+<td style="text-align:left">纯粹降维、去冗余、为后续建模准备变量</td>
+<td style="text-align:left">探索数据结构、发现潜变量、量表开发</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>口诀</strong>：PCA 是&quot;数据压缩工具&quot;，因子分析是&quot;结构发现工具&quot;。</p>
+</blockquote>
+<hr />
+<h2 id="yinzifenxigongzuoliuchengzongjie">因子分析工作流程总结</h2>
+<pre class="code"><code>原始数据
+  │
+  ├─ 1. 标准化
+  │
+  ├─ 2. 计算相关系数矩阵 R
+  │     └─ 检查 KMO &gt; 0.6 且 Bartlett 球形检验 p &lt; 0.05（判断是否适合做因子分析）
+  │
+  ├─ 3. 因子提取
+  │     └─ 方法：主成分法 / 主轴因子法 / 极大似然法
+  │     └─ 确定因子数：Kaiser 准则（λ &gt; 1）+ 碎石图 + 累计方差 &gt; 70%
+  │
+  ├─ 4. 因子旋转
+  │     ├─ Varimax（正交旋转，因子不相关）— 最常用
+  │     └─ Promax（斜交旋转，允许因子间相关）
+  │
+  ├─ 5. 检验载荷
+  │     └─ |载荷| &gt; 0.5 视为显著（样本量大时可放宽到 0.4）
+  │     └─ 交叉载荷（一个变量在两个因子都高）考虑删除该变量
+  │
+  ├─ 6. 命名因子 → 计算因子得分 → 业务应用
+  │
+  └─ 7. （可选）用因子得分替代原始变量，进入后续模型
+</code></pre><hr />
+<h2 id="python-daimasulan">Python 代码速览</h2>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">factor_analyzer</span><span class="w"> </span><span class="kn">import</span> <span class="n">FactorAnalyzer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># 1. 标准化</span>
+<span class="n">scaler</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span>
+<span class="n">X_scaled</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="c1"># 2. 检查是否适合做因子分析</span>
+<span class="n">fa_test</span> <span class="o">=</span> <span class="n">FactorAnalyzer</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">fa_test</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>
+
+<span class="c1"># KMO 和 Bartlett 检验需单独计算，此处略</span>
+
+<span class="c1"># 3. 确定因子数（查看特征值）</span>
+<span class="n">ev</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fa_test</span><span class="o">.</span><span class="n">get_eigenvalues</span><span class="p">()</span>
+<span class="c1"># 保留 λ &gt; 1 的因子数 k</span>
+
+<span class="c1"># 4. 因子分析 + Varimax 旋转</span>
+<span class="n">fa</span> <span class="o">=</span> <span class="n">FactorAnalyzer</span><span class="p">(</span><span class="n">n_factors</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="s1">&#39;varimax&#39;</span><span class="p">)</span>
+<span class="n">fa</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>
+
+<span class="c1"># 5. 查看载荷</span>
+<span class="n">loadings</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="n">fa</span><span class="o">.</span><span class="n">loadings_</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;产品质量&#39;</span><span class="p">,</span> <span class="s1">&#39;价格合理&#39;</span><span class="p">,</span> <span class="s1">&#39;品牌信任&#39;</span><span class="p">,</span> 
+           <span class="s1">&#39;客服响应&#39;</span><span class="p">,</span> <span class="s1">&#39;物流速度&#39;</span><span class="p">,</span> <span class="s1">&#39;售后体验&#39;</span><span class="p">],</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;产品体验&#39;</span><span class="p">,</span> <span class="s1">&#39;服务体验&#39;</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loadings</span><span class="p">)</span>
+
+<span class="c1"># 6. 计算因子得分</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">fa</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">)</span>
+</code></pre>
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="youpian.html"><span>上一篇</span><strong>右偏</strong></a>
+        <a class="page-nav-link page-nav-next" href="beizejiashe.html"><span>下一篇</span><strong>备择假设</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#zhiguanlijie">直观理解</a></li><li class="toc-l2"><a href="#yinzimoxing">因子模型</a></li><li class="toc-l2"><a href="#zhongyaogainian-gongtongduyuteshufangcha">重要概念：共同度与特殊方差</a></li><li class="toc-l2"><a href="#shili-dianshangpingtaikehumanyidudiaocha">实例：电商平台客户满意度调查</a></li><li class="toc-l2"><a href="#step-1-jisuanxiangguanxishujuzhen">Step 1：计算相关系数矩阵</a></li><li class="toc-l2"><a href="#step-2-yinzitiqu">Step 2：因子提取</a></li><li class="toc-l2"><a href="#step-3-yinzixuanzhuan-zheshizuiguanjiandeyibu">Step 3：因子旋转 — 这是最关键的一步</a></li><li class="toc-l2"><a href="#step-4-jisuanyinzidefen">Step 4：计算因子得分</a></li><li class="toc-l2"><a href="#step-5-yewujiedu">Step 5：业务解读</a></li><li class="toc-l2"><a href="#yinzifenxi-vs-pca-yizhangbiaojiangqing">因子分析 vs PCA：一张表讲清</a></li><li class="toc-l2"><a href="#yinzifenxigongzuoliuchengzongjie">因子分析工作流程总结</a></li><li class="toc-l2"><a href="#python-daimasulan">Python 代码速览</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

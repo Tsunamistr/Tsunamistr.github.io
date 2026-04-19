@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 · 人工智能浪潮与NLP启航 · 机器学习与大模型</title>
+<meta name="description" content="岗位增长 ：LinkedIn 2025报告显示AI算法工程师岗位年增长率达 42%">
+<meta property="og:title" content="Week 1 · 人工智能浪潮与NLP启航 · 机器学习与大模型">
+<meta property="og:description" content="岗位增长 ：LinkedIn 2025报告显示AI算法工程师岗位年增长率达 42%">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-1-rengongzhinenglangchaoyunlpqihang.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link is-current" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link is-current" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 1 · 人工智能浪潮与NLP启航</h1>
+      <p class="note-meta">19 分钟阅读</p>
+      <div class="prose">
+        <h2 id="yi-weishenmeyaoxuexiaisuanfa">一、为什么要学习AI算法？</h2>
+<h3 id="hangyexuqiu">行业需求</h3>
+<ul>
+<li><strong>岗位增长</strong>：LinkedIn 2025报告显示AI算法工程师岗位年增长率达 42%</li>
+<li><strong>薪资优势</strong>：平均薪资较传统IT岗位高 35%</li>
+</ul>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>应用领域</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>医疗</td>
+<td>AI辅助诊断系统提升早期肺癌检出率 28%</td>
+</tr>
+<tr>
+<td>金融</td>
+<td>智能风控算法降低信贷违约率 15-20%</td>
+</tr>
+<tr>
+<td>电商</td>
+<td>推荐系统影响 70% 以上交易额</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>应用场景</strong>：医疗影像分析（CT/MRI AI辅助诊断）、金融风控（信用评分卡、反欺诈模型）、电商推荐（协同过滤、深度学习召回）、自动驾驶（感知+决策）</li>
+<li><strong>常见追问</strong>：&quot;为什么AI岗位增长这么快？&quot; → 数据爆炸（IoT/5G）+ 算力提升（GPU/TPU）+ 算法突破（Transformer/大模型）三重驱动；传统软件行业趋于饱和，AI是新的增长极</li>
+<li><strong>业界实践</strong>：字节跳动70%收入来自AI推荐系统；蚂蚁集团AI风控每天处理数亿笔交易</li>
+</ul>
+</blockquote>
+<h3 id="jiuyeqianjingfenxi">就业前景分析</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一线城市平均年薪</td>
+<td>30-50万</td>
+</tr>
+<tr>
+<td>北上深岗位占比</td>
+<td>60%+</td>
+</tr>
+<tr>
+<td>资深专家年薪</td>
+<td>80-120万</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;AI算法岗和普通软件开发的区别？&quot; → 算法岗更强调数学基础（概率论、线性代数、优化理论）、数据思维（特征工程、实验设计）、模型能力（不是调包侠，要懂原理），对学历要求通常硕士起步</li>
+<li><strong>对比概念</strong>：AI算法工程师 vs 数据分析师 vs 数据工程师 — 算法侧重模型研发，分析师侧重业务洞察，工程师侧重数据管道和部署</li>
+</ul>
+</blockquote>
+<h3 id="suanfafangxianggaishu">算法方向概述</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>业务型算法</th>
+<th>研究型算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标</td>
+<td>解决实际业务问题，提升产品指标</td>
+<td>推动理论突破，探索新算法框架</td>
+</tr>
+<tr>
+<td>方法</td>
+<td>基于成熟技术栈，注重工程实现</td>
+<td>创新模型设计，理论推导验证</td>
+</tr>
+<tr>
+<td>评价指标</td>
+<td>业务指标（点击率、转化率）</td>
+<td>学术指标（准确率、复杂度）</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>推荐系统、风控模型、搜索排序</td>
+<td>深度学习框架、优化算法研究</td>
+</tr>
+</tbody>
+</table></div><p><strong>大模型应用开发特点</strong>：</p>
+<ul>
+<li>基于预训练模型，注重迁移学习与上下文理解</li>
+<li>应用场景：智能对话系统、内容生成引擎、多模态信息处理、代码辅助开发</li>
+<li>与传统算法差异：减少对大规模标注数据的依赖，强调模型适配能力与工程优化</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;大模型时代，传统机器学习还有用吗？&quot; → 极其有用。大模型擅长非结构化数据（文本、图像），但在结构化数据（表格数据）上，XGBoost/LightGBM 仍是最优选择，且推理速度快、可解释性强。金融风控、推荐系统的排序层大多还是用传统ML。</li>
+<li><strong>业界实践</strong>：Google 内部既有大规模 Transformer 模型做搜索理解，也有海量 XGBoost 模型做广告点击率预估</li>
+</ul>
+</blockquote>
+<h3 id="suanfagongzuoliu">算法工作流</h3>
+<p><strong>（作业重点）</strong></p>
+<p>整个算法项目分为六个阶段：</p>
+<ol>
+<li><strong>方案设计</strong> — 明确业务目标，定义可量化指标</li>
+<li><strong>数据处理</strong> — 数据采集、清洗、标注与特征工程</li>
+<li><strong>算法实现</strong> — 模型训练调优、性能评估</li>
+<li><strong>上线优化</strong> — 模型部署到生产环境</li>
+<li><strong>学术辅助</strong> — 文献调研、论文复现</li>
+<li><strong>迭代优化</strong> — 持续监控和更新</li>
+</ol>
+<h3 id="hexinnengliyaoqiu">核心能力要求</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>技能类别</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编程语言</td>
+<td>Python/C++，数据结构与算法</td>
+</tr>
+<tr>
+<td>框架工具</td>
+<td>TensorFlow / PyTorch</td>
+</tr>
+<tr>
+<td>大数据</td>
+<td>Spark</td>
+</tr>
+<tr>
+<td>部署工具</td>
+<td>Docker</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="er-aifazhanjianshi">二、AI发展简史</h2>
+<h3 id="guanjianlichengbei">关键里程碑</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1943年</td>
+<td>MP神经元模型</td>
+<td>开创神经网络研究</td>
+</tr>
+<tr>
+<td>1950年</td>
+<td>图灵测试</td>
+<td>&quot;机器能思考吗？&quot;奠定理论基础</td>
+</tr>
+<tr>
+<td>1956年</td>
+<td>达特茅斯会议</td>
+<td>约翰·麦卡锡正式提出&quot;人工智能&quot;术语，AI学科诞生</td>
+</tr>
+<tr>
+<td>1980年代</td>
+<td>专家系统黄金期</td>
+<td>MYCIN系统（血液感染诊断），但规则库维护困难</td>
+</tr>
+<tr>
+<td>2012年</td>
+<td>AlexNet突破</td>
+<td>ImageNet错误率从26%降至16%，GPU+ReLU关键技术</td>
+</tr>
+<tr>
+<td>2022年</td>
+<td>ChatGPT革命</td>
+<td>1750亿参数，涌现能力，从&quot;特定任务&quot;走向&quot;通用智能&quot;</td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/ai/weeks/slide12-AI_.webp" alt="slide12-AI发展历程演进" /></p>
+<blockquote>
+<p>图为1950年代达特茅斯会议（或巴尔的摩夏季AI研讨会）参会者合影，六位早期AI研究者站立在&quot;巴尔的摩夏季人工智能研讨会项目&quot;展示牌前，着装正式，是AI学科诞生期学术社群的历史影像。</p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;从专家系统到深度学习的范式转变是什么？&quot; → 专家系统依赖人工编写规则（if-then），无法处理模糊性和大规模数据；深度学习自动从数据中学习特征，不需要人工定义规则。核心转变：从&quot;人工设计规则&quot;到&quot;数据驱动学习&quot;</li>
+<li><strong>对比概念</strong>：符号主义（第一次浪潮） vs 连接主义（第三次浪潮） — 符号主义认为智能=符号操作，连接主义认为智能=神经网络连接权重</li>
+</ul>
+</blockquote>
+<h3 id="sanciailangchaoduibi">三次AI浪潮对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>第一次浪潮（1956-1974）</th>
+<th>第二次浪潮（1980-1987）</th>
+<th>第三次浪潮（2012至今）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心范式</td>
+<td>符号主义</td>
+<td>统计学习</td>
+<td>深度学习</td>
+</tr>
+<tr>
+<td>技术基础</td>
+<td>逻辑推理、专家系统</td>
+<td>SVM、决策树</td>
+<td>神经网络、注意力机制</td>
+</tr>
+<tr>
+<td>数据依赖</td>
+<td>无需大量数据</td>
+<td>需要标注数据</td>
+<td>需要海量数据</td>
+</tr>
+<tr>
+<td>代表成果</td>
+<td>通用问题求解器(GPS)</td>
+<td>贝叶斯网络</td>
+<td>AlphaGo、GPT系列</td>
+</tr>
+<tr>
+<td>泛化能力</td>
+<td>有限</td>
+<td>中等</td>
+<td>强</td>
+</tr>
+<tr>
+<td>主要挑战</td>
+<td>计算能力不足</td>
+<td>知识获取瓶颈</td>
+<td>&quot;黑箱&quot;问题、能耗高</td>
+</tr>
+<tr>
+<td>衰退原因</td>
+<td>计算能力不足、理论局限</td>
+<td>商业化失败</td>
+<td>待观察（当前处于上升期）</td>
+</tr>
+</tbody>
+</table></div><p><strong>关键启示</strong>：AI发展呈现周期性起伏，技术突破往往源于算法、数据、算力的协同进步。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;AI寒冬还会再来吗？&quot; → 当前第三次浪潮与之前有本质不同：①AI已深度嵌入产业（广告/推荐/搜索），产生真实商业价值；②大模型展现了通用能力而非单一任务；③开源生态繁荣，技术门槛持续降低</li>
+<li><strong>业界实践</strong>：OpenAI、Google DeepMind、Anthropic 等公司持续投入数百亿美元，说明业界对AI前景高度看好</li>
+</ul>
+</blockquote>
+<h3 id="tupoxinganli-alphagoshendujiexi">突破性案例：AlphaGo深度解析</h3>
+<p><strong>历史性对局</strong>：AlphaGo (2016) vs 李世石，4:1获胜。&quot;第37手&quot;被认为是人类专家眼中的&quot;坏棋&quot;，却展现了AI的创新思维。</p>
+<p><img src="../../assets/img/ai/weeks/slide17-AlphaGo_.webp" alt="slide17-AlphaGo人机对弈" /></p>
+<blockquote>
+<p>插画以全景对称构图展现AlphaGo与人类对弈场景：左侧金属质感AI机器人机械臂前伸出子，右侧深色西装人类棋手坐于木质扶手椅上专注对局。中央围棋棋盘上黑白棋子交错分布，背景为蓝紫色水彩渐变与透明网格，营造数字化虚拟空间中的&quot;人工智能挑战人类智慧&quot;叙事氛围。</p>
+</blockquote>
+<p><strong>核心技术架构</strong>：</p>
+<pre class="code"><code>策略网络 (Policy Network)
+  输入: 19×19棋盘状态
+  输出: 每个位置落子概率
+  作用: 选择落子位置
+
+价值网络 (Value Network)
+  输入: 当前棋盘状态
+  输出: 获胜概率
+  作用: 评估棋局胜负
+
+蒙特卡洛树搜索 (MCTS)
+  作用: 结合策略网络和价值网络，在搜索空间中高效探索
+</code></pre><p>训练方式：16万局人类棋谱训练 → 自我对弈强化学习 → 不断提升</p>
+<p><strong>技术影响</strong>：启发 AlphaFold 等跨领域应用，重新定义&quot;智能&quot;概念。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;AlphaGo的策略网络和价值网络有什么区别？&quot; → 策略网络决定&quot;走哪步&quot;，是Actor；价值网络判断&quot;局势好坏&quot;，是Critic。两者结合就是Actor-Critic架构，是现代强化学习的核心范式</li>
+<li><strong>对比概念</strong>：AlphaGo vs ChatGPT — AlphaGo是窄AI（只会下棋），ChatGPT是通用AI雏形（能对话、编程、翻译等跨领域任务）</li>
+<li><strong>业界实践</strong>：DeepMind的AlphaFold用类似思路预测蛋白质结构，已用于药物研发</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-rengongzhinengfenlei">三、人工智能分类</h2>
+<h3 id="ruorengongzhineng-ani">弱人工智能（ANI）</h3>
+<ul>
+<li><strong>特点</strong>：专注于特定任务，无自主意识，跨领域迁移能力弱</li>
+<li><strong>现状</strong>：技术成熟度高，在特定任务上已超越人类水平（如图像识别、语音识别）</li>
+<li><strong>典型应用</strong>：语音助手（Siri/小爱）、图像识别、推荐系统</li>
+</ul>
+<h3 id="qiangrengongzhineng-agi">强人工智能（AGI）</h3>
+<ul>
+<li><strong>特点</strong>：具备通用智能，能完成任何人类能做的智力任务</li>
+<li><strong>能力</strong>：跨领域推理、自主学习、常识理解</li>
+<li><strong>现状</strong>：仍处于研究阶段，ChatGPT等大模型展现了部分AGI特征（涌现能力）</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;ANI和AGI的核心区别是什么？&quot; → ANI只能做训练过的特定任务，换一个领域就废了；AGI有泛化能力，不需要重新训练就能处理新任务。当前大模型（GPT-4等）处于ANI和AGI之间，被称为&quot;Foundation Model&quot;基础模型</li>
+<li><strong>对比概念</strong>：GPT-3到GPT-4的进化体现了从ANI向AGI的渐进——GPT-3主要擅长文本生成，GPT-4在多模态、推理、代码等方面都有显著提升</li>
+</ul>
+</blockquote>
+<h3 id="renjizhinengduibi">人机智能对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>智能维度</th>
+<th>机器优势</th>
+<th>人类优势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑计算</td>
+<td>海量并行</td>
+<td>关联理解</td>
+</tr>
+<tr>
+<td>数据处理</td>
+<td>高速处理</td>
+<td>模式识别</td>
+</tr>
+<tr>
+<td>特征提取</td>
+<td>自动学习</td>
+<td>情境感知</td>
+</tr>
+<tr>
+<td>学习能力</td>
+<td>数据驱动</td>
+<td>小样本泛化</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="si-dangdaiaijishuzhan">四、当代AI技术栈</h2>
+<p><img src="../../assets/img/ai/weeks/slide19-AI_.webp" alt="slide19-AI技术栈三层架构" /></p>
+<blockquote>
+<p>四层架构图，自底向上：<strong>硬件层</strong>（训练用英伟达/AMD/Google TPU，推理用英伟达/AMD）→ <strong>模型层</strong>（闭源：OpenAI/Anthropic/Google/Cohere，开源：Llama/Mistral）→ <strong>AI开发范式层</strong>（Fine-tuning/Embedding/LangChain/RAG/Workflow）→ <strong>应用层</strong>（软件SaaS/金融信息2B开发/健康机器人）。体现了&quot;应用→开发范式→模型→硬件&quot;逐层依赖关系。</p>
+</blockquote>
+<h3 id="sancengjiagou">三层架构</h3>
+<p><strong>1. 基础研究层</strong></p>
+<ul>
+<li>DeepMind、FAIR（Meta AI Research）、伯克利AI实验室等</li>
+<li>负责底层算法理论突破</li>
+</ul>
+<p><strong>2. 框架层（开发工具）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>框架</th>
+<th>厂商</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TensorFlow</td>
+<td>Google</td>
+<td>通用深度学习</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>Meta</td>
+<td>通用深度学习（学术界主流）</td>
+</tr>
+<tr>
+<td>Hugging Face</td>
+<td>社区</td>
+<td>NLP应用（Transformers库）</td>
+</tr>
+<tr>
+<td>OpenCV</td>
+<td>开源</td>
+<td>计算机视觉</td>
+</tr>
+<tr>
+<td>AutoML / EasyDL</td>
+<td>Google / 百度</td>
+<td>低代码AI平台</td>
+</tr>
+</tbody>
+</table></div><p><strong>3. 应用层</strong></p>
+<ul>
+<li>推荐系统：内容推荐、个性化营销</li>
+<li>计算机视觉：人脸识别、自动驾驶</li>
+<li>NLP：智能客服、机器翻译</li>
+</ul>
+<p><strong>企业布局策略</strong>：科技巨头全栈布局（如Google自研TPU芯片），传统企业AI+转型（如金融机构自建AI实验室）</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;<a class="wikilink" href="pytorchyutensorflowduibi.html">PyTorch和TensorFlow</a>怎么选？&quot; → 学术界和中小公司首选PyTorch（动态图、调试友好、社区活跃）；大公司生产环境可能用TensorFlow Serving（成熟部署方案）。当前趋势PyTorch逐渐占优，但TF仍有工业部署优势</li>
+<li><strong>业界实践</strong>：Hugging Face已成为NLP领域事实标准，大部分预训练模型都先发布到HF Hub</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="wu-xingweizhuyiyuqianghuaxuexi">五、行为主义与强化学习</h2>
+<p><strong>核心理念</strong>：通过环境反馈调整行为策略，智能体在与环境的交互中学习。</p>
+<p><strong>核心机制</strong>：</p>
+<ul>
+<li>进化算法：通过选择、交叉、变异等操作优化解决方案</li>
+<li>强化学习：通过环境奖励信号调整策略，最终涌现智能行为，无需中央控制</li>
+</ul>
+<p><img src="../../assets/img/ai/weeks/slide20-_.webp" alt="slide20-强化学习框架" /></p>
+<blockquote>
+<p>图为多足机器人机械框架实物图，展示中央机身与对称分布的弯曲连杆支腿组合，体现行为主义&quot;感知-决策-行动&quot;闭环在物理机器人上的工程实现。</p>
+</blockquote>
+<p><strong>强化学习框架（闭环）</strong>：</p>
+<pre class="code"><code>智能体(Agent) ──执行动作(Action)──→ 环境(Environment)
+     ↑                                    │
+     └──获得奖励(Reward)/更新状态(State)───┘
+</code></pre><p><strong>典型应用案例</strong>：</p>
+<ol>
+<li>AlphaGo核心技术：策略网络+价值网络+蒙特卡洛树搜索，通过自我对弈循环优化</li>
+<li>机器人控制：&quot;感知-决策-行动&quot;循环，通过12个传感器实现避障行为</li>
+</ol>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;监督学习和强化学习的本质区别？&quot; → 监督学习有&quot;标准答案&quot;（标注数据），告诉模型什么是正确答案；强化学习只有&quot;奖励信号&quot;，模型需要自己探索什么行为能获得高奖励。类比：监督学习=有老师批改作业，强化学习=玩游戏自己摸索通关</li>
+<li><strong>关键概念</strong>：Exploration vs Exploitation（探索与利用权衡）— 智能体需要在尝试新策略（探索）和利用已知好策略（利用）之间平衡</li>
+<li><strong>业界实践</strong>：推荐系统中的Bandit算法就是强化学习的简化版，平衡&quot;推荐已知用户喜欢的内容&quot;和&quot;探索用户新兴趣&quot;</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="liu-nlpziranyuyanchuli">六、NLP自然语言处理</h2>
+<h3 id="nlphexinmubiaoyutiaozhan">NLP核心目标与挑战</h3>
+<p><strong>核心目标</strong>：使计算机能够理解、解释和生成人类语言，模仿人类语言理解能力。</p>
+<p><strong>核心挑战</strong>：</p>
+<ol>
+<li><strong>歧义性</strong> — 一词多义、句法歧义、指代消解</li>
+<li><strong>模式学习</strong> — 从海量文本中自动学习语言模式</li>
+<li><strong>语义理解</strong> — 不只看字面意思，还要理解深层含义</li>
+</ol>
+<p><strong>NLP发展阶段</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则式</td>
+<td>1950s-1980s</td>
+<td>基于人工编写的语法规则</td>
+</tr>
+<tr>
+<td>统计式</td>
+<td>1990s-2010s</td>
+<td>基于机器学习，如HMM、CRF</td>
+</tr>
+<tr>
+<td>神经式</td>
+<td>2010s-至今</td>
+<td>基于深度学习，如Transformer、BERT、GPT</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;为什么NLP比CV更难？&quot; → 语言是离散符号系统，不像图像是连续空间；语言有歧义性、上下文依赖、文化差异；同样的句子在不同语境下含义完全不同</li>
+<li><strong>对比概念</strong>：传统NLP vs 大模型NLP — 传统NLP需要分词→词性标注→句法分析→语义分析等多个串行步骤；大模型端到端，直接输入文本输出结果</li>
+</ul>
+</blockquote>
+<h3 id="yuyandeqiyixingxiangjie">语言的歧义性详解</h3>
+<p><strong>（作业重点）</strong></p>
+<p><img src="../../assets/img/ai/weeks/slide22-NLP_.webp" alt="slide22-NLP歧义类型解析" /></p>
+<blockquote>
+<p>NLP文本处理流程架构图：顶部输入层（语音→语音识别，图像→光学字符识别）汇聚到核心&quot;文本&quot;节点；进入虚线框词法分析层（中文分词/词性标注/命名实体识别）后分三路——信息抽取、句法分析、文本分类与聚类；句法分析进一步连接语义分析→篇章分析，形成从浅层到深层的逐级处理流水线。</p>
+</blockquote>
+<p><strong>1. 词汇歧义（占比约70%）</strong></p>
+<ul>
+<li>多义词：如&quot;银行&quot;（金融机构）vs&quot;河流的岸&quot;</li>
+<li>同音异义词：如&quot;公式&quot;vs&quot;攻势&quot;</li>
+<li>上下文依赖：&quot;他去银行取钱&quot;需结合常识判断</li>
+</ul>
+<p><strong>2. 句法歧义</strong></p>
+<ul>
+<li>结构歧义：&quot;进口汽车零件&quot; →（进口/汽车零件）还是（进口汽车/零件）？</li>
+<li>词性歧义：&quot;学习文件&quot; → 学习+文件(n.) 还是 学习(v.)+文件？</li>
+</ul>
+<p><strong>3. 语义歧义</strong></p>
+<ul>
+<li>指代歧义：&quot;小明告诉小华他获奖了&quot; — &quot;他&quot;指谁？</li>
+<li>量词歧义：&quot;三个学校的学生&quot; — 三个学校还是三个学生？</li>
+</ul>
+<p><strong>消歧方法</strong>：</p>
+<ol>
+<li>基于词典规则：人工编写规则</li>
+<li>统计方法：基于语料库统计频率</li>
+<li>机器学习模型：如BERT通过上下文嵌入消歧（当前主流）</li>
+</ol>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;BERT如何解决歧义问题？&quot; → BERT的核心是上下文相关词嵌入（Contextualized Word Embedding）。传统Word2Vec给每个词一个固定向量（&quot;苹果&quot;只有一个向量），BERT根据上下文动态生成向量（&quot;吃苹果&quot;和&quot;买苹果手机&quot;中&quot;苹果&quot;的向量不同）。关键在于自注意力机制，让每个词能看到句子中所有其他词</li>
+<li><strong>业界实践</strong>：搜索引擎的Query理解大量依赖消歧技术——用户搜&quot;Java&quot;，是编程语言还是咖啡还是印尼岛屿？</li>
+</ul>
+</blockquote>
+<h3 id="nlpxitongjiagou-yidianshangkefuweili">NLP系统架构（以电商客服为例）</h3>
+<p><img src="../../assets/img/ai/weeks/slide23-_.webp" alt="slide23-电商客服系统架构" /></p>
+<blockquote>
+<p>智能客服交互场景图：左侧手机显示AI客服机器人，右侧焦急的用户提出问题。对话气泡展现完整的&quot;理解-引导-转人工&quot;流程——AI理解失败→引导详细描述→请求重复→承认能力局限→触发人工转接。背后技术模块包括NLP语义理解、对话管理、知识库检索、情感计算和人机协作机制。</p>
+</blockquote>
+<p><strong>技术实现流程</strong>：</p>
+<ol>
+<li>
+<p><strong>用户意图识别</strong>：&quot;我的订单什么时候发货？&quot;</p>
+<ul>
+<li>意图分类模型 → 识别为&quot;物流查询&quot;</li>
+<li>命名实体识别 → 提取&quot;订单&quot;信息</li>
+</ul>
+</li>
+<li>
+<p><strong>对话管理</strong></p>
+<ul>
+<li>基于意图和实体查询数据库</li>
+<li>多轮对话状态跟踪（上下文跟踪）</li>
+<li>指代消解：&quot;上个订单&quot;关联上一订单</li>
+</ul>
+</li>
+<li>
+<p><strong>回复生成</strong></p>
+<ul>
+<li>模板：<code>&quot;您的订单{order_id}目前状态...&quot;</code></li>
+<li>结合用户历史记录个性化回复</li>
+</ul>
+</li>
+</ol>
+<p><strong>技术挑战与解决方案</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>挑战</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>口语化表达（&quot;这玩意儿咋用啊&quot;）</td>
+<td>收集真实口语数据训练模型</td>
+</tr>
+<tr>
+<td>未覆盖意图（模型不认识的问题）</td>
+<td>置信度阈值+人工转接（&lt;0.7转人工）</td>
+</tr>
+</tbody>
+</table></div><p><strong>效果指标</strong>：意图识别准确率 85%、平均对话轮次 &lt;1.3次、用户满意度提升 30%</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;<a class="wikilink" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a>？&quot; → 传统方案用槽位填充（Slot Filling），每个槽位记录一个信息（目的地、日期等）；现代方案用对话状态跟踪（DST），把所有历史信息编码进一个状态向量。大模型方案更简单——把整个对话历史拼接成prompt输入</li>
+<li><strong>业界实践</strong>：阿里小蜜、京东JIMI等智能客服日均处理百万级对话，只有不到20%的请求需要转人工</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="qi-jiqixuexijichu">七、机器学习基础</h2>
+<h3 id="xuexifanshi">学习范式</h3>
+<p><strong>（作业重点）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>范式</th>
+<th>占比</th>
+<th>特点</th>
+<th>类比</th>
+<th>典型算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>监督学习</td>
+<td>70%</td>
+<td>有标注数据</td>
+<td>学生有标准答案</td>
+<td>线性回归、决策树、神经网络</td>
+</tr>
+<tr>
+<td>无监督学习</td>
+<td>20%</td>
+<td>无标注数据</td>
+<td>考古学家整理文物</td>
+<td>K-Means、PCA、自编码器</td>
+</tr>
+<tr>
+<td>强化学习</td>
+<td>10%</td>
+<td>通过试错学习</td>
+<td>婴儿学走路</td>
+<td>Q-Learning、PPO</td>
+</tr>
+</tbody>
+</table></div><p><strong>选择依据</strong>：</p>
+<ul>
+<li>数据是否有标签？有 → 监督学习，无 → 无监督学习</li>
+<li>任务类型：分类/回归 → 对应选择具体算法</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;半监督学习是什么？&quot; → 介于监督和无监督之间，少量标注数据+大量无标注数据。现实中最常见——标注数据贵且少，未标注数据多且便宜。常用技术：<a class="wikilink" href="zixunlian.html">自训练</a>（用少量标注数据训练模型，再对无标注数据打伪标签）</li>
+<li><strong>业界实践</strong>：医学影像分析中，专业医生标注成本极高，通常只有几千张标注图，但有几十万张未标注图，半监督学习是主流方案</li>
+</ul>
+</blockquote>
+<h3 id="dianxingsuanfaduibi">典型算法对比</h3>
+<p><strong>（作业重点）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>算法</th>
+<th>核心原理</th>
+<th>优点</th>
+<th>缺点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性回归</td>
+<td>y = wx + b</td>
+<td>简单易解释</td>
+<td>表达能力有限</td>
+<td>房价预测、销售额预测</td>
+</tr>
+<tr>
+<td>逻辑回归</td>
+<td>Sigmoid输出概率</td>
+<td>模型轻量</td>
+<td>表达能力有限</td>
+<td>风险评估、客户分层</td>
+</tr>
+<tr>
+<td>决策树</td>
+<td>模拟人类决策过程</td>
+<td>无需特征缩放</td>
+<td>易过拟合</td>
+<td>医疗诊断、客户分层</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>多棵树投票</td>
+<td>抗过拟合</td>
+<td>模型复杂、解释性差</td>
+<td>信用评分、图像分类</td>
+</tr>
+<tr>
+<td>神经网络</td>
+<td>多层非线性变换</td>
+<td>处理复杂模式</td>
+<td>需大量数据</td>
+<td>图像识别、NLP</td>
+</tr>
+</tbody>
+</table></div><p><strong>选择原则</strong>：</p>
+<ol>
+<li>数据量大小？小 → 线性/决策树；大 → 神经网络</li>
+<li>特征与目标关系？线性 → 线性回归；非线性 → 决策树/神经网络</li>
+<li>解释性要求？高 → 线性/决策树；低 → 集成模型/神经网络</li>
+<li>预测速度要求？高 → 简单模型</li>
+</ol>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;逻辑回归叫'回归'为什么做分类？&quot; → 名字是历史遗留问题。逻辑回归在线性回归基础上套了一个Sigmoid函数，将任意实数输出压缩到(0,1)，可以解释为概率，本质是分类模型</li>
+<li><strong>常见追问</strong>：&quot;XGBoost和随机森林的区别？&quot; → 随机森林是Bagging（并行训练多棵树，投票），XGBoost是Boosting（串行训练，每棵树修正前一棵树的错误）。XGBoost通常精度更高，但更容易过拟合。工业界XGBoost用得更多</li>
+<li><strong>业界实践</strong>：Kaggle比赛中，表格数据赛道前三方案几乎必有XGBoost/LightGBM/CatBoost</li>
+</ul>
+</blockquote>
+<h3 id="jiqixuexigongzuoliu-crisp-dmmoxing">机器学习工作流（CRISP-DM模型）</h3>
+<p><img src="../../assets/img/ai/weeks/slide26-_CRISP-DM.webp" alt="slide26-机器学习工作流CRISP-DM" /></p>
+<blockquote>
+<p>机器学习工程化部署架构图：以Workspace为核心，左侧Script→Environment→Environment configuration产出环境配置，中间Compute target+Scoring service输入到推理与部署配置（Inferencing and deployment configuration），最终分流为Run（执行推理/训练）与Web service deploy（部署为API服务）。体现了&quot;配置驱动→资源整合→任务执行&quot;的工程化逻辑。</p>
+</blockquote>
+<ol>
+<li><strong>业务理解</strong> — 明确目标，设定可量化评估标准</li>
+<li><strong>数据理解</strong> — 数据来源、质量评估</li>
+<li><strong>数据准备</strong> — 数据清洗、特征工程（最耗时阶段，约占50-80%工作量）</li>
+<li><strong>建模</strong> — 算法选择、训练、调参</li>
+<li><strong>评估</strong> — 与业务目标对比，判断是否达标</li>
+<li><strong>部署</strong> — 集成到业务系统</li>
+<li><strong>监控与持续优化</strong> — 实时监控性能变化，定期重新训练</li>
+</ol>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;为什么数据准备占这么多时间？&quot; → 真实世界数据是脏的：缺失值、异常值、格式不一致、多数据源关联。特征工程决定了模型的天花板，算法只是逼近这个天花板。阿里工程师说过&quot;数据和特征决定了机器学习的上限，而模型和算法只是逼近这个上限&quot;</li>
+<li><strong>业界实践</strong>：Uber的Michelangelo平台把ML工作流标准化，从数据接入到模型部署全流程自动化</li>
+</ul>
+</blockquote>
+<h3 id="tezhenggongcheng">特征工程</h3>
+<p><strong>（作业重点）</strong></p>
+<p><img src="../../assets/img/ai/weeks/slide27-_.webp" alt="slide27-特征工程方法" /></p>
+<blockquote>
+<p>包装法（Wrapper Method）流程图：全部特征作为输入→获取特征子集→算法评估→模型评估指标输出。核心是&quot;获取特征子集&quot;与&quot;算法&quot;之间的反馈循环——算法完成最佳特征选择后反馈到特征子集获取环节迭代优化，最终输出模型评估指标作为选择标准。</p>
+</blockquote>
+<p><strong>特征类型</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>示例</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数值型</td>
+<td>年龄、收入</td>
+<td>标准化/归一化</td>
+</tr>
+<tr>
+<td>分类型</td>
+<td>性别、职业</td>
+<td>独热编码/标签编码</td>
+</tr>
+<tr>
+<td>文本型</td>
+<td>评论、标题</td>
+<td>TF-IDF/Word2Vec/Embedding</td>
+</tr>
+<tr>
+<td>时间型</td>
+<td>2023-10-15 08:30:20</td>
+<td>提取时段/星期/间隔</td>
+</tr>
+</tbody>
+</table></div><p><strong>核心操作</strong>：</p>
+<ol>
+<li>
+<p><strong>特征转换</strong></p>
+<ul>
+<li>标准化：(x - μ) / σ，适用于SVM、神经网络</li>
+<li>归一化：(x - min) / (max - min)，适用于需要距离计算的算法</li>
+</ul>
+</li>
+<li>
+<p><strong>特征编码</strong></p>
+<ul>
+<li>独热编码（One-Hot）：将&quot;性别&quot;转换为 [1, 0] 和 [0, 1]</li>
+<li>标签编码（Label Encoding）：将&quot;学历&quot;转换为 0/1/2/3</li>
+</ul>
+</li>
+<li>
+<p><strong>特征选择</strong></p>
+<ul>
+<li>过滤法：基于统计指标（相关系数、卡方检验）</li>
+<li>嵌入法：通过模型训练自动选择（如L1正则化）</li>
+</ul>
+</li>
+</ol>
+<p><strong>实践案例</strong>：</p>
+<pre class="code"><code>输入：时间戳 &quot;2023-10-15 08:30:20&quot;
+特征工程后：
+  - 时段特征：8点 → 反映用户活跃时段
+  - 星期特征：周日 → 反映用户生活习惯
+  - 最近登录间隔：180天 → 反映用户活跃度
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;为什么要做归一化/标准化？&quot; → ①让不同量纲的特征在同一个尺度上，避免某些特征因为数值大而主导模型；②加速梯度下降收敛，不做归一化时梯度下降路径曲折，收敛慢</li>
+<li><strong>常见追问</strong>：&quot;<a class="wikilink" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a>怎么选？&quot; → 类别无序（如性别、城市）用独热编码，类别有序（如学历、等级）用标签编码。树模型（决策树/XGBoost）可以用标签编码，因为树的划分不依赖距离计算</li>
+<li><strong>业界实践</strong>：推荐系统中对用户ID做Embedding（将高维稀疏ID映射到低维稠密向量），本质上也是一种特征工程</li>
+</ul>
+</blockquote>
+<h3 id="moxingpingguzhibiao">模型评估指标</h3>
+<p><strong>（作业重点）</strong></p>
+<p><img src="../../assets/img/ai/weeks/slide28-_.webp" alt="slide28-模型评估指标" /></p>
+<blockquote>
+<p>三个核心回归指标的定义卡片：①MSE（均方误差）——计算预测值与真实值差值的平方和再取均值，对大误差更敏感；②MAE（平均绝对误差）——计算预测值与真实值绝对差值的平均值，对异常值更鲁棒；③R²（决定系数）——衡量因变量变异中能被自变量解释的比例，越接近1拟合越好。</p>
+</blockquote>
+<p><strong>分类问题常用指标</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>公式</th>
+<th>关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>准确率</td>
+<td>(TP+TN)/(TP+TN+FP+FN)</td>
+<td>整体正确率</td>
+</tr>
+<tr>
+<td>精确率</td>
+<td>TP/(TP+FP)</td>
+<td>预测为正的样本中真正为正的比例</td>
+</tr>
+<tr>
+<td>召回率</td>
+<td>TP/(TP+FN)</td>
+<td>真正的正样本中被正确预测的比例</td>
+</tr>
+<tr>
+<td>F1分数</td>
+<td>2×精确率×召回率/(精确率+召回率)</td>
+<td>精确率与召回率的调和平均</td>
+</tr>
+<tr>
+<td>AUC-ROC</td>
+<td>ROC曲线下面积</td>
+<td>整体分类能力</td>
+</tr>
+</tbody>
+</table></div><p><strong>回归问题常用指标</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSE</td>
+<td>均方误差，对大误差惩罚更重</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>均方根误差，与原始数据量纲一致</td>
+</tr>
+<tr>
+<td>MAE</td>
+<td>平均绝对误差，对异常值更鲁棒</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>决定系数，模型解释了多少方差</td>
+</tr>
+</tbody>
+</table></div><p><strong>模型选择策略</strong>：</p>
+<ul>
+<li>结合业务场景选择指标（如医疗场景优先召回率——宁可错杀不能漏诊）</li>
+<li>与简单模型（如随机猜测）对比基准</li>
+<li>交叉验证确保稳定性</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;<a class="wikilink" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a>？&quot; → 两者是矛盾的——提高阈值精确率升高但召回率降低，降低阈值反之。F1-score是综合指标。实际场景中看业务需求：反欺诈要精确率高（减少误拦正常用户），癌症筛查要召回率高（不能漏掉病人）</li>
+<li><strong>常见追问</strong>：&quot;AUC=0.5意味着什么？AUC=1.0呢？&quot; → AUC=0.5等于随机猜测（毫无区分能力），AUC=1.0是完美分类器。AUC的含义是：随机取一个正样本和一个负样本，正样本排在负样本前面的概率</li>
+<li><strong>业界实践</strong>：阿里推荐系统的AUC提升0.1%都能显著提升CTR和营收，所以特征工程和模型调优追求的就是这千分之一的提升</li>
+</ul>
+</blockquote>
+<h3 id="guoniheyuqiannihe">过拟合与欠拟合</h3>
+<p><strong>（作业重点）</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>现象</th>
+<th>训练误差</th>
+<th>测试误差</th>
+<th>类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欠拟合</td>
+<td>高</td>
+<td>高</td>
+<td>学生没理解知识点，练习和考试都做不好</td>
+</tr>
+<tr>
+<td>过拟合</td>
+<td>低</td>
+<td>高</td>
+<td>学生死记硬背题目，换新题就不会</td>
+</tr>
+</tbody>
+</table></div><p><strong>解决方法</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>层面</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据</td>
+<td>增加训练数据、数据增强</td>
+</tr>
+<tr>
+<td>特征</td>
+<td>选择更强特征、降维去除冗余</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>简化模型、正则化(L1/L2)、Dropout</td>
+</tr>
+<tr>
+<td>集成</td>
+<td>多个模型组合（如随机森林）</td>
+</tr>
+</tbody>
+</table></div><p><strong>实践建议</strong>：早期停止训练(Early Stopping)，使用验证集监控模型性能变化，绘制学习曲线辅助诊断。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;<a class="wikilink" href="l1hel2zhengzehua.html">L1和L2正则化</a>的区别？&quot; → L1=Lasso（产生稀疏解，自动做特征选择，部分权重变为0）；L2=Ridge（让权重整体变小但不为0）。从贝叶斯角度：L1对应拉普拉斯先验，L2对应高斯先验</li>
+<li><strong>常见追问</strong>：&quot;Dropout为什么能防止过拟合？&quot; → 每次训练随机&quot;丢弃&quot;一部分神经元，相当于同时训练了多个子网络，预测时相当于这些子网络的平均（集成学习思想）。标准解释：打破神经元之间的共适应关系，强制每个神经元独立学习有用特征</li>
+<li><strong>常见追问</strong>：&quot;如何判断模型是欠拟合还是过拟合？&quot; → 看学习曲线：训练误差和测试误差都高=欠拟合；训练误差很低但测试误差很高=过拟合；两者接近且较低=理想状态</li>
+</ul>
+</blockquote>
+<h3 id="changjianshujuchuliwenti">常见数据处理问题</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>问题类型</th>
+<th>问题表现</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺失值</td>
+<td>NaN值</td>
+<td>标记为&quot;未知&quot;类别，缺失率&gt;50%删除特征</td>
+</tr>
+<tr>
+<td>异常值</td>
+<td>偏离正常范围</td>
+<td>3σ原则/箱线图检测，确认错误则修正/删除</td>
+</tr>
+<tr>
+<td>模型不收敛</td>
+<td>损失函数震荡</td>
+<td>调整学习率、特征标准化、检查梯度消失/爆炸</td>
+</tr>
+<tr>
+<td>类别不平衡</td>
+<td>少数类被忽视</td>
+<td>过采样/欠采样、<a class="wikilink" href="smote.html">SMOTE</a>合成样本、调整类别权重</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;样本不平衡怎么处理？&quot; → 数据层面：过采样(SMOTE合成少数类)、欠采样(减少多数类)；算法层面：代价敏感学习(给少数类更高权重)、使用Focal Loss；评估层面：不要只看准确率，要看精确率/召回率/F1/AUC</li>
+<li><strong>业界实践</strong>：金融反欺诈中，欺诈交易通常不到总交易的0.1%，极度不平衡。常用方案：SMOTE过采样 + XGBoost的scale_pos_weight参数 + F1作为评估指标</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ba-ailunli">八、AI伦理</h2>
+<h3 id="hexinlunliyiti">核心伦理议题</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>议题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>就业变革</td>
+<td>低技能岗位替代，职业结构重组</td>
+</tr>
+<tr>
+<td>隐私保护</td>
+<td>GDPR/CCPA合规要求</td>
+</tr>
+<tr>
+<td>偏见与公平性</td>
+<td>算法歧视来源于数据集偏差、训练偏差</td>
+</tr>
+</tbody>
+</table></div><h3 id="zhilikuangjia">治理框架</h3>
+<ol>
+<li><strong>国际原则</strong>：欧盟AI法案、UNESCO AI伦理建议、OECD AI原则</li>
+<li><strong>行业自律</strong>：企业内部AI伦理委员会设立</li>
+<li><strong>可解释与可信AI</strong>：XAI（可解释AI）、鲁棒性测试（对抗样本防御）</li>
+</ol>
+<p><strong>三大支柱</strong>：</p>
+<ul>
+<li>伦理设计（Design Ethics）</li>
+<li>算法问责（Algorithmic Accountability）</li>
+<li>持续监控（Continuous Monitoring）</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：&quot;算法歧视的案例？&quot; → 亚马逊招聘AI被发现歧视女性（因为训练数据历史上男性应聘者更多）；美国COMPAS再犯风险评估系统对黑人存在系统性偏见</li>
+<li><strong>常见追问</strong>：&quot;如何确保AI模型的公平性？&quot; → ①数据层面：确保训练数据覆盖各类人群；②算法层面：加入公平性约束（如demographic parity）；③评估层面：分群组评估模型性能差异</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<h3 id="benzhouyaodiansucha">本周要点速查</h3>
+<ol>
+<li><strong>AI三次浪潮</strong>：符号主义→统计学习→深度学习，当前处于第三次浪潮上升期</li>
+<li><strong>AlphaGo核心技术</strong>：策略网络（选位置）+ 价值网络（判局势）+ MCTS（搜索）</li>
+<li><strong>AI分类</strong>：ANI（弱AI，当前主流）vs AGI（强AI，研究目标）</li>
+<li><strong>NLP三大挑战</strong>：词汇歧义、句法歧义、语义歧义；BERT通过上下文嵌入消歧</li>
+<li><strong>机器学习三大范式</strong>：监督学习（有标注）、无监督学习（无标注）、强化学习（试错）</li>
+<li><strong>算法选择原则</strong>：看数据量、特征关系、解释性要求、预测速度</li>
+<li><strong>CRISP-DM流程</strong>：业务理解→数据理解→数据准备→建模→评估→部署→监控</li>
+<li><strong>特征工程</strong>：标准化/归一化、独热/标签编码、特征选择（过滤法/嵌入法）</li>
+<li><strong>模型评估</strong>：分类看精确率/召回率/F1/AUC，回归看MSE/RMSE/MAE/R²</li>
+<li><strong>过拟合vs欠拟合</strong>：训练和测试误差都高=欠拟合，训练低测试高=过拟合</li>
+<li><strong>样本不平衡</strong>：SMOTE过采样、代价敏感学习、不看准确率看F1</li>
+<li><strong>AI伦理</strong>：算法公平性、可解释AI(XAI)、隐私保护合规</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        
+        <a class="page-nav-link page-nav-next" href="week-2-jiqixuexijichu.html"><span>下一篇</span><strong>Week 2 · 机器学习基础</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-weishenmeyaoxuexiaisuanfa">一、为什么要学习AI算法？</a></li><li class="toc-l2"><a href="#er-aifazhanjianshi">二、AI发展简史</a></li><li class="toc-l2"><a href="#san-rengongzhinengfenlei">三、人工智能分类</a></li><li class="toc-l2"><a href="#si-dangdaiaijishuzhan">四、当代AI技术栈</a></li><li class="toc-l2"><a href="#wu-xingweizhuyiyuqianghuaxuexi">五、行为主义与强化学习</a></li><li class="toc-l2"><a href="#liu-nlpziranyuyanchuli">六、NLP自然语言处理</a></li><li class="toc-l2"><a href="#qi-jiqixuexijichu">七、机器学习基础</a></li><li class="toc-l2"><a href="#ba-ailunli">八、AI伦理</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

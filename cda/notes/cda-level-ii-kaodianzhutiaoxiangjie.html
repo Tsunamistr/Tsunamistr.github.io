@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDA Level II 考点逐条详解 · 商业数据分析</title>
+<meta name="description" content="点估计 ：用一个值估计参数（如 \bar{x} 估计 \mu）">
+<meta property="og:title" content="CDA Level II 考点逐条详解 · 商业数据分析">
+<meta property="og:description" content="点估计 ：用一个值估计参数（如 \bar{x} 估计 \mu）">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/cda-level-ii-kaodianzhutiaoxiangjie.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link is-current" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link is-current" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>总览</p>
+      <h1>CDA Level II 考点逐条详解</h1>
+      <p class="note-meta">14 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p>按大纲 PART 顺序，逐条解释每个考点。篇幅与考试权重成正比。</p>
+</blockquote>
+<hr />
+<h2 id="kaoshixingshisulan">考试形式速览</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">项目</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">方式</td>
+<td style="text-align:left">线下上机，闭卷</td>
+</tr>
+<tr>
+<td style="text-align:left">题型</td>
+<td style="text-align:left">单选100题 + 多选20题 + 内容相关15题 + 案例分析15题</td>
+</tr>
+<tr>
+<td style="text-align:left">时间</td>
+<td style="text-align:left">150分钟</td>
+</tr>
+<tr>
+<td style="text-align:left">等级</td>
+<td style="text-align:left">A/B/C 通过，D 不通过</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>单选每题 &lt;45秒，多选 &lt;90秒，案例分析留30分钟。时间紧迫，对知识点的<strong>熟练度</strong>是关键。</p>
+</blockquote>
+<hr />
+<h1>PART5 统计分析 (25%) — 高权重</h1>
+<blockquote>
+<p>详见 <a class="wikilink" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第7章 使用统计学方法进行变量有效性测试 - 笔记</a></p>
+</blockquote>
+<hr />
+<h2 id="5-1-chouyangguji-5">5.1 抽样估计 (5%)</h2>
+<h3 id="5-1-1-suijishiyan-suijishijian-suijibianliang">5.1.1 随机试验、随机事件、随机变量</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">概念</th>
+<th style="text-align:left">定义</th>
+<th style="text-align:left">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>随机试验</strong></td>
+<td style="text-align:left">结果不确定但所有可能结果已知的试验</td>
+<td style="text-align:left">掷骰子，知道会出现1~6，但不知道哪一面</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>随机事件</strong></td>
+<td style="text-align:left">随机试验的某个结果子集</td>
+<td style="text-align:left">掷骰子&quot;点数&gt;3&quot;</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>随机变量</strong></td>
+<td style="text-align:left">将随机结果映射为实数的函数</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo></mrow></math></span> 掷骰子的点数，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><h3 id="5-1-2-zongtiyuyangben">5.1.2 总体与样本</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">总体 (Population)</th>
+<th style="text-align:left">样本 (Sample)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">定义</td>
+<td style="text-align:left">研究对象的全体</td>
+<td style="text-align:left">从总体中抽取的部分</td>
+</tr>
+<tr>
+<td style="text-align:left">参数符号</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0002C;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span> (希腊字母)</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002C;</mo><msup><mi>s</mi><mn>2</mn></msup></mrow></math></span> (英文字母)</td>
+</tr>
+<tr>
+<td style="text-align:left">特征</td>
+<td style="text-align:left">固定未知</td>
+<td style="text-align:left">已知，随抽样波动</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>参数</strong> = 总体的描述量；<strong>统计量</strong> = 样本的描述量。推断统计就是用统计量推断参数。</p>
+</blockquote>
+<h3 id="5-1-3-chouyanggujiyusandafenbu">5.1.3 抽样估计与三大分布</h3>
+<p><strong>点估计</strong>：用一个值估计参数（如 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 估计 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span>）
+<strong>区间估计</strong>：给一个范围，附带置信度（如&quot;<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math></span> 有 95% 的概率落在…&quot;这种说法是错的，参看 <a class="wikilink" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html#置信区间的正确含义">第7章 使用统计学方法进行变量有效性测试 - 笔记#置信区间的正确含义</a>）</p>
+<p><strong>三大抽样分布</strong>（考试考的&quot;三大&quot;）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">分布</th>
+<th style="text-align:left">来源</th>
+<th style="text-align:left">形状</th>
+<th style="text-align:left">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow></math></span> (卡方)</strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>Z</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>Z</mi><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0002B;</mo><msubsup><mi>Z</mi><mi>k</mi><mn>2</mn></msubsup></mrow></math></span></td>
+<td style="text-align:left">右偏，自由度越大越对称</td>
+<td style="text-align:left">方差估计、卡方检验</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span></strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0002F;</mo><msqrt><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mi>k</mi></mrow></msqrt></mrow></math></span></td>
+<td style="text-align:left">对称，比正态尾更厚</td>
+<td style="text-align:left">小样本、方差未知时的均值推断</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span></strong></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C7;</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x0002F;</mo><msub><mi>k</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C7;</mi><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002F;</mo><msub><mi>k</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:left">右偏</td>
+<td style="text-align:left">方差比较、ANOVA、回归整体检验</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow></math></span> 构造：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个独立标准正态的平方和。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 是标准正态 ÷ 卡方均值的平方根。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 是两个卡方除以各自自由度的比值。</p>
+</blockquote>
+<h3 id="5-1-4-chongfuchouyang-vs-buchongfuchouyang">5.1.4 重复抽样 vs 不重复抽样</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">重复抽样</th>
+<th style="text-align:left">不重复抽样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">操作</td>
+<td style="text-align:left">抽后放回</td>
+<td style="text-align:left">抽后不放回</td>
+</tr>
+<tr>
+<td style="text-align:left">独立性</td>
+<td style="text-align:left">每次独立</td>
+<td style="text-align:left">前后相关</td>
+</tr>
+<tr>
+<td style="text-align:left">理论假设</td>
+<td style="text-align:left">经典统计学的假设</td>
+<td style="text-align:left"><strong>实际工作首选</strong>（总体大、抽样比例小时几乎等效）</td>
+</tr>
+</tbody>
+</table></div><p>考试只需记住：实际中用不重复，但许多公式基于重复抽样推导。</p>
+<h3 id="5-1-5-changjianchouyangfenbuyuzuixiaoyangbenlian">5.1.5 常见抽样分布与最小样本量</h3>
+<p>四个概率抽样的对比 → <a class="wikilink" href="di-4-zhang-shujucaijiyushujuyuchuli.html#4.1.2 概率抽样方法">第4章 数据采集与数据预处理 - 笔记#4.1.2 概率抽样方法</a></p>
+<p><strong>最小样本量公式</strong>（应用级必考）：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>Z</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow><mn>2</mn></msubsup><mo>&#x000B7;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> = 容许误差 → 减小一半，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 需增大 <strong>4 倍</strong></li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mrow><mn>0.025</mn></mrow></msub><mo>&#x0003D;</mo><mn>1.96</mn></mrow></math></span>（95%置信）</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math></span> = 总体方差，二分变量时 = <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，不知道 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 时取 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>（最保守）</li>
+</ul>
+<blockquote>
+<p>例题见 <a class="wikilink" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第4章 数据采集与数据预处理 - 笔记</a> HS 银行案例：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><msup><mn>1.96</mn><mn>2</mn></msup><mo>&#x000D7;</mo><mn>0.5</mn><mo>&#x000D7;</mo><mn>0.5</mn><mo>&#x0002F;</mo><msup><mn>0.05</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>384</mn></mrow></math></span>。</p>
+</blockquote>
+<hr />
+<h2 id="5-2-jiashejianyan-5">5.2 假设检验 (5%)</h2>
+<h3 id="5-2-1-jibengainian">5.2.1 基本概念</h3>
+<p>假设检验 = <strong>反证法</strong> + <strong>小概率原理</strong>：</p>
+<blockquote>
+<p>先假设 H₀ 成立，然后看样本数据在这个假设下有多&quot;不正常&quot;。如果极其不正常（p 很小），就推翻 H₀。</p>
+</blockquote>
+<p>详见 <a class="wikilink" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html#7.1 假设检验">第7章 使用统计学方法进行变量有效性测试 - 笔记#7.1 假设检验</a></p>
+<h3 id="5-2-2-liangleicuowu-bikaogainianti">5.2.2 两类错误（必考概念题）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">H₀ 为真</th>
+<th style="text-align:left">H₀ 为假</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">拒绝 H₀</td>
+<td style="text-align:left"><strong>第一类 α</strong>（弃真）</td>
+<td style="text-align:left">正确</td>
+</tr>
+<tr>
+<td style="text-align:left">接受 H₀</td>
+<td style="text-align:left">正确</td>
+<td style="text-align:left"><strong>第二类 β</strong>（取伪）</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span> = 显著性水平，<strong>人为设定</strong>，通常 0.05</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span> = 取伪概率，样本量固定时 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x02193;</mo><mo>&#x02192;</mo><mi>&#x003B2;</mi><mo>&#x02191;</mo></mrow></math></span></li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo>&#x02260;</mo><mn>1</mn></mrow></math></span></li>
+</ul>
+<blockquote>
+<p>法庭类比：H₀ = 无罪。第一类错误 = 冤枉好人；第二类错误 = 放过坏人。</p>
+</blockquote>
+<h3 id="5-2-3-p-zhi-gaopinkaodian">5.2.3 p 值（高频考点）</h3>
+<p><strong>p 值的正确含义</strong>：假设 H₀ 为真时，观察到当前样本或更极端结果的概率。</p>
+<ul>
+<li>p ≤ 0.05 → &quot;H₀ 为真时出现这种结果的概率太小了&quot;→ 拒绝 H₀</li>
+<li>p &gt; 0.05 → &quot;H₀ 为真时这种结果很正常&quot;→ 不拒绝 H₀</li>
+</ul>
+<blockquote>
+<p>常见错误：说&quot;p 值是 H₀ 为真的概率&quot;——错。H₀ 要么对要么错，没有概率。</p>
+</blockquote>
+<h3 id="5-2-4-sizhongjianyantongjiliang">5.2.4 四种检验统计量</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">检验</th>
+<th style="text-align:left">用途</th>
+<th style="text-align:left">统计量公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Z</strong></td>
+<td style="text-align:left">方差已知或大样本，单总体均值</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003C3;</mi><mo>&#x0002F;</mo><msqrt><mrow><mi>n</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>t</strong></td>
+<td style="text-align:left">方差未知，小样本</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002F;</mo><msqrt><mrow><mi>n</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span>，df = n-1</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>F</strong></td>
+<td style="text-align:left">方差齐性检验、ANOVA、回归整体</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mi>M</mi><msub><mi>S</mi><mrow><mi>b</mi><mi>e</mi><mi>t</mi><mi>w</mi><mi>e</mi><mi>e</mi><mi>n</mi></mrow></msub><mo>&#x0002F;</mo><mi>M</mi><msub><mi>S</mi><mrow><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow></math></span></strong></td>
+<td style="text-align:left">分类型变量关联性</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><mi>O</mi><mo>&#x02212;</mo><mi>E</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mi>E</mi></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><h3 id="5-2-5-sanzhong-t-jianyan">5.2.5 三种 t 检验</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">场景</th>
+<th style="text-align:left">原假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>单样本 t</strong></td>
+<td style="text-align:left">一个样本均值 vs 已知值</td>
+<td style="text-align:left">H₀: <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>0</mn></msub></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>配对 t</strong></td>
+<td style="text-align:left">同一样本前后对比</td>
+<td style="text-align:left">H₀: <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>d</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>（差值均值为 0）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>独立 t</strong></td>
+<td style="text-align:left">两组独立样本均值对比</td>
+<td style="text-align:left">H₀: <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mn>2</mn></msub></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><p>独立 t 检验需先检验<strong>方差齐性</strong>，不齐用 Welch t 检验。</p>
+<h3 id="5-2-6-jiashejianyanyuqujiangujidelianxi">5.2.6 假设检验与区间估计的联系</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">假设检验</th>
+<th style="text-align:left">区间估计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">方法</td>
+<td style="text-align:left">反证法</td>
+<td style="text-align:left">顺推法</td>
+</tr>
+<tr>
+<td style="text-align:left">本质</td>
+<td style="text-align:left">同一件事：用样本推断参数</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">联系</td>
+<td style="text-align:left">H₀ 中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mn>0</mn></msub></mrow></math></span> 不在 95% CI 内 ↔ 在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0.05</mn></mrow></math></span> 下拒绝 H₀</td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="5-3-fangchafenxi-5">5.3 方差分析 (5%)</h2>
+<h3 id="5-3-1-hexinsixiang">5.3.1 核心思想</h3>
+<p>检验<strong>多个组（≥3 组）的均值</strong>是否全相等。不能对每两组做 t 检验（会累积 α 错误）。</p>
+<h3 id="5-3-2-fangchafenjie-yingyongjiyaohuisuan">5.3.2 方差分解（应用级要会算）</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mi>S</mi><mi>T</mi><mo>&#x0003D;</mo><mi>S</mi><mi>S</mi><mi>A</mi><mo>&#x0002B;</mo><mi>S</mi><mi>S</mi><mi>E</mi></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">符号</th>
+<th style="text-align:left">名称</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">SST</td>
+<td style="text-align:left">总离差平方和</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><mover><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>，所有数据偏离总均值</td>
+</tr>
+<tr>
+<td style="text-align:left">SSA</td>
+<td style="text-align:left">组间平方和</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>，组均值偏离总均值</td>
+</tr>
+<tr>
+<td style="text-align:left">SSE</td>
+<td style="text-align:left">组内平方和</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span>，组内数据偏离组均值</td>
+</tr>
+</tbody>
+</table></div><div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>S</mi><mi>S</mi><mi>A</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>S</mi><mi>S</mi><mi>E</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>M</mi><mi>S</mi><mi>A</mi></mrow><mrow><mi>M</mi><mi>S</mi><mi>E</mi></mrow></mfrac></mrow></math></div>
+<ul>
+<li>组间差异大 + 组内差异小 → F 大 → p 小 → 拒绝 H₀（组间有差异）</li>
+<li>自由度：组间 df = k-1，组内 df = n-k</li>
+</ul>
+<blockquote>
+<p>手算例题见 <a class="wikilink" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html#7.2 方差分析">第7章 使用统计学方法进行变量有效性测试 - 笔记#7.2 方差分析</a></p>
+</blockquote>
+<h3 id="5-3-3-qiantitiaojian">5.3.3 前提条件</h3>
+<ol>
+<li>每组正态分布</li>
+<li>观测独立</li>
+<li>方差齐性（Levene 检验）</li>
+<li>因变量为连续型</li>
+</ol>
+<p>不满足正态/方差齐性 → Welch ANOVA 或 Kruskal-Wallis。</p>
+<h3 id="5-3-4-lielianbiaofenxi">5.3.4 列联表分析</h3>
+<p>两个分类型变量 → 列联表 + 卡方检验。手算方法见下方 PART6 §4 分类分析。</p>
+<hr />
+<h2 id="5-4-yiyuanxianxinghuiguifenxi-10">5.4 一元线性回归分析 (10%)</h2>
+<h3 id="5-4-1-xiangguanfenxi">5.4.1 相关分析</h3>
+<p><strong>相关系数</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 衡量两个连续变量的线性关系强度和方向：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msqrt><mrow><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">r 取值</th>
+<th style="text-align:left">关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span></td>
+<td style="text-align:left">完全正相关</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></span></td>
+<td style="text-align:left">无线性相关</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math></span></td>
+<td style="text-align:left">完全负相关</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>相关 ≠ 因果。相关只是两个变量一起变，不意味着一个导致另一个。</p>
+</blockquote>
+<h3 id="5-4-2-xiangguan-vs-huigui">5.4.2 相关 vs 回归</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">相关分析</th>
+<th style="text-align:left">回归分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">方向</td>
+<td style="text-align:left">对称（X 和 Y 对等）</td>
+<td style="text-align:left">不对称（Y 依赖 X）</td>
+</tr>
+<tr>
+<td style="text-align:left">目的</td>
+<td style="text-align:left">量化<strong>关联强度</strong></td>
+<td style="text-align:left">建立<strong>预测方程</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">输出</td>
+<td style="text-align:left">r（-1 到 +1）</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo>&#x0003D;</mo><msub><mi>&#x003B2;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><mi>X</mi></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><h3 id="5-4-3-zuixiaoerchengguji-ols">5.4.3 最小二乘估计 (OLS)</h3>
+<p>找一条直线使<strong>残差平方和最小</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>min</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+<p>解得：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mover accent="true"><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mn>0</mn></msub><mo>&#x0003D;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mn>1</mn></msub><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></div>
+<h3 id="5-4-4-niheyoudu-r">5.4.4 拟合优度 R²</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mi>S</mi><mi>S</mi><mi>R</mi></mrow><mrow><mi>S</mi><mi>S</mi><mi>T</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>S</mi><mi>S</mi><mi>E</mi></mrow><mrow><mi>S</mi><mi>S</mi><mi>T</mi></mrow></mfrac></mrow></math></div>
+<ul>
+<li>含义：模型解释了多少比例的数据变异</li>
+<li>R² &gt; 0.8 → 拟合较好</li>
+<li>R² 接近 0 → 自变量对因变量几乎没有解释力</li>
+</ul>
+<h3 id="5-4-5-huiguijianyan">5.4.5 回归检验</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">检验</th>
+<th style="text-align:left">检验什么</th>
+<th style="text-align:left">统计量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>F 检验</strong></td>
+<td style="text-align:left">模型整体是否显著</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mi>M</mi><mi>S</mi><mi>R</mi><mo>&#x0002F;</mo><mi>M</mi><mi>S</mi><mi>E</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>t 检验</strong></td>
+<td style="text-align:left">每个系数是否显著 ≠ 0</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mover accent="true"><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0002F;</mo><mi>S</mi><mi>E</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h1>PART6 数据分析模型 (40%) — 最高权重</h1>
+<hr />
+<h2 id="6-1-zhuchengfenfenxi-pca-yue-5">6.1 主成分分析 PCA (约 5%)</h2>
+<blockquote>
+<p>详见 <a class="wikilink" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></p>
+</blockquote>
+<h3 id="6-1-1-juzhenfenxifasixiang">6.1.1 矩阵分析法思想</h3>
+<p><strong>大数据小分析</strong>：从成千上万变量中，选出少量最具代表性的。波士顿矩阵（市场占有率 + 市场成长率 → 四象限）是经典案例。</p>
+<h3 id="6-1-2-pca-yuanli">6.1.2 PCA 原理</h3>
+<p>将 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 个可能相关的变量，通过线性变换转为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个不相关的<strong>主成分</strong>，按方差从大到小排列。本质 = 坐标系旋转。</p>
+<h3 id="6-1-3-pca-jisuanbuzhou">6.1.3 PCA 计算步骤</h3>
+<ol>
+<li><strong>标准化</strong>（减均值除标准差）</li>
+<li>算<strong>协方差/相关系数矩阵</strong></li>
+<li>求<strong>特征值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 和特征向量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span></strong></li>
+<li>按 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span> 从大到小排序，选前 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 个</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><msub><mi>C</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mi>X</mi><mo>&#x000B7;</mo><msub><mi>v</mi><mi>j</mi></msub></mrow></math></span>（主成分得分）</li>
+</ol>
+<blockquote>
+<p>实操中 sklearn 默认用 SVD 而非 EVD，数值更稳定。</p>
+</blockquote>
+<h3 id="6-1-4-baoliujigezhuchengfen">6.1.4 保留几个主成分</h3>
+<ul>
+<li><strong>Kaiser 准则</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>j</mi></msub><mo>&#x0003E;</mo><mn>1</mn></mrow></math></span> 的保留（用相关系数矩阵时）</li>
+<li><strong>累计方差率</strong>：≥ 70-80%</li>
+<li><strong>碎石图</strong>：拐点之前</li>
+</ul>
+<h3 id="6-1-5-shiyongbianliangleixing">6.1.5 适用变量类型</h3>
+<p><strong>连续型</strong>为主。分类型需先 WoE 转换 → 连续型 → 再 PCA。</p>
+<hr />
+<h2 id="6-2-yinzifenxi-fa-yue-5">6.2 因子分析 FA (约 5%)</h2>
+<blockquote>
+<p>详见 <a class="wikilink" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></p>
+</blockquote>
+<h3 id="6-2-1-yinzimoxing">6.2.1 因子模型</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>X</mi><mo>&#x0003D;</mo><mi>&#x0039B;</mi><mi>F</mi><mo>&#x0002B;</mo><mi>&#x003B5;</mi></mrow></math></div>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0039B;</mi></mrow></math></span> = 因子载荷矩阵</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> = 公共因子（不可观测的潜在变量）</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span> = 特殊因子（每个变量独有）</li>
+</ul>
+<h3 id="6-2-2-guanjiangainian">6.2.2 关键概念</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Var</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msub><mi>&#x003C8;</mi><mi>i</mi></msub></mrow></math></div>
+<ul>
+<li><strong>共同度</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span>：公共因子能解释的方差比例，= 该行载荷平方和</li>
+<li><strong>特殊方差</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C8;</mi><mi>i</mi></msub></mrow></math></span>：变量独有，= <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span></li>
+</ul>
+<h3 id="6-2-3-yinzixuanzhuan-hexinbuzhou">6.2.3 因子旋转（核心步骤）</h3>
+<p>初始载荷矩阵<strong>无法解读</strong>（所有变量在 F₁ 上都有中等载荷）。旋转后每个变量只在一个因子上显著。</p>
+<ul>
+<li><strong>Varimax</strong>（正交）：因子不相关，最常用</li>
+<li><strong>Promax</strong>（斜交）：允许因子相关</li>
+</ul>
+<h3 id="6-2-4-pca-vs-fa">6.2.4 PCA vs FA</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">PCA</th>
+<th style="text-align:left">FA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">目的</td>
+<td style="text-align:left">降维压缩</td>
+<td style="text-align:left">发现潜变量</td>
+</tr>
+<tr>
+<td style="text-align:left">模型</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mi>C</mi><mo>&#x0003D;</mo><mi>X</mi><mi>V</mi></mrow></math></span>（无误差项）</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mi>&#x0039B;</mi><mi>F</mi><mo>&#x0002B;</mo><mi>&#x003B5;</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">对角线</td>
+<td style="text-align:left">1（全方差）</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></span>（仅公共方差）</td>
+</tr>
+<tr>
+<td style="text-align:left">旋转</td>
+<td style="text-align:left">通常不</td>
+<td style="text-align:left"><strong>必须</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">结果解读</td>
+<td style="text-align:left">权重混合，含义模糊</td>
+<td style="text-align:left">载荷清晰，可命名因子</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>口诀</strong>：PCA = 压缩工具，FA = 结构发现工具。</p>
+</blockquote>
+<hr />
+<h2 id="6-3-huiguifenxi-20-quanjuanzuihexin">6.3 回归分析 (20%) — 全卷最核心</h2>
+<h3 id="6-3-1-duoyuanxianxinghuigui">6.3.1 多元线性回归</h3>
+<blockquote>
+<p>详见 <a class="wikilink" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html#7.4 线性回归">第7章 使用统计学方法进行变量有效性测试 - 笔记#7.4 线性回归</a></p>
+</blockquote>
+<h4>六大经典假设（必考）</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">#</th>
+<th style="text-align:left">假设</th>
+<th style="text-align:left">违反后果</th>
+<th style="text-align:left">检验方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left"><strong>线性</strong>：Y 与 X 线性相关</td>
+<td style="text-align:left">估计有偏</td>
+<td style="text-align:left">散点图 / 残差图</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left"><strong>误差独立</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>Cov</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B5;</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>&#x003B5;</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></td>
+<td style="text-align:left">标准误偏小，假显著</td>
+<td style="text-align:left">DW 检验</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left"><strong>同方差</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>Var</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B5;</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 恒定</td>
+<td style="text-align:left">标准误偏小，假显著</td>
+<td style="text-align:left">残差散点图 / BP 检验</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left"><strong>误差正态</strong></td>
+<td style="text-align:left">t/F 检验失准（大样本可忽略）</td>
+<td style="text-align:left">Q-Q 图</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left"><strong>无多重共线性</strong></td>
+<td style="text-align:left">系数不稳定、符号颠倒</td>
+<td style="text-align:left"><strong>VIF &gt; 10</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">6</td>
+<td style="text-align:left"><strong>无完美线性关系</strong></td>
+<td style="text-align:left">模型无法求解</td>
+<td style="text-align:left">直接报错</td>
+</tr>
+</tbody>
+</table></div><h4>VIF（方差膨胀因子）</h4>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mi>I</mi><msub><mi>F</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup></mrow></mfrac></mrow></math></div>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup></mrow></math></span> = 用其他自变量预测 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>j</mi></msub></mrow></math></span> 的 R²。VIF &gt; 10 → 严重共线性 → 删除变量或合并/降维。</p>
+<h4>模型评估</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">指标</th>
+<th style="text-align:left">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>R²</strong></td>
+<td style="text-align:left">解释力，越大越好，但永不降</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>调整 R²</strong></td>
+<td style="text-align:left">对变量数惩罚，<strong>变量筛选首选</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>AIC/BIC</strong></td>
+<td style="text-align:left">越小越好，平衡拟合与复杂度</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>F 检验 p</strong></td>
+<td style="text-align:left">模型整体是否显著</td>
+</tr>
+</tbody>
+</table></div><h4>变量筛选</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">方法</th>
+<th style="text-align:left">逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>向前</strong></td>
+<td style="text-align:left">逐次加入最显著的变量</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>向后</strong></td>
+<td style="text-align:left">逐次删除最不显著的变量</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>逐步</strong></td>
+<td style="text-align:left">向前+向后，每步都检查</td>
+</tr>
+</tbody>
+</table></div><h4>分类变量处理</h4>
+<p>分类变量不能直接入回归 → <strong>独热编码</strong>（n 类 → n-1 个哑变量，留一类做基准）。</p>
+<hr />
+<h3 id="6-3-2-fenleifenxi-luojihuigui-kafang">6.3.2 分类分析（逻辑回归 + 卡方）</h3>
+<h4>卡方检验</h4>
+<p>检验两个分类型变量是否独立：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x02211;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mtext>行总</mtext><mi>i</mi></msub><mo>&#x000D7;</mo><msub><mtext>列总</mtext><mi>j</mi></msub></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div>
+<ul>
+<li>自由度 = <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow></math></span> 越大 → p 越小 → 越可能有关联</li>
+<li>只能判断<strong>是否有关</strong>，不能衡量<strong>多强</strong></li>
+</ul>
+<blockquote>
+<p>手算详解见 <a class="wikilink" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html#7.3 列联表分析与卡方检验">第7章 使用统计学方法进行变量有效性测试 - 笔记#7.3 列联表分析与卡方检验</a></p>
+</blockquote>
+<h4>二分类逻辑回归</h4>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Logit</mtext><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>ln</mi><mfrac><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>&#x003B2;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B2;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></mfrac></mrow></math></div>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003E;</mo><mn>0.5</mn></mrow></math></span> → 预测为正类；<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x02264;</mo><mn>0.5</mn></mrow></math></span> → 预测为负类</li>
+<li>决策边界：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x02026;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>（线性）</li>
+<li>OR (Odds Ratio) = <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><msub><mi>&#x003B2;</mi><mi>j</mi></msub></mrow></msup></mrow></math></span>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>j</mi></msub></mrow></math></span> 每增加 1 单位，odds 变为原来的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><msub><mi>&#x003B2;</mi><mi>j</mi></msub></mrow></msup></mrow></math></span> 倍</li>
+</ul>
+<blockquote>
+<p>性别等分类变量不能直接用 1/2/3 编码入逻辑回归，必须独热编码。</p>
+</blockquote>
+<h4>模型评估（分类必考）</h4>
+<p><strong>混淆矩阵</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">预测正</th>
+<th style="text-align:left">预测负</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">实际正</td>
+<td style="text-align:left"><strong>TP</strong></td>
+<td style="text-align:left">FN</td>
+</tr>
+<tr>
+<td style="text-align:left">实际负</td>
+<td style="text-align:left">FP</td>
+<td style="text-align:left"><strong>TN</strong></td>
+</tr>
+</tbody>
+</table></div><div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">指标</th>
+<th style="text-align:left">公式</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Accuracy</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mi>L</mi><mi>L</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:left">整体正确率（不平衡数据下会误导）</td>
+</tr>
+<tr>
+<td style="text-align:left">Precision</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mi>P</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:left">预测为正的里面有多少对了</td>
+</tr>
+<tr>
+<td style="text-align:left">Recall</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mi>P</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:left">实际为正的里面揪出了多少</td>
+</tr>
+<tr>
+<td style="text-align:left">F1</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>P</mi><mi>R</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:left">精确率与召回率的调和平均</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>AUC</strong></td>
+<td style="text-align:left">曲线下面积</td>
+<td style="text-align:left">综合分类能力，0.5=随机，1=完美</td>
+</tr>
+</tbody>
+</table></div><p><strong>ROC 曲线</strong>：横轴 = FPR（误报率），纵轴 = TPR（召回率）。AUC 越大越好。</p>
+<p><strong>KS 值</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x0007C;</mo><mi>T</mi><mi>P</mi><mi>R</mi><mo>&#x02212;</mo><mi>F</mi><mi>P</mi><mi>R</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，衡量模型区分正负样本的能力。&gt;0.3 可用，&gt;0.5 优秀。</p>
+<hr />
+<h2 id="6-4-juleifenxi-5">6.4 聚类分析 (5%)</h2>
+<blockquote>
+<p>详见 <a class="wikilink" href="di-9-zhang-yonghufenqunfangfa.html">第9章 用户分群方法 - 笔记</a></p>
+</blockquote>
+<h3 id="6-4-1-juleijibengainian">6.4.1 聚类基本概念</h3>
+<ul>
+<li><strong>目标</strong>：类内差异小、类间差异大</li>
+<li><strong>必须标准化</strong>：否则量纲大的变量主导距离计算</li>
+<li>聚类前可先 PCA 降维，减少噪声</li>
+</ul>
+<h3 id="6-4-2-cengcijulei-vs-k-means">6.4.2 层次聚类 vs K-Means</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">层次聚类</th>
+<th style="text-align:left">K-Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">原理</td>
+<td style="text-align:left">逐层合并/分裂</td>
+<td style="text-align:left">迭代中心重计算</td>
+</tr>
+<tr>
+<td style="text-align:left">需预设 K</td>
+<td style="text-align:left">否</td>
+<td style="text-align:left"><strong>是</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">计算量</td>
+<td style="text-align:left">大（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>）</td>
+<td style="text-align:left">小（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>k</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>）</td>
+</tr>
+<tr>
+<td style="text-align:left">适用</td>
+<td style="text-align:left">小样本、想看清聚类过程</td>
+<td style="text-align:left">大样本、球形分布</td>
+</tr>
+<tr>
+<td style="text-align:left">可视化</td>
+<td style="text-align:left">树状图(Dendrogram)</td>
+<td style="text-align:left">散点图</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-4-3-k-zhixuanze">6.4.3 K 值选择</h3>
+<ul>
+<li><strong>肘部法</strong>：画 SSE-K 曲线，找拐点</li>
+<li><strong>轮廓系数</strong>：取值 [-1,1]，越大越好</li>
+<li><strong>业务判断</strong>：最终由业务可解释性决定</li>
+</ul>
+<h3 id="6-4-4-julijisuan">6.4.4 距离计算</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">距离</th>
+<th style="text-align:left">公式</th>
+<th style="text-align:left">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">欧氏</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mo>&#x02211;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></span></td>
+<td style="text-align:left">最常用</td>
+</tr>
+<tr>
+<td style="text-align:left">曼哈顿</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></math></span></td>
+<td style="text-align:left">网格状数据</td>
+</tr>
+<tr>
+<td style="text-align:left">余弦</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi>x</mi><mo>&#x000B7;</mo><mi>y</mi></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x0007C;</mo><mi>y</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></span></td>
+<td style="text-align:left">文本、高维稀疏</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-4-5-juleiyingyongchangjing">6.4.5 聚类应用场景</h3>
+<p>用户分群、商品聚类、离群值检测（欺诈/反洗钱）、客户画像。</p>
+<h3 id="6-4-6-juleishihoufenxi">6.4.6 聚类事后分析</h3>
+<p>聚合后用<strong>决策树</strong>分析每类的特征规则，让聚类结果可解释。</p>
+<hr />
+<h2 id="6-5-shijianxulie-5">6.5 时间序列 (5%)</h2>
+<blockquote>
+<p>详见 <a class="wikilink" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第8章 使用时间序列分析方法做预报 - 笔记</a></p>
+</blockquote>
+<h3 id="6-5-1-ar-ma-arma-arima">6.5.1 AR / MA / ARMA / ARIMA</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">模型</th>
+<th style="text-align:left">含义</th>
+<th style="text-align:left">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>AR(p)</strong></td>
+<td style="text-align:left">自回归：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mi>t</mi></msub></mrow></math></span> 依赖前 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span> 期</td>
+<td style="text-align:left">ACF 拖尾、PACF <strong>截尾</strong>于 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>MA(q)</strong></td>
+<td style="text-align:left">移动平均：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mi>t</mi></msub></mrow></math></span> 依赖前 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span> 期误差</td>
+<td style="text-align:left">ACF <strong>截尾</strong>于 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>、PACF 拖尾</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ARMA(p,q)</strong></td>
+<td style="text-align:left">AR + MA</td>
+<td style="text-align:left">两者都拖尾</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ARIMA(p,d,q)</strong></td>
+<td style="text-align:left">差分使其平稳后再用 ARMA</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> = 差分次数</td>
+</tr>
+</tbody>
+</table></div><h3 id="6-5-2-acf-pacf-dingjie">6.5.2 ACF / PACF 定阶</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">ACF（自相关）</th>
+<th style="text-align:left">PACF（偏自相关）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">AR(p)</td>
+<td style="text-align:left">拖尾</td>
+<td style="text-align:left"><strong>截尾</strong>（p 阶后为 0）</td>
+</tr>
+<tr>
+<td style="text-align:left">MA(q)</td>
+<td style="text-align:left"><strong>截尾</strong>（q 阶后为 0）</td>
+<td style="text-align:left">拖尾</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>口诀：AR 看 PACF 截，MA 看 ACF 截。</p>
+</blockquote>
+<h3 id="6-5-3-arima-jianmoliucheng">6.5.3 ARIMA 建模流程</h3>
+<pre class="code"><code>原始序列 → 时序图 → 不平稳 ? → 差分(d)
+    ↓ 平稳
+画 ACF/PACF → 定阶(p,q) → 拟合 → 残差白噪声检验 → 预测
+</code></pre><h3 id="6-5-4-shijianxulie-vs-jiemianhuigui">6.5.4 时间序列 vs 截面回归</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">截面回归</th>
+<th style="text-align:left">时间序列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">数据</td>
+<td style="text-align:left">同一时点多对象</td>
+<td style="text-align:left">同一对象多时点</td>
+</tr>
+<tr>
+<td style="text-align:left">独立性</td>
+<td style="text-align:left">满足</td>
+<td style="text-align:left"><strong>不满足</strong>（自相关）</td>
+</tr>
+<tr>
+<td style="text-align:left">关键问题</td>
+<td style="text-align:left">多重共线性</td>
+<td style="text-align:left">平稳性</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h1>PART7 数字化工作方法 (12%)</h1>
+<hr />
+<h2 id="7-1-yewutanchayuwentidingwei">7.1 业务探查与问题定位</h2>
+<h3 id="7-1-1-yichangshijianyanzhongdupinggu">7.1.1 异常事件严重度评估</h3>
+<p>频率 × 影响范围 × 持续时间 → 评定优先级。严重度高的先处理。</p>
+<h3 id="7-1-2-yewuliuchenghuanyuan">7.1.2 业务流程还原</h3>
+<p>通过<strong>业务流程图</strong>（泳道图）还原事件经过，定位问题环节。</p>
+<h3 id="7-1-3-yewuliuchengtuhuizhi">7.1.3 业务流程图绘制</h3>
+<ul>
+<li>矩形 = 步骤/活动</li>
+<li>菱形 = 判断/决策</li>
+<li>箭头 = 流程方向</li>
+<li>泳道 = 角色/部门</li>
+</ul>
+<hr />
+<h2 id="7-2-wentizhenduan">7.2 问题诊断</h2>
+<h3 id="7-2-1-jinyinfenxi">7.2.1 近因分析</h3>
+<p>头脑风暴 → 列出所有可能原因 → 用数据量化每个原因的影响力 → 锁定主要因素。</p>
+<h3 id="7-2-2-genyinfenxi-5why">7.2.2 根因分析 — 5WHY</h3>
+<p>连续问 5 次&quot;为什么&quot;，从表层症状追到根本原因。</p>
+<blockquote>
+<p>例如：用户流失率上升 → 为什么？因为投诉增多 → 为什么？因为配送延迟 → 为什么？因为仓库人手不足 → 为什么？因为HR招聘慢 → 为什么？因为没有招聘预算 → <strong>根因：预算问题</strong>。</p>
+</blockquote>
+<h3 id="7-2-3-yinguotu-yugutu-shichuantu">7.2.3 因果图（鱼骨图 / 石川图）</h3>
+<p>将问题放在&quot;鱼头&quot;，从人/机/料/法/环/测六个维度画原因分支。</p>
+<h3 id="7-2-4-paleituofenxi-erbafaze">7.2.4 帕累托分析（二八法则）</h3>
+<p>80% 的问题由 20% 的原因造成。画柱状图 + 累计折线图，识别&quot;关键的少数&quot;。</p>
+<h3 id="7-2-5-qitatanchagongju">7.2.5 其他探查工具</h3>
+<ul>
+<li><strong>漏斗分析</strong>：从浏览到购买的每一层转化率，定位流失环节</li>
+<li><strong>留存分析</strong>：新用户第 N 天回访率</li>
+<li><strong>用户画像</strong>：按人群特征下钻看差异</li>
+<li><strong>数字足迹跟踪</strong>：用户行为路径</li>
+</ul>
+<hr />
+<h2 id="7-3-yewucelveyouhua">7.3 业务策略优化</h2>
+<h3 id="7-3-1-yewumubiaoshedingyuanze-smart">7.3.1 业务目标设定原则 — SMART</h3>
+<ul>
+<li><strong>S</strong>pecific（具体）</li>
+<li><strong>M</strong>easurable（可衡量）</li>
+<li><strong>A</strong>ttainable（可实现）</li>
+<li><strong>R</strong>elevant（相关）</li>
+<li><strong>T</strong>ime-bound（有时限）</li>
+</ul>
+<h3 id="7-3-2-xianxingguihua-yingyongji-liefangcheng">7.3.2 线性规划（应用级：列方程）</h3>
+<p>标准形式：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mtext>或</mtext><mo>min</mo><mo stretchy="false">&#x00029;</mo><mspace width="0.278em" /><mi>Z</mi><mo>&#x0003D;</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>s.t.</mtext><mspace width="1em" /><msub><mi>a</mi><mrow><mn>11</mn></mrow></msub><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mn>12</mn></mrow></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02264;</mo><msub><mi>b</mi><mn>1</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mspace width="1em" /><mspace width="0.278em" /><mspace width="0.278em" /><msub><mi>a</mi><mrow><mn>21</mn></mrow></msub><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>a</mi><mrow><mn>22</mn></mrow></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02264;</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mspace width="1em" /><mspace width="0.278em" /><mspace width="0.278em" /><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math></div>
+<ul>
+<li><strong>目标函数</strong>：需要最大化或最小化的表达式</li>
+<li><strong>约束条件</strong>：资源限制</li>
+<li><strong>决策变量</strong>：可以控制的数量</li>
+</ul>
+<h3 id="7-3-3-zhengshuguihua">7.3.3 整数规划</h3>
+<p>决策变量必须是整数（如&quot;安排几个员工&quot;——不能安排 2.5 个）。解法比线性规划复杂，不能用简单的去尾法。</p>
+<h3 id="7-3-4-erciguihua">7.3.4 二次规划</h3>
+<p>目标函数含二次项（如风险 = 方差），约束仍为线性。常用于投资组合优化。</p>
+<h3 id="7-3-5-zhishikuyucelveku">7.3.5 知识库与策略库</h3>
+<ul>
+<li><strong>知识库</strong>：组织积累的经验、方法论、案例</li>
+<li><strong>策略库</strong>：针对不同问题的标准化解决方案</li>
+</ul>
+<hr />
+<h1>PART1 数据采集与处理 (9%)</h1>
+<hr />
+<h2 id="8-1-shujucaijifangfa-1">8.1 数据采集方法 (1%)</h2>
+<h3 id="8-1-1-yishoushuju-vs-ershoushuju">8.1.1 一手数据 vs 二手数据</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">一手数据</th>
+<th style="text-align:left">二手数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">来源</td>
+<td style="text-align:left">自己收集</td>
+<td style="text-align:left">别人已收集</td>
+</tr>
+<tr>
+<td style="text-align:left">优点</td>
+<td style="text-align:left">贴切需求</td>
+<td style="text-align:left">省时省钱</td>
+</tr>
+<tr>
+<td style="text-align:left">缺点</td>
+<td style="text-align:left">成本高</td>
+<td style="text-align:left">相关性可能弱</td>
+</tr>
+</tbody>
+</table></div><h3 id="8-1-2-gailvchouyangsizhongfangfa">8.1.2 概率抽样四种方法</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">方法</th>
+<th style="text-align:left">操作</th>
+<th style="text-align:left">优点</th>
+<th style="text-align:left">缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>简单随机</strong></td>
+<td style="text-align:left">完全随机抽</td>
+<td style="text-align:left">基础方法</td>
+<td style="text-align:left">代表性不好控制</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>分层抽样</strong></td>
+<td style="text-align:left">先分层再每层抽</td>
+<td style="text-align:left">代表性强</td>
+<td style="text-align:left">需要分层依据</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>系统抽样</strong></td>
+<td style="text-align:left">等距抽</td>
+<td style="text-align:left">操作简单</td>
+<td style="text-align:left">周期性偏差风险</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>多段抽样</strong></td>
+<td style="text-align:left">逐级抽</td>
+<td style="text-align:left">适合大规模</td>
+<td style="text-align:left">误差层层累积</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>详见 <a class="wikilink" href="di-4-zhang-shujucaijiyushujuyuchuli.html#4.1.2 概率抽样方法">第4章 数据采集与数据预处理 - 笔记#4.1.2 概率抽样方法</a></p>
+</blockquote>
+<h3 id="8-1-3-zuixiaoyangbenliang">8.1.3 最小样本量</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>Z</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow><mn>2</mn></msubsup><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<p>考法：给 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span>，求 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>；或问&quot;<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> 减半，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 变几倍&quot;（答案：4 倍）。</p>
+<hr />
+<h2 id="8-2-shichangdiaoyanyushujuluru-3">8.2 市场调研与数据录入 (3%)</h2>
+<h3 id="shichangdiaoyanbuzhou">市场调研步骤</h3>
+<p>提出问题 → 理论推演 → 收集材料 → 构建模型 → 归因分析</p>
+<h3 id="wenjuansheji">问卷设计</h3>
+<ul>
+<li>题型：单选/多选/开放/量表(Likert)</li>
+<li>编码：每道题每个选项对应一个变量</li>
+<li>原则：避免诱导性提问、一次问一件事</li>
+</ul>
+<hr />
+<h2 id="8-3-shujutansuoyukeshihua-2">8.3 数据探索与可视化 (2%)</h2>
+<h3 id="shujumiaoshufangfa">数据描述方法</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">类别</th>
+<th style="text-align:left">指标</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>集中趋势</strong></td>
+<td style="text-align:left">均值、中位数、众数</td>
+<td style="text-align:left">数据中心在哪</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>离中趋势</strong></td>
+<td style="text-align:left">标准差、极差、<a class="wikilink" href="bianyixishu.html">变异系数</a></td>
+<td style="text-align:left">数据有多散</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>分布形态</strong></td>
+<td style="text-align:left">偏度、峰度</td>
+<td style="text-align:left">是否对称、尾巴多厚</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>图分析</strong></td>
+<td style="text-align:left">直方图、箱线图、散点图</td>
+<td style="text-align:left">直观展示</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="8-4-shujuyuchuli-3">8.4 数据预处理 (3%)</h2>
+<h3 id="yuchulide-8-dabuzhou">预处理的 8 大步骤</h3>
+<ol>
+<li>错误数据识别</li>
+<li>离群值处理</li>
+<li>分类型变量概化（合并稀疏类别）</li>
+<li>缺失值处理（均值/中位数/众数填充）</li>
+<li>分布形态转换（对数/Box-Cox）</li>
+<li>标准化/归一化</li>
+<li>变量降维（PCA/因子分析）</li>
+<li><a class="wikilink" href="woe.html">WoE</a> 转换（信用评分专用）</li>
+</ol>
+<blockquote>
+<p>详细见 <a class="wikilink" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第4章 数据采集与数据预处理 - 笔记</a></p>
+</blockquote>
+<hr />
+<h1>PART3 数据治理与模型管理 (6%)</h1>
+<hr />
+<h2 id="9-1-shujuzhili-3">9.1 数据治理 (3%)</h2>
+<h3 id="hexingainian">核心概念</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">概念</th>
+<th style="text-align:left">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>元数据</strong></td>
+<td style="text-align:left">关于数据的数据（字段名、类型、来源）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>主数据</strong></td>
+<td style="text-align:left">跨系统共享的核心实体（客户、产品、供应商）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>交易数据</strong></td>
+<td style="text-align:left">业务活动产生的记录（订单、支付、日志）</td>
+</tr>
+</tbody>
+</table></div><h3 id="sangeyu">三个域</h3>
+<ul>
+<li><strong>治理域</strong>：制定规则、标准、职责</li>
+<li><strong>管理域</strong>：执行数据质量管理、元数据管理</li>
+<li><strong>应用域</strong>：数据在 BI/报表/模型中的使用</li>
+</ul>
+<h3 id="shujuzhiliangyaoqiu">数据质量要求</h3>
+<p>准确性、完整性、一致性、及时性、唯一性、有效性。</p>
+<hr />
+<h2 id="9-2-shujumoxingguanli-3">9.2 数据模型管理 (3%)</h2>
+<h3 id="sancengmoxing">三层模型</h3>
+<p>概念模型(ER图) → 逻辑模型(表结构) → 物理模型(具体DB实现)</p>
+<h3 id="fanshi">范式</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">范式</th>
+<th style="text-align:left">要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1NF</td>
+<td style="text-align:left">列不可再分</td>
+</tr>
+<tr>
+<td style="text-align:left">2NF</td>
+<td style="text-align:left">消除部分依赖</td>
+</tr>
+<tr>
+<td style="text-align:left">3NF</td>
+<td style="text-align:left">消除传递依赖</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>记住：范式化减少冗余但增加表数量和 JOIN 开销。</p>
+</blockquote>
+<h3 id="guanximoxing-vs-weidumoxing">关系模型 vs 维度模型</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">关系模型</th>
+<th style="text-align:left">维度模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">用途</td>
+<td style="text-align:left">OLTP（业务系统）</td>
+<td style="text-align:left">OLAP（分析报表）</td>
+</tr>
+<tr>
+<td style="text-align:left">结构</td>
+<td style="text-align:left">ER 实体关系</td>
+<td style="text-align:left">星型/雪花型</td>
+</tr>
+<tr>
+<td style="text-align:left">冗余</td>
+<td style="text-align:left">低（范式化）</td>
+<td style="text-align:left">高（允许冗余，查询快）</td>
+</tr>
+</tbody>
+</table></div><h3 id="etl">ETL</h3>
+<p><strong>E</strong>xtract（抽取）→ <strong>T</strong>ransform（转换）→ <strong>L</strong>oad（加载）</p>
+<hr />
+<h1>PART4 标签体系与用户画像 (5%)</h1>
+<hr />
+<h2 id="10-1-biaoqiantixisheji-3">10.1 标签体系设计 (3%)</h2>
+<h3 id="biaoqian-vs-zhibiao">标签 vs 指标</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">标签</th>
+<th style="text-align:left">指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">本质</td>
+<td style="text-align:left">用户形容词</td>
+<td style="text-align:left">业务统计量</td>
+</tr>
+<tr>
+<td style="text-align:left">方向</td>
+<td style="text-align:left">自下而上（行为→特征）</td>
+<td style="text-align:left">自上而下（管理层监控）</td>
+</tr>
+<tr>
+<td style="text-align:left">例子</td>
+<td style="text-align:left">&quot;高净值&quot;&quot;夜猫族&quot;</td>
+<td style="text-align:left">&quot;双11总消费额&quot;&quot;DAU&quot;</td>
+</tr>
+</tbody>
+</table></div><h3 id="biaoqiansizhongfenlei-tongjijiaodu">标签四种分类（统计角度）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">加工方式</th>
+<th style="text-align:left">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>事实标签</strong></td>
+<td style="text-align:left">直接记录</td>
+<td style="text-align:left">性别、出生地</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>统计标签</strong></td>
+<td style="text-align:left">SQL 聚合</td>
+<td style="text-align:left">近30天消费额</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>规则标签</strong></td>
+<td style="text-align:left">IF-ELSE</td>
+<td style="text-align:left">&quot;高价值用户&quot;（消费&gt;5000）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>预测标签</strong></td>
+<td style="text-align:left">机器学习</td>
+<td style="text-align:left">流失概率、信用评分</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>详见 <a class="wikilink" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第6章 用户标签体系与用户画像 - 笔记</a></p>
+</blockquote>
+<h3 id="masiluoxuqiucengci">马斯洛需求层次</h3>
+<p>生理 → 安全 → 社交 → 尊重 → 自我实现。用于理解用户行为的驱动力。</p>
+<hr />
+<h2 id="10-2-yonghuhuaxiang-2">10.2 用户画像 (2%)</h2>
+<h3 id="stp-moxing">STP 模型</h3>
+<ul>
+<li><strong>S</strong>egmentation（市场细分）</li>
+<li><strong>T</strong>argeting（目标市场选择）</li>
+<li><strong>P</strong>ositioning（市场定位）</li>
+</ul>
+<h3 id="yonghuhuaxiangzai-edit-moxingzhongdeweizhi">用户画像在 EDIT 模型中的位置</h3>
+<p>EDIT = Explore → Diagnose → Instruct → Tool。用户画像服务于前两步：探索用户现状 + 诊断用户问题。</p>
+<h3 id="rfm-moxing">RFM 模型</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">维度</th>
+<th style="text-align:left">含义</th>
+<th style="text-align:left">计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">R</td>
+<td style="text-align:left">最近一次消费距今</td>
+<td style="text-align:left">天数</td>
+</tr>
+<tr>
+<td style="text-align:left">F</td>
+<td style="text-align:left">消费频率</td>
+<td style="text-align:left">时间段内次数</td>
+</tr>
+<tr>
+<td style="text-align:left">M</td>
+<td style="text-align:left">消费金额</td>
+<td style="text-align:left">总和/均值</td>
+</tr>
+</tbody>
+</table></div><p>打分后三维交叉 → 五星荣耀用户/重要挽留用户等分层标签。</p>
+<hr />
+<h1>PART2 指标体系 (3%)</h1>
+<hr />
+<h2 id="11-1-zhibiaotixigaishu">11.1 指标体系概述</h2>
+<h3 id="zhibiao-vs-weidu">指标 vs 维度</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">指标</th>
+<th style="text-align:left">维度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">类型</td>
+<td style="text-align:left">连续型变量</td>
+<td style="text-align:left">分类型变量</td>
+</tr>
+<tr>
+<td style="text-align:left">作用</td>
+<td style="text-align:left">度量业务表现</td>
+<td style="text-align:left">切分分析角度</td>
+</tr>
+<tr>
+<td style="text-align:left">例子</td>
+<td style="text-align:left">销售额、DAU</td>
+<td style="text-align:left">地区、渠道、产品线</td>
+</tr>
+</tbody>
+</table></div><h3 id="sanleizhibiao">三类指标</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">说明</th>
+<th style="text-align:left">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>根指标</strong></td>
+<td style="text-align:left">业务最关心的核心度量</td>
+<td style="text-align:left">贷款余额</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>组合指标</strong></td>
+<td style="text-align:left">根指标 + 常用维度</td>
+<td style="text-align:left">个人消费贷款余额</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>派生指标</strong></td>
+<td style="text-align:left">通过运算得到</td>
+<td style="text-align:left">不良贷款率 = 不良余额/总余额</td>
+</tr>
+</tbody>
+</table></div><h3 id="zhibiaotixideyiyi">指标体系的意义</h3>
+<p>统一口径、支持自助分析、降低报表开发成本。</p>
+<blockquote>
+<p>详见 <a class="wikilink" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第3章 指标体系与数据可视化 - 笔记</a></p>
+</blockquote>
+<hr />
+<h2 id="fulu-kaoshishizhanjiqiao">附录：考试实战技巧</h2>
+<h3 id="tixingcelve">题型策略</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">题型</th>
+<th style="text-align:left">题量</th>
+<th style="text-align:left">每题时间</th>
+<th style="text-align:left">策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">单选</td>
+<td style="text-align:left">100</td>
+<td style="text-align:left">45秒</td>
+<td style="text-align:left">排除法 &gt; 直接计算</td>
+</tr>
+<tr>
+<td style="text-align:left">多选</td>
+<td style="text-align:left">20</td>
+<td style="text-align:left">90秒</td>
+<td style="text-align:left"><strong>不确定不选</strong>（选错全扣）</td>
+</tr>
+<tr>
+<td style="text-align:left">内容相关</td>
+<td style="text-align:left">15</td>
+<td style="text-align:left">1分钟</td>
+<td style="text-align:left">通常基于案例材料</td>
+</tr>
+<tr>
+<td style="text-align:left">案例分析</td>
+<td style="text-align:left">15</td>
+<td style="text-align:left">30分钟</td>
+<td style="text-align:left">先看问题再看材料</td>
+</tr>
+</tbody>
+</table></div><h3 id="jisuantisuchabiao">计算题速查表</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">题型</th>
+<th style="text-align:left">关键公式</th>
+<th style="text-align:left">秒杀技巧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">最小样本量</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><msup><mi>Z</mi><mn>2</mn></msup><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span> 减半 → <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x000D7;</mo><mn>4</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">卡方期望频数</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>行</mi><mi>总</mi><mo>&#x000D7;</mo><mi>列</mi><mi>总</mi><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span></td>
+<td style="text-align:left">两行两列时四格期望对称</td>
+</tr>
+<tr>
+<td style="text-align:left">逻辑回归概率</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>z</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003E;</mo><mn>0</mn><mo>&#x02192;</mo><mi>p</mi><mo>&#x0003E;</mo><mn>0.5</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x02192;</mo><mi>p</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">ANOVA 总变异</td>
+<td style="text-align:left">SST=SSA+SSE</td>
+<td style="text-align:left">自由度也相加：n-1=(k-1)+(n-k)</td>
+</tr>
+<tr>
+<td style="text-align:left">置信区间</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mi>&#x000B1;</mi><msub><mi>Z</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msub><mo>&#x000B7;</mo><mi>&#x003C3;</mi><mo>&#x0002F;</mo><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></math></span></td>
+<td style="text-align:left">样本量翻4倍 → 宽度减半</td>
+</tr>
+<tr>
+<td style="text-align:left">线性规划</td>
+<td style="text-align:left">目标函数+约束</td>
+<td style="text-align:left">先确定决策变量，再写表达式</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="cda-level-ii-fuxiguihua.html"><span>上一篇</span><strong>CDA Level II 复习规划</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-1-zhang-editmoxinggaishu.html"><span>下一篇</span><strong>第 1 章 · EDIT模型概述</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#kaoshixingshisulan">考试形式速览</a></li><li class="toc-l2"><a href="#5-1-chouyangguji-5">5.1 抽样估计 (5%)</a></li><li class="toc-l2"><a href="#5-2-jiashejianyan-5">5.2 假设检验 (5%)</a></li><li class="toc-l2"><a href="#5-3-fangchafenxi-5">5.3 方差分析 (5%)</a></li><li class="toc-l2"><a href="#5-4-yiyuanxianxinghuiguifenxi-10">5.4 一元线性回归分析 (10%)</a></li><li class="toc-l2"><a href="#6-1-zhuchengfenfenxi-pca-yue-5">6.1 主成分分析 PCA (约 5%)</a></li><li class="toc-l2"><a href="#6-2-yinzifenxi-fa-yue-5">6.2 因子分析 FA (约 5%)</a></li><li class="toc-l2"><a href="#6-3-huiguifenxi-20-quanjuanzuihexin">6.3 回归分析 (20%) — 全卷最核心</a></li><li class="toc-l2"><a href="#6-4-juleifenxi-5">6.4 聚类分析 (5%)</a></li><li class="toc-l2"><a href="#6-5-shijianxulie-5">6.5 时间序列 (5%)</a></li><li class="toc-l2"><a href="#7-1-yewutanchayuwentidingwei">7.1 业务探查与问题定位</a></li><li class="toc-l2"><a href="#7-2-wentizhenduan">7.2 问题诊断</a></li><li class="toc-l2"><a href="#7-3-yewucelveyouhua">7.3 业务策略优化</a></li><li class="toc-l2"><a href="#8-1-shujucaijifangfa-1">8.1 数据采集方法 (1%)</a></li><li class="toc-l2"><a href="#8-2-shichangdiaoyanyushujuluru-3">8.2 市场调研与数据录入 (3%)</a></li><li class="toc-l2"><a href="#8-3-shujutansuoyukeshihua-2">8.3 数据探索与可视化 (2%)</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

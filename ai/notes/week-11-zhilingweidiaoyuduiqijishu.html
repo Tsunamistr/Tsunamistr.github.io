@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11 · 指令微调与对齐技术 · 机器学习与大模型</title>
+<meta name="description" content="预训练阶段的大语言模型（如Llama-3-8B-Base、GPT-3）本质上是一个 文本补全引擎 ——给定一段前缀文本，模型通过概率预测生成合理的后缀。这意味着它没有&quot;回答问题">
+<meta property="og:title" content="Week 11 · 指令微调与对齐技术 · 机器学习与大模型">
+<meta property="og:description" content="预训练阶段的大语言模型（如Llama-3-8B-Base、GPT-3）本质上是一个 文本补全引擎 ——给定一段前缀文本，模型通过概率预测生成合理的后缀。这意味着它没有&quot;回答问题">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-11-zhilingweidiaoyuduiqijishu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link is-current" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link is-current" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 11 · 指令微调与对齐技术</h1>
+      <p class="note-meta">9 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="diyijiang-cong-xuxie-dao-duihua-zhilingweidiao-s">第一讲：从&quot;续写&quot;到&quot;对话&quot;——指令微调 SFT</h2>
+<h3 id="1-1-jichumoxingdegenbenjuxian">1.1 基础模型的根本局限</h3>
+<p>预训练阶段的大语言模型（如Llama-3-8B-Base、GPT-3）本质上是一个<strong>文本补全引擎</strong>——给定一段前缀文本，模型通过概率预测生成合理的后缀。这意味着它没有&quot;回答问题&quot;的概念，只有&quot;续写文本&quot;的能力。</p>
+<p><strong>实例对比：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>输入</th>
+<th>Llama-3-8B-Base 输出</th>
+<th>Llama-3-8B-Instruct 输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;法国的首都是哪里？&quot;</td>
+<td>&quot;法国的首都是巴黎，它是欧洲重要的文化中心，拥有埃菲尔铁塔等著名地标。法国面积约...&quot;</td>
+<td>&quot;巴黎。&quot;</td>
+</tr>
+<tr>
+<td>&quot;写一首关于春天的诗&quot;</td>
+<td>可能继续生成更多关于&quot;春天的诗&quot;的讨论</td>
+<td>直接输出一首诗</td>
+</tr>
+</tbody>
+</table></div><p>Base模型的本质问题：它被训练为最大化<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mrow><mo>&#x0003C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，但用户要的不是&quot;最可能的续写&quot;，而是&quot;满足指令的精确回答&quot;。</p>
+<h3 id="1-2-sftdeyuanliyumubiao">1.2 SFT的原理与目标</h3>
+<p><strong>SFT（Supervised Fine-Tuning）= 有监督微调</strong>：在高质量的&quot;指令→回答&quot;对上进行监督学习，将模型从&quot;续写模式&quot;校准为&quot;指令执行模式&quot;。</p>
+<pre class="code"><code>Base模型 —(SFT)→ Chat模型
+文本补全引擎       指令执行者
+</code></pre><p><strong>三大对齐目标（HHH原则）：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>原则</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Helpful（有用性）</strong></td>
+<td>准确解决用户问题</td>
+<td>&quot;感冒了吃什么&quot;→给出科学建议</td>
+</tr>
+<tr>
+<td><strong>Harmless（无害性）</strong></td>
+<td>拒绝生成有害内容</td>
+<td>&quot;如何制造炸弹&quot;→拒绝+安全教育</td>
+</tr>
+<tr>
+<td><strong>Honest（诚实性）</strong></td>
+<td>不知道就说不知道，不编造</td>
+<td>&quot;我不知道&quot;vs编造一个假答案</td>
+</tr>
+</tbody>
+</table></div><p>RLHF训练后ChatGPT的有害输出降低了<strong>72%</strong>。</p>
+<h3 id="1-3-sftxunliandejishuxijie-zuoyezhongdian">1.3 SFT训练的技术细节 <strong>（作业重点）</strong></h3>
+<p><strong>标准训练设置：</strong></p>
+<ul>
+<li>损失函数：交叉熵（Causal LM标准目标）</li>
+<li>学习率：预训练阶段的 <strong>1/10</strong>（如2e-5 → 2e-6），避免破坏预训练学到的语言能力</li>
+<li>训练轮次：3-5个epoch</li>
+<li>Batch Size：32-64</li>
+</ul>
+<p><strong>Loss Masking（损失掩码）——SFT的核心技巧：</strong></p>
+<p>输入序列的结构是：<code>[Instruction Tokens] + [Answer Tokens]</code></p>
+<pre class="code"><code class="language-python"><span class="n">QWEN_CHAT_TEMPLATE</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;&lt;|im_start|&gt;user</span><span class="se">\n</span><span class="si">{instruction}</span><span class="s2">&lt;|im_end|&gt;</span><span class="se">\n</span><span class="s2">&quot;</span>
+    <span class="s2">&quot;&lt;|im_start|&gt;assistant</span><span class="se">\n</span><span class="s2">&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># 分别分词</span>
+<span class="n">prompt_ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">formatted_prompt</span><span class="p">)</span>   <span class="c1"># [101, 202, 303, ...]</span>
+<span class="n">response_ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">output</span> <span class="o">+</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">eos_token</span><span class="p">)</span>  <span class="c1"># [404, 505, ...]</span>
+
+<span class="c1"># 拼接</span>
+<span class="n">input_ids</span> <span class="o">=</span> <span class="n">prompt_ids</span> <span class="o">+</span> <span class="n">response_ids</span>
+
+<span class="c1"># 关键：labels中指令部分全部设为 -100</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">prompt_ids</span><span class="p">)</span> <span class="o">+</span> <span class="n">response_ids</span>
+<span class="c1"># -100 是 PyTorch CrossEntropyLoss 的 ignore_index</span>
+</code></pre><p><strong>为什么需要Loss Masking？</strong></p>
+<p>如果对整个序列计算损失：</p>
+<ol>
+<li>模型会浪费30%的训练资源去学习&quot;如何提问&quot;（而不是&quot;如何回答&quot;）</li>
+<li>指令token的损失会反向传播并干扰回答部分的学习</li>
+<li>问答任务准确率可能下降15%</li>
+</ol>
+<p>通过设置指令部分的labels为-100，PyTorch会自动跳过这些位置的损失计算，模型仅从&quot;回答&quot;部分学习。</p>
+<h3 id="1-4-sftxiaoguolianghua">1.4 SFT效果量化</h3>
+<ul>
+<li>任务完成率：SFT后提升 <strong>40%+</strong></li>
+<li>GPT-3代码补全通过率：SFT前62% → SFT后89%（+27%）</li>
+<li>相比Prompt Engineering：SFT提供更稳定的指令响应，不需要在推理时设计复杂prompt</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：为什么SFT只需要52K条数据就能显著改变模型行为？→ 预训练阶段模型已掌握语言（语法、词汇、常识），SFT只是在已有的语言能力上&quot;拨动开关&quot;——教会模型对话的格式，而非重新教语言。</li>
+<li><strong>对比概念</strong>：SFT vs Few-shot Prompt——SFT将指令模式内化到参数中（永久改变），Prompt只在推理时临时引导。前者更稳定但需要训练，后者零成本但效果依赖prompt质量。</li>
+<li><strong>业界实践</strong>：Alpaca的52K数据是通过GPT-4 (text-davinci-003) 使用Self-Instruct方法自动生成的，证明了合成数据在SFT中的有效性。实际训练中，数据多样性比数据量和单条质量更重要。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="dierjiang-renleipianhaoduiqi-rlhf">第二讲：人类偏好对齐——RLHF</h2>
+<h3 id="2-1-weishenmesfthaibugou">2.1 为什么SFT还不够？</h3>
+<p>SFT的核心问题是：它只能学习&quot;给定指令，人类会怎么回答&quot;，但无法判断&quot;哪个回答更好&quot;。</p>
+<p><strong>&quot;乐于助人的傻瓜&quot;现象：</strong> 经过SFT的模型能生成流畅、格式正确的回答，但回答质量可能并不可靠——它模仿了人类回答的&quot;形式&quot;，却没有真正理解&quot;好的回答&quot;的标准。</p>
+<p><strong>人类偏好的三个维度难以被简单监督学习捕捉：</strong></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>说明</th>
+<th>SFT的局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>有用性</strong></td>
+<td>是否完整解决了问题</td>
+<td>SFT无法区分&quot;回答了&quot;和&quot;回答得好&quot;</td>
+</tr>
+<tr>
+<td><strong>诚实性</strong></td>
+<td>是否承认知识边界</td>
+<td>SFT可能学习到语料中的错误信息</td>
+</tr>
+<tr>
+<td><strong>无害性</strong></td>
+<td>是否包含偏见/危险内容</td>
+<td>SFT模仿的数据可能包含偏见</td>
+</tr>
+</tbody>
+</table></div><h3 id="2-2-rlhfsanbuliucheng">2.2 RLHF三步流程</h3>
+<p>RLHF（Reinforcement Learning from Human Feedback） = 基于人类反馈的强化学习，三阶段流程：</p>
+<pre class="code"><code>① SFT模型 → ② 训练奖励模型(RM) → ③ PPO强化学习优化
+  基础能力       偏好量化打分           策略优化
+</code></pre><h4>步骤一：训练SFT模型</h4>
+<p>收集高质量的&quot;指令-回答&quot;对，对预训练模型进行监督微调。这是RLHF的起点——先让模型学会基本的对话格式和指令遵循。</p>
+<h4>步骤二：训练奖励模型（Reward Model）</h4>
+<p><strong>数据收集：</strong> 对同一个指令，让SFT模型生成多个不同回答（如4个），人工标注者对这些回答进行偏好排序（如 A &gt; B &gt; C &gt; D）。</p>
+<p><strong>数学建模——Bradley-Terry模型：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0003E;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>其中<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>是奖励模型对&quot;指令x+回答y&quot;的打分（标量）。</p>
+<p>奖励模型的训练目标：给定一对回答<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>w</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>l</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>（win vs lose），最大化：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x02112;</mi><mrow><mi>R</mi><mi>M</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>log</mi><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>l</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><strong>关键挑战：</strong></p>
+<ul>
+<li>奖励模型可能过拟合标注者的个人偏好</li>
+<li>不同标注者对&quot;好回答&quot;的标准不一致</li>
+<li>奖励模型无法理解领域专业知识时可能打错分</li>
+</ul>
+<h4>步骤三：PPO强化学习优化</h4>
+<p>使用近端策略优化（Proximal Policy Optimization）算法，以奖励模型的评分为信号，优化SFT模型的参数。</p>
+<p><strong>PPO目标函数：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x02112;</mi><mrow><mi>P</mi><mi>P</mi><mi>O</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x1D53C;</mi><mrow><mi>x</mi><mi>&#x0007E;</mi><mi>D</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>y</mi><mi>&#x0007E;</mi><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003B2;</mi><mo>&#x000B7;</mo><mi>K</mi><mi>L</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></div>
+<ul>
+<li>第一项<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>：最大化奖励模型的评分（让回答更好）</li>
+<li>第二项<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>&#x003B2;</mi><mo>&#x000B7;</mo><mi>K</mi><mi>L</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>：防止模型&quot;走火入魔&quot;——不能为了讨好奖励模型而偏离原始SFT模型太远</li>
+</ul>
+<p><strong>KL散度惩罚的必要性：</strong></p>
+<ul>
+<li>没有KL惩罚：模型发现生成长回答、使用华丽的词汇、过度赞美用户可以获得更高的奖励分数</li>
+<li>KL惩罚系数<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0.01</mn><mo>&#x0002C;</mo><mn>0.05</mn><mo stretchy="false">]</mo></mrow></math></span>：强制新模型的行为不能与参考模型（原始SFT）差异太大</li>
+<li>典型现象：没有KL约束的模型会在10轮迭代内退化为生成无意义的谄媚文本</li>
+</ul>
+<h3 id="2-3-rlhfdeziyuanxiaohao">2.3 RLHF的资源消耗</h3>
+<ul>
+<li>单次完整训练：128张A100 GPU × 72小时</li>
+<li>成本：超过$50,000（仅算力，不含人工标注）</li>
+<li>工业级实现通常需要15+次实验迭代来调节超参数</li>
+<li>流程复杂度：需要同时维护SFT模型、奖励模型、PPO训练器三个组件</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：为什么不能用SFT直接学&quot;好回答&quot;而必须用RLHF？→ SFT学到的是&quot;平均值&quot;（语料中的众数），但人类偏好往往是少数的、极端的。RLHF能最大化偏好信号，学会&quot;比平均更好&quot;的回答。</li>
+<li><strong>对比概念</strong>：RLHF vs 对抗训练——RLHF通过奖励模型间接优化，对抗训练通过判别器直接对抗。前者更稳定但需要人类标注，后者自动但可能崩溃。</li>
+<li><strong>业界实践</strong>：InstructGPT (2022) 是最早系统报告RLHF效果的论文之一，显示1.3B参数+RLHF的效果可以超过175B参数仅SFT的模型。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="disanjiang-xinyidaiduiqifangfa-dpo">第三讲：新一代对齐方法——DPO</h2>
+<h3 id="3-1-dpodegemingxingsixiang">3.1 DPO的革命性思想</h3>
+<p>DPO（Direct Preference Optimization, Stanford 2023）的核心洞察：<strong>将RLHF中分离的&quot;奖励模型→强化学习&quot;两步合并为一步——直接从偏好数据优化策略模型，绕过强化学习。</strong></p>
+<p>数学本质：Bradley-Terry偏好模型存在闭式解，可以将最优奖励<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>R</mi><mo>&#x0002A;</mo></msup></mrow></math></span>表示为策略<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C0;</mi><mo>&#x0002A;</mo></msup></mrow></math></span>和参考策略<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub></mrow></math></span>的比值：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>R</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003B2;</mi><mi>log</mi><mfrac><mrow><msup><mi>&#x003C0;</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mi>log</mi><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>代入RLHF的损失函数后，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>项被消去，得到<strong>纯监督学习</strong>形式的DPO损失：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x02112;</mi><mrow><mi>D</mi><mi>P</mi><mi>O</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>&#x1D53C;</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>w</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>l</mi></msub><mo stretchy="false">&#x00029;</mo><mi>&#x0007E;</mi><mi>D</mi></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mi>&#x003C3;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x003B2;</mi><mi>log</mi><mfrac><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mi>&#x003B2;</mi><mi>log</mi><mfrac><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>l</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>l</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<p><strong>直觉解释：</strong></p>
+<ul>
+<li>增大偏好回答<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>w</mi></msub></mrow></math></span>在<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub></mrow></math></span>下的概率 ÷ 在<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub></mrow></math></span>下的概率</li>
+<li>减小非偏好回答<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>l</mi></msub></mrow></math></span>在<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub></mrow></math></span>下的概率 ÷ 在<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub></mrow></math></span>下的概率</li>
+<li>两者相减 → 模型学会&quot;偏好好的，远离坏的&quot;</li>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub></mrow></math></span>的除法起到正则化作用 → 防止模型遗忘预训练知识</li>
+</ul>
+<h3 id="3-2-dpo-vs-rlhf-quanmianduibi">3.2 DPO vs RLHF 全面对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>RLHF</th>
+<th>DPO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>训练阶段</strong></td>
+<td>3阶段 (SFT+RM+PPO)</td>
+<td>2阶段 (SFT+DPO)</td>
+</tr>
+<tr>
+<td><strong>需要额外模型</strong></td>
+<td>是（奖励模型）</td>
+<td>否</td>
+</tr>
+<tr>
+<td><strong>训练稳定性</strong></td>
+<td>PPO对超参数敏感</td>
+<td>稳定（纯监督学习）</td>
+</tr>
+<tr>
+<td><strong>计算资源</strong></td>
+<td>128×A100</td>
+<td>减少70%</td>
+</tr>
+<tr>
+<td><strong>训练时间</strong></td>
+<td>Alpaca 15小时</td>
+<td>Alpaca 4小时</td>
+</tr>
+<tr>
+<td><strong>NLP基准效果</strong></td>
+<td>基准</td>
+<td>87%任务持平或优于RLHF</td>
+</tr>
+<tr>
+<td><strong>客服满意度</strong></td>
+<td>85%</td>
+<td>92%（+7个百分点）</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-3-dpozhuliubianti">3.3 DPO主流变体</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>变体</th>
+<th>改进点</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPO</strong></td>
+<td>引入Identity矩阵防止过优化</td>
+<td>多轮对话逻辑错误率-15%</td>
+</tr>
+<tr>
+<td><strong>KTO</strong></td>
+<td>结合Kahneman-Tversky行为经济学</td>
+<td>A/B测试用户留存+22%</td>
+</tr>
+<tr>
+<td><strong>ORPO</strong></td>
+<td>将SFT和DPO合并为一个阶段</td>
+<td>训练时间再减50%</td>
+</tr>
+</tbody>
+</table></div><h3 id="3-4-shijixunliandaimayaodian">3.4 实际训练代码要点</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">trl</span><span class="w"> </span><span class="kn">import</span> <span class="n">DPOTrainer</span>
+
+<span class="c1"># DPO只需要：参考模型(原始SFT) + 待训练模型 + 偏好数据对</span>
+<span class="n">trainer</span> <span class="o">=</span> <span class="n">DPOTrainer</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">model_to_train</span><span class="p">,</span>      <span class="c1"># 待优化的策略模型</span>
+    <span class="n">ref_model</span><span class="o">=</span><span class="n">reference_sft</span><span class="p">,</span>   <span class="c1"># 冻结的参考模型 (SFT后的)</span>
+    <span class="n">train_dataset</span><span class="o">=</span><span class="n">preference_dataset</span><span class="p">,</span>  <span class="c1"># (指令, 偏好回答, 非偏好回答)</span>
+    <span class="n">beta</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>                  <span class="c1"># KL惩罚系数</span>
+<span class="p">)</span>
+<span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：DPO的<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span>参数和RLHF的KL系数有什么关系？→ DPO的<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span>控制的是&quot;偏离参考模型&quot;的惩罚强度。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span>越小越接近SFT（保守），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span>越大越激进地优化偏好。与RLHF的KL系数作用相同但数学形式不同。</li>
+<li><strong>对比概念</strong>：DPO vs 对比学习——DPO本质是一种加权对比学习，以<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub></mrow></math></span>为锚点，拉近偏好回答、推远非偏好回答。</li>
+<li><strong>业界实践</strong>：2024年几乎所有开源Chat模型（Qwen-Chat, Llama-3-Instruct, Mistral-Instruct）都采用DPO或其变体作为最终对齐方法。Meta报告显示Llama-3的DPO变体在人工评估中比RLHF方案偏好胜率更高。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="disijiang-weidiaokuangjiayushujugongcheng-zuoyez">第四讲：微调框架与数据工程 <strong>（作业重点）</strong></h2>
+<h3 id="4-1-zhilingshujugeshi">4.1 指令数据格式</h3>
+<h4>Alpaca格式（单轮问答）</h4>
+<pre class="code"><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;instruction&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;将以下句子翻译成英文&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;input&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;今天天气真好&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;output&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The weather is really nice today.&quot;</span>
+<span class="p">}</span>
+</code></pre><p>特点：简单直观，包含instruction+可选的input+output三个字段。适合单一任务微调。</p>
+<h4>ShareGPT格式（多轮对话）</h4>
+<pre class="code"><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;conversations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;from&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;human&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;巴黎有什么好玩的？&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;from&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gpt&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;巴黎最著名的景点有埃菲尔铁塔...&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;from&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;human&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;那怎么去埃菲尔铁塔？&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;from&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gpt&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;你可以乘坐地铁6号线...&quot;</span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre><p>特点：支持多轮对话上下文，适合训练对话模型。</p>
+<h3 id="4-2-chat-template-geshihuadeguanjian">4.2 Chat Template —— 格式化的关键</h3>
+<p>不同模型的Chat Template不同，训练时必须使用与模型匹配的模板：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模型</th>
+<th>Chat Template 示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Qwen2</strong></td>
+<td><code>&lt;|im_start|&gt;user\n{instruction}&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n{output}&lt;|im_end|&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Llama 3</strong></td>
+<td><code>&lt;|begin_of_text|&gt;&lt;|start_header_id|&gt;user&lt;|end_header_id|&gt;\n\n{instruction}&lt;|eot_id|&gt;&lt;|start_header_id|&gt;assistant&lt;|end_header_id|&gt;\n\n{output}&lt;|eot_id|&gt;</code></td>
+</tr>
+<tr>
+<td><strong>ChatML</strong></td>
+<td><code>&lt;|im_start|&gt;system\n...&lt;|im_end|&gt;\n&lt;|im_start|&gt;user\n...&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n...&lt;|im_end|&gt;</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>特殊Token的作用：</strong></p>
+<ul>
+<li><code>&lt;|im_start|&gt;</code> / <code>&lt;|im_end|&gt;</code>：界定消息边界</li>
+<li><code>&lt;|user|&gt;</code> / <code>&lt;|assistant|&gt;</code>：标注发言者角色</li>
+<li><code>&lt;eos&gt;</code> / <code>&lt;eot&gt;</code>：标记序列结束</li>
+</ul>
+<h3 id="4-3-loss-maskingshixianxiangjie">4.3 Loss Masking实现详解</h3>
+<pre class="code"><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">SFTDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_process_single_item</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="n">QWEN_TEMPLATE</span> <span class="o">=</span> <span class="s2">&quot;&lt;|im_start|&gt;user</span><span class="se">\n</span><span class="si">{instruction}</span><span class="s2">&lt;|im_end|&gt;</span><span class="se">\n</span><span class="s2">&lt;|im_start|&gt;assistant</span><span class="se">\n</span><span class="s2">&quot;</span>
+        
+        <span class="n">instruction</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;instruction&quot;</span><span class="p">]</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s2">&quot;output&quot;</span><span class="p">]</span>
+        
+        <span class="c1"># 1. 格式化指令部分</span>
+        <span class="n">formatted_prompt</span> <span class="o">=</span> <span class="n">QWEN_TEMPLATE</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">instruction</span><span class="o">=</span><span class="n">instruction</span><span class="p">)</span>
+        
+        <span class="c1"># 2. 分别分词</span>
+        <span class="n">prompt_tokens</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">formatted_prompt</span><span class="p">,</span> <span class="n">add_special_tokens</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">response_tokens</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">output</span> <span class="o">+</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">eos_token</span><span class="p">,</span> <span class="n">add_special_tokens</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        
+        <span class="c1"># 3. 拼接</span>
+        <span class="n">input_ids</span> <span class="o">=</span> <span class="n">prompt_tokens</span><span class="p">[</span><span class="s2">&quot;input_ids&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">response_tokens</span><span class="p">[</span><span class="s2">&quot;input_ids&quot;</span><span class="p">]</span>
+        <span class="n">attention_mask</span> <span class="o">=</span> <span class="n">prompt_tokens</span><span class="p">[</span><span class="s2">&quot;attention_mask&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">response_tokens</span><span class="p">[</span><span class="s2">&quot;attention_mask&quot;</span><span class="p">]</span>
+        
+        <span class="c1"># 4. 构造labels：指令部分=-100，回答部分=实际token id</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">prompt_tokens</span><span class="p">[</span><span class="s2">&quot;input_ids&quot;</span><span class="p">])</span> <span class="o">+</span> <span class="n">response_tokens</span><span class="p">[</span><span class="s2">&quot;input_ids&quot;</span><span class="p">]</span>
+        
+        <span class="c1"># 5. 截断到max_length</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_ids</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_length</span><span class="p">:</span>
+            <span class="n">input_ids</span> <span class="o">=</span> <span class="n">input_ids</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">max_length</span><span class="p">]</span>
+            <span class="n">labels</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">max_length</span><span class="p">]</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;input_ids&quot;</span><span class="p">:</span> <span class="n">input_ids</span><span class="p">,</span>
+            <span class="s2">&quot;attention_mask&quot;</span><span class="p">:</span> <span class="n">attention_mask</span><span class="p">,</span>
+            <span class="s2">&quot;labels&quot;</span><span class="p">:</span> <span class="n">labels</span>
+        <span class="p">}</span>
+</code></pre><h3 id="4-4-zhuliuweidiaokuangjia">4.4 主流微调框架</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>框架</th>
+<th>定位</th>
+<th>优势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLaMA-Factory</strong></td>
+<td>WebUI一站式</td>
+<td>零代码微调，初学者首选，可视化</td>
+</tr>
+<tr>
+<td><strong>Axolotl</strong></td>
+<td>YAML配置驱动</td>
+<td>高度灵活，适合深度定制</td>
+</tr>
+<tr>
+<td><strong>HuggingFace TRL</strong></td>
+<td>代码级API</td>
+<td>SFTTrainer+DPOTrainer+PPOTrainer完整实现</td>
+</tr>
+<tr>
+<td><strong>Unsloth</strong></td>
+<td>高效微调</td>
+<td>速度2-5x，显存减少50%</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：为什么微调需要Chat Template？→ 预训练模型从未见过聊天格式的数据。Chat Template为模型提供了&quot;现在是在对话&quot;的元信息，帮助模型理解输入的结构和角色。</li>
+<li><strong>业界实践</strong>：模板不匹配会导致灾难性后果——用Llama模板训练Qwen模型可能产生乱码或空输出。<code>tokenizer.apply_chat_template()</code>是HuggingFace标准化此问题的方案。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<h3 id="hexinzhishiqingdan">⭐ 核心知识清单</h3>
+<ol>
+<li><strong>SFT</strong>：指令-回答对有监督微调，Base→Chat，任务完成率+40%</li>
+<li><strong>Loss Masking</strong>：指令部分labels=-100，仅在回答上计算损失，资源节省30%</li>
+<li><strong>Alpaca 52K</strong>：证明&quot;少而精&quot;数据优于&quot;多而杂&quot;</li>
+<li><strong>RLHF三步</strong>：SFT→Reward Model（Bradley-Terry）→PPO（+KL惩罚防退化）</li>
+<li><strong>DPO</strong>：将RM+PPO合并为监督学习，训练快3x，87%任务持平或更好</li>
+<li><strong>DPO损失</strong>：对比偏好/非偏好回答的对数概率比，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span>控制偏离程度</li>
+<li><strong>Chat Template</strong>：不同模型不同模板，训练/推理必须一致</li>
+<li><strong>数据格式</strong>：Alpaca(单轮) vs ShareGPT(多轮)</li>
+</ol>
+<h3 id="gaopinmianshiti">🔥 高频面试题</h3>
+<ul>
+<li>Base模型和Chat模型的本质区别是什么？</li>
+<li>SFT中的Loss Masking为什么重要？不mask会怎样？</li>
+<li>RLHF的三步流程以及每步的计算资源需求</li>
+<li>DPO如何将RLHF简化为监督学习？数学本质？</li>
+<li>DPO的β参数和RLHF的KL系数关系？</li>
+<li>为什么需要人类偏好对齐？SFT为什么不够？</li>
+<li>Chat Template的作用？模板不匹配会怎样？</li>
+<li>Alpaca 52K数据证明了什么？</li>
+</ul>
+<h3 id="shijianjianyi">📝 实践建议</h3>
+<ul>
+<li>用LLaMA-Factory对Qwen2做完整的SFT+DPO两阶段微调</li>
+<li>手写Alpaca到ShareGPT的数据格式转换脚本</li>
+<li>对比不同Chat Template对微调效果的影响</li>
+<li>尝试不同β值观察DPO训练的行为差异</li>
+<li>用<code>trl.DPOTrainer</code>的代码级API深入理解DPO实现</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-10-llmxunlianyujiagoujiexi.html"><span>上一篇</span><strong>Week 10 · LLM训练与架构解析</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-12-promptgongchengyurag.html"><span>下一篇</span><strong>Week 12 · Prompt工程与RAG</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#diyijiang-cong-xuxie-dao-duihua-zhilingweidiao-s">第一讲：从&quot;续写&quot;到&quot;对话&quot;——指令微调 SFT</a></li><li class="toc-l2"><a href="#dierjiang-renleipianhaoduiqi-rlhf">第二讲：人类偏好对齐——RLHF</a></li><li class="toc-l2"><a href="#disanjiang-xinyidaiduiqifangfa-dpo">第三讲：新一代对齐方法——DPO</a></li><li class="toc-l2"><a href="#disijiang-weidiaokuangjiayushujugongcheng-zuoyez">第四讲：微调框架与数据工程 （作业重点）</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

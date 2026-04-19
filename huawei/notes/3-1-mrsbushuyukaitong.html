@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 MRS部署与开通 · 华为云大数据</title>
+<meta name="description" content="三条选型原则（★ 按场景答题） ：">
+<meta property="og:title" content="3.1 MRS部署与开通 · 华为云大数据">
+<meta property="og:description" content="三条选型原则（★ 按场景答题） ：">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/huawei/notes/3-1-mrsbushuyukaitong.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">华为云大数据 · 10 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>华为云大数据 · 目录（10 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link is-current" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">华为云大数据</a></p><p class="side-group">认证章节</p><ul><li><a class="side-link" href="1-dashujutiaozhan-fazhanqushi.html">1 大数据挑战&amp;发展趋势</a></li><li><a class="side-link" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案</a></li><li><a class="side-link is-current" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通</a></li><li><a class="side-link" href="3-2-jichuzujianfunengshicao.html">3.2 基础组件赋能实操</a></li><li><a class="side-link" href="3-3-shujujieruzujianfunengshicao.html">3.3 数据接入组件赋能实操</a></li><li><a class="side-link" href="3-4-gaojizujianfunengshicao.html">3.4 高级组件赋能实操</a></li><li><a class="side-link" href="3-5-mrstexingjieshao.html">3.5 MRS特性介绍</a></li><li><a class="side-link" href="4-huaweiyundgcfuwukaifayuyingyong.html">4 华为云DGC服务开发与应用</a></li><li><a class="side-link" href="5-huaweiyundlifuwukaifayuyingyong.html">5 华为云DLI服务开发与应用</a></li><li><a class="side-link" href="6-dashujubanqianfanganyushijian.html">6 大数据搬迁方案与实践</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">华为云大数据</a><span aria-hidden="true">/</span>认证章节</p>
+      <h1>3.1 MRS部署与开通</h1>
+      <p class="note-meta">15 分钟阅读</p>
+      <div class="prose">
+        <blockquote>
+<p><strong>信息</strong> 使用说明</p>
+<ul>
+<li>本笔记覆盖<strong>整份文件 22 页</strong>，由原文转录归纳整合而成，按「先选版本 → 再定类型 → 配网络与安全 → 定节点 → 开认证/引导 → 装客户端」的开通顺序贯通</li>
+<li><strong>★ 高频考点</strong>｜<strong>★★ 必考</strong></li>
+<li>自测题答案折叠，点开即看</li>
+<li>原文转录见 <a class="wikilink" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通 - 笔记</a></li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="ling-quanjingkuangjia">〇、全景框架</h2>
+<pre class="code"><code> ┌──────────────── 课程目标（P3）────────────────┐
+ │ ① 掌握 MRS 服务开通步骤与参数细节              │
+ │ ② 掌握 MRS 客户端部署步骤与注意事项            │
+ └───────────────────────┬──────────────────────┘
+                         ▼
+        ┌──────── 1.1 集群部署开通（P4–P12）────────┐
+        │ ①版本(1.x/3.x) → ②集群类型(4种)            │
+        │ → ③大数据组件 → ④可用区AZ → ⑤安全组        │
+        │ → ⑥弹性公网IP/CPU架构 → ⑦节点(M/C/T)      │
+        │ → ⑧Kerberos → ⑨引导操作                    │
+        └───────────────────────┬──────────────────┘
+                                ▼
+        ┌──────── 1.2 客户端部署（P14–P16）─────────┐
+        │ ①Manager 下载（完整/仅配置、x86/ARM）      │
+        │ → ②集群内：/opt/Bigdata/client 已预装      │
+        │ → ③集群外：VPC/安全组 + install.sh + NTP   │
+        └───────────────────────────────────────────┘
+</code></pre><p><strong>一句话主线</strong>：</p>
+<blockquote>
+<p>选对<strong>版本</strong>（新业务 3.x、迁移就近）→ 选对<strong>集群类型</strong>（装完不可改）→ <strong>组件只增不减</strong> → <strong>单集群不跨 AZ</strong> → <strong>安全组别乱改</strong> → <strong>EIP 绑 Active Master</strong> → <strong>Master 2~5 台、Task 可省</strong> → <strong>Kerberos 建前定生死</strong> → <strong>客户端先下后装、时差 ≤5 分钟</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>重要</strong> 本章是全套课程唯一的「<strong>操作型</strong>」章节
+其他章节考「是什么/为什么」，本章考<strong>参数与顺序</strong>：哪个<strong>创建后不能改</strong>、哪个<strong>可以后加</strong>，是命题核心。</p>
+</blockquote>
+<hr />
+<h2 id="yi-jiqunbanbenxuanze-p4">一、集群版本选择（P4）★</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>版本</th>
+<th>对应 Hadoop 生态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MRS 1.x</strong></td>
+<td><strong>Hadoop 2.x</strong> 生态体系</td>
+</tr>
+<tr>
+<td><strong>MRS 3.x</strong></td>
+<td><strong>Hadoop 3.x</strong> 生态体系</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p>大部分区域目前<strong>仅提供 1.x 和 3.x</strong> 两个主流版本。</p>
+</blockquote>
+<p><strong>三条选型原则（★ 按场景答题）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>选法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>全新开发业务</strong>（无历史迁移包袱）</td>
+<td>建议直接购 <strong>MRS 3.x</strong>，获得未来更稳定的生态支持</td>
+</tr>
+<tr>
+<td><strong>迁移场景</strong></td>
+<td>按客户原有业务版本，选<strong>组件版本尽量接近</strong>的 MRS 版本</td>
+</tr>
+<tr>
+<td><strong>两个版本都有组件不兼容</strong></td>
+<td>做<strong>兼容性评估</strong>；通常 <strong>底层组件兼容性优于上层组件</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 一句话
+<strong>新建选 3.x，迁移就近选，都不行就评底层。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>注意</strong> 原文错字
+P4「Hadoop 3.x 生态<strong>体态</strong>」→ 应为「生态<strong>体系</strong>」。</p>
+</blockquote>
+<hr />
+<h2 id="er-jiqunleixingxuanze-p5">二、集群类型选择（P5）★★</h2>
+<p><strong>MRS 3.x 提供四种集群部署模式</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分析集群</strong></td>
+<td>面向离线分析/数仓类业务（截图中为默认选中）</td>
+</tr>
+<tr>
+<td><strong>流式集群</strong></td>
+<td>面向实时流处理，需额外部署<strong>流式 Core</strong></td>
+</tr>
+<tr>
+<td><strong>混合集群</strong></td>
+<td><strong>可安装部署所有大数据组件</strong>；离线分析与实时流<strong>工作实例分装在不同 Core 节点</strong>，<strong>管理实例共用 Master</strong></td>
+</tr>
+<tr>
+<td><strong>自定义集群</strong></td>
+<td><strong>混合集群的拓展</strong>，额外提供 <strong>ClickHouse</strong> 等新组件</td>
+</tr>
+</tbody>
+</table></div><pre class="code"><code>混合集群资源隔离方式：
+        ┌──────── Master（管理实例共用）────────┐
+        │                                        │
+   分析Core 节点（离线分析工作实例）      流式Core 节点（实时流工作实例）
+</code></pre><blockquote>
+<p><strong>注意</strong> 三个「不可逆」之一
+<strong>集群类型安装完成后无法变更</strong> → 创建前必须规划清楚。</p>
+</blockquote>
+<blockquote>
+<p><strong>重要</strong> 四种类型的记忆锚点
+<strong>分析</strong>=批｜<strong>流式</strong>=实时｜<strong>混合</strong>=全组件+实例隔离｜<strong>自定义</strong>=混合 + ClickHouse</p>
+</blockquote>
+<hr />
+<h2 id="san-dashujuzujianxuanze-p6">三、大数据组件选择（P6）★</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>默认范围</strong></td>
+<td>默认只勾选<strong>最基础的组件</strong></td>
+</tr>
+<tr>
+<td><strong>规划不明怎么办</strong></td>
+<td>建议<strong>全装</strong>，装完<strong>停用不用的组件</strong>释放资源，需要时再启动</td>
+</tr>
+<tr>
+<td><strong>可否增删</strong></td>
+<td>安装完成后<strong>只能启停已装组件</strong>，<strong>不能添加或卸载组件</strong></td>
+</tr>
+<tr>
+<td><strong>收费方式</strong></td>
+<td>MRS 基于开源 Hadoop，<strong>不收组件使用费</strong>；只收<strong>云服务器、云硬盘、弹性公网</strong>等硬件资源费</td>
+</tr>
+<tr>
+<td><strong>可选范围受什么影响</strong></td>
+<td><strong>可用区、集群版本、集群类型</strong>不同，可选组件版本与范围会变化</td>
+</tr>
+</tbody>
+</table></div><p><strong>截图中的组件列表（示例）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>版本</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presto</td>
+<td>308</td>
+<td>开源、分布式 SQL 查询引擎</td>
+</tr>
+<tr>
+<td>Hadoop</td>
+<td>3.1.1</td>
+<td>针对大数据的分布式数据处理框架（默认勾选）</td>
+</tr>
+<tr>
+<td>Spark</td>
+<td>2.3.2</td>
+<td>快速、通用的大数据处理引擎</td>
+</tr>
+<tr>
+<td>HBase</td>
+<td>2.1.1</td>
+<td>可扩展、分布式数据库</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 三个「不可逆」之二
+<strong>组件只可启停，不可增删</strong>——这是与「集群类型不可改」并列的第二个坑。</p>
+</blockquote>
+<blockquote>
+<p><strong>注</strong> 原文错字
+P6 截图组件名显示为「<strong>Hadhoop</strong>」，疑为 Hadoop 拼写错误，按原文保留。</p>
+</blockquote>
+<hr />
+<h2 id="si-keyongqu-az-xuanze-p7">四、可用区（AZ）选择（P7）★★</h2>
+<p><strong>定义</strong>：可用区是配备<strong>独立风、火、水、电</strong>的部署区域，以<strong>物理方式隔离</strong>，AZ 之间通过<strong>内部高速网络</strong>互联，从而提高云服务整体可用性。</p>
+<p><strong>五条规则（★ 逐条都可能出题）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>#</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>需要数据/业务备份，建议<strong>跨 AZ 建集群</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>AZ 间网络带宽无法满足大数据 shuffle 场景</strong> → <strong>MRS 暂不支持单集群跨 AZ 部署</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>资源规模大或未来增长大 → 建前<strong>评估 AZ 资源余量与机房扩容余量</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>与其它业务<strong>大量数据交互</strong>或<strong>时延要求高</strong> → 尽量<strong>同 AZ 部署</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>存算分离</strong>且 OBS 桶为<strong>单 AZ 存储</strong> → 需考虑 <strong>OBS 桶的 AZ 位置</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 看似矛盾的两条（必考的辨析）
+<strong>要容灾 → 跨 AZ 建两个集群</strong>；<strong>要一个集群 → 不能跨 AZ</strong>。
+不是「集群跨 AZ」，而是「<strong>多集群分布在多 AZ</strong>」。</p>
+</blockquote>
+<hr />
+<h2 id="wu-anquanzupeizhi-p8">五、安全组配置（P8）★</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>情形</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>默认（自动创建）</strong></td>
+<td>为当前集群<strong>自动创建安全组</strong>，所有节点自动加入，<strong>组内节点间网络访问完全互通</strong></td>
+</tr>
+<tr>
+<td><strong>选择已有安全组</strong></td>
+<td>创建时把所有节点加入该组，并<strong>向该组添加相应安全组规则</strong></td>
+</tr>
+<tr>
+<td><strong>能否修改</strong></td>
+<td><strong>默认创建的安全组/规则不能随意修改</strong>，否则可能导致<strong>集群功能故障</strong></td>
+</tr>
+<tr>
+<td><strong>有额外诉求时</strong></td>
+<td>单独<strong>新建安全组</strong>，<strong>附加到相应节点</strong>上</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 三个「不可逆」之三
+<strong>默认安全组规则别动</strong>——动了可能整个集群功能异常。要加规则就新建组再挂节点。</p>
+</blockquote>
+<hr />
+<h2 id="liu-tanxinggongwang-ip-yu-cpu-jiagou-p9">六、弹性公网 IP 与 CPU 架构（P9）★★</h2>
+<h3 id="6-1-tanxinggongwang-ip-eip">6.1 弹性公网 IP（EIP）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>作用</strong></td>
+<td>基于互联网的<strong>静态 IP</strong>，与 MRS 集群绑定后，可<strong>通过 EIP 访问 MRS 集群管理页面</strong></td>
+</tr>
+<tr>
+<td><strong>绑定位置</strong></td>
+<td>绑定在 <strong>Master 节点</strong>；<strong>HA 部署时绑定在 Active 的 Master</strong></td>
+</tr>
+<tr>
+<td><strong>风险</strong></td>
+<td>绑定后 <strong>Master 端口在公网暴露</strong> → 必须配安全组规则限制访问，<strong>或创建时开启 Kerberos</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="6-2-cpu-jiagou">6.2 CPU 架构</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>规格族</th>
+<th>架构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>通用计算增强型 / 内存优化型</strong></td>
+<td><strong>x86</strong></td>
+</tr>
+<tr>
+<td><strong>鲲鹏通用计算增强型 / 鲲鹏内存优化型</strong></td>
+<td><strong>鲲鹏（ARM）</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>服务与应用层面两种集群可以互相数据交互和访问，但不支持在同一集群内部署两种架构的主机节点。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 两句话记住
+<strong>EIP 找 Active Master</strong>｜<strong>一个集群只能一种 CPU 架构（要么 x86 要么 ARM）</strong></p>
+</blockquote>
+<hr />
+<h2 id="qi-jiedianleixing-p10">七、节点类型（P10）★★</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>节点</th>
+<th>作用</th>
+<th>数量/可选性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Master</strong></td>
+<td>部署各组件<strong>管理实例</strong></td>
+<td>MRS 3.x <strong>最少 2 台，最多 5 台</strong></td>
+</tr>
+<tr>
+<td><strong>Core（分析 Core）</strong></td>
+<td>部署各组件<strong>工作（计算/存储）实例</strong></td>
+<td>个数由<strong>存储量或计算资源需求</strong>规划</td>
+</tr>
+<tr>
+<td><strong>流式 Core</strong></td>
+<td>流式集群<strong>额外需要</strong>部署</td>
+<td>仅流式/混合集群需要</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>提供<strong>按需算力</strong>，<strong>不部署数据存储类组件</strong> → 可<strong>快速伸缩</strong>、降低整体成本</td>
+<td><strong>非必选</strong>，创建时或创建后均可按需添加</td>
+</tr>
+</tbody>
+</table></div><p><strong>Core 节点磁盘的两条经验（原文）</strong>：</p>
+<ul>
+<li><strong>更大容量数据盘</strong> → 集群能<strong>存更多数据</strong></li>
+<li><strong>更高规格数据盘</strong> → 大规模并行计算（如<strong>重 Shuffle 分析场景</strong>）<strong>吞吐更好</strong></li>
+</ul>
+<p><strong>截图中的节点配置示例</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>节点类型</th>
+<th>计费模式</th>
+<th>实例规格</th>
+<th>数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master</td>
+<td>按需计费</td>
+<td>通用计算增强型 <strong>16 vCPU | 64 GB</strong>，<code>c3ne.4xlarge.4</code>；系统盘 通用型 SSD <strong>480 GB × 1</strong>；数据盘 通用型 SSD <strong>600 GB × 1</strong></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>分析 Core</td>
+<td>按需计费</td>
+<td>同上规格与磁盘</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>分析 Task</td>
+<td>按需计费</td>
+<td>（规格未展开）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 三个数字 + 一个性质
+<strong>Master 2~5 台</strong>｜<strong>Task 非必选</strong>｜<strong>Task 不存数据</strong>（所以能秒级伸缩）</p>
+</blockquote>
+<hr />
+<h2 id="ba-kerberos-renzheng-p11">八、Kerberos 认证（P11）★★</h2>
+<p><strong>定义</strong>：一种<strong>用户身份认证方式</strong>。与开启 Kerberos 的集群交互前，需通过<strong>命令行或代码</strong>先向 Kerberos <strong>认证并获取有效票据</strong>。<strong>主要用于保障数据安全</strong>。</p>
+<p><strong>四条决策规则（★ 必考判断题源）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>是否开启</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HCS 集群</strong>，无强烈访问权限控制/资源强隔离诉求</td>
+<td><strong>一般不建议开启</strong></td>
+</tr>
+<tr>
+<td>组件<strong>端口与功能要开放到公网</strong>，且<strong>接入端 IP 无法用安全组精确控制</strong></td>
+<td><strong>必须开启</strong></td>
+</tr>
+<tr>
+<td>原业务<strong>已启用</strong> Kerberos</td>
+<td>新集群应开启（保持一致）</td>
+</tr>
+<tr>
+<td>原业务<strong>未使用</strong>而新集群开启</td>
+<td>会引入<strong>代码改造工作量</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>注意</strong> 最硬的一条
+Kerberos 在<strong>创建过程中</strong>会部署大量配置与安全认证文件，<strong>创建完成后无法开关</strong>。→ <strong>建前仔细评估</strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 决策口诀
+<strong>公网裸奔必开 · 原业务有就跟着开 · 内部小集群别乱开</strong></p>
+</blockquote>
+<hr />
+<h2 id="jiu-yindaocaozuo-p12">九、引导操作（P12）★</h2>
+<p><strong>定义</strong>：在集群<strong>指定类型节点</strong>上，<strong>启动大数据组件前（或后）执行引导脚本</strong>。</p>
+<p><strong>四类典型场景</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>场景</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① MRS 未预装的<strong>开源组件或自研组件</strong></td>
+<td>用脚本<strong>安装</strong></td>
+</tr>
+<tr>
+<td>② <strong>定期按需创建/销毁</strong>的集群有固化配置修改</td>
+<td>用脚本<strong>自动改配置</strong></td>
+</tr>
+<tr>
+<td>③ 自研的<strong>加解密、压缩算法包</strong></td>
+<td>在<strong>弹性扩缩容的新节点</strong>上<strong>自动部署</strong></td>
+</tr>
+<tr>
+<td>④ 执行范围</td>
+<td>可配置在 <strong>Master / 分析 Core / 流式 Core / 分析 Task / 流式 Task</strong> 的一种或几种上</td>
+</tr>
+</tbody>
+</table></div><p><strong>「引导操作」弹窗字段（★ 参数题）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明 / 示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>名称</strong></td>
+<td>必填</td>
+<td>引导操作名称</td>
+</tr>
+<tr>
+<td><strong>脚本路径</strong></td>
+<td>必填</td>
+<td>示例 <code>s3a://bucket/program/xx.sh</code></td>
+</tr>
+<tr>
+<td><strong>执行节点</strong></td>
+<td>必填多选</td>
+<td>□ Master　□ 分析 Core　□ 流式 Core　□ 分析 Task　□ 流式 Task</td>
+</tr>
+<tr>
+<td>参数</td>
+<td>选填</td>
+<td><strong>上限 128 字符</strong></td>
+</tr>
+<tr>
+<td><strong>执行时机</strong></td>
+<td>必填</td>
+<td>示例：<strong>组件启动后</strong>（也可启动前）</td>
+</tr>
+<tr>
+<td><strong>失败操作</strong></td>
+<td>必填</td>
+<td>示例：<strong>终止</strong>（也可继续）</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 引导操作＝「<strong>开集群时自动跑一段脚本</strong>」
+最典型的三个用途：<strong>装没预装的组件</strong>、<strong>固化配置</strong>、<strong>扩容节点自动部署算法包</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="shi-kehuduanxiazai-p14">十、客户端下载（P14）★★</h2>
+<blockquote>
+<p>MRS <strong>3.x</strong> 版本使用 <strong>FusionInsight Manager</strong> 页面提供客户端管理。</p>
+</blockquote>
+<p><strong>下载路径（★ 顺序题）</strong>：</p>
+<pre class="code"><code>登录 FusionInsight Manager → 集群 → 概览 → 更多 → 下载客户端
+</code></pre><p><strong>五个配置要点</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>选项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>客户端类型</strong></td>
+<td><strong>完整客户端</strong> / <strong>仅配置文件</strong></td>
+<td>完整＝运行脚本 + jar 包 + 配置文件，用于<strong>完整安装</strong>；仅配置＝<strong>刷新已装客户端的配置</strong></td>
+</tr>
+<tr>
+<td><strong>平台类型</strong></td>
+<td><code>x86_64</code> / <code>aarch64</code></td>
+<td>按 <strong>CPU 架构</strong>选；用<strong>鲲鹏服务器选 aarch64</strong></td>
+</tr>
+<tr>
+<td><strong>默认下载路径</strong></td>
+<td><strong>Active Master 节点的 <code>/tmp/FusionInsight-Client</code></strong></td>
+<td>同时下载到本地</td>
+</tr>
+<tr>
+<td><strong>仅保存到如下路径</strong></td>
+<td>勾选项</td>
+<td>勾选后<strong>不再下载到本地</strong>，只落服务器路径</td>
+</tr>
+<tr>
+<td>覆盖范围</td>
+<td>所有服务</td>
+<td>提示语：客户端包括了所有服务</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 两个必记
+<strong>路径 <code>/tmp/FusionInsight-Client</code>（在 Active Master 上）</strong>
+<strong>平台类型 = CPU 架构，鲲鹏→aarch64</strong></p>
+</blockquote>
+<hr />
+<h2 id="shiyi-kehuduananzhuang-jiqunnei-p15">十一、客户端安装：集群内（P15）★</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>要点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>是否预装</strong></td>
+<td>MRS 集群内<strong>所有节点已预装</strong>全部组件客户端</td>
+</tr>
+<tr>
+<td><strong>默认目录</strong></td>
+<td><strong><code>/opt/Bigdata/client/</code></strong></td>
+</tr>
+<tr>
+<td><strong>Master 的特殊性</strong></td>
+<td>Master 节点客户端<strong>已刷新集群安装完成后的初始配置</strong>，<strong>可直接使用</strong></td>
+</tr>
+<tr>
+<td><strong>组件客户端不可用时</strong></td>
+<td>参考「集群外安装」<strong>手动安装</strong></td>
+</tr>
+<tr>
+<td><strong>想换目录</strong></td>
+<td>同样走「集群外安装」流程手动装</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 集群内＝<strong>开箱即用</strong>，只有 Master 是最新配置</p>
+</blockquote>
+<hr />
+<h2 id="shier-kehuduananzhuang-jiqunwai-p16">十二、客户端安装：集群外（P16）★★</h2>
+<p><strong>四步流程</strong>：</p>
+<pre class="code"><code>①网络打通 → ②安全组 → ③解压找 install.sh → ④执行 install.sh &lt;install_path&gt;
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>步骤</th>
+<th>具体要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 网络联通</strong></td>
+<td>客户端节点与集群<strong>同一 VPC</strong>，或通过<strong>对等连接</strong>打通 VPC</td>
+</tr>
+<tr>
+<td><strong>② 安全组</strong></td>
+<td>客户端会连多个组件端口；无特殊安全要求时，<strong>建议直接给客户端节点绑定 MRS 集群安全组</strong></td>
+</tr>
+<tr>
+<td><strong>③ 解压</strong></td>
+<td>解压<strong>完整客户端</strong>，进入目录找到 <strong><code>install.sh</code></strong></td>
+</tr>
+<tr>
+<td><strong>④ 安装</strong></td>
+<td>执行 <strong><code>install.sh &lt;install_path&gt;</code></strong>；装完自带<strong>集群最新配置文件</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>NTP 时间同步（★ 最易考的注意事项）</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>为什么检查</td>
+<td>部分组件对<strong>客户端与服务端系统时间差</strong>要求严格，<strong>一般要求 ≤ 5 分钟</strong></td>
+</tr>
+<tr>
+<td>脚本行为</td>
+<td>安装脚本会<strong>检查 NTP 服务</strong></td>
+</tr>
+<tr>
+<td>没有 NTP 怎么办</td>
+<td>可<strong>编辑 install.sh 注释掉 NTP 检查语句</strong>再装，但需<strong>人工确保时差在范围内</strong></td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>重要</strong> 三个「集群外」关键点
+<strong>同 VPC 或对等连接</strong> + <strong>绑集群安全组</strong> + <strong>时差 ≤5 分钟</strong></p>
+</blockquote>
+<hr />
+<h2 id="shisan-kaitongquanliuchengsucha-yiyebeiwan">十三、开通全流程速查（一页背完）</h2>
+<pre class="code"><code>① 版本     1.x(Hadoop 2.x) / 3.x(Hadoop 3.x)      ← 新业务选 3.x
+② 集群类型 分析 / 流式 / 混合 / 自定义              ← 装完不可改
+③ 组件     默认最少，可全装后停用                    ← 只可启停不可增删
+④ 可用区   独立风水电、物理隔离；单集群不跨 AZ        ← 容灾靠多集群
+⑤ 安全组   默认自动创建、组内互通                   ← 规则勿改
+⑥ EIP     绑 Active Master，公网暴露需限制或 Kerberos
+   CPU     通用/内存优化=x86；鲲鹏=x86→ARM，不混装
+⑦ 节点     Master 2~5｜Core 按需｜Task 非必选不存数据
+⑧ Kerberos 创建时定生死，之后不可开关
+⑨ 引导操作 脚本路径 s3a:// + 执行节点 + 时机 + 失败策略
+─────────────────────────────────────────────
+⑩ 客户端   下载：Manager→集群→概览→更多→下载客户端
+           集群内：/opt/Bigdata/client（Master 已刷新）
+           集群外：同VPC/对等连接 + 安全组 + install.sh + NTP≤5min
+</code></pre><hr />
+<h2 id="shisi-canshusujizongbiao-kaoqian-5-fenzhongsaoyi">十四、参数速记总表（考前 5 分钟扫一遍）</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>参数</th>
+<th>值</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1.x / 3.x</strong></td>
+<td>对应 Hadoop <strong>2.x / 3.x</strong></td>
+<td>P4</td>
+</tr>
+<tr>
+<td><strong>4 种集群类型</strong></td>
+<td>分析、流式、混合、自定义</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>自定义独有</strong></td>
+<td><strong>ClickHouse</strong> 等新组件</td>
+<td>P5</td>
+</tr>
+<tr>
+<td><strong>Master 数量</strong></td>
+<td><strong>最少 2 台，最多 5 台</strong></td>
+<td>P10</td>
+</tr>
+<tr>
+<td><strong>Master 示例规格</strong></td>
+<td><strong>16 vCPU / 64 GB</strong>，<code>c3ne.4xlarge.4</code></td>
+<td>P10</td>
+</tr>
+<tr>
+<td><strong>系统盘 / 数据盘</strong></td>
+<td><strong>480 GB SSD ×1 / 600 GB SSD ×1</strong></td>
+<td>P10</td>
+</tr>
+<tr>
+<td><strong>Core 示例数量</strong></td>
+<td>3 台</td>
+<td>P10</td>
+</tr>
+<tr>
+<td><strong>引导操作参数上限</strong></td>
+<td><strong>128 字符</strong></td>
+<td>P12</td>
+</tr>
+<tr>
+<td><strong>客户端默认路径</strong></td>
+<td><strong><code>/tmp/FusionInsight-Client</code></strong>（Active Master）</td>
+<td>P14</td>
+</tr>
+<tr>
+<td><strong>集群内客户端目录</strong></td>
+<td><strong><code>/opt/Bigdata/client/</code></strong></td>
+<td>P15</td>
+</tr>
+<tr>
+<td><strong>时间差要求</strong></td>
+<td><strong>≤ 5 分钟</strong></td>
+<td>P16</td>
+</tr>
+<tr>
+<td><strong>下载菜单路径</strong></td>
+<td>集群 → 概览 → 更多 → 下载客户端</td>
+<td>P14</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="shiwu-yihundianyu-bukeni-qingdan">十五、易混点与「不可逆」清单</h2>
+<h3 id="15-1-liuge-chuangjianqianbixuding-dexiang-zuiqia">15.1 六个「创建前必须定」的项（★ 最强考点）</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>项</th>
+<th>为什么不可改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>集群类型</strong></td>
+<td>安装完成后<strong>无法变更</strong></td>
+</tr>
+<tr>
+<td><strong>已装组件</strong></td>
+<td>只能<strong>启停</strong>，<strong>不能添加或卸载</strong></td>
+</tr>
+<tr>
+<td><strong>Kerberos 认证</strong></td>
+<td>涉及大量配置与认证文件，<strong>创建后无法开关</strong></td>
+</tr>
+<tr>
+<td><strong>CPU 架构（x86/ARM）</strong></td>
+<td><strong>不支持同集群混装</strong>两种架构主机</td>
+</tr>
+<tr>
+<td><strong>可用区</strong></td>
+<td><strong>单集群不支持跨 AZ 部署</strong>，建后无法调整</td>
+</tr>
+<tr>
+<td><strong>组件版本范围</strong></td>
+<td>由<strong>可用区 + 版本 + 类型</strong>共同决定</td>
+</tr>
+</tbody>
+</table></div><p><strong>可以后加的项</strong>：<strong>Task 节点</strong>（创建时或创建后均可按需添加）；<strong>弹性扩缩容</strong>（Core 可增减）。</p>
+<h3 id="15-2-yihunbianxi">15.2 易混辨析</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>易混</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>集群类型 vs 组件</strong></td>
+<td>类型决定「能装哪批组件」；组件一旦选定只能启停</td>
+</tr>
+<tr>
+<td><strong>混合集群 vs 自定义集群</strong></td>
+<td>自定义 = 混合的<strong>拓展</strong>，多了 ClickHouse 等新组件</td>
+</tr>
+<tr>
+<td><strong>混合集群的隔离方式</strong></td>
+<td><strong>工作实例</strong>分装不同 <strong>Core</strong>，<strong>管理实例共用 Master</strong>——不是物理两套集群</td>
+</tr>
+<tr>
+<td><strong>跨 AZ 容灾 vs 单集群跨 AZ</strong></td>
+<td>容灾 = <strong>多个集群分布在不同 AZ</strong>；单集群<strong>不能</strong>跨 AZ</td>
+</tr>
+<tr>
+<td><strong>Master vs Core vs Task</strong></td>
+<td>Master 管<strong>管理实例</strong>；Core 扛<strong>计算+存储</strong>；Task 只给<strong>算力、不存数据</strong></td>
+</tr>
+<tr>
+<td><strong>流式 Core vs 分析 Core</strong></td>
+<td>流式集群需<strong>额外</strong>部署流式 Core；混合集群两类 Core 并存且隔离</td>
+</tr>
+<tr>
+<td><strong>完整客户端 vs 仅配置文件</strong></td>
+<td>完整 = 可<strong>完整安装</strong>；仅配置 = <strong>刷新已装客户端的配置</strong></td>
+</tr>
+<tr>
+<td><strong>集群内客户端 vs 集群外客户端</strong></td>
+<td>集群内<strong>预装</strong>且 Master 已刷新配置；集群外需<strong>手动 install.sh</strong></td>
+</tr>
+<tr>
+<td><strong>EIP 绑哪个 Master</strong></td>
+<td>非 HA 绑 Master；<strong>HA 绑 Active Master</strong></td>
+</tr>
+<tr>
+<td><strong>不收组件费</strong></td>
+<td>MRS <strong>不收组件使用费</strong>，但<strong>收 ECS / 云硬盘 / EIP</strong> 等资源费</td>
+</tr>
+<tr>
+<td><strong>NTP 检查失败处理</strong></td>
+<td>可<strong>注释脚本语句</strong>，但<strong>人工保证时差 ≤5 分钟</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="shiliu-ziceti-dianjizhankaidaan">十六、自测题（点击展开答案）</h2>
+<p><strong>1. MRS 1.x 与 3.x 分别对应哪一代 Hadoop 生态？新业务应选哪个？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>1.x → Hadoop 2.x 生态；3.x → Hadoop 3.x 生态</strong>
+全新开发业务、无迁移包袱 → 选 <strong>3.x</strong>（生态支持更稳定）</p>
+</blockquote>
+<p><strong>2. 迁移场景下两个 MRS 版本都有组件不兼容，怎么判断？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+做<strong>兼容性评估</strong>；经验规律是 <strong>底层组件兼容性优于上层组件</strong>，优先保底层兼容。</p>
+</blockquote>
+<p><strong>3. MRS 3.x 有哪四种集群类型？哪个能装全部组件？哪个多出 ClickHouse？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>分析、流式、混合、自定义</strong>
+<strong>混合集群</strong>可安装部署所有大数据组件；<strong>自定义集群</strong>是混合的拓展，提供 <strong>ClickHouse</strong> 等新组件</p>
+</blockquote>
+<p><strong>4. 混合集群如何避免离线分析挤占实时流资源？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>工作实例分别安装在不同的 Core 节点</strong>（分析 Core / 流式 Core），但<strong>管理实例共用 Master 节点</strong>。</p>
+</blockquote>
+<p><strong>5. 为什么集群类型必须在创建前规划好？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>集群类型在安装完成后无法进行变更</strong>。</p>
+</blockquote>
+<p><strong>6. 集群建好后发现少装了一个组件，能补装吗？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>不能</strong>。安装完成后<strong>只能对已安装组件进行启停</strong>，<strong>不能添加或卸载组件</strong>。
+因此业务规划不明确时，建议<strong>先装全部组件</strong>，不用的<strong>停止以释放资源</strong>，需要时再启动。</p>
+</blockquote>
+<p><strong>7. MRS 收费吗？收什么费？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+基于开源 Hadoop 搭建，<strong>不收取组件使用费用</strong>；但收取<strong>云服务器、云硬盘、弹性公网 IP</strong> 等<strong>硬件资源费</strong>。</p>
+</blockquote>
+<p><strong>8. 可用区是什么？MRS 支持单集群跨 AZ 部署吗？为什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+可用区是<strong>配备独立风水电、物理隔离</strong>的部署区域，AZ 间通过<strong>内部高速网络</strong>互联。
+<strong>不支持</strong>单集群跨 AZ：<strong>AZ 间网络带宽无法满足大数据的 shuffle 场景</strong>。
+容灾做法是：在不同 AZ 下<strong>分别创建集群</strong>。</p>
+</blockquote>
+<p><strong>9. 存算分离场景选 AZ 时要额外注意什么？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+若 <strong>OBS 桶配置为单 AZ 存储</strong>，需考虑 <strong>OBS 桶的 AZ 位置</strong>（尽量与计算侧就近）。</p>
+</blockquote>
+<p><strong>10. 默认安全组能不能自行修改规则？有额外需求怎么办？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>不能随意修改</strong>，否则可能导致<strong>集群功能故障</strong>。
+有额外安全规则诉求时：<strong>单独新建安全组</strong>，并<strong>附加到集群相应节点</strong>上。</p>
+</blockquote>
+<p><strong>11. 弹性公网 IP 绑定在哪？HA 部署时绑哪个？有什么风险？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+绑定在 <strong>Master 节点</strong>；<strong>HA 部署绑定 Active Master</strong>。
+风险：<strong>Master 端口在公网暴露</strong> → 需配<strong>安全组规则限制访问</strong>，或<strong>创建时开启 Kerberos 认证</strong>。</p>
+</blockquote>
+<p><strong>12. x86 与鲲鹏架构能否在同一集群混装？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>不能</strong>。服务与应用层面两种集群可互相数据交互访问，但<strong>不支持在同一集群内部署两种架构的主机节点</strong>。
+规格对应：通用计算增强型/内存优化型 = <strong>x86</strong>；鲲鹏通用计算增强型/鲲鹏内存优化型 = <strong>ARM</strong>。</p>
+</blockquote>
+<p><strong>13. Master、Core、Task 三类节点各自的职责与数量限制？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>Master</strong>：部署组件<strong>管理实例</strong>，MRS 3.x <strong>最少 2 台、最多 5 台</strong>
+<strong>Core</strong>：部署<strong>工作（计算/存储）实例</strong>，数量按<strong>存储量或计算资源需求</strong>规划
+<strong>Task</strong>：<strong>非必选</strong>，<strong>不部署数据存储类组件</strong>，用于<strong>快速伸缩、按需算力、降低成本</strong>，创建时或创建后均可添加</p>
+</blockquote>
+<p><strong>14. 为什么要给 Core 节点配更大容量/更高规格的数据盘？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>更大容量</strong> → 集群能存更多数据
+<strong>更高规格</strong> → 大规模并行计算（如<strong>重 Shuffle 的分析场景</strong>）有<strong>更好的数据吞吐能力</strong></p>
+</blockquote>
+<p><strong>15. 什么情况下必须开启 Kerberos？什么情况下不建议开？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>必须开</strong>：大数据组件需把<strong>端口和功能开放到公网</strong>，且<strong>接入端 IP 无法通过安全组精确控制</strong>
+<strong>不建议开</strong>：<strong>HCS 集群</strong>且无强烈<strong>数据访问权限控制 / 资源强隔离</strong>诉求
+另：原业务已启用 → 应开启；原业务未使用而新开 → 引入<strong>代码改造工作量</strong></p>
+</blockquote>
+<p><strong>16. Kerberos 可以在集群创建后开关吗？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>不可以</strong>。创建过程中会部署大量配置与安全认证相关文件，<strong>创建完成后无法开关</strong>，必须在创建前评估。</p>
+</blockquote>
+<p><strong>17. 引导操作是什么？列举四种典型用途。</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+在集群<strong>指定类型节点</strong>上、<strong>启动大数据组件前（或后）<strong>执行引导脚本。
+用途：① 安装 MRS 未预装的</strong>开源/自研组件</strong> ② <strong>定期创建销毁</strong>的集群做<strong>固化配置修改</strong> ③ 自研<strong>加解密/压缩算法包</strong>在<strong>弹性扩缩容节点</strong>上自动部署 ④ 可在 <strong>Master/分析 Core/流式 Core/分析 Task/流式 Task</strong> 的一种或几种上执行</p>
+</blockquote>
+<p><strong>18. 引导操作的关键字段与限制？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>必填</strong>：名称、<strong>脚本路径</strong>（如 <code>s3a://bucket/program/xx.sh</code>）、<strong>执行节点</strong>（五类多选）、<strong>执行时机</strong>（组件启动前/后）、<strong>失败操作</strong>（如终止）
+<strong>选填</strong>：参数，<strong>上限 128 字符</strong></p>
+</blockquote>
+<p><strong>19. MRS 3.x 客户端从哪里下载？完整路径？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+从 <strong>FusionInsight Manager</strong>：<strong>集群 → 概览 → 更多 → 下载客户端</strong>
+默认下载到 <strong>Active Master 节点的 <code>/tmp/FusionInsight-Client</code></strong>，同时下载到本地；勾选「仅保存到如下路径」则只落服务器。</p>
+</blockquote>
+<p><strong>20. 「完整客户端」与「仅配置文件」的区别？平台类型怎么选？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>完整客户端</strong>：含<strong>运行脚本 + jar 包 + 配置文件</strong>，用于<strong>完整安装</strong>
+<strong>仅配置文件</strong>：用于<strong>刷新已安装客户端的配置</strong>
+平台类型按 <strong>CPU 架构</strong>：x86 选 <strong>x86_64</strong>，鲲鹏选 <strong>aarch64</strong></p>
+</blockquote>
+<p><strong>21. 集群内客户端装在哪？哪个节点的客户端可直接用？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+默认在 <strong><code>/opt/Bigdata/client/</code></strong>，所有节点<strong>已预装</strong>全部组件客户端
+<strong>Master 节点</strong>的客户端<strong>已刷新集群安装完成后的初始配置</strong>，可直接使用</p>
+</blockquote>
+<p><strong>22. 集群外安装客户端的完整步骤与三个坑。</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+步骤：① 确保<strong>同 VPC 或对等连接</strong>打通 ② 建议给客户端节点<strong>绑定 MRS 集群安全组</strong>（会连多个组件端口）③ 解压<strong>完整客户端</strong>，找到 <strong><code>install.sh</code></strong> ④ 执行 <strong><code>install.sh &lt;install_path&gt;</code></strong>（装完自带最新配置）
+三个坑：<strong>网络不通/跨 VPC 未打通</strong>；<strong>端口访问被安全组拦截</strong>；<strong>NTP 未启用导致时差超标</strong></p>
+</blockquote>
+<p><strong>23. 客户端时间同步的具体要求？没有 NTP 怎么办？</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+部分组件对<strong>客户端与服务端系统时间差</strong>要求严格，<strong>一般 ≤ 5 分钟</strong>，安装脚本会检查 <strong>NTP 服务</strong>
+无 NTP 时可<strong>编辑 install.sh 注释掉 NTP 检查语句</strong>再安装，但必须<strong>人工确保时差在要求范围内</strong></p>
+</blockquote>
+<hr />
+<h2 id="shiqi-kehousikaoti-p18-p19">十七、课后思考题（P18–P19）</h2>
+<p><strong>1. 在开通华为云 MRS 服务时，以下哪些节点类型是必须的？（　　）</strong>
+A. Master 节点　B. 分析 Core 节点　C. Task 节点　D. 流式节点</p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>A、B</strong></p>
+<ul>
+<li><strong>Master</strong>：3.x <strong>最少 2 台</strong>，必选</li>
+<li><strong>分析 Core</strong>：承载工作实例，分析集群必选</li>
+<li><strong>Task</strong>：<strong>非必选</strong>，创建时或创建后按需添加</li>
+<li><strong>流式节点</strong>：仅<strong>流式/混合</strong>集群才需要，分析集群不需要</li>
+</ul>
+</blockquote>
+<p><strong>2. 「在集群外安装客户端需先确保客户端节点与集群网络联通，确保同一 VPC 内，或通过对等连接打通 VPC 间网络。」（　　）</strong></p>
+<blockquote>
+<p><strong>完成</strong> 答案
+<strong>正确（√）</strong>
+这是集群外安装的<strong>第一步</strong>；网络不通则后续安全组、install.sh 都无意义。</p>
+</blockquote>
+<hr />
+<h2 id="shiba-fu-suolveyuyuminglingsucha">十八、附：缩略语与命令速查</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>缩写/命令</th>
+<th>全称</th>
+<th>中文/作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MRS</strong></td>
+<td>MapReduce Service</td>
+<td>MapReduce 服务</td>
+</tr>
+<tr>
+<td><strong>AZ</strong></td>
+<td>Availability Zone</td>
+<td>可用区</td>
+</tr>
+<tr>
+<td><strong>VPC</strong></td>
+<td>Virtual Private Cloud</td>
+<td>虚拟私有云</td>
+</tr>
+<tr>
+<td><strong>EIP</strong></td>
+<td>Elastic IP</td>
+<td>弹性公网 IP</td>
+</tr>
+<tr>
+<td><strong>HA</strong></td>
+<td>High Availability</td>
+<td>高可用（主备）</td>
+</tr>
+<tr>
+<td><strong>NTP</strong></td>
+<td>Network Time Protocol</td>
+<td>网络时间协议</td>
+</tr>
+<tr>
+<td><strong>HCS</strong></td>
+<td>Huawei Cloud Stack</td>
+<td>华为云 Stack（私有云）</td>
+</tr>
+<tr>
+<td><strong>CPU 架构</strong></td>
+<td>x86 / ARM(aarch64)</td>
+<td>通用 / 鲲鹏</td>
+</tr>
+<tr>
+<td><strong><code>install.sh &lt;install_path&gt;</code></strong></td>
+<td>—</td>
+<td>集群外客户端安装命令</td>
+</tr>
+<tr>
+<td><strong><code>/opt/Bigdata/client/</code></strong></td>
+<td>—</td>
+<td>集群内客户端默认目录</td>
+</tr>
+<tr>
+<td><strong><code>/tmp/FusionInsight-Client</code></strong></td>
+<td>—</td>
+<td>客户端默认下载目录（Active Master）</td>
+</tr>
+<tr>
+<td><strong><code>s3a://bucket/...</code></strong></td>
+<td>—</td>
+<td>引导脚本路径示例（对象存储协议）</td>
+</tr>
+</tbody>
+</table></div><hr />
+<blockquote>
+<p><strong>注</strong> 笔记说明</p>
+<ul>
+<li>本笔记为<strong>复习导向的归纳整合</strong>，覆盖整份文件 <strong>22 页</strong>，非原文转录</li>
+<li>所有参数、数值、路径、菜单名均取自 <a class="wikilink" href="3-1-mrsbushuyukaitong.html">3.1 MRS部署与开通 - 笔记</a> 的原文转录，未做改写</li>
+<li>源文件疑点已标注：P4「生态体态」、P6 截图「Hadhoop」</li>
+<li>与 <a class="wikilink" href="2-huaweidashujujiejuefangan.html">2 华为大数据解决方案 - 复习笔记</a> 的接口：本章的<strong>存算分离 / OBS / Kerberos / 安全组</strong>概念，在上一章「存算分离」与「安全体系」两节有理论铺垫，可对照复习</li>
+</ul>
+</blockquote>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="2-huaweidashujujiejuefangan.html"><span>上一篇</span><strong>2 华为大数据解决方案</strong></a>
+        <a class="page-nav-link page-nav-next" href="3-2-jichuzujianfunengshicao.html"><span>下一篇</span><strong>3.2 基础组件赋能实操</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#ling-quanjingkuangjia">〇、全景框架</a></li><li class="toc-l2"><a href="#yi-jiqunbanbenxuanze-p4">一、集群版本选择（P4）★</a></li><li class="toc-l2"><a href="#er-jiqunleixingxuanze-p5">二、集群类型选择（P5）★★</a></li><li class="toc-l2"><a href="#san-dashujuzujianxuanze-p6">三、大数据组件选择（P6）★</a></li><li class="toc-l2"><a href="#si-keyongqu-az-xuanze-p7">四、可用区（AZ）选择（P7）★★</a></li><li class="toc-l2"><a href="#wu-anquanzupeizhi-p8">五、安全组配置（P8）★</a></li><li class="toc-l2"><a href="#liu-tanxinggongwang-ip-yu-cpu-jiagou-p9">六、弹性公网 IP 与 CPU 架构（P9）★★</a></li><li class="toc-l2"><a href="#qi-jiedianleixing-p10">七、节点类型（P10）★★</a></li><li class="toc-l2"><a href="#ba-kerberos-renzheng-p11">八、Kerberos 认证（P11）★★</a></li><li class="toc-l2"><a href="#jiu-yindaocaozuo-p12">九、引导操作（P12）★</a></li><li class="toc-l2"><a href="#shi-kehuduanxiazai-p14">十、客户端下载（P14）★★</a></li><li class="toc-l2"><a href="#shiyi-kehuduananzhuang-jiqunnei-p15">十一、客户端安装：集群内（P15）★</a></li><li class="toc-l2"><a href="#shier-kehuduananzhuang-jiqunwai-p16">十二、客户端安装：集群外（P16）★★</a></li><li class="toc-l2"><a href="#shisan-kaitongquanliuchengsucha-yiyebeiwan">十三、开通全流程速查（一页背完）</a></li><li class="toc-l2"><a href="#shisi-canshusujizongbiao-kaoqian-5-fenzhongsaoyi">十四、参数速记总表（考前 5 分钟扫一遍）</a></li><li class="toc-l2"><a href="#shiwu-yihundianyu-bukeni-qingdan">十五、易混点与「不可逆」清单</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

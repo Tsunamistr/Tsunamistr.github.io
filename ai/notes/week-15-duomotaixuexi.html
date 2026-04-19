@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 15 · 多模态学习 · 机器学习与大模型</title>
+<meta name="description" content="世界的本质是多模态的——人类认知依赖视觉、语言、听觉等多种感官输入的融合。单模态AI(如纯文本LLM)只能理解&quot;文字描述的世界&quot;，多模态AI才能真正&quot;看到、听到、理解&quot;世界。">
+<meta property="og:title" content="Week 15 · 多模态学习 · 机器学习与大模型">
+<meta property="og:description" content="世界的本质是多模态的——人类认知依赖视觉、语言、听觉等多种感官输入的融合。单模态AI(如纯文本LLM)只能理解&quot;文字描述的世界&quot;，多模态AI才能真正&quot;看到、听到、理解&quot;世界。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-15-duomotaixuexi.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link is-current" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link is-current" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 15 · 多模态学习</h1>
+      <p class="note-meta">4 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-duomotaixuexigaishu">一、多模态学习概述</h2>
+<h3 id="1-1-weishenmexuyaoduomotai">1.1 为什么需要多模态</h3>
+<p>世界的本质是多模态的——人类认知依赖视觉、语言、听觉等多种感官输入的融合。单模态AI(如纯文本LLM)只能理解&quot;文字描述的世界&quot;，多模态AI才能真正&quot;看到、听到、理解&quot;世界。</p>
+<h3 id="1-2-dianxingyingyongchangjing">1.2 典型应用场景</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>任务</th>
+<th>输入</th>
+<th>输出</th>
+<th>核心能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>视觉问答(VQA)</strong></td>
+<td>图片+问题</td>
+<td>自然语言回答</td>
+<td>跨模态理解</td>
+</tr>
+<tr>
+<td><strong>图像描述生成</strong></td>
+<td>图片</td>
+<td>文字描述</td>
+<td>视觉→语言转换</td>
+</tr>
+<tr>
+<td><strong>图文检索</strong></td>
+<td>文本/图片</td>
+<td>匹配的图片/文本</td>
+<td>跨模态语义对齐</td>
+</tr>
+<tr>
+<td><strong>零样本分类</strong></td>
+<td>图片+类别文本</td>
+<td>分类结果</td>
+<td>开放域识别</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="er-clipmoxingshendupouxi-zuoyezhongdian">二、CLIP模型深度剖析 <strong>（作业重点）</strong></h2>
+<h3 id="2-1-clipdegemingxingsixiang">2.1 CLIP的革命性思想</h3>
+<p>传统图像分类：人工标注ImageNet的1000类→训练→只能识别这1000类</p>
+<p>CLIP的创新：将分类问题转化为<strong>图文匹配问题</strong>——不再问&quot;这是猫还是狗&quot;，而是问&quot;这张图最匹配'一只猫的照片'还是'一只狗的照片'&quot;。</p>
+<pre class="code"><code>传统方案: 图片 → CNN → 1000类Softmax → &quot;golden retriever&quot;
+CLIP方案:  图片 → 图像编码器 → 512维向量
+            &quot;a photo of a dog&quot; → 文本编码器 → 512维向量
+            余弦相似度 → 最匹配的文本 → &quot;dog&quot;
+</code></pre><h3 id="2-2-clipjiagou">2.2 CLIP架构</h3>
+<pre class="code"><code>┌─────────────────────┐     ┌─────────────────────┐
+│   图像编码器(ViT)    │     │  文本编码器(Transformer) │
+│        ↓             │     │        ↓              │
+│   512维图像向量       │     │   512维文本向量        │
+└────────┬─────────────┘     └────────┬─────────────┘
+         └──────────┬──────────────┘
+              对比学习损失
+        拉近匹配对 + 推开不匹配对
+</code></pre><p><strong>双编码器 + 对比学习：</strong></p>
+<p>训练数据：4亿个(图像, 文本)对</p>
+<ul>
+<li>正样本：匹配的图文对(狗的照片+&quot;一只狗&quot;)</li>
+<li>负样本：同一batch内所有其他N×(N-1)个不匹配组合</li>
+<li>损失函数：对称交叉熵(同时优化I→T和T→I)</li>
+</ul>
+<h3 id="2-3-lingyangbenfenlei-zuoyezhongdian">2.3 零样本分类 <strong>（作业重点）</strong></h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">CLIPProcessor</span><span class="p">,</span> <span class="n">CLIPModel</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">CLIPModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;openai/clip-vit-base-patch32&quot;</span><span class="p">)</span>
+<span class="n">processor</span> <span class="o">=</span> <span class="n">CLIPProcessor</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">&quot;openai/clip-vit-base-patch32&quot;</span><span class="p">)</span>
+
+<span class="c1"># 零样本分类：不需要任何训练数据</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;cat.jpg&quot;</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;a photo of a cat&quot;</span><span class="p">,</span> <span class="s2">&quot;a photo of a dog&quot;</span><span class="p">,</span> <span class="s2">&quot;a photo of a bird&quot;</span><span class="p">]</span>
+
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">images</span><span class="o">=</span><span class="n">image</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">&quot;pt&quot;</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+
+<span class="c1"># logits_per_image[0] = [cat_score, dog_score, bird_score]</span>
+<span class="n">probs</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">logits_per_image</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">predicted_class</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="n">probs</span><span class="o">.</span><span class="n">argmax</span><span class="p">()]</span>
+</code></pre><p><strong>关键洞察：</strong> CLIP预训练后无需微调，直接将类别名转换为自然语言描述即可分类——这是零样本能力的本质。在ImageNet上准确率超越有监督训练的ResNet-50。</p>
+<h3 id="2-4-kuamotaijiansuoshixian">2.4 跨模态检索实现</h3>
+<pre class="code"><code>以文搜图: &quot;奔跑的狗&quot; → CLIP文本编码 → 512维向量 → 与图库所有图片向量余弦相似度 → Top-K
+以图搜文: 上传图片 → CLIP图像编码 → 512维向量 → 与文本库所有文本向量余弦相似度 → Top-N
+</code></pre><p>Flickr30K数据集上召回率达85%+。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：CLIP的对比学习为什么有效？→ batch内负采样的巧妙之处：不需要手动构造负样本，同一batch中的其他图文对自然都是&quot;错的匹配&quot;，训练效率极高。</li>
+<li><strong>对比概念</strong>：CLIP vs 传统CNN分类——CLIP是开放域(任意类别)，CNN是封闭域(固定类别)。但CLIP对细粒度分类(如区分200种鸟类)准确率低于专用模型。</li>
+<li><strong>业界实践</strong>：HuggingFace提供多个CLIP变体：ViT-B/32(最快)、ViT-L/14(最准)、ViT-H/14(最强)。中文CLIP推荐使用&quot;Chinese-CLIP&quot;(OFA-Sys)。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="san-llavayuduomotaidamoxing">三、LLaVA与多模态大模型</h2>
+<h3 id="3-1-llavajiagou">3.1 LLaVA架构</h3>
+<pre class="code"><code>图像 → CLIP视觉编码器 → 视觉特征 → Projector(对齐到LLM空间) → 大语言模型 → 文本回答
+</code></pre><p><strong>三段式架构：</strong> Vision Encoder(CLIP) + Projector(MLP/线性层) + LLM(Llama/Vicuna)</p>
+<h3 id="3-2-llavachaoyueclipdenengli">3.2 LLaVA超越CLIP的能力</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>能力</th>
+<th>CLIP</th>
+<th>LLaVA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图文匹配</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>图像细节描述(物体数量/空间关系)</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>因果推理(基于图片推理)</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>多轮视觉对话</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>跨模态知识迁移(图片→解题)</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：LLaVA和GPT-4V的区别？→ LLaVA是开源方案(学术)，GPT-4V是商业闭源。架构类似但GPT-4V训练数据更多、能力更强。2024年开源多模态模型快速追赶。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="si-shengchengshiai-wenshengtu-shipin">四、生成式AI：文生图/视频</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>技术</th>
+<th>代表模型</th>
+<th>核心方法</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>文生图</strong></td>
+<td>Stable Diffusion, Midjourney</td>
+<td>扩散模型(噪声→逐步去噪)</td>
+<td>512×512, ~2.4秒</td>
+</tr>
+<tr>
+<td><strong>文生3D</strong></td>
+<td>DreamFusion</td>
+<td>扩散模型+NeRF</td>
+<td>文字描述→3D模型</td>
+</tr>
+<tr>
+<td><strong>文生视频</strong></td>
+<td>Sora</td>
+<td>扩散Transformer</td>
+<td>数秒连贯视频</td>
+</tr>
+<tr>
+<td><strong>CLIP实践</strong></td>
+<td>图文检索引擎</td>
+<td>对比学习+cos相似度</td>
+<td>跨模态搜索</td>
+</tr>
+</tbody>
+</table></div><p><strong>扩散模型原理：</strong> 前向过程(逐步加噪)→反向过程(学习去噪)→生成时从纯噪声开始→逐步去噪→生成目标图像。</p>
+<blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：Stable Diffusion为什么能在消费级GPU上运行？→ 在潜空间(Latent Space)而非像素空间做扩散，将计算量从512×512像素降至64×64潜变量，大幅减小计算需求。</li>
+<li><strong>业界实践</strong>：ControlNet通过额外输入(边缘图/深度图/姿态)控制Stable Diffusion的生成，是AIGC商业落地的关键技术。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<ol>
+<li><strong>多模态</strong>：整合文本+图像+声音等不同模态，突破单一模态限制</li>
+<li><strong>CLIP架构</strong>：ViT图像编码器 + Transformer文本编码器 + 对比学习</li>
+<li><strong>CLIP训练</strong>：4亿图文对，batch内负采样，对称交叉熵损失</li>
+<li><strong>零样本分类</strong>：类别→自然语言描述(&quot;a photo of a cat&quot;)→图文匹配</li>
+<li><strong>LLaVA</strong>：CLIP视觉编码 + Projector + LLM，支持视觉对话和推理</li>
+<li><strong>文生图</strong>：扩散模型(噪声→去噪)，潜空间加速，Stable Diffusion</li>
+<li><strong>CLIP检索</strong>：以文搜图/以图搜文，Flickr30K召回率85%+</li>
+<li><strong>对比学习</strong>：拉近匹配对+推开不匹配对，batch内负采样</li>
+</ol>
+<h3 id="gaopinmianshiti">高频面试题</h3>
+<ul>
+<li>CLIP如何实现零样本分类？</li>
+<li>CLIP的对比学习损失函数？batch内负采样的巧妙之处？</li>
+<li>LLaVA的三段式架构及各组件作用？</li>
+<li>扩散模型的基本原理(加噪+去噪)？</li>
+<li>CLIP和传统CNN在图像分类上的本质区别？</li>
+</ul>
+<h3 id="shijianjianyi">实践建议</h3>
+<ul>
+<li>用HuggingFace CLIP实现零样本图像分类</li>
+<li>构建CLIP图文互搜系统</li>
+<li>体验Stable Diffusion/ComfyUI的文生图</li>
+<li>了解LLaVA/GPT-4V的多模态对话能力</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-14-aiyingyongkaifajishu.html"><span>上一篇</span><strong>Week 14 · AI应用开发技术</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-16-zhishitupuyuhunhejiansuo.html"><span>下一篇</span><strong>Week 16 · 知识图谱与混合检索</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-duomotaixuexigaishu">一、多模态学习概述</a></li><li class="toc-l2"><a href="#er-clipmoxingshendupouxi-zuoyezhongdian">二、CLIP模型深度剖析 （作业重点）</a></li><li class="toc-l2"><a href="#san-llavayuduomotaidamoxing">三、LLaVA与多模态大模型</a></li><li class="toc-l2"><a href="#si-shengchengshiai-wenshengtu-shipin">四、生成式AI：文生图/视频</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

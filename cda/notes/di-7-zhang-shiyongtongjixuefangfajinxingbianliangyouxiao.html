@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章 · 使用统计学方法进行变量有效性测试 · 商业数据分析</title>
+<meta name="description" content="数据驱动型决策的工作流程是： 制定指标体系 → 发现业务问题 → 根因分析定位 → 制定优化方案 → 变量有效性统计检验 。">
+<meta property="og:title" content="第 7 章 · 使用统计学方法进行变量有效性测试 · 商业数据分析">
+<meta property="og:description" content="数据驱动型决策的工作流程是： 制定指标体系 → 发现业务问题 → 根因分析定位 → 制定优化方案 → 变量有效性统计检验 。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link is-current" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link is-current" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 7 章 · 使用统计学方法进行变量有效性测试</h1>
+      <p class="note-meta">25 分钟阅读</p>
+      <div class="prose">
+        <h2 id="benzhanggaishu">本章概述</h2>
+<p>数据驱动型决策的工作流程是：<strong>制定指标体系 → 发现业务问题 → 根因分析定位 → 制定优化方案 → 变量有效性统计检验</strong>。</p>
+<p><strong>变量有效性检验的主流技术</strong>：统计学假设检验 + 回归分析。</p>
+<p><strong>业务案例</strong>：某银行通过向存款流失客群推荐理财产品来挽回存款流失。其中&quot;单个用户理财产品余额增量&quot;是待检验的变量——如果统计检验发现用户理财额度提升在前、存款余额提升在后，则该变量对达成业务目标是有效的。</p>
+<hr />
+<h2 id="7-1-jiashejianyan">7.1 假设检验</h2>
+<h3 id="7-1-1-jiashejianyandejibengainian">7.1.1 假设检验的基本概念</h3>
+<h4>1. 假设检验的基本原理</h4>
+<p>统计上的假设检验是一个标准化的流程：</p>
+<ul>
+<li>设置等值假设与备择假设</li>
+<li>确定显著性水平</li>
+<li>收集数据和计算统计量</li>
+<li>查表获取 <em>p</em> 值</li>
+</ul>
+<p><strong>核心要点</strong>：</p>
+<ol>
+<li>事先对总体分布或总体参数做出某种假设（<strong>原假设 H₀</strong>），然后利用样本信息判断原假设是否成立</li>
+<li>假设检验分为<strong>参数假设检验</strong>和<strong>非参数假设检验</strong></li>
+<li>逻辑上类似&quot;反证法&quot;，统计学称为**&quot;小概率原理&quot;**</li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/_7-1_.webp" alt="图7-1 正态分布检验量分布案例图" /></p>
+<p><strong>案例</strong>：想知道北京市住宅价格增长率是否是7.4%，假设为7.4%，显著性水平为0.05。抽样发现样本均值为10%，经检验 <em>p</em> 值小于0.05，差异10%-7.4%=2.6%是显著的，有理由拒绝原假设。若原假设改为9.5%，差异0.5%，但 <em>p</em> 值大于0.05，不能拒绝原假设。</p>
+<p><img src="../../assets/img/cda/chapters/3094a2ee-aec0-4ad5-90bc-f2df2b71c7dc.webp" alt="3094a2ee-aec0-4ad5-90bc-f2df2b71c7dc" /></p>
+<blockquote>
+<p>图7-2 标准正态分布案例图</p>
+</blockquote>
+<h4>2. 小概率事件原理</h4>
+<p><strong>小概率事件原理</strong>：小概率事件发生的概率很小，它在一次试验中几乎是不会发生的。若小概率事件A在一次或少数几次试验中居然发生了，就有理由认为情况不正常。</p>
+<h4>3. 假设检验的基本思路</h4>
+<p>从总体中抽取一定比例的样本用于观察检验，基于样本的检验结果推测总体的某种情况或现状。</p>
+<p><strong>关键点</strong>：在设置原假设时实际上是设置 <strong><a class="wikilink" href="dengzhijiashe.html">等值假设</a></strong>。原因：</p>
+<ol>
+<li>有明确的目标——假设增长率是12%，只要数据得到的平均数和12%差别足够大就可以拒绝</li>
+<li>大部分统计检验方法（如单样本 <em>t</em> 检验）都是在等值假设基础上构造统计量的</li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/19841a3c-1725-4fcc-8212-ab2ae281fea1.webp" alt="19841a3c-1725-4fcc-8212-ab2ae281fea1" /></p>
+<blockquote>
+<p>图7-3 假设检验基本思路演示</p>
+</blockquote>
+<hr />
+<h3 id="7-1-2-jiashejianyanzhongdeliangleicuowu">7.1.2 假设检验中的两类错误</h3>
+<p><img src="../../assets/img/cda/chapters/_7-1_.webp" alt="表7-1 假设检验中的两类错误" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>决策</th>
+<th>H₀为真</th>
+<th>H₀为假</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拒绝H₀</td>
+<td><strong>第一类错误（弃真）</strong> α</td>
+<td>正确</td>
+</tr>
+<tr>
+<td>接受H₀</td>
+<td>正确</td>
+<td><strong>第二类错误（取伪）</strong> β</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><strong>第一类错误（弃真错误）</strong>：H₀为真时拒绝H₀，概率为 <strong>α</strong>，即&quot;显著性水平&quot;</li>
+<li><strong>第二类错误（取伪错误）</strong>：H₀为假时接受H₀，概率为 <strong>β</strong></li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/7f080ba7-b1d1-49bb-a4e0-edf278e4deac.webp" alt="7f080ba7-b1d1-49bb-a4e0-edf278e4deac" /></p>
+<blockquote>
+<p>图7-4 两类错误的演示</p>
+</blockquote>
+<p><strong>注意事项</strong>：</p>
+<ol>
+<li>拒绝或无法拒绝假设，并<strong>不能说明该结论100%的正确</strong></li>
+<li>两类错误的概率相加<strong>并不一定等于1</strong></li>
+<li>在样本量不变的情况下，α与β<strong>不能同时增大或同时减小</strong>——减小α会导致β上升</li>
+</ol>
+<hr />
+<h3 id="7-1-3-jiashejianyanyuqujiangujidelianxi">7.1.3 假设检验与区间估计的联系</h3>
+<p>假设检验和区间估计同属于推断统计，两者比较：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>维度</th>
+<th>假设检验</th>
+<th>区间估计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方法</td>
+<td><strong>反证法</strong>：先对μ提出假设，再检验是否成立</td>
+<td><strong>顺推法</strong>：μ未知，通过样本估计μ的置信区间</td>
+</tr>
+<tr>
+<td>相同点</td>
+<td>二者均是用通过样本得到的统计量对总体参数进行推断</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p><img src="../../assets/img/cda/chapters/1d49679a-1c16-4169-8478-19566deb177e.webp" alt="1d49679a-1c16-4169-8478-19566deb177e" /></p>
+<blockquote>
+<p>图7-5 统计方法的技术分类</p>
+</blockquote>
+<hr />
+<h3 id="7-1-4-jiashejianyandejibenbuzhou">7.1.4 假设检验的基本步骤</h3>
+<p><strong>五个基本步骤</strong>：</p>
+<ol>
+<li><strong>提出原假设</strong>，确定业务需求</li>
+<li><strong>选择合适的检验统计量</strong></li>
+<li><strong>确定显著性水平 α</strong>（常用0.01、0.05）</li>
+<li><strong>计算检验统计量</strong></li>
+<li><strong>做出统计决策</strong>，接受或拒绝原假设</li>
+</ol>
+<p><strong>决策逻辑</strong>：</p>
+<ul>
+<li>当 <em>p</em> ≤ α 时，<strong>拒绝原假设</strong>，备选假设成立</li>
+<li>当 <em>p</em> &gt; α 时，<strong>接受原假设</strong></li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/6f241110-cb67-4bff-8937-0861051945ca.webp" alt="6f241110-cb67-4bff-8937-0861051945ca" /></p>
+<blockquote>
+<p>图7-6 原假设和备择假设的3种检验问题</p>
+</blockquote>
+<p><strong>检验统计量的基本形式</strong>：</p>
+<ul>
+<li>总体方差已知时，使用 <em>Z</em> 统计量</li>
+<li>总体方差未知时，使用 <em>t</em> 统计量（在实际工作中很难遇到已知方差的情况）</li>
+</ul>
+<p><strong>三种决策方法</strong>：</p>
+<ul>
+<li><strong>α临界值法</strong>——最常用</li>
+<li><strong>p值法</strong>——最好用</li>
+<li><strong>置信区间法</strong>——原理最简单，最好理解</li>
+</ul>
+<h4>置信区间的计算</h4>
+<p><strong>公式</strong>：</p>
+<p>总体方差已知时（用 Z）：$<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mi>&#x000B1;</mi><msub><mi>Z</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msub><mo>&#x000B7;</mo><mfrac><mrow><mi>&#x003C3;</mi></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac></mrow></math></span>$</p>
+<p>总体方差未知时（用 t）：$<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mi>&#x000B1;</mi><msub><mi>t</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x000B7;</mo><mfrac><mrow><mi>s</mi></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac></mrow></math></span>$</p>
+<p><strong>实例</strong>：抽样 100 套住宅，样本均值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mn>10</mn><mi>&#x00025;</mi></mrow></math></span>，样本标准差 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>3</mn><mi>&#x00025;</mi></mrow></math></span>，求 95% 置信区间。</p>
+<ul>
+<li><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>100</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mn>0.10</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>0.03</mn></mrow></math></span></li>
+<li>95% 置信度 → <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0.05</mn></mrow></math></span> → <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mrow><mn>0.025</mn></mrow></msub><mo>&#x0003D;</mo><mn>1.96</mn></mrow></math></span></li>
+<li>标准误 = <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.03</mn><mo>&#x0002F;</mo><msqrt><mrow><mn>100</mn></mrow></msqrt><mo>&#x0003D;</mo><mn>0.003</mn></mrow></math></span></li>
+<li>区间：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.10</mn><mi>&#x000B1;</mi><mn>1.96</mn><mo>&#x000D7;</mo><mn>0.003</mn><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>9.41</mn><mi>&#x00025;</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>10.59</mn><mi>&#x00025;</mi><mo stretchy="false">]</mo></mrow></math></span></li>
+</ul>
+<p>如果原假设 H₀: μ = 7.4%，7.4% 不在 [9.41%, 10.59%] 区间内 → 拒绝原假设；如果 H₀: μ = 9.5%，9.5% 在区间内 → 不能拒绝原假设。<strong>这就是置信区间法做假设检验的逻辑。</strong></p>
+<p><strong>决定区间宽度的三个要素</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">要素</th>
+<th style="text-align:left">作用</th>
+<th style="text-align:left">影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>临界值</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msub></mrow></math></span></td>
+<td style="text-align:left">置信度越高 → 区间越宽</td>
+<td style="text-align:left">95%: 1.96；99%: 2.58</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>标准误</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi><mo>&#x0002F;</mo><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></math></span></td>
+<td style="text-align:left">样本量越大 → 区间越窄</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 翻 4 倍，区间窄一半</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>标准差</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math></span></td>
+<td style="text-align:left">数据越分散 → 区间越宽</td>
+<td style="text-align:left">受数据本身波动决定</td>
+</tr>
+</tbody>
+</table></div><h4>置信区间的正确含义</h4>
+<p><strong>95% 置信区间的正确解释</strong>：如果你重复抽样 100 次，每次算一个 95% 置信区间，大约有 95 个区间会罩住真实的总体参数 μ。</p>
+<blockquote>
+<p><strong>注意</strong> 常见误解
+&quot;真参数有 95% 的概率落在这个区间里&quot;——<strong>这是错误的</strong>。</p>
+<p>原因：在频率学派框架下，参数 μ 是固定的常数（不是随机变量），真正随机的是每次抽样算出的区间本身。所以 95% 描述的是<strong>区间构造方法的可靠性</strong>，而不是某一个具体区间包含真值的概率。一旦你算出区间 [9.41%, 10.59%]，这个区间要么罩住了 μ，要么没罩住，不存在&quot;概率&quot;的说法。</p>
+</blockquote>
+<hr />
+<h3 id="7-1-5-peiduiyangben-t-jianyan">7.1.5 配对样本 <em>t</em> 检验</h3>
+<p><strong>用途</strong>：同一对象试验前后效果比较，或同一样本用两种方法得到的检验结果的比较。</p>
+<p><strong>两种类型</strong>：</p>
+<ol>
+<li>对同一个研究对象给予两种不同的处理结果</li>
+<li>对同一个研究对象的试验前后效果进行比较</li>
+</ol>
+<p><strong>检验步骤</strong>：</p>
+<ol>
+<li>提出假设：H₀: μ₁ = μ₂；H₁: μ₁ ≠ μ₂</li>
+<li>建立检验统计量：设 X 和 Y 都服从正态分布，两个样本之差 d ～ N(u, σ²)</li>
+</ol>
+<p><strong>原理</strong>：把配对样本的差作为变量，差值的总体均值为0，且服从正态分布。</p>
+<hr />
+<h2 id="7-2-fangchafenxi">7.2 方差分析</h2>
+<p>方差分析用于检验<strong>多个样本的均值</strong>是否有显著性差异，多用于<strong>两个分类的分类型变量</strong>与<strong>连续型变量</strong>的关系。</p>
+<p><img src="../../assets/img/cda/chapters/_7-2_.webp" alt="表7-2 变量类型不同的分析方法" /></p>
+<p>例如：信用卡消费是否受教育程度（4类分类型变量）的影响。</p>
+<hr />
+<h3 id="7-2-1-danyinsufangchafenxi">7.2.1 单因素方差分析</h3>
+<p>单因素方差分析得到<strong>单个因素下的不同水平</strong>对观测变量的影响程度。</p>
+<p><strong>前提条件</strong>：</p>
+<ol>
+<li>变量服从正态分布</li>
+<li>观测之间独立</li>
+<li>需要验证组间的方差是否相同（<strong>方差齐性检验</strong>）</li>
+</ol>
+<p><strong>原假设</strong>：所有组的方差相等；<strong><a class="wikilink" href="beizejiashe.html">备择假设</a></strong>：至少有两组方差不相等。</p>
+<p><img src="../../assets/img/cda/chapters/b41f0c05-4392-49a5-aeb6-3ae40ba26761.webp" alt="b41f0c05-4392-49a5-aeb6-3ae40ba26761" /></p>
+<blockquote>
+<p>图7-7 不同教育程度的均值在两种假设下的情况案例</p>
+</blockquote>
+<h4>方差分解</h4>
+<p>数据的总误差 = <strong>组内误差(SSE)</strong> + <strong>组间误差(SSM)</strong></p>
+<ul>
+<li><strong>组内变异(SSE)</strong>：同类别下数据的离均差平方和，受<strong>随机误差</strong>影响</li>
+<li><strong>组间变异(SSM)</strong>：组内均值与总均值的离均差平方和，受<strong>不同水平</strong>影响</li>
+<li><strong>总变异/离差平方和(SST)</strong> = SSE + SSM</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/82960642-44c9-4a0b-a233-56334f130796.webp" alt="82960642-44c9-4a0b-a233-56334f130796" /></p>
+<blockquote>
+<p>图7-8 总变异与组间变异、组内变异之间的关系</p>
+</blockquote>
+<h4>方差分析的直观理解</h4>
+<p><img src="../../assets/img/cda/chapters/2eb6bda3-b5f7-4e9a-940d-d3f03030b3a3.webp" alt="2eb6bda3-b5f7-4e9a-940d-d3f03030b3a3" /></p>
+<blockquote>
+<p>图7-9 方差分析数据计算可视化案例</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/29ab27d6-5873-4b6d-b228-dcafba8f4c0a.webp" alt="29ab27d6-5873-4b6d-b228-dcafba8f4c0a" /></p>
+<blockquote>
+<p>图7-10 总变异的计算（总变异为28）</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/bcb8e733-161d-4da4-ab9b-d8379a78d991.webp" alt="bcb8e733-161d-4da4-ab9b-d8379a78d991" /></p>
+<blockquote>
+<p>图7-11 组内变异的计算(SSE)</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/38cb0d20-d3f1-4d11-9233-9cb58a5e52a7.webp" alt="38cb0d20-d3f1-4d11-9233-9cb58a5e52a7" /></p>
+<blockquote>
+<p>图7-12 组间变异的计算(SSM)</p>
+</blockquote>
+<h4>F检验统计量</h4>
+<p>构造统计量：<strong>F = (SSM/(k-1)) / (SSE/(n-k))</strong>，服从自由度为 (k-1, n-k) 的 <em>F</em> 分布。</p>
+<ul>
+<li>SSM/(k-1)：组间变异除以自由度</li>
+<li>SSE/(n-k)：组内变异除以自由度</li>
+<li><strong>F值越大 → 组间变异越大 → 越倾向于拒绝原假设（组间有差异）</strong></li>
+</ul>
+<h4>单因素方差分析的另一种表示</h4>
+<p><strong>Yᵢ = μᵢ + τᵢ + εᵢ</strong></p>
+<p>因变量 = 原假设成立设定的平均数值 + 平均数值的变更效应 + 残差</p>
+<p>其中，<em>i</em> 表示分类自变量的第 <em>i</em> 个水平。</p>
+<h4>Python 实现</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 单因素方差分析代码示例（Python - statsmodels）</span>
+<span class="c1"># 教材中代码为图片形式，以下为对应实现逻辑</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">ols</span>
+
+<span class="c1"># 示例：信用卡消费 ~ 教育程度</span>
+<span class="c1"># model = ols(&#39;avg_exp ~ C(edu_class)&#39;, data=data).fit()</span>
+<span class="c1"># anova_table = sm.stats.anova_lm(model, typ=1)</span>
+<span class="c1"># print(anova_table)</span>
+</code></pre><blockquote>
+<p>代码源：教材图7-22~图7-23区域</p>
+</blockquote>
+<p><strong>结果解读</strong>：F值约为32.29，<em>P</em>值接近于0，所以拒绝原假设，即<strong>教育程度会显著影响收入</strong>。</p>
+<hr />
+<h3 id="7-2-2-duoyinsufangchafenxi">7.2.2 多因素方差分析</h3>
+<p>多因素方差分析检验<strong>多个分类型变量</strong>与一个连续型变量的关系，同时需考虑<strong>交互效应</strong>。</p>
+<h4>无交互效应</h4>
+<p><strong>Yᵢⱼ = μ + αᵢ + τⱼ + εᵢⱼ</strong></p>
+<p>因变量 = 原假设成立均值 + 自变量α的<a class="wikilink" href="biangengxiaoying.html">变更效应</a> + 自变量τ的变更效应 + 残差</p>
+<h4>有交互效应</h4>
+<p><strong>Yᵢⱼ = μ + αᵢ + τⱼ + αᵢ × τⱼ + εᵢⱼ</strong></p>
+<p>因变量 = 原假设成立均值 + 自变量α的变更效应 + 自变量τ的变更效应 + <strong>交互效应</strong> + 残差</p>
+<h4>Python 案例：信用卡消费与性别、教育程度</h4>
+<p>使用 <code>lm()</code> 进行方差分析，通过 R 语言实现（教材最初使用 R 语言示例）：</p>
+<blockquote>
+<p>教材图7-23~7-29为多因素方差分析代码和输出结果</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/6603843a-d4bf-4eaa-baf0-b26d61fe451c.webp" alt="6603843a-d4bf-4eaa-baf0-b26d61fe451c" /></p>
+<blockquote>
+<p>图7-13 多因素方差分析之无交互效应的结果展示</p>
+</blockquote>
+<p><strong>结果解读</strong>（无交互效应）：</p>
+<ul>
+<li>研究生（edu_class:0）和男性（gender:0）变成参照水平，不进入模型</li>
+<li>3种等级的教育程度相较于研究生教育程度都有显著差异</li>
+<li>性别没有显著差异</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/9637533b-0f00-454e-a849-ff7ca92aa546.webp" alt="9637533b-0f00-454e-a849-ff7ca92aa546" /></p>
+<blockquote>
+<p>图7-14 多因素方差分析之有交互效应的结果展示</p>
+</blockquote>
+<p><strong>结果解读</strong>（有交互效应）：</p>
+<ul>
+<li>加入交互项后，交互组多了参照水平：男性研究生(gender0×edu_class0)</li>
+<li>教育程度的显著性水平发生细微变化</li>
+<li>女性对信用卡消费的影响相比男性仍不显著</li>
+<li>交互项中，各交互效应的检验结论类似</li>
+</ul>
+<hr />
+<h2 id="7-3-lielianbiaofenxiyukafangjianyan">7.3 列联表分析与卡方检验</h2>
+<p>本节讲解<strong>两个分类型变量之间关系</strong>的检验——如果一个变量的分布随另一个变量的水平不同而变化，则两个分类型变量有关。</p>
+<p><img src="../../assets/img/cda/chapters/_7-3_.webp" alt="表7-3 变量类型与假设检验方法" /></p>
+<hr />
+<h3 id="7-3-1-lielianbiao">7.3.1 列联表</h3>
+<p><strong>列联表（交叉表）</strong>：一种常见的分类汇总表，将两个分类型变量的类别分别设为行变量和列变量，中间对应不同变量、不同类别下的频数。</p>
+<p>设行变量 <strong>A = {a₁, a₂, …, aₖ}</strong>，列变量 <strong>B = {b₁, b₂, …, bₚ}</strong>。</p>
+<p><img src="../../assets/img/cda/chapters/9554f514-01c9-497c-9136-359710bdd063.webp" alt="9554f514-01c9-497c-9136-359710bdd063" /></p>
+<blockquote>
+<p>表7-4 交叉表统计频数</p>
+</blockquote>
+<h4>Python 案例：是否违约与是否破产</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 使用pandas的crosstab函数生成列联表</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># crosstab = pd.crosstab(data[&#39;bankruptcy_ind&#39;], data[&#39;bad_ind&#39;])</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/cde8172f-8e9e-42f6-b6ac-4fa7399d1413.webp" alt="cde8172f-8e9e-42f6-b6ac-4fa7399d1413" /></p>
+<blockquote>
+<p>图7-15 交叉表输出结果</p>
+</blockquote>
+<p><strong>列联表显示</strong>：</p>
+<ul>
+<li>破产状态 &amp; 违约正常：345个</li>
+<li>破产状态 &amp; 违约不正常：103个</li>
+</ul>
+<p>由于样本量不同（bankruptcy_ind中N有5180个，Y仅有448个），频数差异不能直接反映关系，需转为<strong>频率</strong>（行百分比）。</p>
+<pre class="code"><code class="language-python"><span class="c1"># 计算行百分比</span>
+<span class="c1"># crosstab.apply(lambda r: r/r.sum(), axis=1)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/26e8c581-d230-440d-af85-dc5783d002f5.webp" alt="26e8c581-d230-440d-af85-dc5783d002f5" /></p>
+<blockquote>
+<p>图7-16 交叉表转换为行百分比的输出结果</p>
+</blockquote>
+<p><strong>频率结果</strong>：</p>
+<ul>
+<li>破产状态用户违约率：22.99%</li>
+<li>非破产状态用户违约率：19.6%</li>
+</ul>
+<p>如果认为这两个违约率没有差异（纵向比较），则说明是否破产与是否违约不相关。</p>
+<hr />
+<h3 id="7-3-2-kafangjianyan">7.3.2 卡方检验</h3>
+<p><strong>卡方检验思想</strong>：比较<strong>期望频数</strong>和<strong>实际频数</strong>的吻合程度。</p>
+<ul>
+<li><strong>实际频数</strong>：单元格内实际的观测数量</li>
+<li><strong>期望频数</strong>：行变量与列变量互相独立时的频数</li>
+</ul>
+<h4>期望频数的计算</h4>
+<p><img src="../../assets/img/cda/chapters/9fe55faf-1f2e-4893-ac61-4090c20c85d1.webp" alt="9fe55faf-1f2e-4893-ac61-4090c20c85d1" /></p>
+<blockquote>
+<p>图7-17 列联表中期望频数的计算</p>
+</blockquote>
+<p><strong>计算过程</strong>（以&quot;破产=N&quot;且&quot;违约=0&quot;为例）：</p>
+<ul>
+<li>实际频数：4163</li>
+<li>&quot;破产=N&quot;频率：5180/5628 = 92.0%</li>
+<li>&quot;违约=0&quot;频率：4508/5628 = 80.1%</li>
+<li>独立时期望频率：92.0% × 80.1% = 73.7%</li>
+<li>期望频数：5628 × 73.7% = 4148</li>
+</ul>
+<p><strong>简化公式</strong>：期望频数 = (行总 × 列总) / 样本量</p>
+<h4>卡方统计量</h4>
+<p><strong>卡方统计量 = Σ[(Obsᵢⱼ - Expᵢⱼ)² / Expᵢⱼ]</strong></p>
+<p>构造了列联表中每个单元格的残差平方和除以期望频数，然后求和。</p>
+<p>卡方统计量服从自由度为 <strong>(r-1)(c-1)</strong> 的卡方分布（<em>r</em>为行数，<em>c</em>为列数）。</p>
+<p><img src="../../assets/img/cda/chapters/9712b805-1061-40aa-a87d-4791543043c2.webp" alt="9712b805-1061-40aa-a87d-4791543043c2" /></p>
+<blockquote>
+<p>图7-18 卡方分布</p>
+</blockquote>
+<p><strong>注意</strong>：卡方检验<strong>只能展现两个分类型变量是否有关，不能展现相关性的强弱</strong>。</p>
+<h4>Python 实现</h4>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">chi2_contingency</span>
+
+<span class="c1"># crosstab = pd.crosstab(data[&#39;bankruptcy_ind&#39;], data[&#39;bad_ind&#39;])</span>
+<span class="c1"># chi2, p, dof, expected = chi2_contingency(crosstab)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/8fb1c4ec-5a60-49ea-a5d2-066571c86485.webp" alt="8fb1c4ec-5a60-49ea-a5d2-066571c86485" /></p>
+<blockquote>
+<p>图7-19 卡方检验的输出结果</p>
+</blockquote>
+<p><strong>检验结果</strong>：卡方值为2.9167，<em>p</em> 值为0.57，表明<strong>没有理由拒绝违约与破产两个分类型变量是独立的假设</strong>，即二者没有关系。</p>
+<h4>手算演示：用以上数据完整走一遍</h4>
+<p><strong>1. 观察频数表</strong>（从图7-15 交叉表）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">违约=0</th>
+<th style="text-align:left">违约=1</th>
+<th style="text-align:left">行合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">破产=N</td>
+<td style="text-align:left">4163</td>
+<td style="text-align:left">1017</td>
+<td style="text-align:left">5180</td>
+</tr>
+<tr>
+<td style="text-align:left">破产=Y</td>
+<td style="text-align:left">345</td>
+<td style="text-align:left">103</td>
+<td style="text-align:left">448</td>
+</tr>
+<tr>
+<td style="text-align:left">列合计</td>
+<td style="text-align:left">4508</td>
+<td style="text-align:left">1120</td>
+<td style="text-align:left">5628</td>
+</tr>
+</tbody>
+</table></div><p><strong>2. 计算每个格子的期望频数</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mtext>行总</mtext><mo>&#x000D7;</mo><mtext>列总</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">格子</th>
+<th style="text-align:left">计算</th>
+<th style="text-align:left">期望频数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">N×0</td>
+<td style="text-align:left">5180 × 4508 / 5628</td>
+<td style="text-align:left">4149.2</td>
+</tr>
+<tr>
+<td style="text-align:left">N×1</td>
+<td style="text-align:left">5180 × 1120 / 5628</td>
+<td style="text-align:left">1030.8</td>
+</tr>
+<tr>
+<td style="text-align:left">Y×0</td>
+<td style="text-align:left">448 × 4508 / 5628</td>
+<td style="text-align:left">358.8</td>
+</tr>
+<tr>
+<td style="text-align:left">Y×1</td>
+<td style="text-align:left">448 × 1120 / 5628</td>
+<td style="text-align:left">89.20</td>
+</tr>
+</tbody>
+</table></div><p><strong>3. 计算每个格子的贡献</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>O</mi><mo>&#x02212;</mo><mi>E</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mi>E</mi></mrow></math></span></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left">格子</th>
+<th style="text-align:left">O</th>
+<th style="text-align:left">E</th>
+<th style="text-align:left">(O-E)² / E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">N×0</td>
+<td style="text-align:left">4163</td>
+<td style="text-align:left">4149.2</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>4163</mn><mo>&#x02212;</mo><mn>4149.2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>4149.2</mn><mo>&#x02248;</mo><mn>0.046</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">N×1</td>
+<td style="text-align:left">1017</td>
+<td style="text-align:left">1030.8</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1017</mn><mo>&#x02212;</mo><mn>1030.8</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>1030.8</mn><mo>&#x02248;</mo><mn>0.185</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">Y×0</td>
+<td style="text-align:left">345</td>
+<td style="text-align:left">358.8</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>345</mn><mo>&#x02212;</mo><mn>358.8</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>358.8</mn><mo>&#x02248;</mo><mn>0.531</mn></mrow></math></span></td>
+</tr>
+<tr>
+<td style="text-align:left">Y×1</td>
+<td style="text-align:left">103</td>
+<td style="text-align:left">89.20</td>
+<td style="text-align:left"><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>103</mn><mo>&#x02212;</mo><mn>89.20</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>89.20</mn><mo>&#x02248;</mo><mn>2.154</mn></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div><p><strong>4. 求和得到卡方统计量</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.046</mn><mo>&#x0002B;</mo><mn>0.185</mn><mo>&#x0002B;</mo><mn>0.531</mn><mo>&#x0002B;</mo><mn>2.154</mn><mo>&#x02248;</mo><mn>2.916</mn></mrow></math></div>
+<p><strong>5. 查卡方分布求 p 值</strong>：</p>
+<ul>
+<li>自由度 = <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span></li>
+<li>自由度为 1 的卡方分布下，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>2.916</mn></mrow></math></span> 对应的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x02248;</mo><mn>0.57</mn></mrow></math></span></li>
+</ul>
+<p><strong>6. 决策</strong>：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.57</mn><mo>&#x0003E;</mo><mn>0.05</mn></mrow></math></span> → 不能拒绝 H₀，违约与破产<strong>无显著关联</strong>。</p>
+<blockquote>
+<p><strong>手算本质</strong>：四个步骤——期望频数 → 每个格子的残差 → 平方加权求和 → 查分布。计算机做的无非就是自动帮你走了这四步。</p>
+</blockquote>
+<hr />
+<h2 id="7-4-xianxinghuigui">7.4 线性回归</h2>
+<p>两个连续型变量的相关性分析可使用Pearson相关系数。分析一个连续型变量对另一个连续型变量的影响，使用<strong>线性回归</strong>。</p>
+<p><strong>变量定义</strong>：</p>
+<ul>
+<li><strong>因变量（被解释变量）</strong>：受影响的变量</li>
+<li><strong>自变量（解释变量）</strong>：影响因变量的变量</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_7-5_.webp" alt="表7-5 不同数据类型之间的统计分析" /></p>
+<hr />
+<h3 id="7-4-1-jiandanxianxinghuigui">7.4.1 简单线性回归</h3>
+<p>只有一个自变量与一个因变量。</p>
+<p><strong>模型形式</strong>：<strong>Y = β₀ + β₁X₁ + ε</strong></p>
+<ul>
+<li>Y：因变量</li>
+<li>β₀：截距</li>
+<li>β₁：回归系数</li>
+<li>X₁：自变量</li>
+<li>ε：残差，应服从均值为0的正态分布</li>
+</ul>
+<h4>最小二乘法</h4>
+<p>原理：拟合一条直线，使<strong>实际值与预测值之差的平方和最小</strong>（残差平方和最小）。</p>
+<p><strong>RSS = Σ(yᵢ - ŷᵢ)²</strong></p>
+<p><img src="../../assets/img/cda/chapters/70c8dc2f-18b0-4248-a343-084399a5d261.webp" alt="70c8dc2f-18b0-4248-a343-084399a5d261" /></p>
+<blockquote>
+<p>图7-20 回归拟合线</p>
+</blockquote>
+<p>求最小值的方法为求导数，导数等于0时残差平方和最小。这种求解方式称为<strong>最小二乘法(OLS)</strong>。</p>
+<h4>拟合优度 R²</h4>
+<p><strong>R² = 可解释的平方和 / 总平方和</strong></p>
+<ul>
+<li>可解释的平方和：回归线带来的变异</li>
+<li>总平方和：数据本身的变异</li>
+<li><strong>R²越大，模型拟合效果越好；R² &gt; 0.8，说明拟合效果非常好</strong></li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/ede379c7-81f5-4869-968c-3f3de304cb48.webp" alt="ede379c7-81f5-4869-968c-3f3de304cb48" /></p>
+<blockquote>
+<p>图7-21 拟合优度的案例</p>
+</blockquote>
+<h4>回归系数检验</h4>
+<p>对回归系数β₁进行 <em>t</em> 检验：</p>
+<ul>
+<li><strong>H₀: β₁ = 0</strong>（模型不比基线模型好）</li>
+<li><strong>H₁: β₁ ≠ 0</strong>（模型比基线模型好）</li>
+</ul>
+<p>检验统计量：<em>t</em> = 系数估计值 / 估计值的标准差，服从 <em>t(n-2)</em> 分布。</p>
+<h4>模型整体显著性检验（F检验）</h4>
+<ul>
+<li><strong>H₀: β₁ = β₂ = β₃ = … = 0</strong>（所有回归系数全为0）</li>
+<li><strong>H₁: 回归系数不全为0</strong></li>
+</ul>
+<p>检验统计量：<strong>F = MSM / MSE</strong>（可解释的变异 / 不可解释的变异）</p>
+<hr />
+<h3 id="7-4-2-duoyuanxianxinghuigui">7.4.2 多元线性回归</h3>
+<p>在简单线性回归基础上增加更多自变量：</p>
+<p><strong>Y = β₀ + β₁X₁ + β₂X₂ + … + βₖXₖ + ε</strong></p>
+<p><strong>多元线性回归拟合的是一个回归面/超平面</strong>。</p>
+<p><img src="../../assets/img/cda/chapters/10b4f2fe-eb62-4bc9-bb6e-9999b35f9d93.webp" alt="10b4f2fe-eb62-4bc9-bb6e-9999b35f9d93" /></p>
+<blockquote>
+<p>图7-22 回归面及X₁与X₂</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/2fe91733-5dcf-4a12-9cd0-e83ed22ac29f.webp" alt="2fe91733-5dcf-4a12-9cd0-e83ed22ac29f" /></p>
+<blockquote>
+<p>图7-23 X₁与Y的关系和X₂与Y的关系</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/c3ee8252-dccc-4698-842d-440a416c5f8c.webp" alt="c3ee8252-dccc-4698-842d-440a416c5f8c" /></p>
+<blockquote>
+<p>图7-24 X₁、X₂、Y三者彼此无关和三者非线性相关</p>
+</blockquote>
+<p><strong>关键要求</strong>：</p>
+<ol>
+<li>自变量与因变量之间有<strong>线性关系</strong></li>
+<li>自变量之间的相关关系要<strong>尽可能弱</strong></li>
+</ol>
+<h4>调整 R²</h4>
+<p>由于原始 R² 随解释变量数量增多而增大（至少不下降），无法用于筛选变量。提出了<strong>调整 R²</strong>：</p>
+<p><strong>调整 R² 对解释变量的数量做了惩罚性调整</strong>——当增加变量对预测能力提升不高时，调整 R² 反而下降。</p>
+<h4>Python 案例：信用卡月均支出分析</h4>
+<p>使用 <code>statsmodels</code> 模块，数据集 <code>creditcard_exp.csv</code>。</p>
+<p><img src="../../assets/img/cda/chapters/_7-6_.webp" alt="表7-6 数据字典" /></p>
+<p><strong>数据清洗策略</strong>：</p>
+<ol>
+<li>avg_exp为空值的用户是未开卡(Acc=0)的用户</li>
+<li>Acc表示是否开卡，不能进入模型</li>
+<li>ID字段不能进入模型</li>
+</ol>
+<p><strong>Python代码流程</strong>：</p>
+<pre class="code"><code class="language-python"><span class="c1"># 导入包</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">ols</span>
+
+<span class="c1"># 读取数据</span>
+<span class="c1"># data = pd.read_csv(&#39;creditcard_exp.csv&#39;)</span>
+
+<span class="c1"># 删除无关变量</span>
+<span class="c1"># data.drop([&#39;id&#39;, &#39;Acc&#39;], axis=1, inplace=True)</span>
+
+<span class="c1"># 删除重复数据</span>
+<span class="c1"># data.drop_duplicates(inplace=True)</span>
+
+<span class="c1"># 查看缺失情况</span>
+<span class="c1"># data.isnull().sum()</span>
+
+<span class="c1"># 缺失值填补（avg_exp用均值填补）</span>
+<span class="c1"># data[&#39;avg_exp&#39;].fillna(data[&#39;avg_exp&#39;].mean(), inplace=True)</span>
+
+<span class="c1"># 对gender和edu_class进行编码并填补缺失</span>
+<span class="c1"># gender_mapping = {&#39;M&#39;: 0, &#39;F&#39;: 1}</span>
+<span class="c1"># data[&#39;gender&#39;] = data[&#39;gender&#39;].map(gender_mapping)</span>
+
+<span class="c1"># 异常值处理（3倍标准差）</span>
+<span class="c1"># import numpy as np</span>
+<span class="c1"># for col in continuous_cols:</span>
+<span class="c1">#     mean = data[col].mean()</span>
+<span class="c1">#     std = data[col].std()</span>
+<span class="c1">#     data.loc[abs(data[col]-mean) &gt; 3*std, col] = np.nan</span>
+<span class="c1">#     data[col].fillna(data[col].mean(), inplace=True)</span>
+
+<span class="c1"># 哑变量变换</span>
+<span class="c1"># data = pd.get_dummies(data, columns=[&#39;edu_class&#39;], drop_first=True)</span>
+
+<span class="c1"># 计算相关系数</span>
+<span class="c1"># data.corr()</span>
+
+<span class="c1"># 建立多元线性回归模型</span>
+<span class="c1"># model = ols(&#39;avg_exp ~ Age + Income + dist_home_val + dist_avg_income + &#39;</span>
+<span class="c1">#              &#39;gender + edu_class_1 + edu_class_2 + edu_class_3&#39;, data=data).fit()</span>
+<span class="c1"># model.summary()</span>
+</code></pre><p><em>（图片 0e8a0db0-601e-40f4-9705-975020ba77b7.jpeg 未找到）</em></p>
+<blockquote>
+<p>图7-31 模型的概况信息</p>
+</blockquote>
+<p><strong>模型概况解读</strong>：</p>
+<ul>
+<li>R²为0.72</li>
+<li>方程显著性检验 <em>p</em>值为8.36e-14，接近零，方程有意义</li>
+<li>显著变量：gender、dist_avg_income、edu_class</li>
+</ul>
+<hr />
+<h3 id="7-4-3-duoyuanxianxinghuiguidebianliangshaixuan">7.4.3 多元线性回归的变量筛选</h3>
+<p>三种筛选方法（选入/剔除准则可使用调整R²、AIC、BIC等）：</p>
+<h4>1. 向前回归法（Forward Selection）</h4>
+<p><img src="../../assets/img/cda/chapters/37743fd9-3366-4714-bf72-4a94f53370b8.webp" alt="37743fd9-3366-4714-bf72-4a94f53370b8" /></p>
+<blockquote>
+<p>图7-32 向前回归法筛选变量</p>
+</blockquote>
+<p><strong>步骤</strong>：</p>
+<ol>
+<li>用Y和每个X分别做回归，选取解释力度最高的变量</li>
+<li>用Y减去第一个变量的预测值得到残差，与剩余X做回归</li>
+<li>重复直到没有新的变量被引入</li>
+</ol>
+<h4>2. 向后回归法（Backward Elimination）</h4>
+<p><img src="../../assets/img/cda/chapters/fc632370-da0c-44ec-a7fd-9d3b9a0d83a6.webp" alt="fc632370-da0c-44ec-a7fd-9d3b9a0d83a6" /></p>
+<blockquote>
+<p>图7-33 向后回归法筛选变量</p>
+</blockquote>
+<p><strong>步骤</strong>：将所有X一次性放入模型，逐个删除最不显著的变量。
+<strong>注意</strong>：向后回归法需要样本量大于变量个数。</p>
+<h4>3. 逐步回归法（Stepwise）</h4>
+<p><img src="../../assets/img/cda/chapters/ffd667ee-0eec-4a30-8a1e-20f66829053b.webp" alt="ffd667ee-0eec-4a30-8a1e-20f66829053b" /></p>
+<blockquote>
+<p>图7-34 逐步回归法筛选变量</p>
+</blockquote>
+<p><strong>步骤</strong>：综合向前和向后——引入变量时检验显著才加入；引入后重新检验原有变量；如此循环直到旧变量不可删除、新变量无法加入。</p>
+<h4>AIC准则</h4>
+<p><strong>AIC = 2p - 2ln(L)</strong> 或 <strong>AIC = n·ln(RSS/n) + 2p</strong></p>
+<ul>
+<li><em>p</em>：引入模型的自变量个数</li>
+<li><em>n</em>：观测数量</li>
+<li>RSS：残差平方和</li>
+<li><strong>AIC越小，模型拟合效果好且简洁</strong></li>
+</ul>
+<pre class="code"><code class="language-python"><span class="c1"># AIC向前筛选自定义函数（教材图7-85、7-86为代码截图）</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">forward_select</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;使用AIC准则进行向前回归法变量筛选&quot;&quot;&quot;</span>
+    <span class="n">remaining</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">remaining</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_score</span><span class="p">,</span> <span class="n">best_new_score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>
+    
+    <span class="k">while</span> <span class="n">remaining</span> <span class="ow">and</span> <span class="n">current_score</span> <span class="o">==</span> <span class="n">best_new_score</span><span class="p">:</span>
+        <span class="n">scores_with_candidates</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">remaining</span><span class="p">:</span>
+            <span class="n">formula</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> ~ </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> 
+                <span class="s1">&#39; + &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">selected</span> <span class="o">+</span> <span class="p">[</span><span class="n">candidate</span><span class="p">]))</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">aic</span>
+            <span class="n">scores_with_candidates</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">score</span><span class="p">,</span> <span class="n">candidate</span><span class="p">))</span>
+        <span class="n">scores_with_candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="n">best_new_score</span><span class="p">,</span> <span class="n">best_candidate</span> <span class="o">=</span> <span class="n">scores_with_candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">best_new_score</span> <span class="o">&lt;</span> <span class="n">current_score</span><span class="p">:</span>
+            <span class="n">remaining</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">best_candidate</span><span class="p">)</span>
+            <span class="n">selected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">best_candidate</span><span class="p">)</span>
+            <span class="n">current_score</span> <span class="o">=</span> <span class="n">best_new_score</span>
+    
+    <span class="n">formula</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> ~ </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s1">&#39; + &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">selected</span><span class="p">))</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">model</span>
+</code></pre><hr />
+<h3 id="7-4-4-xianxinghuiguimoxingdejingdianjiashe">7.4.4 线性回归模型的经典假设</h3>
+<h4>1. 线性于参数</h4>
+<p>自变量与因变量之间应有线性关系。非线性时可做变换：</p>
+<ul>
+<li>可线性化模型：对因变量取对数等</li>
+<li>不可线性化模型：如logit变换（逻辑回归）</li>
+</ul>
+<h4>2. 正交假定</h4>
+<p><strong>扰动项与自变量不相关，期望值为0</strong>。提示在建模时，若有同时和X、Y相关的变量，应纳入模型，否则回归系数有偏。</p>
+<h4>3. 扰动项独立同分布</h4>
+<p><img src="../../assets/img/cda/chapters/020c9684-10b4-42da-a6f3-3c3f8308a7df.webp" alt="020c9684-10b4-42da-a6f3-3c3f8308a7df" /></p>
+<blockquote>
+<p>图7-35 扰动项独立且同方差</p>
+</blockquote>
+<p><strong>残差应满足三个条件</strong>：</p>
+<ol>
+<li>残差不能和自变量相关（不能检验）</li>
+<li>残差独立且同分布</li>
+<li>残差方差齐性（同方差）</li>
+</ol>
+<h4>残差图分析</h4>
+<p><img src="../../assets/img/cda/chapters/d286c791-07fb-4467-a670-eed3273219c1.webp" alt="d286c791-07fb-4467-a670-eed3273219c1" /></p>
+<blockquote>
+<p>图7-36 残差异方差图形</p>
+</blockquote>
+<p><strong>异方差</strong>：残差的方差与自变量相关，图7-36中除左上方外其他3个图形均存在异方差。</p>
+<p><img src="../../assets/img/cda/chapters/9d439201-540e-48f2-a813-638bcfdbddb0.webp" alt="9d439201-540e-48f2-a813-638bcfdbddb0" /></p>
+<blockquote>
+<p>图7-37 残差—预测值图分类</p>
+</blockquote>
+<p>四种残差图类型：</p>
+<ul>
+<li><strong>(a)</strong> 正常残差：随机分布，上下对称，无自相关，方差齐性</li>
+<li><strong>(b)</strong> 曲线关系：X与Y不是线性关系，需加入高阶项</li>
+<li><strong>(c)</strong> 方差不齐：上下幅度随预测值增大而增大</li>
+<li><strong>(d)</strong> 周期性变化：自变量与因变量可能是周期变化关系</li>
+</ul>
+<p><strong>残差问题的解决方法</strong>：</p>
+<ol>
+<li>X和Y非线性 → 加入X的高阶项（一般X²即可）</li>
+<li>方差不齐 → 对Y取自然对数或使用加权最小二乘法</li>
+<li>自相关 → 加入Y的一阶滞后项或使用时间序列方法</li>
+</ol>
+<pre class="code"><code class="language-python"><span class="c1"># 绘制残差图</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="c1"># predictions = model.predict()</span>
+<span class="c1"># residuals = model.resid</span>
+<span class="c1"># plt.scatter(predictions, residuals)</span>
+<span class="c1"># plt.axhline(y=0, color=&#39;r&#39;, linestyle=&#39;--&#39;)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/f1659576-c4ae-4b6e-8220-7b1d71fd72b2.webp" alt="f1659576-c4ae-4b6e-8220-7b1d71fd72b2" /></p>
+<blockquote>
+<p>图7-38 多元线性回归模型的残差图</p>
+</blockquote>
+<p><strong>结论</strong>：该模型并没有存在异方差的情况。</p>
+<h4>残差正态性检验（QQ图）</h4>
+<p><img src="../../assets/img/cda/chapters/e9b738f3-4403-48e3-b8b5-04cac5d840c2.webp" alt="e9b738f3-4403-48e3-b8b5-04cac5d840c2" /></p>
+<blockquote>
+<p>图7-39 残差QQ图</p>
+</blockquote>
+<p>残差分布与正态分布还存在一定差距，处理方法：<strong>对因变量取对数</strong>重新拟合。</p>
+<pre class="code"><code class="language-python"><span class="c1"># 对因变量取对数</span>
+<span class="c1"># data[&#39;ln_avg_exp&#39;] = np.log(data[&#39;avg_exp&#39;])</span>
+<span class="c1"># model_ln = ols(&#39;ln_avg_exp ~ ...&#39;, data=data).fit()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/976fb3bc-1b03-47b3-92ae-2b9813373d5a.webp" alt="976fb3bc-1b03-47b3-92ae-2b9813373d5a" /></p>
+<blockquote>
+<p>图7-40 取对数处理后的残差QQ图</p>
+</blockquote>
+<p>取对数后残差主体基本服从正态分布。</p>
+<h4>4. 多重共线性</h4>
+<p>自变量之间不能有<strong>强共线性</strong>（多重共线性），否则回归系数和截距系数的估计值非常不稳定。</p>
+<p><strong>可视化理解</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/7b53ba04-496b-40c9-a297-8a3c581de5c6.webp" alt="7b53ba04-496b-40c9-a297-8a3c581de5c6" /></p>
+<blockquote>
+<p>图7-41 多元线性回归案例（无共线性）</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/00d80733-e3ea-4197-a77d-4514ef7caa39.webp" alt="00d80733-e3ea-4197-a77d-4514ef7caa39" /></p>
+<blockquote>
+<p>图7-42 自变量共线性案例</p>
+</blockquote>
+<p>当X₁与X₂有多重共线性时，三维散点图变成直线分布，以箭头为轴可以拟合无数个回归平面。</p>
+<h4>方差膨胀因子（VIF）</h4>
+<p><strong>VIFᵢ = 1 / (1 - Rᵢ²)</strong></p>
+<ul>
+<li>VIFᵢ：自变量Xᵢ的方差膨胀系数</li>
+<li>Rᵢ²：Xᵢ作为因变量与其他自变量回归时的R²</li>
+</ul>
+<p><strong>判断标准</strong>：VIF &gt; 10 说明存在严重的多重共线性。</p>
+<pre class="code"><code class="language-python"><span class="c1"># 计算VIF</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.outliers_influence</span><span class="w"> </span><span class="kn">import</span> <span class="n">variance_inflation_factor</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">vif</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">col_list</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;自定义VIF计算函数&quot;&quot;&quot;</span>
+    <span class="n">vif_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+    <span class="n">vif_df</span><span class="p">[</span><span class="s1">&#39;feature&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">col_list</span>
+    <span class="n">vif_df</span><span class="p">[</span><span class="s1">&#39;VIF&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">variance_inflation_factor</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col_list</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> 
+                      <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">col_list</span><span class="p">))]</span>
+    <span class="k">return</span> <span class="n">vif_df</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/3181953e-e4a2-4766-aba2-664f776db057.webp" alt="3181953e-e4a2-4766-aba2-664f776db057" /></p>
+<blockquote>
+<p>图7-43 data_vif案例结果</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/aa9e1e53-6234-479f-a91c-2b2d00e022df.webp" alt="aa9e1e53-6234-479f-a91c-2b2d00e022df" /></p>
+<blockquote>
+<p>图7-44 每个变量对应的VIF值</p>
+</blockquote>
+<p>Income与dist_avg_income的VIF远大于10，需删除其一。</p>
+<p><img src="../../assets/img/cda/chapters/d085c618-61b1-45c5-b809-895303f85484.webp" alt="d085c618-61b1-45c5-b809-895303f85484" /></p>
+<blockquote>
+<p>图7-45 删除多重共线性变量后模型的结果</p>
+</blockquote>
+<p><strong>处理多重共线性的思路</strong>：</p>
+<ol>
+<li>提前筛选变量（相关检验、决策树、随机森林 + 变量聚类）</li>
+<li>子集选择（逐步回归、最优子集等 + AIC/BIC等判别准则）</li>
+<li>收缩方法/正则化（岭回归、Lasso回归——可实现变量筛选）</li>
+<li>维数缩减（主成分回归PCR、偏最小二乘回归PLS——但可解释性差）</li>
+</ol>
+<hr />
+<h3 id="7-4-5-jianlixianxinghuiguimoxingdejibenbuzhou">7.4.5 建立线性回归模型的基本步骤</h3>
+<p><img src="../../assets/img/cda/chapters/_7-46_.webp" alt="图7-46 线性回归模型的建模步骤" /></p>
+<p><strong>六大步骤</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>步骤</th>
+<th>内容</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 初始分析</td>
+<td>确定研究目标、收集数据</td>
+<td></td>
+</tr>
+<tr>
+<td>2. 变量选择</td>
+<td>找到对因变量有影响的自变量</td>
+<td>方法：向前/向后/逐步回归</td>
+</tr>
+<tr>
+<td>3. 验证模型假定</td>
+<td>验证五大经典假设</td>
+<td>见下方详解</td>
+</tr>
+<tr>
+<td>4. 建立回归模型</td>
+<td>处理数据集，拟合模型</td>
+<td></td>
+</tr>
+<tr>
+<td>5. 诊断与分析</td>
+<td>多重共线性与强影响点诊断</td>
+<td>VIF检验等</td>
+</tr>
+<tr>
+<td>6. 预测与解释</td>
+<td>使用模型进行预测</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p><strong>五大假定验证</strong>：</p>
+<ol>
+<li>选择何种回归方法、变量以何种形式放入模型 → 保证<strong>模型正确</strong></li>
+<li>解释变量和扰动项不能相关 → 保证<strong>系数准确</strong></li>
+<li>解释变量之间不能强线性相关（VIF）→ 保证<strong>标准误准确</strong></li>
+<li>扰动项独立且同分布（异方差检验、D-W检验）→ 保证<strong>t检验有效</strong></li>
+<li>扰动项服从正态分布（QQ检验）→ 保证<strong>t检验可用</strong></li>
+</ol>
+<p><strong>违反假定的后果</strong>：</p>
+<ul>
+<li>违反(1)：模型预测能力差</li>
+<li>违反(2)：回归系数估计有偏</li>
+<li>违反(3)：系数标准误放大，估计不准确</li>
+<li>违反(4)：扰动项标准差估计不准，t检验失效</li>
+<li>违反(5)：t检验不可使用</li>
+</ul>
+<blockquote>
+<p><strong>重要提醒</strong>：统计方法只能帮我们建立<strong>精确</strong>的模型，不能帮我们建立<strong>正确</strong>的模型。建立正确的模型还需要对业务场景的充分了解与丰富的经验。</p>
+</blockquote>
+<hr />
+<h2 id="7-5-luojihuigui">7.5 逻辑回归</h2>
+<p><strong>逻辑回归</strong>：预测<strong>二分类型变量</strong>的分类模型，通过logit转换将线性方程的值域(-∞,+∞)映射到(0,1)概率区间。</p>
+<p><strong>应用场景</strong>：精准营销、信用评级、用户流失预测等领域。</p>
+<h3 id="7-5-1-luojihuiguidexiangguanguanxifenxi">7.5.1 逻辑回归的相关关系分析</h3>
+<p><strong>因变量</strong>：二分类型变量（如流失/不流失）<br />
+<strong>自变量</strong>：可以是分类型变量或连续型变量</p>
+<p><img src="../../assets/img/cda/chapters/_7-7_.webp" alt="表7-7 变量类型与检验方法（逻辑回归）" /></p>
+<ul>
+<li>分类型自变量与二分类型因变量 → <strong>列联表分析 + 卡方检验</strong></li>
+<li>连续型自变量与二分类型因变量 → <strong>双样本t检验</strong></li>
+</ul>
+<h4>Python 案例：用户流失分析</h4>
+<p>数据集变量说明（电信用户流失数据）：</p>
+<ul>
+<li>churn：是否流失（1.0为流失）</li>
+<li>gender、AGE、edu_class、duration（在网时长）</li>
+<li>peakMinAv：最高单月通话时长</li>
+<li>peakMinDiff：通话时长增加数量</li>
+<li>posTrend/negTrend：通话时长上升/下降态势</li>
+<li>nrProm：营销数量；prom：是否被营销</li>
+<li>curPlan/avgplan/planChange：套餐相关</li>
+<li>call_10086：拨打客服次数</li>
+</ul>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">ols</span><span class="p">,</span> <span class="n">logit</span>
+
+<span class="c1"># data = pd.read_csv(&#39;churn_data.csv&#39;)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/1b7464e3-1f5f-4a00-848f-b738b1e8558c.webp" alt="1b7464e3-1f5f-4a00-848f-b738b1e8558c" /></p>
+<blockquote>
+<p>图7-47 用户流失与否案例数据读取结果</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/c26008b4-11d2-471c-973e-0a45eebc527a.webp" alt="c26008b4-11d2-471c-973e-0a45eebc527a" /></p>
+<blockquote>
+<p>图7-48 用户流失与否案例数据基本信息</p>
+</blockquote>
+<h4>分类型自变量分析</h4>
+<p>以&quot;通话时长上升态势(posTrend)&quot;和&quot;是否流失(churn)&quot;为例：</p>
+<pre class="code"><code class="language-python"><span class="c1"># 列联表分析</span>
+<span class="c1"># crosstab = pd.crosstab(data[&#39;posTrend&#39;], data[&#39;churn&#39;])</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/2577fac6-d9ec-41eb-8c80-04f2bd738b89.webp" alt="2577fac6-d9ec-41eb-8c80-04f2bd738b89" /></p>
+<blockquote>
+<p>图7-49 卡方检验输出结果</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/d5f24bf6-d4a5-4032-8914-6dcf16d6905f.webp" alt="d5f24bf6-d4a5-4032-8914-6dcf16d6905f" /></p>
+<blockquote>
+<p>图7-50 用户流失比例</p>
+</blockquote>
+<p><strong>流失比例</strong>：</p>
+<ul>
+<li>通话时长上升趋势用户中：约33.1%流失</li>
+<li>无上升趋势用户中：约54.4%流失</li>
+</ul>
+<pre class="code"><code class="language-python"><span class="c1"># 卡方检验</span>
+<span class="c1"># from scipy.stats import chi2_contingency</span>
+<span class="c1"># chi2, p, dof, expected = chi2_contingency(crosstab)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/2074ffba-17b9-4ca8-9622-774ba0022b0a.webp" alt="2074ffba-17b9-4ca8-9622-774ba0022b0a" /></p>
+<blockquote>
+<p>图7-51 卡方检验的结果</p>
+</blockquote>
+<p><em>p</em> = 0.0000，说明差异非常显著——<strong>通话时长上升趋势与用户流失显著相关</strong>。</p>
+<hr />
+<h3 id="7-5-2-luojihuiguimoxingjishixian">7.5.2 逻辑回归模型及实现</h3>
+<h4>1. 逻辑回归与发生比</h4>
+<p>逻辑回归通过 <strong>logit转换</strong> 将线性方程的值域转换为概率值域(0, 1)。</p>
+<p><img src="../../assets/img/cda/chapters/d6cc88dd-acfb-44b5-8336-66e746d59a8d.webp" alt="d6cc88dd-acfb-44b5-8336-66e746d59a8d" /></p>
+<blockquote>
+<p>图7-52 逻辑回归的输出</p>
+</blockquote>
+<p><strong>logit转换公式</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>l</mi><mi>o</mi><mi>g</mi><mi>i</mi><mi>t</mi><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>ln</mo><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mrow><mi>i</mi></mrow></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>β</mi><mrow><mn>0</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>β</mi><mrow><mn>1</mn></mrow></msub><msub><mi>X</mi><mrow><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002B;</mo><msub><mi>β</mi><mrow><mi>k</mi></mrow></msub><msub><mi>X</mi><mrow><mi>k</mi></mrow></msub></mrow></math></div>
+<p>或等价地：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mrow><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mstyle mathsize="1.2em"><mo stretchy="false">[</mo><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>β</mi><mrow><mn>0</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>β</mi><mrow><mn>1</mn></mrow></msub><msub><mi>X</mi><mrow><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002B;</mo><msub><mi>β</mi><mrow><mi>k</mi></mrow></msub><msub><mi>X</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mstyle></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<h4>发生比（Odds）</h4>
+<p><strong>Odds = Pᵢ / (1-Pᵢ)</strong>：事件发生的概率与不发生的概率之比。</p>
+<p><img src="../../assets/img/cda/chapters/_7-8_AB_.webp" alt="表7-8 AB组案例观测结果" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>组别</th>
+<th>结果为&quot;是&quot;</th>
+<th>结果为&quot;否&quot;</th>
+<th>&quot;是&quot;的概率</th>
+<th>发生比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A组</td>
+<td>60</td>
+<td>20</td>
+<td>60/80=0.75</td>
+<td>60/20=3</td>
+</tr>
+<tr>
+<td>B组</td>
+<td>90</td>
+<td>10</td>
+<td>0.9</td>
+<td>90/10=9</td>
+</tr>
+</tbody>
+</table></div><p><strong>发生比比值</strong>：
+B组发生比 / A组发生比 = 9/3 = <strong>3</strong></p>
+<blockquote>
+<p>结果表明&quot;是&quot;在B组的可能性是A组的3倍。</p>
+</blockquote>
+<p><img src="../../assets/img/cda/chapters/3feb715f-f125-420f-9a6e-b600faf8bc50.webp" alt="3feb715f-f125-420f-9a6e-b600faf8bc50" /></p>
+<blockquote>
+<p>图7-53 发生比的取值范围</p>
+</blockquote>
+<p><strong>发生比比值的解读</strong>（以1为界限）：</p>
+<ul>
+<li>=1：两组在&quot;是&quot;的可能性上相当</li>
+<li>&lt;1：结果&quot;是&quot;在A组的可能性更大</li>
+<li>
+<blockquote>
+<p>1：结果&quot;是&quot;在B组的可能性更大</p>
+</blockquote>
+</li>
+</ul>
+<h4>2. 逻辑回归的基本原理</h4>
+<p><strong>为什么不用线性回归？</strong></p>
+<ul>
+<li>OLS预测范围是(-∞, +∞)，而概率是(0,1)，会出现1.1、-0.2等无意义的值</li>
+<li>分类型变量无法保证正态分布（二元目标变量服从二项分布）</li>
+<li>线性概率模型给定上下限后残差方差齐性不好验证</li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/_7-54_logit_.webp" alt="图7-54 logit转换" /></p>
+<p><strong>对比</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>预测范围</th>
+<th>适用场景</th>
+<th>参数估计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLS（最小二乘）</td>
+<td>(-∞, +∞)</td>
+<td>连续型因变量</td>
+<td>最小二乘法</td>
+</tr>
+<tr>
+<td>线性概率模型</td>
+<td>可能有(0,1)外值</td>
+<td>二分类</td>
+<td>—</td>
+</tr>
+<tr>
+<td>逻辑回归（logit）</td>
+<td>(0,1)</td>
+<td>二分类</td>
+<td>最大似然估计</td>
+</tr>
+</tbody>
+</table></div><h4>3. 在Python中实现逻辑回归</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 划分训练集和测试集</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="c1"># train, test = train_test_split(data, test_size=0.3, random_state=42)</span>
+<span class="c1"># 训练集:测试集 ≈ 7:3</span>
+</code></pre><p><strong>一元逻辑回归</strong>（以在网时长 duration 为例）：</p>
+<pre class="code"><code class="language-python"><span class="c1"># model_logit = logit(&#39;churn ~ duration&#39;, data=train).fit()</span>
+<span class="c1"># model_logit.summary()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_7-55_.webp" alt="图7-55 一元逻辑回归模型结果" /></p>
+<p><strong>回归方程</strong>：logit(P) = -0.2664 - 0.2422 × duration</p>
+<p>其中，X₁为在网时长的值，P为流失概率。</p>
+<p><strong>方程解读</strong>：在网时长每增加一个单位的流失发生比是原流失发生比的 e^(-0.2422) ≈ <strong>0.7849倍</strong>。</p>
+<blockquote>
+<p>发生比比值小于1 → 在网时长每增加一个单位，流失可能性是原来的0.7849倍，与业务常识一致。</p>
+</blockquote>
+<h4>变量筛选</h4>
+<p><strong>连续型变量</strong>：使用向前回归法（AIC准则）：</p>
+<pre class="code"><code class="language-python"><span class="c1"># 自定义AIC向前筛选函数（教材图7-144、7-145为代码截图）</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">forward_select</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;逻辑回归的AIC向前筛选&quot;&quot;&quot;</span>
+    <span class="n">remaining</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">remaining</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_score</span><span class="p">,</span> <span class="n">best_new_score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>
+    
+    <span class="k">while</span> <span class="n">remaining</span> <span class="ow">and</span> <span class="n">current_score</span> <span class="o">==</span> <span class="n">best_new_score</span><span class="p">:</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">remaining</span><span class="p">:</span>
+            <span class="n">formula</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> ~ </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">response</span><span class="p">,</span>
+                <span class="s1">&#39; + &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">selected</span> <span class="o">+</span> <span class="p">[</span><span class="n">candidate</span><span class="p">]))</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">logit</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">aic</span>
+            <span class="n">scores</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">score</span><span class="p">,</span> <span class="n">candidate</span><span class="p">))</span>
+        <span class="n">scores</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="n">best_new_score</span><span class="p">,</span> <span class="n">best_candidate</span> <span class="o">=</span> <span class="n">scores</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">best_new_score</span> <span class="o">&lt;</span> <span class="n">current_score</span><span class="p">:</span>
+            <span class="n">remaining</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">best_candidate</span><span class="p">)</span>
+            <span class="n">selected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">best_candidate</span><span class="p">)</span>
+            <span class="n">current_score</span> <span class="o">=</span> <span class="n">best_new_score</span>
+    
+    <span class="n">formula</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> ~ </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s1">&#39; + &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">selected</span><span class="p">))</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">logit</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">model</span>
+</code></pre><p><strong>分类型变量</strong>的三种筛选方式：</p>
+<ol>
+<li>逐一进行变量的显著性测试</li>
+<li>使用sklearn中的决策树等方法筛选变量</li>
+<li>使用WoE转换（scorecardpy包）</li>
+</ol>
+<pre class="code"><code class="language-python"><span class="c1"># 逐一显著性测试</span>
+<span class="c1"># for col in categorical_cols:</span>
+<span class="c1">#     formula = f&#39;churn ~ C({col})&#39;</span>
+<span class="c1">#     result = logit(formula, data=data).fit()</span>
+<span class="c1">#     print(f&#39;{col}: p={result.pvalues.iloc[-1]:.4f}&#39;)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/7261ab64-85cb-40ca-a9c9-1f47d4526302.webp" alt="7261ab64-85cb-40ca-a9c9-1f47d4526302" /></p>
+<blockquote>
+<p>图7-56 各分类型变量的显著性检验结果</p>
+</blockquote>
+<h4>建立多元逻辑回归</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 变量筛选后建模</span>
+<span class="c1"># model_logit_multi = logit(&#39;churn ~ duration + AGE + peakMinAv + &#39;</span>
+<span class="c1">#                           &#39;peakMinDiff + posTrend + negTrend + &#39;</span>
+<span class="c1">#                           &#39;prom + planChange + call_10086 + &#39;</span>
+<span class="c1">#                           &#39;C(edu_class) + C(curPlan)&#39;, data=train).fit()</span>
+<span class="c1"># model_logit_multi.summary()</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/_7-57_.webp" alt="图7-57 变量筛选后的逻辑回归模型的结果" /></p>
+<p><strong>结论</strong>：除incomeCode和nrProm外，其他变量均显著。不显著变量是删除还是保留需结合业务理解判断。</p>
+<h4>多重共线性诊断（VIF）</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 计算连续型变量的VIF</span>
+<span class="c1"># vif_result = vif(data, continuous_cols)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/4ab21c04-2acf-400b-88a2-f9e3aa9270d1.webp" alt="4ab21c04-2acf-400b-88a2-f9e3aa9270d1" /></p>
+<blockquote>
+<p>图7-58 各连续型变量的方差膨胀系数</p>
+</blockquote>
+<p>VIF均小于10，说明自变量没有显著的多重共线性。</p>
+<h4>预测</h4>
+<pre class="code"><code class="language-python"><span class="c1"># 预测流失概率</span>
+<span class="c1"># test[&#39;pred_prob&#39;] = model_logit_multi.predict(test)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/6fb23428-4587-466d-ba5e-52c310c72031.webp" alt="6fb23428-4587-466d-ba5e-52c310c72031" /></p>
+<blockquote>
+<p>图7-59 预测用户流失的概率</p>
+</blockquote>
+<p>predict函数输出的是(0,1)区间的流失概率，可自行设置阈值得到预测标签。</p>
+<hr />
+<h3 id="7-5-3-luojihuiguidejidashiranguji">7.5.3 逻辑回归的极大似然估计</h3>
+<p><strong>线性回归</strong>：最小二乘法（OLS）<br />
+<strong>逻辑回归</strong>：极大似然估计（MLE）</p>
+<h4>1. 极大似然估计的概念</h4>
+<p><strong>极大似然估计</strong>：找出与样本分布最接近的概率分布模型。&quot;似然&quot;表示已知结果前提下，随机变量分布的最大可能性。</p>
+<p><strong>抛硬币案例</strong>：硬币抛10次，7正3反，问正面概率最可能是多少？</p>
+<p>似然函数：<strong>L(p正) = C(10,7) × p正⁷ × (1-p正)³</strong></p>
+<p>问题转换为：求事件发生的概率p最大时p正为多少 → <strong>极大似然估计</strong></p>
+<p><strong>一般形式</strong>：</p>
+<p><strong>θ = argmax(log L(θ))</strong></p>
+<p>为计算方便，实际中对似然函数取自然对数：<strong>对数似然函数</strong></p>
+<h4>2. 逻辑回归的极大似然估计</h4>
+<p>在二元逻辑回归中，yᵢ ∈ {0,1}，对数似然函数为：</p>
+<p><strong>log L(ω) = Σ[yᵢ · log(p(xᵢ)) + (1-yᵢ) · log(1-p(xᵢ))]</strong></p>
+<p>通过logit变换将概率p转换为线性组合，利用<strong>梯度下降法</strong>或<strong>拟牛顿法</strong>进行数值优化求解参数。</p>
+<hr />
+<h3 id="7-5-4-moxingpinggu">7.5.4 模型评估</h3>
+<h4>1. 模型评估指标体系</h4>
+<p><img src="../../assets/img/cda/chapters/_7-9_.webp" alt="表7-9 分类模型的类型及其统计指标" /></p>
+<p><img src="../../assets/img/cda/chapters/9566eb18-2dc8-44b5-a50e-0d0d089b1e06.webp" alt="9566eb18-2dc8-44b5-a50e-0d0d089b1e06" /></p>
+<blockquote>
+<p>图7-60 评估决策问题模型的指标</p>
+</blockquote>
+<h4>2. ROC曲线</h4>
+<p><strong>混淆矩阵</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_7-61_.webp" alt="图7-61 混淆矩阵" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>预测响应(Positive)</th>
+<th>预测不响应(Negative)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实际响应</td>
+<td><strong>TP</strong>（真正）</td>
+<td><strong>FN</strong>（假负）</td>
+</tr>
+<tr>
+<td>实际不响应</td>
+<td><strong>FP</strong>（假正）</td>
+<td><strong>TN</strong>（真负）</td>
+</tr>
+</tbody>
+</table></div><p><strong>预测精准度指标</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_7-10_.webp" alt="表7-10 准确度精准度提升度" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>公式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>准确率(Accuracy)</td>
+<td>(TP+TN)/(TP+TN+FP+FN)</td>
+<td>预测正确的比例</td>
+</tr>
+<tr>
+<td>精准率(Precision)</td>
+<td>TP/(TP+FP)</td>
+<td>预测为响应中真正响应的比例</td>
+</tr>
+<tr>
+<td>提升度(Lift)</td>
+<td>Precision/响应率</td>
+<td>模型比随机猜测的提升倍数</td>
+</tr>
+</tbody>
+</table></div><p><strong>预测覆盖度指标</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_7-11_.webp" alt="表7-11 强调预测覆盖度的指标" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>指标</th>
+<th>公式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>灵敏度(Recall/TPR)</td>
+<td>TP/(TP+FN)</td>
+<td>实际响应中预测正确的比例</td>
+</tr>
+<tr>
+<td>特异度(Specificity)</td>
+<td>TN/(TN+FP)</td>
+<td>实际不响应中预测正确的比例</td>
+</tr>
+<tr>
+<td>1-特异度(FPR)</td>
+<td>FP/(TN+FP)</td>
+<td>虚报的响应比例（代价）</td>
+</tr>
+</tbody>
+</table></div><p><strong>综合指标</strong>：</p>
+<p><strong>F1-Score = 2(Precision × Recall) / (Precision + Recall) = 2TP / (2TP + FP + FN)</strong></p>
+<p>F1-Score是Precision和Recall的<strong>调和平均值</strong>，对极值更敏感，避免受到极值影响。</p>
+<h4>ROC曲线的制作</h4>
+<p><img src="../../assets/img/cda/chapters/dfefc0ac-dfd2-4325-968d-a95b2e19d5d2.webp" alt="dfefc0ac-dfd2-4325-968d-a95b2e19d5d2" /></p>
+<blockquote>
+<p>图7-62 ROC曲线的制作过程</p>
+</blockquote>
+<p><strong>步骤</strong>：</p>
+<ol>
+<li>以概率0.96、0.91、0.85…为不同界值划分响应/不响应</li>
+<li>每个界值产生一个混淆矩阵，计算对应的灵敏度和1-特异度</li>
+<li>以1-特异度为X轴，灵敏度为Y轴绘制散点并连接</li>
+</ol>
+<p><strong>ROC曲线的本质</strong>：</p>
+<ul>
+<li>1-特异度 = 代价（虚报响应比例）</li>
+<li>灵敏度 = 收益（覆盖真正响应的能力）</li>
+<li>ROC曲线 = <strong>代价—收益曲线</strong></li>
+</ul>
+<p><img src="../../assets/img/cda/chapters/e6ed160c-e7ed-4128-8e58-d566f097042d.webp" alt="e6ed160c-e7ed-4128-8e58-d566f097042d" /></p>
+<blockquote>
+<p>图7-63 代价-收益曲线</p>
+</blockquote>
+<h4>AUC（Area Under Curve）</h4>
+<p><strong>AUC = ROC曲线下方的面积</strong>，范围0.5～1：</p>
+<ul>
+<li><strong>AUC = 0.5</strong>：随机判断</li>
+<li><strong>AUC = 1</strong>：完美模型</li>
+</ul>
+<p><strong>AUC判断标准</strong>：</p>
+<ul>
+<li>[0.5, 0.7)：效果较差（但用于预测股票已不错）</li>
+<li>[0.7, 0.85)：效果一般</li>
+<li>[0.85, 0.95)：效果良好</li>
+<li>[0.95, 1.0]：效果非常好（社会科学建模中不太可能出现）</li>
+</ul>
+<h4>Python 实现ROC曲线</h4>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_curve</span><span class="p">,</span> <span class="n">auc</span><span class="p">,</span> <span class="n">confusion_matrix</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># 计算准确率</span>
+<span class="c1"># from sklearn.metrics import accuracy_score</span>
+<span class="c1"># accuracy = accuracy_score(y_true, y_pred)  # 0.83</span>
+
+<span class="c1"># 混淆矩阵</span>
+<span class="c1"># cm = confusion_matrix(y_true, y_pred)</span>
+
+<span class="c1"># 在不同阈值下观察模型表现</span>
+<span class="c1"># precisions, recalls, thresholds = precision_recall_curve(y_true, y_prob)</span>
+
+<span class="c1"># 绘制ROC曲线</span>
+<span class="c1"># fpr, tpr, _ = roc_curve(y_true, y_prob)</span>
+<span class="c1"># roc_auc = auc(fpr, tpr)</span>
+<span class="c1"># plt.plot(fpr, tpr, label=f&#39;ROC (AUC = {roc_auc:.4f})&#39;)</span>
+</code></pre><p><img src="../../assets/img/cda/chapters/30526399-6783-414c-81d0-e688f336276e.webp" alt="30526399-6783-414c-81d0-e688f336276e" /></p>
+<blockquote>
+<p>图7-65 预测模型的ROC曲线</p>
+</blockquote>
+<p><strong>模型评估结果</strong>：模型在测试集上的AUC为0.9279，效果良好。</p>
+<pre class="code"><code class="language-python"><span class="c1"># 计算AUC</span>
+<span class="c1"># from sklearn.metrics import roc_auc_score</span>
+<span class="c1"># auc_score = roc_auc_score(y_true, y_prob)  # 0.9279</span>
+
+<span class="c1"># 计算最优阈值</span>
+<span class="c1"># optimal_idx = np.argmax(tpr - fpr)</span>
+<span class="c1"># optimal_threshold = thresholds[optimal_idx]</span>
+</code></pre><p><strong>重要注意</strong>：</p>
+<ol>
+<li>若ROC曲线落入对角线以下，需检查检验方向与状态值对应关系</li>
+<li>若ROC曲线在对角线两边均有分布，需检查数据</li>
+<li>训练集和测试集预测效果接近说明<strong>过拟合可能较小</strong></li>
+</ol>
+<hr />
+<h3 id="7-5-5-yinguotuiduanmoxing">7.5.5 因果推断模型</h3>
+<p>逻辑回归的<strong>Response模型</strong>主要预测用户的购买概率，而Uplift模型预测<strong>添加干预后</strong>的增益。</p>
+<p><img src="../../assets/img/cda/chapters/_7-12_.webp" alt="表7-12 两类用户的发券购买率与无券购买率" /></p>
+<p><strong>Response模型的局限性</strong>（优惠券案例）：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方案</th>
+<th>计算结果</th>
+<th>总效益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>都不发券</td>
+<td>1000×0.5%×10 + 1000×1.3%×10</td>
+<td><strong>180元</strong></td>
+</tr>
+<tr>
+<td>都发券</td>
+<td>1000×1.4%×8 + 1000×1.6%×8</td>
+<td><strong>240元</strong></td>
+</tr>
+<tr>
+<td>仅给用户2发券</td>
+<td>1000×0.5%×10 + 1000×1.6%×8</td>
+<td><strong>178元</strong></td>
+</tr>
+<tr>
+<td>仅给用户1发券</td>
+<td>1000×1.4%×8 + 1000×1.3%×10</td>
+<td><strong>242元（最优）</strong></td>
+</tr>
+</tbody>
+</table></div><p><strong>结论</strong>：Response模型给出的方案（仅给用户2发券）反而不是最优方案，因为它无法识别因果关系。</p>
+<h4>用户四分类（Uplift视角）</h4>
+<ol>
+<li><strong>营销敏感人群</strong>：只在发券时才购买 → <strong>目标人群</strong></li>
+<li><strong>自然转化人群</strong>：无论是否发券都购买</li>
+<li><strong>无动于衷人群</strong>：无论如何都不购买 → 放弃</li>
+<li><strong>反作用人群</strong>：发券后反而不购买</li>
+</ol>
+<h4>相关性与因果性</h4>
+<p><img src="../../assets/img/cda/chapters/557ff1df-6ae4-46d1-8e0c-7612df75b36e.webp" alt="557ff1df-6ae4-46d1-8e0c-7612df75b36e" /></p>
+<blockquote>
+<p>图7-66 缅因州黄油消费量和离婚率的关系</p>
+</blockquote>
+<p><strong>核心区分</strong>：</p>
+<ul>
+<li>存在相关性 ≠ 存在因果性</li>
+<li>存在因果性 → 通常在统计上导致相关性</li>
+</ul>
+<h4>Uplift模型</h4>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>模型</th>
+<th>公式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Response模型</td>
+<td>P(Y=1|X)</td>
+<td>预测购买率</td>
+</tr>
+<tr>
+<td>Uplift模型</td>
+<td>P(Y=1|X, T)</td>
+<td>预测干预后的购买率</td>
+</tr>
+</tbody>
+</table></div><p><strong>因果效应</strong>：τᵢ = Yᵢ(1) - Yᵢ(0)</p>
+<p><strong>条件平均因果效应(CATE)</strong>：</p>
+<p><strong>τ(Xᵢ) = E[Yᵢ(1)|Xᵢ] - E[Yᵢ(0)|Xᵢ]</strong></p>
+<p><strong>反事实问题</strong>：同一用户不可能同时被观测到发券和不发券两种结果。</p>
+<h4>Uplift建模方法</h4>
+<p><strong>1. T-Learner（双模型法）</strong>：</p>
+<ul>
+<li>对实验组(T)和对照组(C)分别建模</li>
+<li><strong>uplift = G(Yᵢ|Xᵢ, T) - G(Yᵢ|Xᵢ, C)</strong></li>
+</ul>
+<p><strong>2. S-Learner（单模型法）</strong>：</p>
+<ul>
+<li>将干预W作为特征输入模型</li>
+<li><strong>τ(Xᵢ) = G(Yᵢ|Xᵢ, W=1) - G(Yᵢ|Xᵢ, W=0)</strong></li>
+</ul>
+<p><strong>3. Class Transformation Method（标签转化法）</strong>：</p>
+<ul>
+<li>定义新变量Z统一表示实验组和对照组的下单情况</li>
+<li><strong>τ(X) = Pᵀ(Y=1|X) - Pᶜ(Y=1|X) = 2P(Z=1|X) - 1</strong></li>
+</ul>
+<h4>Uplift模型评估</h4>
+<p><img src="../../assets/img/cda/chapters/82d5d1a7-7c35-4be3-8e2b-f15349d068d7.webp" alt="82d5d1a7-7c35-4be3-8e2b-f15349d068d7" /></p>
+<blockquote>
+<p>图7-67 Uplift曲线</p>
+</blockquote>
+<p><strong>AUUC</strong>（Area Under Uplift Curve）：Uplift曲线下的面积，衡量增量预估的效果。</p>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<h3 id="hexinzhishitixi">核心知识体系</h3>
+<ol>
+<li><strong>假设检验</strong>：小概率原理，两类错误（α弃真、β取伪），五项基本步骤</li>
+<li><strong>配对样本t检验</strong>：同一对象前后比较</li>
+<li><strong>方差分析</strong>：总变异 = 组间变异(SSM) + 组内变异(SSE)，F检验；单因素与多因素（含交互效应）</li>
+<li><strong>列联表分析与卡方检验</strong>：两分类型变量的关联检验；期望频数vs实际频数</li>
+<li><strong>线性回归</strong>：OLS最小二乘法；简单回归→多元回归；R²与调整R²；五大经典假设；多重共线性(VIF&gt;10)；变量筛选（向前/向后/逐步）</li>
+<li><strong>逻辑回归</strong>：logit变换；发生比(Odds)；最大似然估计(MLE)；ROC曲线与AUC；混淆矩阵（TP/FP/FN/TN）；Precision/Recall/F1-Score</li>
+<li><strong>因果推断(Uplift)</strong>：Response vs Uplift模型；用户四分类；T-Learner/S-Learner/标签转化法；CATE；AUUC</li>
+</ol>
+<h3 id="bianliangleixingyujianyanfangfasucha">变量类型与检验方法速查</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>自变量类型</th>
+<th>因变量类型</th>
+<th>适用方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分类型</td>
+<td>连续型</td>
+<td>方差分析、t检验</td>
+</tr>
+<tr>
+<td>分类型</td>
+<td>分类型</td>
+<td>列联表+卡方检验</td>
+</tr>
+<tr>
+<td>连续型</td>
+<td>连续型</td>
+<td>线性回归、Pearson相关</td>
+</tr>
+<tr>
+<td>连续型+分类型</td>
+<td>分类型</td>
+<td>逻辑回归</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html"><span>上一篇</span><strong>第 6 章 · 用户标签体系与用户画像</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html"><span>下一篇</span><strong>第 8 章 · ACF与PACF拖尾截尾对照图</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#benzhanggaishu">本章概述</a></li><li class="toc-l2"><a href="#7-1-jiashejianyan">7.1 假设检验</a></li><li class="toc-l2"><a href="#7-2-fangchafenxi">7.2 方差分析</a></li><li class="toc-l2"><a href="#7-3-lielianbiaofenxiyukafangjianyan">7.3 列联表分析与卡方检验</a></li><li class="toc-l2"><a href="#7-4-xianxinghuigui">7.4 线性回归</a></li><li class="toc-l2"><a href="#7-5-luojihuigui">7.5 逻辑回归</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

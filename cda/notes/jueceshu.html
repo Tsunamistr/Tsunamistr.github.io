@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>决策树 · 商业数据分析</title>
+<meta name="description" content="通过递归分裂自动筛选变量的方法。每次分裂选 让子节点纯度提升最大 的变量和切分点。">
+<meta property="og:title" content="决策树 · 商业数据分析">
+<meta property="og:description" content="通过递归分裂自动筛选变量的方法。每次分裂选 让子节点纯度提升最大 的变量和切分点。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/jueceshu.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link is-current" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link is-current" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>概念卡片</p>
+      <h1>决策树</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <p>通过递归分裂自动筛选变量的方法。每次分裂选<strong>让子节点纯度提升最大</strong>的变量和切分点。</p>
+<hr />
+<h2 id="shanghexinxizengyi">熵和信息增益</h2>
+<h3 id="shang">熵</h3>
+<p>衡量数据不确定性/混乱程度：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msub><mi>p</mi><mi>i</mi></msub><msub><mi>log</mi><mn>2</mn></msub><msub><mi>p</mi><mi>i</mi></msub></mrow></math></div>
+<p>二分类举例：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">正例占比 p</th>
+<th style="text-align:center">熵 H</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">0.5</td>
+<td style="text-align:center">1.0（最混乱）</td>
+</tr>
+<tr>
+<td style="text-align:center">0.9</td>
+<td style="text-align:center">0.47</td>
+</tr>
+<tr>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">0（最纯）</td>
+</tr>
+</tbody>
+</table></div><h3 id="xinxizengyi">信息增益</h3>
+<p>分裂前熵 − 分裂后加权熵：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Gain</mtext><mo>&#x0003D;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mrow><mi>j</mi></mrow></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><mi>H</mi><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>信息增益越大 → 该变量分裂后节点越纯 → 变量越重要。</p>
+<hr />
+<h2 id="shili-shifoupizhundaikuan">实例：是否批准贷款</h2>
+<p>10 个样本，目标变量：违约=6，不违约=4。</p>
+<p><strong>分裂前总熵：</strong></p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>H</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>10</mn></mrow></mfrac><msub><mi>log</mi><mn>2</mn></msub><mfrac><mrow><mn>6</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>10</mn></mrow></mfrac><msub><mi>log</mi><mn>2</mn></msub><mfrac><mrow><mn>4</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0.971</mn></mrow></math></div>
+<h3 id="houxuanbianliang-yi-youfang-shi-fenlie">候选变量①：以&quot;有房=是&quot;分裂</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">子节点</th>
+<th style="text-align:center">样本</th>
+<th style="text-align:center">违约/不违约</th>
+<th style="text-align:center">熵</th>
+<th style="text-align:center">权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">有房=是</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">0/3</td>
+<td style="text-align:center"><strong>0</strong></td>
+<td style="text-align:center">3/10</td>
+</tr>
+<tr>
+<td style="text-align:center">有房=否</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">6/1</td>
+<td style="text-align:center">0.592</td>
+<td style="text-align:center">7/10</td>
+</tr>
+</tbody>
+</table></div><div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>加权熵</mtext><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>0</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>0.592</mn><mo>&#x0003D;</mo><mn>0.414</mn></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Gain</mtext><mo>&#x0003D;</mo><mn>0.971</mn><mo>&#x02212;</mo><mn>0.414</mn><mo>&#x0003D;</mo><mn>0.557</mn></mrow></math></div>
+<h3 id="houxuanbianliang-yi-shouru-di-fenlie">候选变量②：以&quot;收入=低&quot;分裂</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">子节点</th>
+<th style="text-align:center">样本</th>
+<th style="text-align:center">违约/不违约</th>
+<th style="text-align:center">熵</th>
+<th style="text-align:center">权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">收入=低</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">4/1</td>
+<td style="text-align:center">0.722</td>
+<td style="text-align:center">5/10</td>
+</tr>
+<tr>
+<td style="text-align:center">收入≠低</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">2/3</td>
+<td style="text-align:center">0.971</td>
+<td style="text-align:center">5/10</td>
+</tr>
+</tbody>
+</table></div><div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>加权熵</mtext><mo>&#x0003D;</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>0.722</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x000D7;</mo><mn>0.971</mn><mo>&#x0003D;</mo><mn>0.847</mn></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Gain</mtext><mo>&#x0003D;</mo><mn>0.971</mn><mo>&#x02212;</mo><mn>0.847</mn><mo>&#x0003D;</mo><mn>0.124</mn></mrow></math></div>
+<h3 id="jielun">结论</h3>
+<p>&quot;有房&quot;的 Gain（0.557）&gt; &quot;收入&quot;的 Gain（0.124），因此第一层选&quot;有房&quot;分裂。</p>
+<hr />
+<h2 id="duoshuipingbianliangdechulifangshi">多水平变量的处理方式</h2>
+<p><strong>CART（sklearn 默认）</strong> 是二叉树，每次只分裂成两个子节点。对于多水平分类变量，遍历所有可能的<strong>二值切分</strong>，选最优组合：</p>
+<p>以收入=低/中/高为例，尝试的切分包括：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">切分</th>
+<th style="text-align:center">左</th>
+<th style="text-align:center">右</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">①</td>
+<td style="text-align:center">低</td>
+<td style="text-align:center">{中, 高}</td>
+</tr>
+<tr>
+<td style="text-align:center">②</td>
+<td style="text-align:center">高</td>
+<td style="text-align:center">{低, 中}</td>
+</tr>
+<tr>
+<td style="text-align:center">③</td>
+<td style="text-align:center">中</td>
+<td style="text-align:center">{低, 高}</td>
+</tr>
+<tr>
+<td style="text-align:center">④</td>
+<td style="text-align:center">{低, 中}</td>
+<td style="text-align:center">高</td>
+</tr>
+<tr>
+<td style="text-align:center">⑤</td>
+<td style="text-align:center">{低, 高}</td>
+<td style="text-align:center">中</td>
+</tr>
+<tr>
+<td style="text-align:center">⑥</td>
+<td style="text-align:center">{中, 高}</td>
+<td style="text-align:center">低</td>
+</tr>
+</tbody>
+</table></div><p>取最大增益者。文中&quot;收入=低&quot; vs &quot;收入≠低&quot;即为第①种。</p>
+<hr />
+<h2 id="jinixishu-cartmorenbiaozhun">基尼系数（CART默认标准）</h2>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></div>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">正例占比 p</th>
+<th style="text-align:center">基尼 G</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">0.5</td>
+<td style="text-align:center">0.5</td>
+</tr>
+<tr>
+<td style="text-align:center">0.9</td>
+<td style="text-align:center">0.18</td>
+</tr>
+<tr>
+<td style="text-align:center">1.0</td>
+<td style="text-align:center">0</td>
+</tr>
+</tbody>
+</table></div><p>和信息增益逻辑相同——选让基尼下降最多的变量。</p>
+<h3 id="liangzhongbiaozhunduibi">两种标准对比</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">信息增益（熵）</th>
+<th style="text-align:center">基尼增益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">计算</td>
+<td style="text-align:center">需 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi></mrow></math></span></td>
+<td style="text-align:center">无 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi></mrow></math></span>，更快</td>
+</tr>
+<tr>
+<td style="text-align:left">默认算法</td>
+<td style="text-align:center">ID3 / C4.5</td>
+<td style="text-align:center"><strong>CART（sklearn）</strong></td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="zaibianliangshaixuanzhongdeyongfa">在变量筛选中的用法</h2>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
+
+<span class="n">clf</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">importance</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">feature_importances_</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">imp</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">feature_names</span><span class="p">,</span> <span class="n">importance</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">imp</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th style="text-align:center">重要性</th>
+<th>含义</th>
+<th style="text-align:center">操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">0</td>
+<td>从未参与分裂</td>
+<td style="text-align:center">直接剔除</td>
+</tr>
+<tr>
+<td style="text-align:center">很低（&lt; 0.01）</td>
+<td>偶尔用到</td>
+<td style="text-align:center">考虑剔除</td>
+</tr>
+<tr>
+<td style="text-align:center">高</td>
+<td>关键预测变量</td>
+<td style="text-align:center">保留</td>
+</tr>
+</tbody>
+</table></div><p><strong>实用流程：</strong> 先用决策树跑一遍特征重要性，砍掉尾部变量，再对剩余变量做精细化筛选（<a class="wikilink" href="kafangjianyan.html">卡方检验</a> / <a class="wikilink" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a> / <a class="wikilink" href="xiangguanfenxi.html">相关分析</a>），比单用统计检验更高效。</p>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="piandu.html"><span>上一篇</span><strong>偏度</strong></a>
+        <a class="page-nav-link page-nav-next" href="kafangjianyan.html"><span>下一篇</span><strong>卡方检验</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#shanghexinxizengyi">熵和信息增益</a></li><li class="toc-l2"><a href="#shili-shifoupizhundaikuan">实例：是否批准贷款</a></li><li class="toc-l2"><a href="#duoshuipingbianliangdechulifangshi">多水平变量的处理方式</a></li><li class="toc-l2"><a href="#jinixishu-cartmorenbiaozhun">基尼系数（CART默认标准）</a></li><li class="toc-l2"><a href="#zaibianliangshaixuanzhongdeyongfa">在变量筛选中的用法</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

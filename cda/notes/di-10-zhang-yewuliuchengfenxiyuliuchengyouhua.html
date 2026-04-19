@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 10 章 · 业务流程分析与流程优化 · 商业数据分析</title>
+<meta name="description" content="随着生产工作的日益流程化和规范化，绘制 价值流程图(VSM) 越发重要——它不仅可以展现整个生产流程，也能精确定位生产环节出现的问题，是进行目标优化的 数据基础 。">
+<meta property="og:title" content="第 10 章 · 业务流程分析与流程优化 · 商业数据分析">
+<meta property="og:description" content="随着生产工作的日益流程化和规范化，绘制 价值流程图(VSM) 越发重要——它不仅可以展现整个生产流程，也能精确定位生产环节出现的问题，是进行目标优化的 数据基础 。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/cda/notes/di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">商业数据分析 · 48 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>商业数据分析 · 目录（48 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link is-current" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">商业数据分析</a></p><p class="side-group">总览</p><ul><li><a class="side-link" href="cda-level-iikaoshidagang.html">CDA LEVEL  II考试大纲</a></li><li><a class="side-link" href="cda-level-ii-fuxiguihua.html">CDA Level II 复习规划</a></li><li><a class="side-link" href="cda-level-ii-kaodianzhutiaoxiangjie.html">CDA Level II 考点逐条详解</a></li></ul><p class="side-group">章节笔记</p><ul><li><a class="side-link" href="di-1-zhang-editmoxinggaishu.html">第 1 章 · EDIT模型概述</a></li><li><a class="side-link" href="di-2-zhang-shujuchuli.html">第 2 章 · 数据处理</a></li><li><a class="side-link" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第 3 章 · 指标体系与数据可视化</a></li><li><a class="side-link" href="di-4-zhang-shujucaijiyushujuyuchuli.html">第 4 章 · 数据采集与数据预处理</a></li><li><a class="side-link" href="di-5-zhang-gaoweishujufenxiyujiangwei.html">第 5 章 · 高维数据分析与降维</a></li><li><a class="side-link" href="di-6-zhang-yonghubiaoqiantixiyuyonghuhuaxiang.html">第 6 章 · 用户标签体系与用户画像</a></li><li><a class="side-link" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第 7 章 · 使用统计学方法进行变量有效性测试</a></li><li><a class="side-link" href="di-8-zhang-acfyupacftuoweijieweiduizhaotu.html">第 8 章 · ACF与PACF拖尾截尾对照图</a></li><li><a class="side-link" href="di-8-zhang-shiyongshijianxuliefenxifangfazuoyubao.html">第 8 章 · 使用时间序列分析方法做预报</a></li><li><a class="side-link" href="di-9-zhang-yonghufenqunfangfa.html">第 9 章 · 用户分群方法</a></li><li><a class="side-link is-current" href="di-10-zhang-yewuliuchengfenxiyuliuchengyouhua.html">第 10 章 · 业务流程分析与流程优化</a></li><li><a class="side-link" href="di-11-zhang-yunchouyouhuamoxing.html">第 11 章 · 运筹优化模型</a></li><li><a class="side-link" href="di-12-zhang-shujuzhili.html">第 12 章 · 数据治理</a></li><li><a class="side-link" href="di-13-zhang-shujumoxingguanli.html">第 13 章 · 数据模型管理</a></li><li><a class="side-link" href="di-14-zhang-zhinengduihuafenxiyuyuce.html">第 14 章 · 智能对话分析与预测</a></li></ul><p class="side-group">概念卡片</p><ul><li><a class="side-link" href="pzhi-logitzhi.html">P值&amp;Logit值</a></li><li><a class="side-link" href="tukeyzhengtaidafen.html">Tukey正态打分</a></li><li><a class="side-link" href="woe.html">WoE</a></li><li><a class="side-link" href="buyidingxuyao-qujueyufenximudi.html">不一定需要，取决于分析目的</a></li><li><a class="side-link" href="zhuchengfenfenxi-pca-shousuanxiangjie.html">主成分分析(PCA)手算详解</a></li><li><a class="side-link" href="piandu.html">偏度</a></li><li><a class="side-link" href="jueceshu.html">决策树</a></li><li><a class="side-link" href="kafangjianyan.html">卡方检验</a></li><li><a class="side-link" href="quziranduishu.html">取自然对数</a></li><li><a class="side-link" href="bianyixishu.html">变异系数</a></li><li><a class="side-link" href="biangengxiaoying.html">变更效应</a></li><li><a class="side-link" href="zhaohuilv.html">召回率</a></li><li><a class="side-link" href="youpian.html">右偏</a></li><li><a class="side-link" href="yinzifenxi-fa-xiangjie.html">因子分析(FA)详解</a></li><li><a class="side-link" href="beizejiashe.html">备择假设</a></li><li><a class="side-link" href="chouyangfangfa.html">抽样方法</a></li><li><a class="side-link" href="tuoweiyujiewei.html">拖尾与截尾</a></li><li><a class="side-link" href="fangchafenxi-tjianyan.html">方差分析（t检验）</a></li><li><a class="side-link" href="xianzhuxing.html">显著性</a></li><li><a class="side-link" href="hemiduguji.html">核密度估计</a></li><li><a class="side-link" href="gaihua.html">概化</a></li><li><a class="side-link" href="relitu.html">热力图</a></li><li><a class="side-link" href="baifenweizhi.html">百分位秩</a></li><li><a class="side-link" href="xiangguanfenxi.html">相关分析</a></li><li><a class="side-link" href="zhenshixiaoying.html">真实效应</a></li><li><a class="side-link" href="dengzhijiashe.html">等值假设</a></li><li><a class="side-link" href="xiangxiantu.html">箱线图</a></li><li><a class="side-link" href="queshijizhi.html">缺失机制</a></li><li><a class="side-link" href="zhubuhuigui.html">逐步回归</a></li><li><a class="side-link" href="mianjibiaoshipinshuo.html">面积表示频数</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">商业数据分析</a><span aria-hidden="true">/</span>章节笔记</p>
+      <h1>第 10 章 · 业务流程分析与流程优化</h1>
+      <p class="note-meta">7 分钟阅读</p>
+      <div class="prose">
+        <h2 id="benzhanggaishu">本章概述</h2>
+<p>随着生产工作的日益流程化和规范化，绘制 <strong>价值流程图(VSM)</strong> 越发重要——它不仅可以展现整个生产流程，也能精确定位生产环节出现的问题，是进行目标优化的<strong>数据基础</strong>。</p>
+<p>另外，<strong>单一的漏斗模型对于分析来说是没有任何意义的</strong>——不能单从一个漏斗模型评价网站某个关键流程中各步骤转化率的好坏，必须通过<strong>趋势、比较和细分</strong>的方法分析，这就涉及<strong>对比测试</strong>技术。</p>
+<p>本章两大主题：<strong>价值流程图</strong> 与 <strong>对比测试</strong>。</p>
+<hr />
+<h2 id="10-1-jiazhiliuchengtu">10.1 价值流程图</h2>
+<h3 id="jiazhichuangzaoyu-vsm-dedingyi">价值创造与 VSM 的定义</h3>
+<p><strong>价值创造</strong>：当前产品通过其基本生产过程所要求的<strong>全部活动</strong>，包括<strong>给产品增加价值</strong>（满足用户需求不可或缺的部分）和<strong>不给产品增加价值</strong>两部分，从产品最基本的原材料阶段一直到交付顾客的全部过程。</p>
+<blockquote>
+<p>例：一辆汽车的制造包括从顾客需求到概念设计、产品设计、样车制造、试验、定型、投产到交付后的使用、信息反馈和回收，会经历很多车间、工厂、公司甚至国家和地区。</p>
+</blockquote>
+<p><strong>价值流程图</strong> (Value Stream Mapping, <strong>VSM</strong>)：<strong>丰田精益制造</strong> (Lean Manufacturing) 生产系统框架下的一种用来<strong>描述物流和信息流</strong>的形象化工具。</p>
+<p>VSM 对生产制造过程中的<strong>周期时间、机器运行时间、在制品库存、原材料流动、信息流动</strong>等情况进行描摹和记录，有助于形象化当前流程的活动状态，并有利于对生产流程进行指导，朝着理想化方向发展。</p>
+<h3 id="weishenmeshiyongjiazhiliuchengtu-zhuyaozuoyong">为什么使用价值流程图（主要作用）</h3>
+<ul>
+<li>分析系统整体存在的问题，具有<strong>看到宏观生产流程</strong>的能力</li>
+<li>帮助<strong>发现浪费源</strong></li>
+<li><strong>展示信息流与物流之间的联系</strong></li>
+<li>广泛<strong>沟通</strong>的工具</li>
+<li><strong>确定优先次序</strong></li>
+<li>结合精益的概念与技术，<strong>避免&quot;只挑容易的&quot;来改进</strong></li>
+<li>形成<strong>实施计划</strong>的基础</li>
+<li>建立起<strong>确定改善目标的数据基础</strong></li>
+</ul>
+<h3 id="shenmeshihoushiyong-lianggezhuoyandian">什么时候使用（两个着眼点）</h3>
+<ol>
+<li><strong>创造价值</strong>：把不产生价值却占用企业资源的业务（情报）流程环节、实物流程环节<strong>全部删除</strong>，通过解决<strong>重复、停顿</strong>现象发现问题，使管理流程价值最大化。推行 <strong>JIT（准时化生产）</strong> 要以价值为关注焦点开展革新活动</li>
+<li><strong>缩短时间</strong>：从市场需求开始，到生产计划制订、采购计划制订、生产组织、仓储、生产制造、成品出货全过程 (<strong>L/T</strong>) 的缩短，从而<strong>降低成本、提高反应速度</strong>。应在不增加资源投入的情况下，以缩短信息/作业时间为改善着眼点，始终把<strong>缩短 L/T 作为改善变革的驱动力</strong></li>
+</ol>
+<h3 id="zhizuojiazhiliuchengtudezhuyaobuzhou">制作价值流程图的主要步骤</h3>
+<ol>
+<li><strong>确定产品系列</strong>：产品系列（流程系列）是经过相同或相似加工步骤的一组产品或服务。不同产品系列有不同的价值流，绘图时要确定映射哪些产品系列，确定<strong>产品系列矩阵</strong></li>
+<li><strong>绘制材料流程图</strong>：当用户收到产品或服务时，应该<strong>从价值流的末端开始</strong>，收集当前情况的数据，在第一步基础上绘制</li>
+<li><strong>确定信息流</strong>：在前两步基础上绘制信息流和<strong>推动箭头</strong></li>
+<li><strong>补充时间线和数据</strong>：绘制生产时间线条和数据，完成<strong>现状图</strong></li>
+</ol>
+<h3 id="shishizhongdewentihezhuyishixiang">实施中的问题和注意事项</h3>
+<ol>
+<li><strong>图析准备</strong>：培训十分必要，可避免出现<strong>方向性错误</strong></li>
+<li><strong>产品选择</strong>：在考虑产量的同时还应顾及产品<strong>产值、利润</strong>及其对公司生存与发展的影响</li>
+<li>在确定产品时需要<strong>找出主要因素</strong>；确定顾客要求、过程及其参数、供应商情况时同样要找出影响本公司发展的主要因素，避免影响图析效果和后续改善方向</li>
+<li><strong>顾客需求节奏</strong>应根据<strong>实际供货的历史</strong>加以修正</li>
+<li><strong>顾客拉动与成品仓库发货拉动</strong>：两种方式实际都由顾客需求拉动，<strong>关键区别在于是否建立成品库存</strong>。实施精益生产<strong>初期建议采用成品发运仓库方式</strong>（保证准时交付），随着深入<strong>逐步减少成品库存，最终转变成顾客拉动</strong></li>
+</ol>
+<hr />
+<h2 id="10-2-duibiceshi">10.2 对比测试</h2>
+<h3 id="10-2-1-zhuanhuanloudou">10.2.1 转换漏斗</h3>
+<p>以电商用户从浏览商品到交易完成为例，用户访问路径：</p>
+<p><img src="../../assets/img/cda/chapters/_10-1_.webp" alt="图10-1 用户访问路径" /></p>
+<p><strong>浏览商品页面 → 放入购物车 → 生成订单 → 支付订单 → 完成交易</strong></p>
+<p>各阶段的转化率（表10-1）：</p>
+<p><img src="../../assets/img/cda/chapters/_10-1_.webp" alt="表10-1 各阶段的转化率" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th></th>
+<th>浏览商品页面</th>
+<th>放入购物车</th>
+<th>生成订单</th>
+<th>支付订单</th>
+<th>完成交易</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人数</td>
+<td>2165</td>
+<td>598</td>
+<td>265</td>
+<td>254</td>
+<td>247</td>
+</tr>
+<tr>
+<td>上一步转化率</td>
+<td>100%</td>
+<td>27.62%</td>
+<td>44.31%</td>
+<td>95.85%</td>
+<td>97.24%</td>
+</tr>
+<tr>
+<td>总体转化率</td>
+<td>100%</td>
+<td>27.62%</td>
+<td>12.24%</td>
+<td>11.73%</td>
+<td>11.41%</td>
+</tr>
+</tbody>
+</table></div><p>绘制对应的漏斗模型：</p>
+<p><img src="../../assets/img/cda/chapters/_10-2_.webp" alt="图10-2 漏斗模型" /></p>
+<blockquote>
+<p><strong>重要</strong> 核心观点
+<strong>单一的漏斗模型对于分析来说没有任何意义</strong>，必须通过以下三种方法对流程中各步骤的转化率进行分析：</p>
+</blockquote>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>方法</th>
+<th>说明</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>趋势 (Trend)</strong></td>
+<td>从时间轴的变化情况进行分析</td>
+<td>对某个流程或其中某个步骤进行<strong>改进或优化的效果监控</strong></td>
+</tr>
+<tr>
+<td><strong>比较 (Compare)</strong></td>
+<td>比较类似产品、服务间购买或使用流程的转化率</td>
+<td>发现某些产品或应用中存在的问题并优化</td>
+</tr>
+<tr>
+<td><strong>细分 (Segment)</strong></td>
+<td>细分不同来源或不同用户类型在转化率上的表现</td>
+<td>发现高质量的来源或用户，分析<strong>网站广告、推广的效果及 ROI</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="10-2-2-duibiceshi">10.2.2 对比测试</h3>
+<p><strong>对比测试的两个目的</strong>：</p>
+<ol>
+<li><strong>判断哪个更好</strong>：如两个注册界面版本，哪个总体转化率更高，需通过试验判定</li>
+<li><strong>计算收益</strong>：如新功能究竟带来多少额外的 DAU、额外的使用时长——对<strong>收益量化、计算 ROI</strong> 非常重要（这一目的常被忽视）</li>
+</ol>
+<p><img src="../../assets/img/cda/chapters/_10-3_.webp" alt="图10-3 两个注册提交申请的版本界面" /></p>
+<p><strong>对比测试的典型过程</strong>：</p>
+<ol>
+<li>确定目标</li>
+<li>开始做试验</li>
+<li>借助工具，收集试验数据</li>
+<li>让数据说话，校验试验结果</li>
+<li>下一次迭代</li>
+</ol>
+<h4>案例：注册流程优化</h4>
+<p><strong>(1) 确定目标</strong>：提升用户注册转化率。可测试的要素包括：</p>
+<ul>
+<li>按钮的颜色、文字、字体、样式、位置</li>
+<li>文字标题（如把产品描述做成标题）</li>
+<li>表单的长度、表单的类型</li>
+<li>页面的层级、样式</li>
+<li>产品价格、促销方法</li>
+<li>页面中的图片</li>
+<li>页面的长短、文字的多少</li>
+</ul>
+<p><strong>(2) 开始做试验</strong>：历史数据显示很多用户放弃了注册。原申请流程是<strong>信息准入制</strong>，用户需填写5项信息、提交审核并等待发码（人工审核必不可少）。假设：<strong>降低用户的申请成本能否带来更高的转化率和销售线索？测试了才知道。</strong></p>
+<p>以<strong>整体有效率</strong>为目标，同时兼顾每个步骤的指标，重点关注各版本最终带来的<strong>有效线索转化</strong>情况：</p>
+<p><img src="../../assets/img/cda/chapters/_10-4_.webp" alt="图10-4 整体有效率的计算" /></p>
+<blockquote>
+<p>图10-4 解读：注册购买流程是<strong>串联关系</strong>——</p>
+<ul>
+<li>提交转化率 = 注册完成并提交人数 ÷ 进入注册网页人数</li>
+<li>有效转化率 = 人工审批通过数量 ÷ 注册提交数量</li>
+<li>购买转化率 = 第一次付费购买人数 ÷ 人工审批通过人数</li>
+<li><strong>整体有效率 = 提交转化率 × 有效转化率 × 购买转化率</strong></li>
+</ul>
+</blockquote>
+<p><strong>(3) 设计4种注册试验方案</strong>：</p>
+<p><img src="../../assets/img/cda/chapters/_10-5_4_.webp" alt="图10-5 4种注册试验方案" /></p>
+<p>按数字顺序依次为：<strong>原始版本</strong>（公司名称+姓名+手机+工作邮箱）、<strong>邮箱版本</strong>（仅工作邮箱）、<strong>电话+邮箱版本</strong>（手机+工作邮箱）、<strong>电话版本</strong>（仅手机）。</p>
+<p><strong>(4) 试验过程分析</strong>：</p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>阶段</th>
+<th>试验对象</th>
+<th>流量分配</th>
+<th>运行时长</th>
+<th>主要发现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一阶段</td>
+<td>原始、邮箱、电话版本</td>
+<td>各33%</td>
+<td>3周</td>
+<td>邮箱和电话版本提交用户数远高于原始版本；<strong>电话版本提交最多但无效申请多</strong>；邮箱版本筛除大量个人用户、回复即意愿强，但<strong>等待回复周期长</strong></td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td>电话+邮箱、原始、邮箱版本</td>
+<td>各33%</td>
+<td>12天</td>
+<td>邮箱版本提交点击率占优（比原始高90%），但<strong>经运营审核后的有效转化率最低</strong></td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td>原始、电话+邮箱版本</td>
+<td>各50%</td>
+<td>10天</td>
+<td>见表10-2</td>
+</tr>
+</tbody>
+</table></div><p>第三阶段结果（表10-2）：</p>
+<p><img src="../../assets/img/cda/chapters/_10-2_.webp" alt="表10-2 两种版本下的各转化率" /></p>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>转化率</th>
+<th>原始版本</th>
+<th>电话+邮箱版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提交转化率</td>
+<td>14.96%</td>
+<td>31.51%</td>
+</tr>
+<tr>
+<td>有效转化率</td>
+<td>90.01%</td>
+<td>82.54%</td>
+</tr>
+<tr>
+<td>购买转化率</td>
+<td>27.78%</td>
+<td>26.37%</td>
+</tr>
+<tr>
+<td><strong>整体有效率</strong></td>
+<td><strong>3.74%</strong></td>
+<td><strong>6.86%</strong></td>
+</tr>
+</tbody>
+</table></div><p>两版本漏斗图对比：</p>
+<p><img src="../../assets/img/cda/chapters/_10-6_.webp" alt="图10-6 原始版本的漏斗图" /></p>
+<p><img src="../../assets/img/cda/chapters/_10-7_.webp" alt="图10-7 电话+邮箱版本的漏斗图" /></p>
+<p><strong>结论</strong>：虽然原始版本的有效转化率、购买转化率略高，但电话+邮箱版本的<strong>整体有效率(6.86%)</strong> 远高于原始版本(3.74%)，降低申请成本确实带来了更高的有效线索。</p>
+<blockquote>
+<p><strong>注意</strong> 对比测试注意事项</p>
+<ol>
+<li>本次试验<strong>只改变用户进入申请浮窗后的信息内容</strong>（单一变量），关注的指标是<strong>整体有效率</strong>而不是提交转化率</li>
+<li><strong>试验流量会影响试验周期</strong>：若分配流量过小（建议每个版本<strong>单日至少分配 1000 UV</strong>），试验周期整体拉长，数据结果很难得到<strong>统计学显著性</strong></li>
+<li>相关部门要<strong>实时关注试验数据</strong>，及时调整各版本流量，保证试验进度处于积极态势</li>
+<li>解读试验数据时，应结合产品自身数据统计工具，<strong>综合考量</strong>各版本的优化效果</li>
+</ol>
+</blockquote>
+<blockquote>
+<p><strong>提示</strong> 关联笔记
+对比测试判断&quot;差异是否显著&quot;的统计学基础见 <a class="wikilink" href="di-7-zhang-shiyongtongjixuefangfajinxingbianliangyouxiao.html">第7章 假设检验</a>；漏斗各环节指标的设计思想见 <a class="wikilink" href="di-3-zhang-zhibiaotixiyushujukeshihua.html">第3章 指标体系</a>。</p>
+</blockquote>
+<hr />
+<h2 id="benzhangxiaojie">本章小结</h2>
+<ol>
+<li><strong>VSM（价值流程图）</strong>：丰田精益制造框架下<strong>描述物流和信息流</strong>的形象化工具，记录周期时间、机器运行时间、在制品库存、原材料流动、信息流动</li>
+<li><strong>VSM 八大作用</strong>：宏观流程视角、发现浪费源、展示信息流与物流联系、沟通工具、确定优先次序、避免只挑容易的改进、实施计划基础、改善目标的数据基础</li>
+<li><strong>两个着眼点</strong>：创造价值（删除不增值环节，JIT）；缩短时间（L/T 作为改善驱动力）</li>
+<li><strong>制作四步骤</strong>：确定产品系列 → 绘制材料流程图（从价值流末端开始）→ 确定信息流 → 补充时间线和数据</li>
+<li><strong>拉动方式</strong>：顾客拉动 vs 成品仓库发货拉动，区别在<strong>是否建立成品库存</strong>；精益初期建议成品发运仓库，逐步过渡到顾客拉动</li>
+<li><strong>单一漏斗无意义</strong>：必须结合<strong>趋势、比较、细分</strong>三种方法分析转化率</li>
+<li><strong>对比测试两个目的</strong>：判断哪个更好 + <strong>计算收益（ROI量化）</strong></li>
+<li><strong>整体有效率 = 提交转化率 × 有效转化率 × 购买转化率</strong>——串联流程看整体指标，不能只看单步转化</li>
+<li><strong>试验设计要点</strong>：单一变量、每版本单日至少 1000 UV、实时监控流量、结果需统计学显著</li>
+</ol>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="di-9-zhang-yonghufenqunfangfa.html"><span>上一篇</span><strong>第 9 章 · 用户分群方法</strong></a>
+        <a class="page-nav-link page-nav-next" href="di-11-zhang-yunchouyouhuamoxing.html"><span>下一篇</span><strong>第 11 章 · 运筹优化模型</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#benzhanggaishu">本章概述</a></li><li class="toc-l2"><a href="#10-1-jiazhiliuchengtu">10.1 价值流程图</a></li><li class="toc-l2"><a href="#10-2-duibiceshi">10.2 对比测试</a></li><li class="toc-l2"><a href="#benzhangxiaojie">本章小结</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

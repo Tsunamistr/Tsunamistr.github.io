@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朴素贝叶斯 · 机器学习与大模型</title>
+<meta name="description" content="朴素贝叶斯 是文本分类中最经典、最高效的算法之一。它的核心思想是： 基于贝叶斯定理，假设所有特征（词）之间相互独立 ——这个&quot;朴素&quot;的假设虽然现实中几乎不成立，但在文本分类任务">
+<meta property="og:title" content="朴素贝叶斯 · 机器学习与大模型">
+<meta property="og:description" content="朴素贝叶斯 是文本分类中最经典、最高效的算法之一。它的核心思想是： 基于贝叶斯定理，假设所有特征（词）之间相互独立 ——这个&quot;朴素&quot;的假设虽然现实中几乎不成立，但在文本分类任务">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/pusubeiyesi.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link is-current" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link is-current" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>知识点梳理</p>
+      <h1>朴素贝叶斯</h1>
+      <p class="note-meta">5 分钟阅读</p>
+      <div class="prose">
+        <p><strong>朴素贝叶斯</strong>是文本分类中最经典、最高效的算法之一。它的核心思想是：<strong>基于贝叶斯定理，假设所有特征（词）之间相互独立</strong>——这个&quot;朴素&quot;的假设虽然现实中几乎不成立，但在文本分类任务中却出奇地好用。</p>
+<hr />
+<h2 id="hexinyuanli">核心原理</h2>
+<h3 id="beiyesidingli">贝叶斯定理</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x0007C;</mo><mi>文</mi><mi>档</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>文</mi><mi>档</mi><mo stretchy="false">&#x0007C;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>文</mi><mi>档</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<h3 id="pusujiashe">朴素假设</h3>
+<p>文档由一系列词组成：文档 = ( w_1, w_2, ..., w_n )</p>
+<p><strong>特征独立性假设</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>文</mi><mi>档</mi><mo stretchy="false">&#x0007C;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mn>1</mn></msub><mo stretchy="false">&#x0007C;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mn>2</mn></msub><mo stretchy="false">&#x0007C;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x0002E;</mo><mo>&#x000D7;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>n</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<h3 id="zuizhonggongshi">最终公式</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x0007C;</mo><mi>文</mi><mi>档</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0221D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><msubsup><mo>&#x0220F;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<blockquote>
+<p>由于分母 ( P(文档) ) 对所有类别相同，比较时只需计算分子</p>
+</blockquote>
+<p><strong>预测时</strong>：选择概率最大的类别</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mrow><mi>c</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>max</mo><mrow><mi>c</mi></mrow></msub><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><msubsup><mo>&#x0220F;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<hr />
+<h2 id="sangebianti">三个变体</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>变体</th>
+<th>特征分布</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>多项式朴素贝叶斯</strong></td>
+<td>词频（整数）</td>
+<td>文本分类主流，考虑词出现次数</td>
+</tr>
+<tr>
+<td><strong>伯努利朴素贝叶斯</strong></td>
+<td>是否出现（0/1）</td>
+<td>短文本、垃圾邮件检测</td>
+</tr>
+<tr>
+<td><strong>高斯朴素贝叶斯</strong></td>
+<td>连续值</td>
+<td>非文本特征（如数值型数据）</td>
+</tr>
+</tbody>
+</table></div><p><strong>文本分类中：多项式朴素贝叶斯最常用</strong></p>
+<hr />
+<h2 id="wanzhengshili-qingganfenlei">完整示例：情感分类</h2>
+<h3 id="renwu">任务</h3>
+<p>判断评论是&quot;正面&quot;还是&quot;负面&quot;</p>
+<h3 id="xunlianshuju">训练数据</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>评论</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>好吃 服务 好</td>
+<td>正面</td>
+</tr>
+<tr>
+<td>难吃 价格 贵</td>
+<td>负面</td>
+</tr>
+<tr>
+<td>味道 不错 推荐</td>
+<td>正面</td>
+</tr>
+<tr>
+<td>太慢 失望</td>
+<td>负面</td>
+</tr>
+</tbody>
+</table></div><h3 id="buzhou1-jisuanxianyangailv">步骤1：计算先验概率</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>正</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0.5</mn><mo>&#x0002C;</mo><mspace width="1em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>负</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></div>
+<h3 id="buzhou2-jisuantiaojiangailv-cigailv">步骤2：计算条件概率（词概率）</h3>
+<p>词表：{好吃, 服务, 好, 难吃, 价格, 贵, 味道, 不错, 推荐, 太慢, 失望}</p>
+<p><strong>正面类别统计</strong>：</p>
+<ul>
+<li>文档1：好吃、服务、好</li>
+<li>文档3：味道、不错、推荐</li>
+<li>正面总词数 = 6</li>
+</ul>
+<p><strong>负面类别统计</strong>：</p>
+<ul>
+<li>文档2：难吃、价格、贵</li>
+<li>文档4：太慢、失望</li>
+<li>负面总词数 = 5</li>
+</ul>
+<p><strong>计算条件概率（拉普拉斯平滑）</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>好</mi><mi>吃</mi><mo stretchy="false">&#x0007C;</mo><mi>正</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mn>6</mn><mo>&#x0002B;</mo><mn>11</mn></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>17</mn></mrow></mfrac><mo>&#x02248;</mo><mn>0.118</mn></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>难</mi><mi>吃</mi><mo stretchy="false">&#x0007C;</mo><mi>正</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>0</mn><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mn>6</mn><mo>&#x0002B;</mo><mn>11</mn></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>17</mn></mrow></mfrac><mo>&#x02248;</mo><mn>0.059</mn></mrow></math></div>
+<p>（分母加词表大小11，避免零概率）</p>
+<h3 id="buzhou3-yucexinpinglun">步骤3：预测新评论</h3>
+<p>新评论：&quot;好吃 价格 合理&quot;</p>
+<p><strong>正面得分</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>正</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>好</mi><mi>吃</mi><mo stretchy="false">&#x0007C;</mo><mi>正</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>价</mi><mi>格</mi><mo stretchy="false">&#x0007C;</mo><mi>正</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>合</mi><mi>理</mi><mo stretchy="false">&#x0007C;</mo><mi>正</mi><mi>面</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0003D;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>17</mn></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>17</mn></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>17</mn></mrow></mfrac><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02248;</mo><mo>&#x02212;</mo><mn>0.693</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2.140</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2.833</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2.833</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>8.499</mn></mrow></math></div>
+<p><strong>负面得分</strong>：</p>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02248;</mo><mo>&#x02212;</mo><mn>0.693</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2.773</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2.079</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>2.773</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>8.318</mn></mrow></math></div>
+<p>负面得分 &gt; 正面得分 → 预测为 <strong>负面</strong></p>
+<blockquote>
+<p>使用对数避免下溢（概率连乘会变得极小）</p>
+</blockquote>
+<hr />
+<h2 id="weishenmepusubeiyesiyouxiao">为什么朴素贝叶斯有效？</h2>
+<p>尽管&quot;词之间相互独立&quot;明显违反常识（&quot;好吃&quot;和&quot;服务好&quot;显然相关），但依然有效的原因：</p>
+<ol>
+<li><strong>分类不需要精确概率</strong>：只需要正确排序</li>
+<li><strong>独立性假设在某些方向&quot;抵消&quot;错误</strong>：高估的相关性可能互相补偿</li>
+<li><strong>对噪声数据鲁棒</strong>：简单的模型不易过拟合</li>
+<li><strong>决策边界在特定条件下最优</strong>：生成式模型的贝叶斯最优性</li>
+</ol>
+<blockquote>
+<p>著名论断：&quot;朴素贝叶斯是文本分类中偏差最大但方差最小的算法之一&quot;</p>
+</blockquote>
+<hr />
+<h2 id="youquedian">优缺点</h2>
+<h3 id="youdian">优点</h3>
+<ul>
+<li><strong>训练极快</strong>：只需一次遍历计算频率（O(N)）</li>
+<li><strong>预测极快</strong>：简单的查表和乘法</li>
+<li><strong>小数据效果好</strong>：不需要大量样本</li>
+<li><strong>在线学习</strong>：可以增量更新计数</li>
+<li><strong>可解释性强</strong>：每个词对分类的贡献清晰可见</li>
+</ul>
+<h3 id="quedian">缺点</h3>
+<ul>
+<li><strong>独立性假设不成立</strong>：理论上&quot;错误&quot;</li>
+<li><strong>对未出现词敏感</strong>：需要平滑处理</li>
+<li><strong>无法捕捉词序</strong>：&quot;不好吃&quot;和&quot;好吃不好&quot;被等同处理</li>
+<li><strong>特征相关性强时效果差</strong>：如有大量同义词或固定搭配</li>
+<li><strong>不平衡数据需谨慎</strong>：先验概率主导</li>
+</ul>
+<hr />
+<h2 id="daimashixian-sklearn">代码实现（sklearn）</h2>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">CountVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultinomialNB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+
+<span class="c1"># 数据</span>
+<span class="n">texts</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;好吃 服务 好&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;难吃 价格 贵&quot;</span><span class="p">,</span> 
+    <span class="s2">&quot;味道 不错 推荐&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;太慢 失望&quot;</span>
+<span class="p">]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;正面&quot;</span><span class="p">,</span> <span class="s2">&quot;负面&quot;</span><span class="p">,</span> <span class="s2">&quot;正面&quot;</span><span class="p">,</span> <span class="s2">&quot;负面&quot;</span><span class="p">]</span>
+
+<span class="c1"># 构建pipeline</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">&#39;vectorizer&#39;</span><span class="p">,</span> <span class="n">CountVectorizer</span><span class="p">(</span><span class="n">token_pattern</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;\b\w+\b&#39;</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s1">&#39;classifier&#39;</span><span class="p">,</span> <span class="n">MultinomialNB</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>  <span class="c1"># alpha=1 是拉普拉斯平滑</span>
+<span class="p">])</span>
+
+<span class="c1"># 训练</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+
+<span class="c1"># 预测</span>
+<span class="n">new_text</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;好吃 价格 合理&quot;</span><span class="p">]</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new_text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;预测结果: </span><span class="si">{</span><span class="n">prediction</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 查看概率</span>
+<span class="n">proba</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">new_text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;正面概率: </span><span class="si">{</span><span class="n">proba</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, 负面概率: </span><span class="si">{</span><span class="n">proba</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 查看每个词的影响</span>
+<span class="n">feature_names</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s1">&#39;vectorizer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()</span>
+<span class="n">coefs</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s1">&#39;classifier&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">feature_log_prob_</span>
+<span class="k">for</span> <span class="n">word</span><span class="p">,</span> <span class="n">pos_prob</span><span class="p">,</span> <span class="n">neg_prob</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">feature_names</span><span class="p">,</span> <span class="n">coefs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">coefs</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">word</span><span class="si">}</span><span class="s2">: 正面=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pos_prob</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, 负面=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">neg_prob</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><hr />
+<h2 id="pinghuajishuxiangjie">平滑技术详解</h2>
+<h3 id="wenti-ceshijizhongchuxianxunlianjimeiyoudeci">问题：测试集中出现训练集没有的词</h3>
+<div class="math-block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>新</mi><mi>词</mi><mo stretchy="false">&#x0007C;</mo><mi>类</mi><mi>别</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn><mo>&#x021D2;</mo><mi>整</mi><mi>篇</mi><mi>文</mi><mi>档</mi><mi>概</mi><mi>率</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+<h3 id="jiejuefangan">解决方案</h3>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>平滑方法</th>
+<th>公式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拉普拉斯平滑（加一）</td>
+<td>( \frac{count + 1}{N + |V|} )</td>
+<td>最常用，简单</td>
+</tr>
+<tr>
+<td>Lidstone平滑</td>
+<td>( \frac{count + \lambda}{N + \lambda|V|} )</td>
+<td>λ ∈ (0,1)</td>
+</tr>
+<tr>
+<td>绝对折扣</td>
+<td>减去固定小值</td>
+<td>更精细</td>
+</tr>
+<tr>
+<td>Good-Turing</td>
+<td>基于频率估计</td>
+<td>理论最优</td>
+</tr>
+</tbody>
+</table></div><p><strong>α（alpha）参数调优</strong>：</p>
+<ul>
+<li>α=0：无平滑，零概率问题</li>
+<li>α=1：拉普拉斯平滑（默认）</li>
+<li>α&lt;1：降低平滑强度</li>
+<li>α&gt;1：过度平滑</li>
+</ul>
+<pre class="code"><code class="language-python"><span class="c1"># 网格搜索最佳alpha</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span>
+
+<span class="n">param_grid</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;classifier__alpha&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">]}</span>
+<span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">param_grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;最佳alpha: </span><span class="si">{</span><span class="n">grid_search</span><span class="o">.</span><span class="n">best_params_</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre><hr />
+<h2 id="tezhenggongchenggaijin">特征工程改进</h2>
+<h3 id="1-tf-idf-jiaquan">1. TF-IDF 加权</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span>
+    <span class="p">(</span><span class="s1">&#39;tfidf&#39;</span><span class="p">,</span> <span class="n">TfidfVectorizer</span><span class="p">()),</span>
+    <span class="p">(</span><span class="s1">&#39;nb&#39;</span><span class="p">,</span> <span class="n">MultinomialNB</span><span class="p">())</span>
+<span class="p">])</span>
+</code></pre><h3 id="2-n-gram-tezheng">2. N-gram 特征</h3>
+<pre class="code"><code class="language-python"><span class="c1"># 使用 unigram + bigram</span>
+<span class="n">vectorizer</span> <span class="o">=</span> <span class="n">CountVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre><h3 id="3-tezhengxuanze">3. 特征选择</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectKBest</span><span class="p">,</span> <span class="n">chi2</span>
+
+<span class="c1"># 选择卡方值最高的k个特征</span>
+<span class="n">selector</span> <span class="o">=</span> <span class="n">SelectKBest</span><span class="p">(</span><span class="n">chi2</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+</code></pre><h3 id="4-quchutingyongci">4. 去除停用词</h3>
+<pre class="code"><code class="language-python"><span class="n">vectorizer</span> <span class="o">=</span> <span class="n">CountVectorizer</span><span class="p">(</span><span class="n">stop_words</span><span class="o">=</span><span class="s1">&#39;english&#39;</span><span class="p">)</span>  <span class="c1"># 英文</span>
+<span class="c1"># 中文需自定义停用词表</span>
+</code></pre><hr />
+<h2 id="yuqitawenbenfenleisuanfaduibi">与其他文本分类算法对比</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>算法</th>
+<th>训练速度</th>
+<th>预测速度</th>
+<th>小数据</th>
+<th>大数据</th>
+<th>可解释性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>朴素贝叶斯</strong></td>
+<td>极快</td>
+<td>极快</td>
+<td>优秀</td>
+<td>良好</td>
+<td>强</td>
+</tr>
+<tr>
+<td><strong>逻辑回归</strong></td>
+<td>快</td>
+<td>快</td>
+<td>一般</td>
+<td>优秀</td>
+<td>强</td>
+</tr>
+<tr>
+<td><strong>SVM</strong></td>
+<td>中等</td>
+<td>快</td>
+<td>良好</td>
+<td>优秀</td>
+<td>弱</td>
+</tr>
+<tr>
+<td><strong>决策树</strong></td>
+<td>快</td>
+<td>快</td>
+<td>易过拟合</td>
+<td>一般</td>
+<td>强</td>
+</tr>
+<tr>
+<td><strong>随机森林</strong></td>
+<td>慢</td>
+<td>中等</td>
+<td>良好</td>
+<td>优秀</td>
+<td>中等</td>
+</tr>
+<tr>
+<td><strong>CNN/RNN</strong></td>
+<td>极慢</td>
+<td>慢</td>
+<td>差</td>
+<td>优秀</td>
+<td>弱</td>
+</tr>
+<tr>
+<td><strong>BERT</strong></td>
+<td>极慢</td>
+<td>极慢</td>
+<td>差</td>
+<td>最优</td>
+<td>弱</td>
+</tr>
+</tbody>
+</table></div><p><strong>选择建议</strong>：</p>
+<ul>
+<li>快速原型、资源受限 → 朴素贝叶斯</li>
+<li>追求最优精度、数据充足 → BERT 或 SVM</li>
+<li>需要解释原因 → 朴素贝叶斯或逻辑回归</li>
+</ul>
+<hr />
+<h2 id="shizhanjiqiao">实战技巧</h2>
+<h3 id="1-chulishuzhitezheng">1. 处理数值特征</h3>
+<pre class="code"><code class="language-python"><span class="c1"># 离散化：将价格转换为&quot;价格低&quot;&quot;价格中&quot;&quot;价格高&quot;</span>
+</code></pre><h3 id="2-chulizhangwendang">2. 处理长文档</h3>
+<pre class="code"><code class="language-python"><span class="c1"># 使用对数概率而非原始概率</span>
+<span class="n">log_prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">class_prior</span><span class="p">)</span> <span class="o">+</span> <span class="n">X_test</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">feature_log_prob</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</code></pre><h3 id="3-chulibupinghengshuju">3. 处理不平衡数据</h3>
+<pre class="code"><code class="language-python"><span class="c1"># 方法1：调整类先验</span>
+<span class="n">nb</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">(</span><span class="n">class_prior</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span>
+
+<span class="c1"># 方法2：重采样</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">imblearn.over_sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">SMOTE</span>
+</code></pre><h3 id="4-zengliangxuexi">4. 增量学习</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultinomialNB</span>
+
+<span class="n">nb</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">()</span>
+<span class="c1"># 第一批数据</span>
+<span class="n">nb</span><span class="o">.</span><span class="n">partial_fit</span><span class="p">(</span><span class="n">X_batch1</span><span class="p">,</span> <span class="n">y_batch1</span><span class="p">,</span> <span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="c1"># 第二批数据</span>
+<span class="n">nb</span><span class="o">.</span><span class="n">partial_fit</span><span class="p">(</span><span class="n">X_batch2</span><span class="p">,</span> <span class="n">y_batch2</span><span class="p">)</span>
+</code></pre><hr />
+<h2 id="jingdianyingyongchangjing">经典应用场景</h2>
+<ul>
+<li><strong>垃圾邮件过滤</strong>：Gmail 早期核心算法</li>
+<li><strong>情感分析</strong>：电影评论、产品评价</li>
+<li><strong>新闻分类</strong>：体育、政治、娱乐等</li>
+<li><strong>意图识别</strong>：客服对话系统</li>
+<li><strong>文档自动归档</strong>：法律文书、学术论文</li>
+</ul>
+<blockquote>
+<p>谷歌早期的&quot;Gmail 垃圾邮件过滤器&quot;曾公开表示：朴素贝叶斯处理了 99.9% 的邮件，只有 0.1% 需要人工规则。</p>
+</blockquote>
+<hr />
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="zhichixiangliangji.html"><span>上一篇</span><strong>支持向量机</strong></a>
+        <a class="page-nav-link page-nav-next" href="durebianmahebiaoqianbianma.html"><span>下一篇</span><strong>独热编码和标签编码</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#hexinyuanli">核心原理</a></li><li class="toc-l2"><a href="#sangebianti">三个变体</a></li><li class="toc-l2"><a href="#wanzhengshili-qingganfenlei">完整示例：情感分类</a></li><li class="toc-l2"><a href="#weishenmepusubeiyesiyouxiao">为什么朴素贝叶斯有效？</a></li><li class="toc-l2"><a href="#youquedian">优缺点</a></li><li class="toc-l2"><a href="#daimashixian-sklearn">代码实现（sklearn）</a></li><li class="toc-l2"><a href="#pinghuajishuxiangjie">平滑技术详解</a></li><li class="toc-l2"><a href="#tezhenggongchenggaijin">特征工程改进</a></li><li class="toc-l2"><a href="#yuqitawenbenfenleisuanfaduibi">与其他文本分类算法对比</a></li><li class="toc-l2"><a href="#shizhanjiqiao">实战技巧</a></li><li class="toc-l2"><a href="#jingdianyingyongchangjing">经典应用场景</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

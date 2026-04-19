@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 19 · 本地化部署指南 · 机器学习与大模型</title>
+<meta name="description" content="效果： Llama-2-7B从48GB→12GB显存，RTX 3090上可微调65B模型。">
+<meta property="og:title" content="Week 19 · 本地化部署指南 · 机器学习与大模型">
+<meta property="og:description" content="效果： Llama-2-7B从48GB→12GB显存，RTX 3090上可微调65B模型。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tsunamistr.github.io/ai/notes/week-19-bendihuabushuzhinan.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1311">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">学习笔记<span class="brand-by">Yang Zuheng</span></a>
+    <p class="topbar-meta">机器学习与大模型 · 55 篇</p>
+  </div>
+</header>
+<main id="main" class="note-page wrap">
+  <details class="side-mobile">
+    <summary>机器学习与大模型 · 目录（55 篇）</summary>
+    <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link is-current" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+  </details>
+
+  <div class="note-grid">
+    <aside class="side-col">
+      <nav class="side-nav" aria-label="目录"><p class="side-section"><a href="../index.html">机器学习与大模型</a></p><p class="side-group">周笔记</p><ul><li><a class="side-link" href="week-1-rengongzhinenglangchaoyunlpqihang.html">Week 1 · 人工智能浪潮与NLP启航</a></li><li><a class="side-link" href="week-2-jiqixuexijichu.html">Week 2 · 机器学习基础</a></li><li><a class="side-link" href="week-3-jiqixuexihexinsuanfayupinggu.html">Week 3 · 机器学习核心算法与评估</a></li><li><a class="side-link" href="week-4-shenduxuexijichuyuwenbenbiaoshi.html">Week 4 · 深度学习基础与文本表示</a></li><li><a class="side-link" href="week-5-cixiangliangyujuxiangliang.html">Week 5 · 词向量与句向量</a></li><li><a class="side-link" href="week-6-rnn-lstm-grujiangjie.html">Week 6 · RNN、LSTM、GRU讲解</a></li><li><a class="side-link" href="week-7-zhuyilijizhiyutransformer.html">Week 7 · 注意力机制与Transformer</a></li><li><a class="side-link" href="week-8-bertyugptyingyongshijian.html">Week 8 · BERT与GPT应用实践</a></li><li><a class="side-link" href="week-9-nlphexinrenwujinjie.html">Week 9 · NLP核心任务进阶</a></li><li><a class="side-link" href="week-10-llmxunlianyujiagoujiexi.html">Week 10 · LLM训练与架构解析</a></li><li><a class="side-link" href="week-11-zhilingweidiaoyuduiqijishu.html">Week 11 · 指令微调与对齐技术</a></li><li><a class="side-link" href="week-12-promptgongchengyurag.html">Week 12 · Prompt工程与RAG</a></li><li><a class="side-link" href="week-13-ragyullmyingyonghexinjishu.html">Week 13 · RAG与LLM应用核心技术</a></li><li><a class="side-link" href="week-14-aiyingyongkaifajishu.html">Week 14 · AI应用开发技术</a></li><li><a class="side-link" href="week-15-duomotaixuexi.html">Week 15 · 多模态学习</a></li><li><a class="side-link" href="week-16-zhishitupuyuhunhejiansuo.html">Week 16 · 知识图谱与混合检索</a></li><li><a class="side-link" href="week-17-duihuayutuijianxitong.html">Week 17 · 对话与推荐系统</a></li><li><a class="side-link" href="week-18-aimoxingyouhuayubushu.html">Week 18 · AI模型优化与部署</a></li><li><a class="side-link is-current" href="week-19-bendihuabushuzhinan.html">Week 19 · 本地化部署指南</a></li><li><a class="side-link" href="week-20-aimoxingchanpinhuashijian.html">Week 20 · AI模型产品化实践</a></li></ul><p class="side-group">知识点梳理</p><ul><li><a class="side-link" href="1-6zhishidianshuli.html">1-6知识点梳理</a></li><li><a class="side-link" href="7-11zhishidianshuli.html">7-11知识点梳理</a></li><li><a class="side-link" href="cnn-rnn-lstm.html">CNN、RNN、LSTM</a></li><li><a class="side-link" href="gelu.html">GELU</a></li><li><a class="side-link" href="l1hel2zhengzehua.html">L1和L2正则化</a></li><li><a class="side-link" href="leaky-relu.html">Leaky ReLU</a></li><li><a class="side-link" href="n-gram-moxing.html">N-gram 模型</a></li><li><a class="side-link" href="prelu.html">PReLU</a></li><li><a class="side-link" href="pytorchyutensorflowduibi.html">PyTorch与TensorFlow对比</a></li><li><a class="side-link" href="relu.html">ReLU</a></li><li><a class="side-link" href="smote.html">SMOTE</a></li><li><a class="side-link" href="svm.html">SVM</a></li><li><a class="side-link" href="sigmoid.html">Sigmoid</a></li><li><a class="side-link" href="softmax.html">Softmax</a></li><li><a class="side-link" href="swish.html">Swish</a></li><li><a class="side-link" href="tanh.html">Tanh</a></li><li><a class="side-link" href="liangleishuju.html">两类数据</a></li><li><a class="side-link" href="jiaochayanzheng.html">交叉验证</a></li><li><a class="side-link" href="piancha-fangchafenxi.html">偏差-方差分析</a></li><li><a class="side-link" href="jiasutiduxiajiangshoulian.html">加速梯度下降收敛</a></li><li><a class="side-link" href="duolunduihuazhongruhebaochishangxiawen.html">多轮对话中如何保持上下文</a></li><li><a class="side-link" href="duiyujiyujulidesuanfa.html">对于基于距离的算法</a></li><li><a class="side-link" href="sunshihanshu.html">损失函数</a></li><li><a class="side-link" href="zhichixiangliangji.html">支持向量机</a></li><li><a class="side-link" href="pusubeiyesi.html">朴素贝叶斯</a></li><li><a class="side-link" href="durebianmahebiaoqianbianma.html">独热编码和标签编码</a></li><li><a class="side-link" href="yongxunlianjizhongzuichangjiandeleibiebianmatidai.html">用训练集中最常见的类别编码替代</a></li><li><a class="side-link" href="jingquelvhezhaohuilvzenmequanheng.html">精确率和召回率怎么权衡</a></li><li><a class="side-link" href="huitugongjugongzuoliu.html">绘图工具工作流</a></li><li><a class="side-link" href="zixunlian.html">自训练</a></li><li><a class="side-link" href="cipin-niwendangpinlv.html">词频-逆文档频率</a></li><li><a class="side-link" href="luojihuigui.html">逻辑回归</a></li><li><a class="side-link" href="yuzhi.html">阈值</a></li><li><a class="side-link" href="jingtaituyudongtaitu.html">静态图与动态图</a></li></ul><p class="side-group">面试速查</p><ul><li><a class="side-link" href="ainengliditu-yifenzhongban.html">AI能力地图-一分钟版</a></li></ul></nav>
+    </aside>
+
+    <article class="note">
+      <p class="crumbs"><a href="../../index.html">全部笔记</a><span aria-hidden="true">/</span><a href="../index.html">机器学习与大模型</a><span aria-hidden="true">/</span>周笔记</p>
+      <h1>Week 19 · 本地化部署指南</h1>
+      <p class="note-meta">2 分钟阅读</p>
+      <div class="prose">
+        <hr />
+<h2 id="yi-weishenmeyaobendibushu">一、为什么要本地部署</h2>
+<div class="table-wrap"><table><thead>
+<tr>
+<th>优势</th>
+<th>说明</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据隐私</strong></td>
+<td>数据不经过第三方，满足GDPR</td>
+<td>金融/医疗/个人隐私</td>
+</tr>
+<tr>
+<td><strong>成本效益</strong></td>
+<td>一次硬件投入，推理成本趋近于零</td>
+<td>长期高频调用(省API费60%+)</td>
+</tr>
+<tr>
+<td><strong>离线运行</strong></td>
+<td>无网络也能服务</td>
+<td>军事/野外/网络不稳定环境</td>
+</tr>
+<tr>
+<td><strong>深度定制</strong></td>
+<td>可微调、修改架构</td>
+<td>特定任务优化</td>
+</tr>
+<tr>
+<td><strong>合规可控</strong></td>
+<td>自主掌控数据流向</td>
+<td>强监管行业审计</td>
+</tr>
+</tbody>
+</table></div><hr />
+<h2 id="er-qlora-xiaofeijigpuweidiaodamoxing">二、QLoRA — 消费级GPU微调大模型</h2>
+<h3 id="2-1-hexinchuangxin">2.1 核心创新</h3>
+<pre class="code"><code>LoRA:        W₀·x + B·A·x    (FP16原始权重+低秩适配器)
+QLoRA:      量化(INT4)·x + B·A·x   (NF4量化权重75%+LoRA)
+</code></pre><div class="table-wrap"><table><thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NF4量化</strong></td>
+<td>将FP16权重压缩为4-bit，显存降75%</td>
+</tr>
+<tr>
+<td><strong>双重量化</strong></td>
+<td>对量化常量本身再做量化</td>
+</tr>
+<tr>
+<td><strong>分页优化器</strong></td>
+<td>内存峰值时自动卸载到CPU</td>
+</tr>
+</tbody>
+</table></div><p><strong>效果：</strong> Llama-2-7B从48GB→12GB显存，RTX 3090上可微调65B模型。</p>
+<h3 id="2-2-yilaiku">2.2 依赖库</h3>
+<pre class="code"><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BitsAndBytesConfig</span>
+<span class="n">bnb_config</span> <span class="o">=</span> <span class="n">BitsAndBytesConfig</span><span class="p">(</span>
+    <span class="n">load_in_4bit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>              <span class="c1"># 4-bit量化加载</span>
+    <span class="n">bnb_4bit_quant_type</span><span class="o">=</span><span class="s2">&quot;nf4&quot;</span><span class="p">,</span>      <span class="c1"># NormalFloat4</span>
+    <span class="n">bnb_4bit_use_double_quant</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># 双重量化</span>
+<span class="p">)</span>
+</code></pre><hr />
+<h2 id="san-ggufyuollama-kuapingtaituili">三、GGUF与Ollama — 跨平台推理</h2>
+<h3 id="3-1-ggufgeshi">3.1 GGUF格式</h3>
+<p><code>llama.cpp</code>项目推出的高效量化格式，支持4/5/8-bit量化，针对CPU推理深度优化(也兼容GPU)。</p>
+<pre class="code"><code>微调后的模型 → llama.cpp转换 → .gguf文件 → CPU/GPU混合推理 → 20-30%加速
+</code></pre><p>支持x86/ARM/Apple Silicon/CUDA，一次转换多端部署。</p>
+<h3 id="3-2-ollama-yijianbendibushu">3.2 Ollama — 一键本地部署</h3>
+<p><strong>核心理念：</strong> 一个命令，搞定一切。类似Docker体验，封装环境配置和模型管理。</p>
+<pre class="code"><code class="language-bash"><span class="c1"># 安装后直接运行</span>
+ollama<span class="w"> </span>run<span class="w"> </span>llama3<span class="w">       </span><span class="c1"># 自动下载+启动对话</span>
+ollama<span class="w"> </span>run<span class="w"> </span>qwen:4b<span class="w">      </span><span class="c1"># 指定模型</span>
+
+<span class="c1"># 常用命令</span>
+ollama<span class="w"> </span>list<span class="w">             </span><span class="c1"># 查看本地模型</span>
+ollama<span class="w"> </span>pull<span class="w"> </span>qwen:14b<span class="w">    </span><span class="c1"># 下载模型</span>
+ollama<span class="w"> </span>rm<span class="w"> </span>model_name<span class="w">    </span><span class="c1"># 删除模型</span>
+</code></pre><h3 id="3-3-modelfiledingzhimoxing">3.3 Modelfile定制模型</h3>
+<pre class="code"><code>FROM qwen:4b
+SYSTEM &quot;你是精通中国古诗词的AI助手，回答专业严谨，引用诗词原文。&quot;
+PARAMETER temperature 0.8
+</code></pre><pre class="code"><code class="language-bash">ollama<span class="w"> </span>create<span class="w"> </span>poetry-assistant<span class="w"> </span>-f<span class="w"> </span>Modelfile
+ollama<span class="w"> </span>run<span class="w"> </span>poetry-assistant
+</code></pre><h3 id="3-4-bendiapidiaoyong">3.4 本地API调用</h3>
+<p>Ollama默认在<code>localhost:11434</code>暴露API，兼容OpenAI格式：</p>
+<pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;http://localhost:11434/api/generate&quot;</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">&quot;model&quot;</span><span class="p">:</span> <span class="s2">&quot;qwen:4b&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;prompt&quot;</span><span class="p">:</span> <span class="s2">&quot;解释量子计算&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;stream&quot;</span><span class="p">:</span> <span class="kc">False</span>
+<span class="p">})</span>
+</code></pre><blockquote>
+<p><strong>提示</strong> 面试扩展</p>
+<ul>
+<li><strong>常见追问</strong>：QLoRA和LoRA的区别？→ QLoRA=NF4量化+双重量化+分页优化器，将显存需求再降75%。都是参数高效微调，但QLoRA让消费级硬件可用。</li>
+<li><strong>对比概念</strong>：GGUF vs ONNX→GGUF专为大语言模型CPU推理优化(llama.cpp生态)，ONNX通用跨框架。GGUF更适合LLM本地部署。</li>
+<li><strong>业界实践</strong>：Ollama+Open WebUI = 类ChatGPT的本地私有化方案，零数据泄露。硬件建议8GB显存起步。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="benzhouyaodiansucha">本周要点速查</h2>
+<ol>
+<li><strong>本地部署五优势</strong>：隐私/成本/离线/定制/合规</li>
+<li><strong>QLoRA</strong>：NF4量化(75%)+双重量化+分页优化器→单卡微调65B</li>
+<li><strong>GGUF</strong>：llama.cpp量化格式，CPU推理优化，20-30%加速</li>
+<li><strong>Ollama</strong>：一键部署，<code>ollama run</code>自动下载+启动+API</li>
+<li><strong>Modelfile</strong>：定制角色/参数/系统提示</li>
+<li><strong>API端口</strong>：localhost:11434，OpenAI兼容格式</li>
+</ol>
+<h3 id="mianshiti">🔥 面试题</h3>
+<ul>
+<li>本地部署vs云端API的取舍？</li>
+<li>QLoRA如何让消费级GPU微调大模型？</li>
+<li>GGUF格式的核心优化？</li>
+<li>Ollama和传统模型部署的区别？</li>
+</ul>
+
+      </div>
+      <nav class="page-nav" aria-label="笔记翻页">
+        <a class="page-nav-link page-nav-prev" href="week-18-aimoxingyouhuayubushu.html"><span>上一篇</span><strong>Week 18 · AI模型优化与部署</strong></a>
+        <a class="page-nav-link page-nav-next" href="week-20-aimoxingchanpinhuashijian.html"><span>下一篇</span><strong>Week 20 · AI模型产品化实践</strong></a>
+      </nav>
+    </article>
+
+    <aside class="toc-col">
+      <p class="toc-title">本页目录</p>
+      <ol class="toc"><li class="toc-l2"><a href="#yi-weishenmeyaobendibushu">一、为什么要本地部署</a></li><li class="toc-l2"><a href="#er-qlora-xiaofeijigpuweidiaodamoxing">二、QLoRA — 消费级GPU微调大模型</a></li><li class="toc-l2"><a href="#san-ggufyuollama-kuapingtaituili">三、GGUF与Ollama — 跨平台推理</a></li><li class="toc-l2"><a href="#benzhouyaodiansucha">本周要点速查</a></li></ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Yang Zuheng · 2026</p>
+    <p><a href="https://github.com/Tsunamistr/Tsunamistr.github.io">源码</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
