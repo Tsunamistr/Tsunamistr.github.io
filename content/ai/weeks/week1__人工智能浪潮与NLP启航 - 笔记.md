@@ -87,7 +87,7 @@
 | 2012年 | AlexNet突破 | ImageNet错误率从26%降至16%，GPU+ReLU关键技术 |
 | 2022年 | ChatGPT革命 | 1750亿参数，涌现能力，从"特定任务"走向"通用智能" |
 
-![slide12-AI发展历程演进](../../assets/img/ai/weeks/slide12-AI_.webp)
+![slide12-AI发展历程演进](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide12-AI%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B%E6%BC%94%E8%BF%9B.webp)
 > 图为1950年代达特茅斯会议（或巴尔的摩夏季AI研讨会）参会者合影，六位早期AI研究者站立在"巴尔的摩夏季人工智能研讨会项目"展示牌前，着装正式，是AI学科诞生期学术社群的历史影像。
 
 > [!TIP] 面试扩展
@@ -118,7 +118,7 @@
 
 **历史性对局**：AlphaGo (2016) vs 李世石，4:1获胜。"第37手"被认为是人类专家眼中的"坏棋"，却展现了AI的创新思维。
 
-![slide17-AlphaGo人机对弈](../../assets/img/ai/weeks/slide17-AlphaGo_.webp)
+![slide17-AlphaGo人机对弈](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide17-AlphaGo%E4%BA%BA%E6%9C%BA%E5%AF%B9%E5%BC%88.webp)
 > 插画以全景对称构图展现AlphaGo与人类对弈场景：左侧金属质感AI机器人机械臂前伸出子，右侧深色西装人类棋手坐于木质扶手椅上专注对局。中央围棋棋盘上黑白棋子交错分布，背景为蓝紫色水彩渐变与透明网格，营造数字化虚拟空间中的"人工智能挑战人类智慧"叙事氛围。
 
 **核心技术架构**：
@@ -182,7 +182,7 @@
 
 ## 四、当代AI技术栈
 
-![slide19-AI技术栈三层架构](../../assets/img/ai/weeks/slide19-AI_.webp)
+![slide19-AI技术栈三层架构](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide19-AI%E6%8A%80%E6%9C%AF%E6%A0%88%E4%B8%89%E5%B1%82%E6%9E%B6%E6%9E%84.webp)
 > 四层架构图，自底向上：**硬件层**（训练用英伟达/AMD/Google TPU，推理用英伟达/AMD）→ **模型层**（闭源：OpenAI/Anthropic/Google/Cohere，开源：Llama/Mistral）→ **AI开发范式层**（Fine-tuning/Embedding/LangChain/RAG/Workflow）→ **应用层**（软件SaaS/金融信息2B开发/健康机器人）。体现了"应用→开发范式→模型→硬件"逐层依赖关系。
 
 ### 三层架构
@@ -223,7 +223,7 @@
 - 进化算法：通过选择、交叉、变异等操作优化解决方案
 - 强化学习：通过环境奖励信号调整策略，最终涌现智能行为，无需中央控制
 
-![slide20-强化学习框架](../../assets/img/ai/weeks/slide20-_.webp)
+![slide20-强化学习框架](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide20-%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E6%A1%86%E6%9E%B6.webp)
 > 图为多足机器人机械框架实物图，展示中央机身与对称分布的弯曲连杆支腿组合，体现行为主义"感知-决策-行动"闭环在物理机器人上的工程实现。
 
 **强化学习框架（闭环）**：
@@ -274,7 +274,7 @@
 
 **（作业重点）**
 
-![slide22-NLP歧义类型解析](../../assets/img/ai/weeks/slide22-NLP_.webp)
+![slide22-NLP歧义类型解析](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide22-NLP%E6%AD%A7%E4%B9%89%E7%B1%BB%E5%9E%8B%E8%A7%A3%E6%9E%90.webp)
 > NLP文本处理流程架构图：顶部输入层（语音→语音识别，图像→光学字符识别）汇聚到核心"文本"节点；进入虚线框词法分析层（中文分词/词性标注/命名实体识别）后分三路——信息抽取、句法分析、文本分类与聚类；句法分析进一步连接语义分析→篇章分析，形成从浅层到深层的逐级处理流水线。
 
 **1. 词汇歧义（占比约70%）**
@@ -302,7 +302,7 @@
 
 ### NLP系统架构（以电商客服为例）
 
-![slide23-电商客服系统架构](../../assets/img/ai/weeks/slide23-_.webp)
+![slide23-电商客服系统架构](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide23-%E7%94%B5%E5%95%86%E5%AE%A2%E6%9C%8D%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84.webp)
 > 智能客服交互场景图：左侧手机显示AI客服机器人，右侧焦急的用户提出问题。对话气泡展现完整的"理解-引导-转人工"流程——AI理解失败→引导详细描述→请求重复→承认能力局限→触发人工转接。背后技术模块包括NLP语义理解、对话管理、知识库检索、情感计算和人机协作机制。
 
 **技术实现流程**：
@@ -383,7 +383,7 @@
 
 ### 机器学习工作流（CRISP-DM模型）
 
-![slide26-机器学习工作流CRISP-DM](../../assets/img/ai/weeks/slide26-_CRISP-DM.webp)
+![slide26-机器学习工作流CRISP-DM](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide26-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%B7%A5%E4%BD%9C%E6%B5%81CRISP-DM.webp)
 > 机器学习工程化部署架构图：以Workspace为核心，左侧Script→Environment→Environment configuration产出环境配置，中间Compute target+Scoring service输入到推理与部署配置（Inferencing and deployment configuration），最终分流为Run（执行推理/训练）与Web service deploy（部署为API服务）。体现了"配置驱动→资源整合→任务执行"的工程化逻辑。
 
 1. **业务理解** — 明确目标，设定可量化评估标准
@@ -403,7 +403,7 @@
 
 **（作业重点）**
 
-![slide27-特征工程方法](../../assets/img/ai/weeks/slide27-_.webp)
+![slide27-特征工程方法](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide27-%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E6%96%B9%E6%B3%95.webp)
 > 包装法（Wrapper Method）流程图：全部特征作为输入→获取特征子集→算法评估→模型评估指标输出。核心是"获取特征子集"与"算法"之间的反馈循环——算法完成最佳特征选择后反馈到特征子集获取环节迭代优化，最终输出模型评估指标作为选择标准。
 
 **特征类型**：
@@ -448,7 +448,7 @@
 
 **（作业重点）**
 
-![slide28-模型评估指标](../../assets/img/ai/weeks/slide28-_.webp)
+![slide28-模型评估指标](../../assets/img/ai/weeks/%E9%99%84%E4%BB%B6/week1/slide28-%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0%E6%8C%87%E6%A0%87.webp)
 > 三个核心回归指标的定义卡片：①MSE（均方误差）——计算预测值与真实值差值的平方和再取均值，对大误差更敏感；②MAE（平均绝对误差）——计算预测值与真实值绝对差值的平均值，对异常值更鲁棒；③R²（决定系数）——衡量因变量变异中能被自变量解释的比例，越接近1拟合越好。
 
 **分类问题常用指标**：

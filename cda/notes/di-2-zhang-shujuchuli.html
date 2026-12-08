@@ -66,7 +66,7 @@
 <h3 id="2-1-2-duqushuju-pd-read-csv">2.1.2 读取数据（pd.read_csv）</h3>
 <pre class="code"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;data/sample.csv&#39;</span><span class="p">)</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_2-1_Jupyter_DataFrame_.webp" alt="图2-1 Jupyter中的DataFrame展现" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC2%E7%AB%A0/%E5%9B%BE2-1%20Jupyter%E4%B8%AD%E7%9A%84DataFrame%E5%B1%95%E7%8E%B0.webp" alt="图2-1 Jupyter中的DataFrame展现" /></p>
 <p><strong>常用参数（表2-3汇总）：</strong></p>
 <div class="table-wrap"><table><thead>
 <tr>
@@ -298,8 +298,8 @@
 <td>保留两表全部，互相无匹配补NaN</td>
 </tr>
 </tbody>
-</table></div><p><img src="../../assets/img/cda/chapters/_2-2_.webp" alt="图2-2 内连接示意图" />
-<img src="../../assets/img/cda/chapters/_2-3_.webp" alt="图2-3 外连接示意图" /></p>
+</table></div><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC2%E7%AB%A0/%E5%9B%BE2-2%20%E5%86%85%E8%BF%9E%E6%8E%A5%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图2-2 内连接示意图" />
+<img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC2%E7%AB%A0/%E5%9B%BE2-3%20%E5%A4%96%E8%BF%9E%E6%8E%A5%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图2-3 外连接示意图" /></p>
 <pre class="code"><code class="language-python"><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s1">&#39;inner&#39;</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">&#39;id&#39;</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s1">&#39;left&#39;</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s1">&#39;id_left&#39;</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s1">&#39;id_right&#39;</span><span class="p">)</span>
 </code></pre><p><strong>注意事项：</strong></p>
@@ -331,7 +331,7 @@
 <td><code>pd.concat(axis=1)</code></td>
 </tr>
 </tbody>
-</table></div><p><img src="../../assets/img/cda/chapters/_2-4_.webp" alt="图2-4 纵向合并表" /></p>
+</table></div><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC2%E7%AB%A0/%E5%9B%BE2-4%20%E7%BA%B5%E5%90%91%E5%90%88%E5%B9%B6%E8%A1%A8.webp" alt="图2-4 纵向合并表" /></p>
 <blockquote>
 <p><strong>注意</strong>：列名或列数不一致时，缺失处填NaN。</p>
 </blockquote>
@@ -435,7 +435,7 @@
 <td>汇总函数（默认mean）</td>
 </tr>
 </tbody>
-</table></div><p><img src="../../assets/img/cda/chapters/_2-5_.webp" alt="图2-5 拆分列示意图" /></p>
+</table></div><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC2%E7%AB%A0/%E5%9B%BE2-5%20%E6%8B%86%E5%88%86%E5%88%97%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图2-5 拆分列示意图" /></p>
 <h3 id="2-2-8-fuzhiyutiaojianfuzhi">2.2.8 赋值与条件赋值</h3>
 <p><strong>直接替换：</strong></p>
 <pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">999</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>                       <span class="c1"># 单值替换</span>
@@ -484,7 +484,7 @@
 <td>同理</td>
 </tr>
 </tbody>
-</table></div><p><img src="../../assets/img/cda/chapters/_2-6_.webp" alt="图2-6 缺失值填补案例" /></p>
+</table></div><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC2%E7%AB%A0/%E5%9B%BE2-6%20%E7%BC%BA%E5%A4%B1%E5%80%BC%E5%A1%AB%E8%A1%A5%E6%A1%88%E4%BE%8B.webp" alt="图2-6 缺失值填补案例" /></p>
 <p><strong>填补方法：</strong></p>
 <pre class="code"><code class="language-python"><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>     <span class="c1"># 均值填补</span>
 <span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;score&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>   <span class="c1"># 中位数填补</span>

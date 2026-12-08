@@ -104,17 +104,44 @@ def _webp_cache() -> dict[str, str]:
     return {}
 
 
+def safe_name(stem: str) -> str:
+    """保留中文与常规字符，只替换文件系统/URL 里的危险字符。
+
+    之前用 [^A-Za-z0-9._-] 会把中文全部替换成下划线，
+    导致「图3-1 股价走势线图」和「表3-1 名义变量的统计量」
+    都变成 _3-1_.webp 而互相覆盖。这里保留中文，只清理危险字符。
+    """
+    s = stem.replace("/", "-").replace("\\", "-")
+    s = re.sub(r'[<>:"|?*\x00-\x1f]+', "-", s)
+    s = re.sub(r"\s+", " ", s).strip(" .")
+    return s[:80] or "img"
+
+
+def url_quote_path(p: str) -> str:
+    """把路径里的每个片段做 URL 编码，只保留常规字符。
+
+    markdown 的 ![](url) 遇到未编码的括号会被提前截断，
+    空格在部分渲染器里也会出问题，这里统一编码。
+    """
+    from urllib.parse import quote
+    return "/".join(quote(seg, safe="") for seg in p.split("/") if seg)
+
+
 def convert_image(src: Path, dest_dir: Path, cache: dict, no_images: bool) -> str | None:
     """Copy src as WebP under dest_dir, return the filename."""
     key = str(src)
-    if key in cache and (dest_dir / cache[key]).exists():
-        return cache[key]
+    if key in cache:
+        hit = dest_dir / cache[key]
+        if hit.exists():
+            return cache[key]
 
-    dest = dest_dir / (re.sub(r"[^A-Za-z0-9._-]+", "_", src.stem)[:60] or "img")
-    dest = dest.with_suffix(".webp")
-    n = 1
-    while dest.exists() and dest.stat().st_size == 0:
-        dest = dest.with_name(f"{dest.stem}_{n}.webp")
+    dest = dest_dir / (safe_name(src.stem) + ".webp")
+    # 仍可能撞名（同名不同扩展），加序号兜底
+    n = 2
+    while dest.exists() and cache.get(key) != dest.name and dest.name not in cache.values():
+        if str(src) in cache:
+            break
+        dest = dest_dir / f"{safe_name(src.stem)}-{n}.webp"
         n += 1
 
     if no_images:
@@ -149,11 +176,15 @@ def process_embeds(text: str, src_root: Path, section_id: str, group: str,
             if not cand:
                 return f"*（图片 {Path(rel).name} 未找到）*"
             src = cand[0]
-        dest_dir = IMGROOT / section_id / group
+        # 按原目录结构分桶：附件/第3章/x.jpeg -> cda/chapters/第3章/x.webp
+        sub = Path(rel).parent
+        dest_dir = IMGROOT / section_id / group / sub
         name = convert_image(src, dest_dir, cache, no_images)
         if not name:
             return f"*（图片 {Path(rel).name}）*"
-        url = f"../../assets/img/{section_id}/{group}/{name}"
+        # 文件名里的括号、空格会截断 markdown 链接，统一做 URL 编码
+        safe = url_quote_path((sub.as_posix() + "/" + name))
+        url = f"../../assets/img/{section_id}/{group}/{safe}"
         return f"![{Path(rel).stem}]({url})"
 
     return EMBED.sub(repl, text)

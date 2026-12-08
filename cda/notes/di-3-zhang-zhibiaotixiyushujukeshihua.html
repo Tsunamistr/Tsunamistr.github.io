@@ -65,7 +65,7 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;日期&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;价格&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-1_.webp" alt="图3-1 股价走势线图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-1%20%E8%82%A1%E4%BB%B7%E8%B5%B0%E5%8A%BF%E7%BA%BF%E5%9B%BE.webp" alt="图3-1 股价走势线图" /></p>
 <blockquote>
 <p>线图适合展示时间序列数据的变化趋势。当数值型数据是在不同时间点上获得的，绘制线图最为直观。</p>
 </blockquote>
@@ -79,7 +79,7 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">support</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">plans</span><span class="p">,</span> <span class="n">autopct</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%1.1f%%</span><span class="s1">&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;方案投票占比&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-2_.webp" alt="图3-2 方案投票占比饼图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-2%20%E6%96%B9%E6%A1%88%E6%8A%95%E7%A5%A8%E5%8D%A0%E6%AF%94%E9%A5%BC%E5%9B%BE.webp" alt="图3-2 方案投票占比饼图" /></p>
 <blockquote>
 <p><code>autopct='%1.1f%%'</code> 表示在每个扇形上显示百分比，保留一位小数。</p>
 </blockquote>
@@ -92,7 +92,7 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;方案&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;人数&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-3_.webp" alt="图3-3 各方案投票人数柱形图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-3%20%E5%90%84%E6%96%B9%E6%A1%88%E6%8A%95%E7%A5%A8%E4%BA%BA%E6%95%B0%E6%9F%B1%E5%BD%A2%E5%9B%BE.webp" alt="图3-3 各方案投票人数柱形图" /></p>
 <p>绘制<strong>横向条形图</strong>时，一般按条形的长短从上到下顺序排列，需要按数值大小对原数据进行排序：</p>
 <pre class="code"><code class="language-python"><span class="c1"># 按数值排序</span>
 <span class="n">df_sorted</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">&#39;count&#39;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -102,7 +102,7 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;各方案投票人数&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;人数&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-4_.webp" alt="图3-4 各方案投票人数横向条形图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-4%20%E5%90%84%E6%96%B9%E6%A1%88%E6%8A%95%E7%A5%A8%E4%BA%BA%E6%95%B0%E6%A8%AA%E5%90%91%E6%9D%A1%E5%BD%A2%E5%9B%BE.webp" alt="图3-4 各方案投票人数横向条形图" /></p>
 <hr />
 <h4>4. 直方图</h4>
 <p>直方图是展示<strong>连续变量数据分布</strong>的一种图形，用条形的<strong>宽度和高度（面积）表示频数分布</strong>。</p>
@@ -115,7 +115,7 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;数值&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;频数&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-5_.webp" alt="图3-5 直方图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-5%20%E7%9B%B4%E6%96%B9%E5%9B%BE.webp" alt="图3-5 直方图" /></p>
 <h5>直方图与柱形图的区别（重要）</h5>
 <div class="table-wrap"><table><thead>
 <tr>
@@ -158,7 +158,7 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;产量 (kg)&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;降水量与产量关系&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-6_.webp" alt="图3-6 降水量与产量散点图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-6%20%E9%99%8D%E6%B0%B4%E9%87%8F%E4%B8%8E%E4%BA%A7%E9%87%8F%E6%95%A3%E7%82%B9%E5%9B%BE.webp" alt="图3-6 降水量与产量散点图" /></p>
 <hr />
 <h4>6. 箱线图</h4>
 <p><a class="wikilink" href="xiangxiantu.html">箱线图</a>由以下 5 个特征值绘制而成：</p>
@@ -179,7 +179,7 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;三科成绩箱线图&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;成绩&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-7_3_.webp" alt="图3-7 3科成绩的箱线图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-7%203%E7%A7%91%E6%88%90%E7%BB%A9%E7%9A%84%E7%AE%B1%E7%BA%BF%E5%9B%BE.webp" alt="图3-7 3科成绩的箱线图" /></p>
 <p><strong>分析结论</strong>：</p>
 <ul>
 <li>数学成绩的中心水平明显低于英语和语文成绩；</li>
@@ -201,7 +201,7 @@
 <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">],</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;带核密度估计的直方图&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-8_.webp" alt="图3-8 带核密度估计的直方图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-8%20%E5%B8%A6%E6%A0%B8%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1%E7%9A%84%E7%9B%B4%E6%96%B9%E5%9B%BE.webp" alt="图3-8 带核密度估计的直方图" /></p>
 <hr />
 <h4>2. 二元分布图</h4>
 <p>绘制联合分布和边际分布，使用两个变量的边际分布扩充二元关系图。</p>
@@ -213,19 +213,19 @@
 </code></pre><p><strong>联合图</strong>（包含中心散点图 + 两侧边际分布直方图）：</p>
 <pre class="code"><code class="language-python"><span class="n">sns</span><span class="o">.</span><span class="n">jointplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-9_.webp" alt="图3-9 联合图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-9%20%E8%81%94%E5%90%88%E5%9B%BE.webp" alt="图3-9 联合图" /></p>
 <p><strong>仅绘制散点图</strong>（不需要边际分布）：</p>
 <pre class="code"><code class="language-python"><span class="n">sns</span><span class="o">.</span><span class="n">jointplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;scatter&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-10_.webp" alt="图3-10 散点图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-10%20%E6%95%A3%E7%82%B9%E5%9B%BE.webp" alt="图3-10 散点图" /></p>
 <p><strong>带核密度估计的二元分布图</strong>（中心为 KDE 密度图 + 两侧边际 KDE 曲线）：</p>
 <pre class="code"><code class="language-python"><span class="n">sns</span><span class="o">.</span><span class="n">jointplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;kde&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-11_.webp" alt="图3-11 带核密度估计的二元分布图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-11%20%E5%B8%A6%E6%A0%B8%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1%E7%9A%84%E4%BA%8C%E5%85%83%E5%88%86%E5%B8%83%E5%9B%BE.webp" alt="图3-11 带核密度估计的二元分布图" /></p>
 <p><strong>仅绘制中间的密度曲线图</strong>（去掉边际分布）：</p>
 <pre class="code"><code class="language-python"><span class="n">sns</span><span class="o">.</span><span class="n">kdeplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-12_.webp" alt="图3-12 密度曲线图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-12%20%E5%AF%86%E5%BA%A6%E6%9B%B2%E7%BA%BF%E5%9B%BE.webp" alt="图3-12 密度曲线图" /></p>
 <hr />
 <h4>3. 热力图</h4>
 <p><a class="wikilink" href="relitu.html">热力图</a>用于<strong>查看变量间的关系强弱</strong>，颜色深浅表示相关系数的大小和方向。</p>
@@ -236,7 +236,7 @@
 <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">corr</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;相关系数热力图&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-13_.webp" alt="图3-13 热力图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-13%20%E7%83%AD%E5%8A%9B%E5%9B%BE.webp" alt="图3-13 热力图" /></p>
 <blockquote>
 <p><strong>解读</strong>：颜色越深（蓝），两者的负相关关系越强；颜色越浅（红），两者的正相关关系越强。<code>annot=True</code> 在每个格子中显示数值。</p>
 </blockquote>
@@ -286,7 +286,7 @@
 </ul>
 <p>知道变量服从某个分布（根据人为判断），即可了解变量在相应取值时的概率，结合业务场景做出解释。</p>
 <p><strong>正态分布</strong>的关键特征：</p>
-<p><img src="../../assets/img/cda/chapters/_3-14_.webp" alt="图3-14 正态分布曲线" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-14%20%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83%E6%9B%B2%E7%BA%BF.webp" alt="图3-14 正态分布曲线" /></p>
 <ul>
 <li>关于均值左右对称，呈钟形</li>
 <li>均值和标准差具有代表性——知道这两个参数就完全知道了分布</li>
@@ -294,7 +294,7 @@
 <li>距离均值两倍标准差范围内出现的概率约为 <strong>95%</strong>（即两侧各 2.5% 的极端值）</li>
 </ul>
 <p><strong>其他常见分布</strong>（按右偏程度由低到高排列）：</p>
-<p><img src="../../assets/img/cda/chapters/_3-15_.webp" alt="图3-15 其他常见分布的分布曲线" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-15%20%E5%85%B6%E4%BB%96%E5%B8%B8%E8%A7%81%E5%88%86%E5%B8%83%E7%9A%84%E5%88%86%E5%B8%83%E6%9B%B2%E7%BA%BF.webp" alt="图3-15 其他常见分布的分布曲线" /></p>
 <ul>
 <li><strong>正态分布</strong>：对称分布，偏度为 0</li>
 <li><strong>伽马分布</strong>：中等右偏</li>
@@ -319,16 +319,16 @@
 </tr>
 </tbody>
 </table></div><p>以&quot;是否出险&quot;变量为例：</p>
-<p><img src="../../assets/img/cda/chapters/_3-1_.webp" alt="表3-1 名义变量的统计量" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E8%A1%A83-1%20%E5%90%8D%E4%B9%89%E5%8F%98%E9%87%8F%E7%9A%84%E7%BB%9F%E8%AE%A1%E9%87%8F.webp" alt="表3-1 名义变量的统计量" /></p>
 <p>根据统计量绘制的柱形图：</p>
-<p><img src="../../assets/img/cda/chapters/_3-16_.webp" alt="图3-16 名义变量的柱形图" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-16%20%E5%90%8D%E4%B9%89%E5%8F%98%E9%87%8F%E7%9A%84%E6%9F%B1%E5%BD%A2%E5%9B%BE.webp" alt="图3-16 名义变量的柱形图" /></p>
 <blockquote>
 <p>柱形图用柱形的高度表示分类型变量的统计量，既可表示频次，也可表示百分比。</p>
 </blockquote>
 <hr />
 <h4>3. 连续型变量的分布与集中趋势</h4>
 <p>描述连续型变量的统计量主要有 4 类：</p>
-<p><img src="../../assets/img/cda/chapters/_3-17_.webp" alt="图3-17 统计量描述连续型变量的数据形态" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-17%20%E7%BB%9F%E8%AE%A1%E9%87%8F%E6%8F%8F%E8%BF%B0%E8%BF%9E%E7%BB%AD%E5%9E%8B%E5%8F%98%E9%87%8F%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BD%A2%E6%80%81.webp" alt="图3-17 统计量描述连续型变量的数据形态" /></p>
 <p>分别是：<strong>集中趋势</strong>、<strong>离中趋势</strong>、<strong>偏度</strong>和<strong>峰度</strong>。</p>
 <h5>集中趋势的三个指标</h5>
 <p><strong>(1) 平均数</strong></p>
@@ -348,7 +348,7 @@
 <li>对连续型变量也能计算但不常用</li>
 </ul>
 <h5>均值、中位数、众数在不同分布形态下的关系</h5>
-<p><img src="../../assets/img/cda/chapters/_3-18_.webp" alt="图3-18 均值、中位数、众数的差异和数据分布形态" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-18%20%E5%9D%87%E5%80%BC%E3%80%81%E4%B8%AD%E4%BD%8D%E6%95%B0%E3%80%81%E4%BC%97%E6%95%B0%E7%9A%84%E5%B7%AE%E5%BC%82%E5%92%8C%E6%95%B0%E6%8D%AE%E5%88%86%E5%B8%83%E5%BD%A2%E6%80%81.webp" alt="图3-18 均值、中位数、众数的差异和数据分布形态" /></p>
 <div class="table-wrap"><table><thead>
 <tr>
 <th>分布形态</th>
@@ -390,12 +390,12 @@
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;频数&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;房屋价格分布&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-19_.webp" alt="图3-19 房屋价格直方图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-19%20%E6%88%BF%E5%B1%8B%E4%BB%B7%E6%A0%BC%E7%9B%B4%E6%96%B9%E5%9B%BE.webp" alt="图3-19 房屋价格直方图" /></p>
 <blockquote>
 <p>可以看出单位面积房价略有一些<a class="wikilink" href="youpian.html">右偏</a>。</p>
 </blockquote>
 <p><strong>直方图的分箱原理</strong>：连续型变量取任意一个值的概率趋于零，需要将数据分段（分箱），再统计每段数据的频次。</p>
-<p><img src="../../assets/img/cda/chapters/_3-20_.webp" alt="图3-20 直方图中的分箱" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-20%20%E7%9B%B4%E6%96%B9%E5%9B%BE%E4%B8%AD%E7%9A%84%E5%88%86%E7%AE%B1.webp" alt="图3-20 直方图中的分箱" /></p>
 <hr />
 <h4>4. 连续型变量的离散程度</h4>
 <p>只描述数据的集中水平是不够的，还需要描述数据的离散程度。</p>
@@ -443,9 +443,9 @@
 </code></pre><hr />
 <h4>5. 数据分布的对称与高低</h4>
 <p><strong>偏度</strong>即数据分布的偏斜程度，<strong>峰度</strong>即数据分布的高低程度。对于标准正态分布（均值为 0，标准差为 1），偏度和峰度都为 0。</p>
-<p><img src="../../assets/img/cda/chapters/_3-21_.webp" alt="图3-21 正态样本的偏度和峰度示意图" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-21%20%E6%AD%A3%E6%80%81%E6%A0%B7%E6%9C%AC%E7%9A%84%E5%81%8F%E5%BA%A6%E5%92%8C%E5%B3%B0%E5%BA%A6%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图3-21 正态样本的偏度和峰度示意图" /></p>
 <h5>偏度</h5>
-<p><img src="../../assets/img/cda/chapters/_3-22_.webp" alt="图3-22 偏度与变量形态" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-22%20%E5%81%8F%E5%BA%A6%E4%B8%8E%E5%8F%98%E9%87%8F%E5%BD%A2%E6%80%81.webp" alt="图3-22 偏度与变量形态" /></p>
 <div class="table-wrap"><table><thead>
 <tr>
 <th>偏度值</th>
@@ -467,7 +467,7 @@
 </tr>
 </tbody>
 </table></div><h5>峰度</h5>
-<p><img src="../../assets/img/cda/chapters/_3-23_.webp" alt="图3-23 峰度与变量形态" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-23%20%E5%B3%B0%E5%BA%A6%E4%B8%8E%E5%8F%98%E9%87%8F%E5%BD%A2%E6%80%81.webp" alt="图3-23 峰度与变量形态" /></p>
 <div class="table-wrap"><table><thead>
 <tr>
 <th>峰度值</th>
@@ -508,7 +508,7 @@
 <li><strong>度量</strong>（连续型变量）</li>
 </ul>
 <p>报表与条形图有一一对应的关系：</p>
-<p><img src="../../assets/img/cda/chapters/_3-24_.webp" alt="图3-24 报表与统计图形" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-24%20%E6%8A%A5%E8%A1%A8%E4%B8%8E%E7%BB%9F%E8%AE%A1%E5%9B%BE%E5%BD%A2.webp" alt="图3-24 报表与统计图形" /></p>
 <ul>
 <li>&quot;要绘图的列&quot;是汇总表中的分类型变量</li>
 <li>一个分类型变量 → 一维条形图</li>
@@ -517,10 +517,10 @@
 </ul>
 <h4>二手房数据案例分析</h4>
 <p>使用 <code>sndHsPr.csv</code> 数据：</p>
-<p><img src="../../assets/img/cda/chapters/_3-2_.webp" alt="表3-2 二手房变量影响因素" /></p>
-<p><img src="../../assets/img/cda/chapters/_3-2_.webp" alt="表3-2 续表" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E8%A1%A83-2%20%E4%BA%8C%E6%89%8B%E6%88%BF%E5%8F%98%E9%87%8F%E5%BD%B1%E5%93%8D%E5%9B%A0%E7%B4%A0.webp" alt="表3-2 二手房变量影响因素" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E8%A1%A83-2%20%E7%BB%AD%E8%A1%A8.webp" alt="表3-2 续表" /></p>
 <h4>二维表模板</h4>
-<p><img src="../../assets/img/cda/chapters/_3-25_.webp" alt="图3-25 二维表模板" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-25%20%E4%BA%8C%E7%BB%B4%E8%A1%A8%E6%A8%A1%E6%9D%BF.webp" alt="图3-25 二维表模板" /></p>
 <ul>
 <li>水平轴和垂直轴分别是两个分类型变量</li>
 <li>如果单元格中没有放入任何连续型变量，则展示<strong>频次或百分比</strong></li>
@@ -530,47 +530,47 @@
 <hr />
 <h5>(1) 单因子频数</h5>
 <p>仅分析<strong>单个分类型变量</strong>的分布，提供每个水平的频次、百分比和累计值。</p>
-<p><img src="../../assets/img/cda/chapters/_3-26_.webp" alt="图3-26 单因子频数统计" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-26%20%E5%8D%95%E5%9B%A0%E5%AD%90%E9%A2%91%E6%95%B0%E7%BB%9F%E8%AE%A1.webp" alt="图3-26 单因子频数统计" /></p>
 <pre class="code"><code class="language-python"><span class="c1"># 各城区房源频次统计</span>
 <span class="n">snd</span><span class="o">.</span><span class="n">district</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 </code></pre><p>用条形图展示频次统计：</p>
 <pre class="code"><code class="language-python"><span class="n">snd</span><span class="o">.</span><span class="n">district</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">)</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-27_.webp" alt="图3-27 单因子统计图形" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-27%20%E5%8D%95%E5%9B%A0%E5%AD%90%E7%BB%9F%E8%AE%A1%E5%9B%BE%E5%BD%A2.webp" alt="图3-27 单因子统计图形" /></p>
 <blockquote>
 <p><code>kind</code> 为图表类型：<code>'bar'</code> 为柱形图，<code>'pie'</code> 为饼图。</p>
 </blockquote>
 <hr />
 <h5>(2) 表分析（交叉表）</h5>
 <p>分析<strong>两个分类型变量的联合分布</strong>，提供每个单元格的频次、百分比和边沿分布。</p>
-<p><img src="../../assets/img/cda/chapters/_3-28_.webp" alt="图3-28 表分析示意图" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-28%20%E8%A1%A8%E5%88%86%E6%9E%90%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图3-28 表分析示意图" /></p>
 <p>分析是否有地铁（subway）与是否是学区房（school）之间的关系：</p>
 <pre class="code"><code class="language-python"><span class="c1"># 交叉表</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">snd</span><span class="o">.</span><span class="n">subway</span><span class="p">,</span> <span class="n">snd</span><span class="o">.</span><span class="n">school</span><span class="p">)</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-29_.webp" alt="图3-29 交叉表结果" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-29%20%E4%BA%A4%E5%8F%89%E8%A1%A8%E7%BB%93%E6%9E%9C.webp" alt="图3-29 交叉表结果" /></p>
 <p>使用<strong>标准化堆叠柱形图</strong>展示交叉表结果：</p>
 <pre class="code"><code class="language-python"><span class="n">sub_sch</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">snd</span><span class="o">.</span><span class="n">subway</span><span class="p">,</span> <span class="n">snd</span><span class="o">.</span><span class="n">school</span><span class="p">)</span>
 
 <span class="c1"># 计算行百分比</span>
 <span class="n">sub_sch</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">sub_sch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">,</span> <span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-30_.webp" alt="图3-30 柱形图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-30%20%E6%9F%B1%E5%BD%A2%E5%9B%BE.webp" alt="图3-30 柱形图" /></p>
 <blockquote>
 <p><strong>注意</strong>：标准化堆叠柱形图无法展示横轴变量本身的分布情况。许多报告使用堆叠柱形图，但<strong>不推荐使用</strong>，因为不易观察比较关系。</p>
 </blockquote>
-<p><img src="../../assets/img/cda/chapters/_3-31_.webp" alt="图3-31 堆叠柱形图示意" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-31%20%E5%A0%86%E5%8F%A0%E6%9F%B1%E5%BD%A2%E5%9B%BE%E7%A4%BA%E6%84%8F.webp" alt="图3-31 堆叠柱形图示意" /></p>
 <hr />
 <h5>(3) 汇总统计量</h5>
 <p>按照某个分类型变量<strong>分组</strong>，对连续型变量进行描述性统计。</p>
-<p><img src="../../assets/img/cda/chapters/_3-32_.webp" alt="图3-32 汇总统计量示意图" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-32%20%E6%B1%87%E6%80%BB%E7%BB%9F%E8%AE%A1%E9%87%8F%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图3-32 汇总统计量示意图" /></p>
 <p>按城区分组计算单位面积房价的均值、最大值、最小值：</p>
 <pre class="code"><code class="language-python"><span class="n">snd</span><span class="o">.</span><span class="n">price</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">snd</span><span class="o">.</span><span class="n">district</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">])</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-33_.webp" alt="图3-33 汇总统计表与图形" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-33%20%E6%B1%87%E6%80%BB%E7%BB%9F%E8%AE%A1%E8%A1%A8%E4%B8%8E%E5%9B%BE%E5%BD%A2.webp" alt="图3-33 汇总统计表与图形" /></p>
 <blockquote>
 <p><code>agg()</code> 的功能是归并若干个函数的结果。</p>
 </blockquote>
 <hr />
 <h4>箱线图的深入理解</h4>
 <p><a class="wikilink" href="xiangxiantu.html">箱线图</a>也被称为<strong>盒须图</strong>，能够提供变量的分布及异常值信息，通过分位数概括变量的分布信息，从而比较不同变量的分布。</p>
-<p><img src="../../assets/img/cda/chapters/_3-34_.webp" alt="图3-34 箱线图示意图" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-34%20%E7%AE%B1%E7%BA%BF%E5%9B%BE%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图3-34 箱线图示意图" /></p>
 <p><strong>箱线图的基本元素</strong>：</p>
 <div class="table-wrap"><table><thead>
 <tr>
@@ -593,7 +593,7 @@
 </tr>
 </tbody>
 </table></div><p><strong>多个箱线图的比较</strong>：通过中位数位置比较不同变量的中心水平差异。</p>
-<p><img src="../../assets/img/cda/chapters/_3-35_.webp" alt="图3-35 直方图与箱线图的对比" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-35%20%E7%9B%B4%E6%96%B9%E5%9B%BE%E4%B8%8E%E7%AE%B1%E7%BA%BF%E5%9B%BE%E7%9A%84%E5%AF%B9%E6%AF%94.webp" alt="图3-35 直方图与箱线图的对比" /></p>
 <blockquote>
 <p>直方图与箱线图具有一致性：<a class="wikilink" href="youpian.html">右偏</a>的直方图对应箱线图中中位数偏向下四分位数。</p>
 </blockquote>
@@ -602,31 +602,31 @@
 <p>分类盒须图展示多个统计量，如果只展示一个统计量，则使用柱形图：</p>
 <pre class="code"><code class="language-python"><span class="c1"># 每个城区单位面积房屋均价</span>
 <span class="n">snd</span><span class="o">.</span><span class="n">price</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">snd</span><span class="o">.</span><span class="n">district</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">)</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-36_.webp" alt="图3-36 柱形图及展示的数据" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-36%20%E6%9F%B1%E5%BD%A2%E5%9B%BE%E5%8F%8A%E5%B1%95%E7%A4%BA%E7%9A%84%E6%95%B0%E6%8D%AE.webp" alt="图3-36 柱形图及展示的数据" /></p>
 <p>如果关心<strong>排序情况</strong>，则使用条形图：</p>
 <pre class="code"><code class="language-python"><span class="c1"># 从高到低排序后的条形图</span>
 <span class="n">snd</span><span class="o">.</span><span class="n">price</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">snd</span><span class="o">.</span><span class="n">district</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;barh&#39;</span><span class="p">)</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-37_.webp" alt="图3-37 不同城区平均房屋价格的条形图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-37%20%E4%B8%8D%E5%90%8C%E5%9F%8E%E5%8C%BA%E5%B9%B3%E5%9D%87%E6%88%BF%E5%B1%8B%E4%BB%B7%E6%A0%BC%E7%9A%84%E6%9D%A1%E5%BD%A2%E5%9B%BE.webp" alt="图3-37 不同城区平均房屋价格的条形图" /></p>
 <blockquote>
 <p><strong>选用原则</strong>：各因子对应的统计量已排序 → 用<strong>条形图</strong>；各因子本身有序（如按年统计） → 用<strong>柱形图</strong>。</p>
 </blockquote>
 <hr />
 <h3 id="3-2-3-zhitudebuzhou">3.2.3 制图的步骤</h3>
-<p><img src="../../assets/img/cda/chapters/_3-38_.webp" alt="图3-38 制图的步骤" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-38%20%E5%88%B6%E5%9B%BE%E7%9A%84%E6%AD%A5%E9%AA%A4.webp" alt="图3-38 制图的步骤" /></p>
 <h4>第 1 步：整理原始数据</h4>
 <p>对原始数据进行预处理和清洗，包括数据分组汇总及对不良、错误、缺失值的处理。</p>
-<p><img src="../../assets/img/cda/chapters/_3-39_.webp" alt="图3-39 制图步骤——整理原始数据" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-39%20%E5%88%B6%E5%9B%BE%E6%AD%A5%E9%AA%A4%E2%80%94%E2%80%94%E6%95%B4%E7%90%86%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE.webp" alt="图3-39 制图步骤——整理原始数据" /></p>
 <h4>第 2 步：明确表达的信息</h4>
 <p>数据整理后蕴含很多信息，根据业务目标确定需要关注的重点信息。如同一份数据可以表达<strong>时间序列信息</strong>或<strong>区域比较信息</strong>。</p>
-<p><img src="../../assets/img/cda/chapters/_3-40_.webp" alt="图3-40 制图步骤——明确表达的信息" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-40%20%E5%88%B6%E5%9B%BE%E6%AD%A5%E9%AA%A4%E2%80%94%E2%80%94%E6%98%8E%E7%A1%AE%E8%A1%A8%E8%BE%BE%E7%9A%84%E4%BF%A1%E6%81%AF.webp" alt="图3-40 制图步骤——明确表达的信息" /></p>
 <h4>第 3 步：确定比较的类型</h4>
 <p>展示图形的目的在于比较各个维度的差异情况，如时间序列比较、区域维度比较等。</p>
-<p><img src="../../assets/img/cda/chapters/_3-41_.webp" alt="图3-41 制图步骤——确定比较的类型" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-41%20%E5%88%B6%E5%9B%BE%E6%AD%A5%E9%AA%A4%E2%80%94%E2%80%94%E7%A1%AE%E5%AE%9A%E6%AF%94%E8%BE%83%E7%9A%84%E7%B1%BB%E5%9E%8B.webp" alt="图3-41 制图步骤——确定比较的类型" /></p>
 <h4>第 4 步：选择图表类型</h4>
 <p>不同的图表表达特定的信息：</p>
-<p><img src="../../assets/img/cda/chapters/_3-42_.webp" alt="图3-42 制图步骤——选择图表类型" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-42%20%E5%88%B6%E5%9B%BE%E6%AD%A5%E9%AA%A4%E2%80%94%E2%80%94%E9%80%89%E6%8B%A9%E5%9B%BE%E8%A1%A8%E7%B1%BB%E5%9E%8B.webp" alt="图3-42 制图步骤——选择图表类型" /></p>
 <p><strong>单变量信息表达与常用图形</strong>：</p>
-<p><img src="../../assets/img/cda/chapters/_3-43_.webp" alt="图3-43 单变量信息表达与常用图形" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-43%20%E5%8D%95%E5%8F%98%E9%87%8F%E4%BF%A1%E6%81%AF%E8%A1%A8%E8%BE%BE%E4%B8%8E%E5%B8%B8%E7%94%A8%E5%9B%BE%E5%BD%A2.webp" alt="图3-43 单变量信息表达与常用图形" /></p>
 <blockquote>
 <p>条形图与柱形图的使用参考：按照因子排序展示数据常用<strong>柱形图</strong>（如时间因子）；因子无序则按数据大小展示常用<strong>条形图</strong>（如不同地区房价从高到低排序）。</p>
 </blockquote>
@@ -646,20 +646,20 @@
 </ul>
 <hr />
 <h4>双变量关系的可视化</h4>
-<p><img src="../../assets/img/cda/chapters/_3-44_.webp" alt="图3-44 展示两个变量关系的常用图形" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-44%20%E5%B1%95%E7%A4%BA%E4%B8%A4%E4%B8%AA%E5%8F%98%E9%87%8F%E5%85%B3%E7%B3%BB%E7%9A%84%E5%B8%B8%E7%94%A8%E5%9B%BE%E5%BD%A2.webp" alt="图3-44 展示两个变量关系的常用图形" /></p>
 <h5>散点图（两个连续型变量）</h5>
 <p>以房屋使用面积（AREA）和单位面积房价（price）为例：</p>
 <pre class="code"><code class="language-python"><span class="n">snd</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;AREA&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;price&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;房屋面积与房价关系&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-45_.webp" alt="图3-45 使用两个变量绘制的散点图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-45%20%E4%BD%BF%E7%94%A8%E4%B8%A4%E4%B8%AA%E5%8F%98%E9%87%8F%E7%BB%98%E5%88%B6%E7%9A%84%E6%95%A3%E7%82%B9%E5%9B%BE.webp" alt="图3-45 使用两个变量绘制的散点图" /></p>
 <h5>Logit 图（连续型变量 vs 二分类型变量）</h5>
 <p>用于分析连续型变量对二分类型变量的影响。以车辆出险保险理赔数据为例：</p>
-<p><img src="../../assets/img/cda/chapters/_3-3_.webp" alt="表3-3 车辆出险保险理赔数据的变量说明" /></p>
-<p><img src="../../assets/img/cda/chapters/_3-3_.webp" alt="表3-3 续表" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E8%A1%A83-3%20%E8%BD%A6%E8%BE%86%E5%87%BA%E9%99%A9%E4%BF%9D%E9%99%A9%E7%90%86%E8%B5%94%E6%95%B0%E6%8D%AE%E7%9A%84%E5%8F%98%E9%87%8F%E8%AF%B4%E6%98%8E.webp" alt="表3-3 车辆出险保险理赔数据的变量说明" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E8%A1%A83-3%20%E7%BB%AD%E8%A1%A8.webp" alt="表3-3 续表" /></p>
 <pre class="code"><code class="language-python"><span class="c1"># 使用 woe 包绘制 Logit 图</span>
 <span class="n">woe</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">auto</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">auto</span><span class="o">.</span><span class="n">Loss</span><span class="p">)</span>
-</code></pre><p><img src="../../assets/img/cda/chapters/_3-46_Logit_.webp" alt="图3-46 司机的驾龄和是否出险的Logit图" /></p>
+</code></pre><p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-46%20%E5%8F%B8%E6%9C%BA%E7%9A%84%E9%A9%BE%E9%BE%84%E5%92%8C%E6%98%AF%E5%90%A6%E5%87%BA%E9%99%A9%E7%9A%84Logit%E5%9B%BE.webp" alt="图3-46 司机的驾龄和是否出险的Logit图" /></p>
 <blockquote>
 <p>图中折线表示驾龄和出险概率之间的关系，柱形表示司机驾龄的分布。可以看出：<strong>随着驾龄的增加，出险的概率在下降</strong>。<code>woe.fit()</code> 的第 1 个参数为横轴变量，第 2 个参数为被解释的分类变量。</p>
 </blockquote>
@@ -675,7 +675,7 @@
 <li>如果某产品由合作机构兜底，但用户贷款逾期超过 M6，是否计入不良？</li>
 <li><strong>答案</strong>：必须计入。不能因为产品设计的差异而修改统计标准。</li>
 </ul>
-<p><img src="../../assets/img/cda/chapters/_3-47_.webp" alt="图3-47 体系混乱结果列举" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-47%20%E4%BD%93%E7%B3%BB%E6%B7%B7%E4%B9%B1%E7%BB%93%E6%9E%9C%E5%88%97%E4%B8%BE.webp" alt="图3-47 体系混乱结果列举" /></p>
 <blockquote>
 <p><strong>核心原则</strong>：统一标准至关重要。无论业务部门怎么说，在统计指标时必须有一个归口部门做最终解释。<strong>统一规范、统一指标 → 提供更好的数据服务 → 便于决策支持</strong>。车同轨，路同辙。</p>
 </blockquote>
@@ -729,11 +729,11 @@
 <li>指标与维度信息（地区、产品、渠道、客群等）结合</li>
 <li>最终以报表形式呈现，可做仪表盘、多维分析等</li>
 </ol>
-<p><img src="../../assets/img/cda/chapters/_3-48_.webp" alt="图3-48 指标体系的运用" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-48%20%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E7%9A%84%E8%BF%90%E7%94%A8.webp" alt="图3-48 指标体系的运用" /></p>
 <hr />
 <h3 id="3-3-3-goujianzhibiaotixideyiyi">3.3.3 构建指标体系的意义</h3>
 <p>作为底层基础数据和统计分析报表的中间层，指标体系构建的意义在于：</p>
-<p><img src="../../assets/img/cda/chapters/_3-49_.webp" alt="图3-49 指标体系的意义" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-49%20%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E7%9A%84%E6%84%8F%E4%B9%89.webp" alt="图3-49 指标体系的意义" /></p>
 <div class="table-wrap"><table><thead>
 <tr>
 <th>意义</th>
@@ -786,7 +786,7 @@
 <h3 id="3-3-4-goujianzhibiaoku">3.3.4 构建指标库</h3>
 <h4>指标体系的构建</h4>
 <p>指标体系包括三类指标：</p>
-<p><img src="../../assets/img/cda/chapters/_3-50_.webp" alt="图3-50 指标体系的构建示意图" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-50%20%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E7%9A%84%E6%9E%84%E5%BB%BA%E7%A4%BA%E6%84%8F%E5%9B%BE.webp" alt="图3-50 指标体系的构建示意图" /></p>
 <div class="table-wrap"><table><thead>
 <tr>
 <th>指标类型</th>
@@ -812,7 +812,7 @@
 </tr>
 </tbody>
 </table></div><h4>指标库</h4>
-<p><img src="../../assets/img/cda/chapters/_3-4_.webp" alt="表3-4 指标库（部分）案例" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E8%A1%A83-4%20%E6%8C%87%E6%A0%87%E5%BA%93%EF%BC%88%E9%83%A8%E5%88%86%EF%BC%89%E6%A1%88%E4%BE%8B.webp" alt="表3-4 指标库（部分）案例" /></p>
 <ul>
 <li><strong>左边两列</strong>：不同领域使用的根指标、组合指标和派生指标</li>
 <li><strong>右边三列</strong>：标准化指标名称、指标业务定义、指标业务口径</li>
@@ -823,19 +823,19 @@
 <h4>维度库</h4>
 <p><strong>维度</strong>类似参考数据，是供业务系统参照使用的数据（如国别、性别、产品码）。</p>
 <p>维度与参考数据关系密切。例如客群维度按渠道拆分为个人网上银行用户 → 再拆分等级、状态、活跃度等 → 形成<strong>维度树</strong>。</p>
-<p><img src="../../assets/img/cda/chapters/_3-51_.webp" alt="图3-51 维度库案例" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-51%20%E7%BB%B4%E5%BA%A6%E5%BA%93%E6%A1%88%E4%BE%8B.webp" alt="图3-51 维度库案例" /></p>
 <p><strong>维度的作用</strong>：实现灵活取数。灵活取数平台 = <strong>度量指标库</strong>（如贷款余额指标库）+ <strong>维度库</strong>（如地域维度、产品维度、客群维度等，通常有几十种）。</p>
 <blockquote>
 <p>地域维度是典型的<strong>嵌套维度</strong>：国别 → 省 → 市。使用 Power BI 等工具时，设置好度量、指标和维度，可视化结果就水到渠成了。</p>
 </blockquote>
 <h4>指标体系案例</h4>
-<p><img src="../../assets/img/cda/chapters/_3-52_.webp" alt="图3-52 指标体系分析案例" /></p>
-<p><img src="../../assets/img/cda/chapters/_3-53_.webp" alt="图3-53 银行的常用指标库" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-52%20%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E5%88%86%E6%9E%90%E6%A1%88%E4%BE%8B.webp" alt="图3-52 指标体系分析案例" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-53%20%E9%93%B6%E8%A1%8C%E7%9A%84%E5%B8%B8%E7%94%A8%E6%8C%87%E6%A0%87%E5%BA%93.webp" alt="图3-53 银行的常用指标库" /></p>
 <hr />
 <h3 id="3-3-5-dajianguanlifenxishituhezhibiaoyingyongmos">3.3.5 搭建管理分析视图和指标应用模式</h3>
 <h4>搭建管理分析视图</h4>
 <p>有了指标体系后，根据不同用户的需求搭建管理分析视图：</p>
-<p><img src="../../assets/img/cda/chapters/_3-54_.webp" alt="图3-54 管理分析视图" /></p>
+<p><img src="../../assets/img/cda/chapters/%E9%99%84%E4%BB%B6/%E7%AC%AC3%E7%AB%A0/%E5%9B%BE3-54%20%E7%AE%A1%E7%90%86%E5%88%86%E6%9E%90%E8%A7%86%E5%9B%BE.webp" alt="图3-54 管理分析视图" /></p>
 <div class="table-wrap"><table><thead>
 <tr>
 <th>用户类型</th>
